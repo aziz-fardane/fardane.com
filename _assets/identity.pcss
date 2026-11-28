@@ -157,7 +157,7 @@
     border-bottom: 1px solid var(--id-line);
     background: var(--id-paper);
     background: color-mix(in srgb, var(--id-paper) 92%, transparent);
-    backdrop-filter: blur(10px);
+    /* No backdrop blur: a filtered header becomes the containing block for the fixed mobile menu and clips its links. */
     transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 

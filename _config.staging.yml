@@ -1,0 +1,18 @@
+# تهيئة النسخة التجريبية فقط — لا تُدمج في main أبداً
+# الاستعمال:
+#   bundle exec jekyll build --config _config.yml,_config.staging.yml
+
+# يجب أن يشير إلى مضيف المعاينة الفعلي حتى تعمل صفحات التحويل
+# (redirect_from) داخل الرابط الخاص بدل النطاق الوهمي staging.invalid.
+url: "https://fardane-staging-preview.aziz-fardane.workers.dev"
+baseurl: ""
+
+# تُقرأ هذه العلامة في _layouts/default.liquid فتوقف GA،
+# وتضيف noindex، وتُظهر شريط المعاينة في أعلى الصفحة.
+staging: true
+
+# ملاحظة: Jekyll يدمج مصفوفة plugins من التهيئات المتعددة،
+# لذلك تُحذف sitemap.xml وfeed.xml من ناتج المعاينة في سير العمل.
+# منع إعادة قراءة معاينة البناء السابق كمصدر في البناء التالي.
+exclude:
+  - staging-preview

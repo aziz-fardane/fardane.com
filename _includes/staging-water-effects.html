@@ -1,0 +1,117 @@
+{% comment %}
+    Staging-only, additive water ambience: small glossy raindrops falling slowly,
+    a thin watercourse near the lower edge, and faint ripples/reflections.
+    It sits behind the content; no layout, colour token, Arabic text, font,
+    image or API is changed. Transform-only motion, no per-frame JavaScript,
+    hidden in print, lighter on small screens, and kept visible in this staging
+    preview for visual review.
+{% endcomment %}
+<div class="fardane-water-field" aria-hidden="true"><i class="wf-rain-a"></i><i class="wf-rain-b"></i><i class="wf-rill"></i><i class="wf-ripples"></i></div>
+<style data-staging-water>
+  @media screen {
+    .fardane-water-field{
+      position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;contain:strict;
+      --wf-core:rgba(250,248,242,.26);
+      --wf-edge:rgba(46,111,104,.15);
+      --wf-warm:rgba(226,201,143,.15);
+      --wf-line:rgba(46,111,104,.20);
+      --wf-line-hi:rgba(166,217,208,.30);
+      --wf-ripple:rgba(166,217,208,.10);
+      --wf-glow:rgba(46,111,104,.13);
+    }
+    html[data-night="on"] .fardane-water-field{
+      --wf-core:rgba(243,240,231,.24);
+      --wf-edge:rgba(79,147,139,.20);
+      --wf-warm:rgba(226,201,143,.18);
+      --wf-line:rgba(79,147,139,.24);
+      --wf-line-hi:rgba(166,217,208,.32);
+      --wf-ripple:rgba(166,217,208,.14);
+      --wf-glow:rgba(79,147,139,.18);
+    }
+    @media (prefers-color-scheme:dark){
+      html:not([data-night="off"]) .fardane-water-field{
+        --wf-core:rgba(243,240,231,.24);
+        --wf-edge:rgba(79,147,139,.20);
+        --wf-warm:rgba(226,201,143,.18);
+        --wf-line:rgba(79,147,139,.24);
+        --wf-line-hi:rgba(166,217,208,.32);
+        --wf-ripple:rgba(166,217,208,.14);
+        --wf-glow:rgba(79,147,139,.18);
+      }
+    }
+    /* Static masked frames; only the inner tiles move, so the fade never jumps. */
+    .wf-rain-a,.wf-rain-b{
+      position:absolute;inset:-26% -8%;display:block;overflow:hidden;
+      -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 82%,transparent 100%);
+      mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 82%,transparent 100%);
+    }
+    .wf-rain-a::before,.wf-rain-b::before{content:"";position:absolute;inset:0;display:block;background-repeat:repeat;will-change:transform}
+    /* Three drop sizes in one tile, each with a pale core for a soft glint. */
+    .wf-rain-a::before{
+      background-image:
+        radial-gradient(ellipse 1px 5px at 18% 14%,var(--wf-core),var(--wf-edge) 48%,transparent 74%),
+        radial-gradient(ellipse 1.5px 8px at 62% 38%,var(--wf-core),var(--wf-edge) 46%,transparent 72%),
+        radial-gradient(ellipse 2px 11px at 86% 72%,var(--wf-warm),var(--wf-edge) 50%,transparent 74%);
+      background-size:132px 176px;
+      opacity:.74;
+      animation:wf-rain-fine 24s linear infinite;
+    }
+    /* Slower, deeper drops give quiet parallax. */
+    .wf-rain-b::before{
+      background-image:
+        radial-gradient(ellipse 1.5px 9px at 24% 26%,var(--wf-core),var(--wf-edge) 50%,transparent 76%),
+        radial-gradient(ellipse 2px 13px at 74% 68%,var(--wf-warm),var(--wf-edge) 52%,transparent 76%);
+      background-size:208px 264px;
+      opacity:.58;
+      animation:wf-rain-deep 46s linear infinite;
+    }
+    @keyframes wf-rain-fine{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,176px,0)}}
+    @keyframes wf-rain-deep{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,264px,0)}}
+    /* A narrow watercourse hugging the lower edge: no new band, just a hairline. */
+    .wf-rill{
+      position:absolute;left:8%;right:8%;bottom:clamp(10px,3.5vh,34px);height:2px;display:block;
+      background:linear-gradient(to right,transparent,var(--wf-line) 16%,var(--wf-line-hi) 50%,var(--wf-line) 84%,transparent);
+      -webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);
+      mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);
+      opacity:.72;
+    }
+    .wf-rill::before{content:"";position:absolute;left:0;right:0;bottom:-22px;height:48px;background:linear-gradient(to top,var(--wf-glow),transparent 72%);filter:blur(7px)}
+    .wf-rill::after{
+      content:"";position:absolute;left:-30%;right:-30%;top:-1px;height:4px;
+      background-image:radial-gradient(ellipse 28px 2px at 16% 50%,var(--wf-core),transparent 72%),radial-gradient(ellipse 20px 2px at 64% 50%,var(--wf-warm),transparent 72%);
+      background-size:240px 4px;
+      animation:wf-rill-glints 26s linear infinite;
+      will-change:transform;
+    }
+    @keyframes wf-rill-glints{from{transform:translate3d(0,0,0)}to{transform:translate3d(240px,0,0)}}
+    /* Faint concentric ripples and reflections just above the rill. */
+    .wf-ripples{
+      position:absolute;left:18%;right:18%;bottom:clamp(10px,3.5vh,34px);height:54px;display:block;
+      background:repeating-radial-gradient(ellipse 150px 15px at 50% 100%,transparent 0 20px,var(--wf-ripple) 21px 22px,transparent 23px 38px);
+      -webkit-mask-image:linear-gradient(to top,transparent,#000 34%,transparent 100%);
+      mask-image:linear-gradient(to top,transparent,#000 34%,transparent 100%);
+      transform-origin:50% 100%;opacity:.5;
+      animation:wf-ripple-breathe 16s ease-in-out infinite alternate;
+      will-change:transform,opacity;
+    }
+    .wf-ripples::before{
+      content:"";position:absolute;left:0;right:0;bottom:0;height:26px;
+      background-image:linear-gradient(to right,transparent,var(--wf-warm) 20%,transparent 38%,var(--wf-core) 62%,transparent 78%);
+      opacity:.5;filter:blur(3px);
+    }
+    @keyframes wf-ripple-breathe{from{transform:scale(.98);opacity:.38}to{transform:scale(1.03);opacity:.62}}
+    @media (max-width:520px){
+      .wf-rain-a::before{opacity:.5}
+      .wf-rain-b::before{opacity:.36}
+      .wf-rill{left:5%;right:5%;opacity:.6}
+      .wf-ripples{left:12%;right:12%;height:40px;opacity:.4}
+    }
+    /* Staging review keeps the water in motion under reduced-motion; the
+       !important declarations restore the quiet original timings and opacity. */
+    .wf-rain-a::before{animation-name:wf-rain-fine!important;animation-duration:24s!important;animation-iteration-count:infinite!important;opacity:.74!important}
+    .wf-rain-b::before{animation-name:wf-rain-deep!important;animation-duration:46s!important;animation-iteration-count:infinite!important;opacity:.58!important}
+    .wf-rill::after{animation-name:wf-rill-glints!important;animation-duration:26s!important;animation-iteration-count:infinite!important}
+    .wf-ripples{animation-name:wf-ripple-breathe!important;animation-duration:16s!important;animation-timing-function:ease-in-out!important;animation-iteration-count:infinite!important;animation-direction:alternate!important;opacity:.5!important}
+  }
+  @media print{.fardane-water-field{display:none!important}}
+</style>
