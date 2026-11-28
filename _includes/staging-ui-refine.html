@@ -1,0 +1,264 @@
+{% comment %}
+    Staging-only UI refinement. No new font files, images, APIs, hidden articles
+    or edits to the original Arabic text. Typography uses Reem Kufi, already
+    loaded by the identity; palette values are the existing ones.
+{% endcomment %}
+<style>
+  /* 1. Identity palette picker — calmer surfaces, clearer active state */
+  .sp-root{left:clamp(8px,1vw,14px);bottom:clamp(8px,1vw,14px);gap:6px;padding:6px 8px;border-color:#B9A788;border-radius:8px;background:#1E241C;color:#F9F1E1;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+  .sp-label{color:#D8C7A6;letter-spacing:.02em}
+  .sp-btn{min-height:28px;padding:4px 9px;border-color:#6F735F;border-radius:6px;background:#2A2F27;color:#F9F1E1}
+  .sp-btn::before{width:10px;height:10px;border-radius:2px}
+  .sp-btn:hover{border-color:#D8C7A6;background:#343A30;color:#F9F1E1}
+  .sp-btn[aria-pressed="true"]{background:#B9A788;border-color:#D8C7A6;color:#1E241C;font-weight:600}
+  html[data-night="on"] .sp-root{background:#0b1c17;border-color:#436052;color:#f3f0e7}
+  html[data-night="on"] .sp-label{color:#e2c98f}
+  html[data-night="on"] .sp-btn{background:#12281f;border-color:#436052;color:#f3f0e7}
+  html[data-night="on"] .sp-btn:hover{border-color:#c9a35f;background:#1d3b31;color:#f3f0e7}
+  html[data-night="on"] .sp-btn[aria-pressed="true"]{background:#c9a35f;border-color:#e2c98f;color:#0b1c17}
+  @media (prefers-color-scheme:dark){
+    html:not([data-night="off"]) .sp-root{background:#0b1c17;border-color:#436052;color:#f3f0e7}
+    html:not([data-night="off"]) .sp-label{color:#e2c98f}
+    html:not([data-night="off"]) .sp-btn{background:#12281f;border-color:#436052;color:#f3f0e7}
+    html:not([data-night="off"]) .sp-btn:hover{border-color:#c9a35f;background:#1d3b31;color:#f3f0e7}
+    html:not([data-night="off"]) .sp-btn[aria-pressed="true"]{background:#c9a35f;border-color:#e2c98f;color:#0b1c17}
+  }
+  @media (max-width:520px){
+    .sp-label{display:none}
+    .sp-btn{min-height:26px;padding:3px 6px;font-size:11px}
+    .sp-btn::before{width:8px;height:8px;margin-inline-end:3px}
+  }
+
+  /* 2. "ليل الماء" toggle — steadier target, night-aware, larger on touch */
+  .nm-toggle{width:36px;height:36px;border-color:#B9A788;border-radius:8px;background:#1E241C;color:#E2C98F;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+  .nm-toggle:hover{border-color:#E2C98F;color:#F0DCae}
+  html[data-night="on"] .nm-toggle{background:#0b1c17;border-color:#436052;color:#e2c98f}
+  @media (prefers-color-scheme:dark){
+    html:not([data-night="off"]) .nm-toggle{background:#0b1c17;border-color:#436052;color:#e2c98f}
+  }
+  @media (max-width:520px){.nm-toggle{width:40px;height:40px}}
+  /* Hidden in this staging preview at the author's request; the live identity
+     and the prefers-color-scheme behaviour are untouched. */
+  .nm-toggle{display:none!important}
+
+  /* 3. EN marker — one quiet chip in both the list and the article body */
+  .ar-lang a[hreflang="en"],a[hreflang="en"].font-mono{
+    display:inline-flex;align-items:center;gap:.35em;box-sizing:border-box;
+    padding:.15em .6em;border:1px solid #a67a2e;border-radius:999px;
+    background:#fbf7ee;color:#8f6524;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:.72rem;line-height:1.7;letter-spacing:.08em;text-decoration:none;
+    transition:background-color .15s ease,border-color .15s ease,color .15s ease;
+  }
+  .ar-lang a[hreflang="en"]:hover,a[hreflang="en"].font-mono:hover{background:#f4e9d5;border-color:#8f6524;color:#6f4520}
+  .ar-lang a[hreflang="en"]:focus-visible,a[hreflang="en"].font-mono:focus-visible{outline:2px solid #2e6f68;outline-offset:2px}
+  html[data-night="on"] .ar-lang a[hreflang="en"],html[data-night="on"] a[hreflang="en"].font-mono{background:#12281f;border-color:#c9a35f;color:#e2c98f}
+  html[data-night="on"] .ar-lang a[hreflang="en"]:hover,html[data-night="on"] a[hreflang="en"].font-mono:hover{background:#1d3b31;border-color:#e2c98f;color:#f0dcae}
+  @media (prefers-color-scheme:dark){
+    html:not([data-night="off"]) .ar-lang a[hreflang="en"],html:not([data-night="off"]) a[hreflang="en"].font-mono{background:#12281f;border-color:#c9a35f;color:#e2c98f}
+    html:not([data-night="off"]) .ar-lang a[hreflang="en"]:hover,html:not([data-night="off"]) a[hreflang="en"].font-mono:hover{background:#1d3b31;border-color:#e2c98f;color:#f0dcae}
+  }
+
+  /* 4. Navigation — visible current page, keyboard focus without text edits */
+  .site-nav-link:focus-visible,.site-mobile-link:focus-visible{outline:2px solid #2e6f68;outline-offset:4px}
+  .site-nav-link[aria-current="page"] span{color:var(--color-brass-text,#8f6524)}
+  .site-nav-link[aria-current="page"] .site-nav-rule{width:100%}
+
+  /* 4b. Typography — the chosen "الكوفي المعاصر" treatment: one Reem Kufi voice
+     for the identity mark, page names and the page title. The family is already
+     loaded by the identity; only weight, size and spacing are refined. */
+  body[data-gemini] .site-mark-name,
+  body[data-gemini] .site-nav-link,
+  body[data-gemini] .hc-topic{
+    font-family:"Reem Kufi","Segoe UI",Tahoma,sans-serif;
+    font-weight:500;
+    letter-spacing:0;
+    text-rendering:optimizeLegibility;
+  }
+  body[data-gemini] .site-mark-name{font-size:clamp(1rem,1.8vw,1.16rem);line-height:1.5;word-spacing:.06em}
+  body[data-gemini] .site-nav-link{font-size:.9rem;line-height:1.6;word-spacing:.1em}
+  body[data-gemini] .hc-topic{font-size:clamp(2.1rem,4.8vw,3.7rem);line-height:1.35;word-spacing:.06em}
+  @media (max-width:520px){
+    body[data-gemini] .site-mark-name{font-size:1rem}
+    body[data-gemini] .site-nav-link{font-size:.82rem;word-spacing:.08em}
+    body[data-gemini] .hc-topic{font-size:1.9rem;line-height:1.4;word-spacing:.04em}
+  }
+
+  /* 5. Disclosure / motion — respect reduced-motion, keep print quiet */
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto!important}
+    .animate-spin,#preloader .animate-spin{animation:none!important}
+  }
+  /* Staging-only visual refinement.
+     The shared unified-reference include follows this file and declares many
+     !important rules, so these selectors add an html prefix for specificity.
+     No new fonts, images, APIs or Arabic source text are introduced. */
+
+  /* 1. One reading voice for Arabic body copy; headings keep Reem Kufi. */
+  html[lang="ar"] body[data-unified-reference] {
+    font-family: "Noto Naskh Arabic", "Noto Kufi Arabic", serif !important;
+  }
+  html[lang="ar"] body[data-unified-reference] p:not(.hc-code):not(.hp-code):not(.hp-meta):not(.en-running):not(.en-kicker):not(.ar-lang),
+  html[lang="ar"] body[data-unified-reference] li:not([class]),
+  html[lang="ar"] body[data-unified-reference] td,
+  html[lang="ar"] body[data-unified-reference] th {
+    font-family: "Noto Naskh Arabic", "Noto Kufi Arabic", serif !important;
+  }
+
+  /* 2. Comfortable reading size and rhythm without flattening lead paragraphs. */
+  html[lang="ar"] body[data-unified-reference] p:not([class]),
+  html[lang="ar"] body[data-unified-reference] li:not([class]) {
+    font-size: 1rem !important;
+    line-height: 1.82 !important;
+  }
+  html body[data-unified-reference] p,
+  html body[data-unified-reference] li,
+  html body[data-unified-reference] td,
+  html body[data-unified-reference] th {
+    line-height: 1.82 !important;
+  }
+
+  /* 3. Micro-labels stay small in character but stop being unreadable. */
+  html body[data-unified-reference] .hc-code,
+  html body[data-unified-reference] .hp-code,
+  html body[data-unified-reference] .hp-year,
+  html body[data-unified-reference] .hp-meta,
+  html body[data-unified-reference] .hp-axis .n,
+  html body[data-unified-reference] .en-running,
+  html body[data-unified-reference] .en-kicker,
+  html body[data-unified-reference] .site-mobile-num {
+    font-size: max(11px, 0.68rem) !important;
+    line-height: 1.6 !important;
+  }
+  html body[data-unified-reference] .hc-scroll,
+  html body[data-unified-reference] .hp-axis a,
+  html body[data-unified-reference] .en-btn,
+  html body[data-unified-reference] .ar-lang a[hreflang="en"],
+  html body[data-unified-reference] a[hreflang="en"].font-mono {
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 28px;
+    font-size: max(12px, 0.72rem) !important;
+  }
+
+  /* 3b. Archive controls, tags and footer links stay legible at a glance. */
+  html body[data-unified-reference] .ar-chip,
+  html body[data-unified-reference] .ar-read,
+  html body[data-unified-reference] .ar-timeline-link,
+  html body[data-unified-reference] .ar-tags a,
+  html body[data-unified-reference] .ar-taglist a,
+  html body[data-unified-reference] .ar-cats a,
+  html body[data-unified-reference] .ar-author-link,
+  html body[data-unified-reference] .ar-card.ar-uni a,
+  html body[data-unified-reference] .site-footer a {
+    font-size: max(12px, 0.72rem) !important;
+    line-height: 1.6 !important;
+  }
+  html body[data-unified-reference] .ar-chip,
+  html body[data-unified-reference] .ar-read,
+  html body[data-unified-reference] .ar-timeline-link,
+  html body[data-unified-reference] .ar-tags a,
+  html body[data-unified-reference] .ar-taglist a {
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 26px;
+  }
+
+  /* 3c. A floor for archival micro-copy: dates, roles, plate captions and codes. */
+  html body[data-unified-reference] .ar-meta,
+  html body[data-unified-reference] .ar-meta span,
+  html body[data-unified-reference] .ar-latest-date,
+  html body[data-unified-reference] .nl-code,
+  html body[data-unified-reference] .nl-note,
+  html body[data-unified-reference] .ar-section-code,
+  html body[data-unified-reference] .ar-feature-kicker,
+  html body[data-unified-reference] .ar-filterbar-label,
+  html body[data-unified-reference] .ar-author-role,
+  html body[data-unified-reference] .ar-kicker,
+  html body[data-unified-reference] .en-num,
+  html body[data-unified-reference] .en-tags li,
+  html body[data-unified-reference] .en-plate-cap,
+  html body[data-unified-reference] .en-sign,
+  html body[data-unified-reference] .en-byline,
+  html body[data-unified-reference] .en-title-note {
+    font-size: max(11px, 0.68rem) !important;
+    line-height: 1.6 !important;
+  }
+
+  /* 4. Clearer heading ladder, while the homepage hero stays its own scale. */
+  html body[data-unified-reference] h1:not(.hc-topic),
+  html body[data-unified-reference] .ar-title,
+  html body[data-unified-reference] .ed-title,
+  html body[data-unified-reference] .cv-title,
+  html body[data-unified-reference] .post-title,
+  html body[data-unified-reference] .sci-name,
+  html body[data-unified-reference] .uc-title {
+    font-size: clamp(1.9rem, 3vw, 2.15rem) !important;
+    line-height: 1.36 !important;
+    margin-block: 1.6rem 0.6rem !important;
+  }
+  html body[data-unified-reference] h2 {
+    font-size: 1.45rem !important;
+    line-height: 1.42 !important;
+    margin-block: 1.6rem 0.5rem !important;
+  }
+  html body[data-unified-reference] h3 {
+    font-size: 1.18rem !important;
+    line-height: 1.5 !important;
+    margin-block: 1.2rem 0.4rem !important;
+  }
+
+  /* 5. Balanced vertical rhythm: less dead space before the footer. */
+  html body[data-unified-reference] .ref-wrap {
+    padding: 24px 18px 92px !important;
+  }
+
+  /* 6. Steadier keyboard/pointer targets in the shared navigation. */
+  html body[data-unified-reference] .site-nav-link {
+    min-height: 32px;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+
+  @media (max-width: 520px) {
+    html body[data-unified-reference] h1:not(.hc-topic),
+    html body[data-unified-reference] .ar-title,
+    html body[data-unified-reference] .ed-title,
+    html body[data-unified-reference] .cv-title,
+    html body[data-unified-reference] .post-title,
+    html body[data-unified-reference] .sci-name,
+    html body[data-unified-reference] .uc-title {
+      font-size: 1.75rem !important;
+      line-height: 1.4 !important;
+    }
+    html body[data-unified-reference] h2 { font-size: 1.3rem !important; }
+    html body[data-unified-reference] h3 { font-size: 1.12rem !important; }
+    html body[data-unified-reference] .ref-wrap {
+      padding: 18px 12px 84px !important;
+    }
+  }
+
+</style>
+<script>
+(function(){
+  function ready(fn){ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',fn);}else{fn();} }
+  ready(function(){
+    var path=location.pathname.replace(/\/index\.html$/, '/');
+    var links=document.querySelectorAll('.site-nav-link,.site-mobile-link');
+    Array.prototype.forEach.call(links,function(a){
+      try{
+        var u=new URL(a.href,location.href);
+        var hit=(u.origin===location.origin && u.pathname.replace(/\/index\.html$/, '/')===path);
+        if(hit){ a.setAttribute('aria-current','page'); }
+      }catch(e){}
+    });
+    // Staging-only disclosure note; visible text and aria-label stay untouched.
+    Array.prototype.forEach.call(document.querySelectorAll('.ar-lang a[hreflang="en"]'),function(a){
+      if(!a.hasAttribute('title')){ a.setAttribute('title','English version — غير مُحرَّرة أكاديمياً'); }
+    });
+    // Outbound links opened in a new tab must not expose window.opener.
+    Array.prototype.forEach.call(document.querySelectorAll('a[target="_blank"]'),function(a){
+      a.setAttribute('rel','noopener noreferrer');
+    });
+  });
+})();
+</script>

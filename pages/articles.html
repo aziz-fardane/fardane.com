@@ -9,7 +9,7 @@ last_modified_at: 2026-11-19
 permalink: /articles/
 ---
 
-<div class="ar-root">
+<div class="ar-root id-palette-a">
 
     <header class="ar-hero">
         <div class="ar-wrap ar-hero-inner">
@@ -27,6 +27,7 @@ permalink: /articles/
                     <i class="fas fa-search" aria-hidden="true"></i>
                 </button>
             </form>
+            <a class="ar-timeline-link" href="{{ '/timeline/' | relative_url }}" style="display:inline-block;margin-top:.8rem;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--id-brass,#a67a2e);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:.15rem">خط الزمن ←</a>
         </div>
     </header>
 
@@ -403,5 +404,39 @@ permalink: /articles/
 
     // Deep links such as ?cat=... and ?tag=... filter on load without moving the page.
     apply(readParams(window.location.href), { scroll: false });
+})();
+</script>
+<style id="ar-sequential-list">
+  body.articles-page[data-gemini="research"]{--pano:url('/staging-assets/04-figures.jpg')!important}
+  body.articles-page[data-gemini="research"]::before{
+    background-image:linear-gradient(rgba(20,25,22,.18),rgba(20,25,22,.18)),url('/staging-assets/04-figures.jpg')!important;
+    animation-duration:58s!important;
+    animation-direction:alternate!important;
+  }
+  [data-article-index] .ar-list:not(.sw-accordion){display:flex;flex-direction:column;gap:0}
+  [data-article-index] .ar-list:not(.sw-accordion) .ar-item{display:grid;grid-template-columns:3.2rem 190px minmax(0,1fr);width:100%;overflow:visible}
+  [data-article-index] .ar-list:not(.sw-accordion) .ar-item-body{opacity:1!important;padding:0!important;overflow:visible!important}
+  [data-article-index] .sw-toggle{display:none!important}
+</style>
+<script>
+(function () {
+  function sequential() {
+    var list = document.querySelector('[data-article-index] .ar-list');
+    if (!list) return;
+    function clean() {
+      list.classList.remove('sw-accordion');
+      Array.prototype.forEach.call(list.querySelectorAll('.ar-item'), function (item) {
+        item.classList.remove('sw-active');
+        var btn = item.querySelector('.sw-toggle');
+        if (btn && btn.parentNode) btn.parentNode.removeChild(btn);
+      });
+    }
+    clean();
+    if (window.MutationObserver) {
+      new MutationObserver(clean).observe(list, { attributes: true, childList: true, subtree: true, attributeFilter: ['class'] });
+    }
+  }
+  if (document.readyState === 'complete') { sequential(); }
+  else { window.addEventListener('load', sequential, { once: true }); }
 })();
 </script>
