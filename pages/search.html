@@ -126,6 +126,8 @@ permalink: /search/
 <script id="searchIndex" type="application/json">
 [
   {%- assign _first = true -%}
+  {%- assign _liquid_tag_open = '{' | append: '%' -%}
+  {%- assign _liquid_output_open = '{' | append: '{' -%}
   {%- for item in site.posts -%}
     {%- unless item.published == false -%}
       {%- unless _first -%},{%- endunless -%}{%- assign _first = false -%}
@@ -135,7 +137,7 @@ permalink: /search/
         "url":{{ item.url | relative_url | jsonify }},
         "date":"{% include arabic-date.html date=item.date %}",
         "summary":{{ item.description | default: '' | jsonify }},
-        "content":{{ item.content | strip_html | strip_newlines | truncate: 1600 | jsonify }},
+        "content":{% if item.content contains _liquid_tag_open or item.content contains _liquid_output_open %}{{ item.description | default: '' | jsonify }}{% else %}{{ item.content | strip_html | strip_newlines | truncate: 1600 | jsonify }}{% endif %},
         "tags":{{ item.tags | jsonify }},
         "categories":{% if item.category and item.categories.size == 0 %}{{ item.category | split: '|' | jsonify }}{% else %}{{ item.categories | jsonify }}{% endif %},
         "taxonomy":{{ item.taxonomy | default: '' | jsonify }},
@@ -153,7 +155,7 @@ permalink: /search/
         "url":{{ item.url | relative_url | jsonify }},
         "date":"{% include arabic-date.html date=item.date %}",
         "summary":{{ item.description | default: '' | jsonify }},
-        "content":{{ item.content | strip_html | strip_newlines | truncate: 1200 | jsonify }},
+        "content":{% if item.content contains _liquid_tag_open or item.content contains _liquid_output_open %}{{ item.description | default: '' | jsonify }}{% else %}{{ item.content | strip_html | strip_newlines | truncate: 1200 | jsonify }}{% endif %},
         "tags":{{ item.tags | jsonify }},
         "categories":{{ item.categories | jsonify }},
         "taxonomy":{{ item.taxonomy | default: '' | jsonify }},
@@ -171,7 +173,7 @@ permalink: /search/
         "url":{{ item.url | relative_url | jsonify }},
         "date":"",
         "summary":{{ item.description | default: '' | jsonify }},
-        "content":{{ item.content | strip_html | strip_newlines | truncate: 1200 | jsonify }},
+        "content":{% if item.content contains _liquid_tag_open or item.content contains _liquid_output_open %}{{ item.description | default: '' | jsonify }}{% else %}{{ item.content | strip_html | strip_newlines | truncate: 1200 | jsonify }}{% endif %},
         "tags":{{ item.tags | jsonify }},
         "categories":{{ item.categories | jsonify }},
         "taxonomy":{{ item.taxonomy | default: '' | jsonify }},
@@ -190,7 +192,7 @@ permalink: /search/
           "url":{{ item.url | relative_url | jsonify }},
           "date":"",
           "summary":{{ item.description | default: '' | jsonify }},
-          "content":{{ item.content | strip_html | strip_newlines | truncate: 1000 | jsonify }},
+          "content":{% if item.content contains _liquid_tag_open or item.content contains _liquid_output_open %}{{ item.description | default: '' | jsonify }}{% else %}{{ item.content | strip_html | strip_newlines | truncate: 1000 | jsonify }}{% endif %},
           "tags":{{ item.tags | jsonify }},
           "categories":{{ item.categories | jsonify }},
           "taxonomy":{{ item.taxonomy | default: '' | jsonify }},
