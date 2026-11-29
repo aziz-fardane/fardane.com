@@ -742,7 +742,6 @@ html .atlas,html .tl,html .rd-ui,html .wl-ui{background:#f3f0e7!important;color:
     if(item._type === 'term'){
       html += '<p class="ke-alt">AR: '+esc(item.ar)+' · EN: '+esc(item.en)+' · FR: '+esc(item.fr)+'</p>';
     } else if(item._type === 'page'){
-      if(item.kind){ html += '<p class="ke-alt">'+esc(item.kind)+'</p>'; }
       if(item.summary){ html += '<p class="ke-summary">'+esc(item.summary)+'</p>'; }
     } else {
       html += '<p class="ke-alt">'+esc(item.ar)+' · '+esc(item.en)+' · '+esc(item.fr)+'</p>';
