@@ -360,6 +360,57 @@ direction: rtl
       '<div><small>الشخصية أو المؤسسة</small><strong>' + esc(actors) + '</strong></div>' +
     '</div>';
   }
+  function figureHTML(entry){
+    var kind = (entry.illustration && entry.illustration.kind) || '';
+    var caption = (entry.illustration && entry.illustration.caption) || 'رسم تخطيطي حديث يشرح فكرة الحدث؛ لا يُدعى أنه صورة لأداة تاريخية بعينها.';
+    var svg = '';
+    if(kind === 'eclipse'){
+      svg =
+        '<svg viewBox="0 0 420 210" role="img" aria-label="رسم تخطيطي لخسوف القمر بين كاث وبغداد">' +
+          '<rect x="1" y="1" width="418" height="208" rx="8" fill="#fffdf7" stroke="#e5d9c2"/>' +
+          '<circle cx="55" cy="105" r="27" fill="#f3c66a" stroke="#a85e33"/>' +
+          '<path d="M90 78 L214 96 L214 114 L90 132 Z" fill="#ead09b" opacity=".38"/>' +
+          '<circle cx="230" cy="105" r="22" fill="#8fb7c9" stroke="#3a1f16"/>' +
+          '<path d="M250 92 Q315 105 250 118 L350 150 Q310 105 350 60 Z" fill="#3a1f16" opacity=".16"/>' +
+          '<circle cx="352" cy="105" r="12" fill="#6c6859" stroke="#3a1f16"/>' +
+          '<circle cx="352" cy="105" r="15" fill="none" stroke="#a85e33" stroke-dasharray="3 4"/>' +
+          '<text x="45" y="158" font-size="11" fill="#864c31">الشمس</text>' +
+          '<text x="216" y="158" font-size="11" fill="#864c31">الأرض</text>' +
+          '<text x="333" y="158" font-size="11" fill="#864c31">القمر</text>' +
+          '<path d="M55 175 H365" stroke="#d8994d" stroke-dasharray="2 5"/>' +
+          '<text x="130" y="194" font-size="10" fill="#7c7265">رصد متزامن: كاث وبغداد</text>' +
+        '</svg>';
+    } else if(kind === 'phonograph'){
+      svg =
+        '<svg viewBox="0 0 420 210" role="img" aria-label="رسم تخطيطي لأسطوانة الفونوغراف وإبرة التسجيل">' +
+          '<rect x="1" y="1" width="418" height="208" rx="8" fill="#fffdf7" stroke="#e5d9c2"/>' +
+          '<path d="M22 78 q10 -16 20 0 t20 0 t20 0" fill="none" stroke="#35545d" stroke-width="2"/>' +
+          '<path d="M22 132 q10 -16 20 0 t20 0 t20 0" fill="none" stroke="#35545d" stroke-width="2"/>' +
+          '<path d="M86 70 L150 92 L150 118 L86 140 Z" fill="#ead09b" stroke="#a85e33"/>' +
+          '<path d="M150 105 H214" stroke="#5f2206" stroke-width="2"/>' +
+          '<circle cx="214" cy="105" r="4" fill="#7a2f0a"/>' +
+          '<rect x="214" y="74" width="120" height="62" rx="31" fill="#f3c66a" stroke="#a85e33"/>' +
+          '<path d="M214 90 H334 M214 120 H334" stroke="#c58b45"/>' +
+          '<path d="M226 84 Q244 105 226 126 M246 84 Q264 105 246 126 M266 84 Q284 105 266 126 M286 84 Q304 105 286 126 M306 84 Q324 105 306 126" fill="none" stroke="#8a4a22" opacity=".7"/>' +
+          '<path d="M334 105 H374 V130 H392" fill="none" stroke="#5f2206" stroke-width="3"/>' +
+          '<path d="M374 105 V96" stroke="#5f2206" stroke-width="2"/>' +
+          '<text x="26" y="60" font-size="11" fill="#864c31">صوت</text>' +
+          '<text x="104" y="164" font-size="11" fill="#864c31">غشاء وإبرة</text>' +
+          '<text x="232" y="164" font-size="11" fill="#864c31">رق القصدير</text>' +
+          '<text x="118" y="194" font-size="10" fill="#7c7265">اهتزاز ← أثر محفوظ ← صوت مُعاد</text>' +
+        '</svg>';
+    } else {
+      svg =
+        '<svg viewBox="0 0 420 210" role="img" aria-label="صفحة من أرشيف المعرفة">' +
+          '<rect x="1" y="1" width="418" height="208" rx="8" fill="#fffdf7" stroke="#e5d9c2"/>' +
+          '<rect x="92" y="24" width="236" height="162" rx="4" fill="#fbf4e6" stroke="#d9c39a"/>' +
+          '<path d="M120 62 H300 M120 84 H300 M120 106 H274 M120 128 H300 M120 150 H250" stroke="#cbb58e"/>' +
+          '<circle cx="300" cy="158" r="17" fill="none" stroke="#a85e33"/>' +
+          '<text x="118" y="182" font-size="10" fill="#7c7265">صفحة من أرشيف المعرفة</text>' +
+        '</svg>';
+    }
+    return '<figure class="kh-figure">' + svg + '<figcaption>' + esc(caption) + '</figcaption></figure>';
+  }
   function renderDaily(){
     var box = document.getElementById('khDaily'), side = document.getElementById('khSide');
     daily = pickDaily();
@@ -392,23 +443,7 @@ direction: rtl
       '</div>';
     side.innerHTML =
       '<h4>ورقة الحدث</h4>' +
-      '<figure class="kh-figure">' +
-        '<svg viewBox="0 0 420 210" role="img" aria-label="رسم تخطيطي لخسوف القمر بين كاث وبغداد">' +
-          '<rect x="1" y="1" width="418" height="208" rx="8" fill="#fffdf7" stroke="#e5d9c2"/>' +
-          '<circle cx="55" cy="105" r="27" fill="#f3c66a" stroke="#a85e33"/>' +
-          '<path d="M90 78 L214 96 L214 114 L90 132 Z" fill="#ead09b" opacity=".38"/>' +
-          '<circle cx="230" cy="105" r="22" fill="#8fb7c9" stroke="#3a1f16"/>' +
-          '<path d="M250 92 Q315 105 250 118 L350 150 Q310 105 350 60 Z" fill="#3a1f16" opacity=".16"/>' +
-          '<circle cx="352" cy="105" r="12" fill="#6c6859" stroke="#3a1f16"/>' +
-          '<circle cx="352" cy="105" r="15" fill="none" stroke="#a85e33" stroke-dasharray="3 4"/>' +
-          '<text x="45" y="158" font-size="11" fill="#864c31">الشمس</text>' +
-          '<text x="216" y="158" font-size="11" fill="#864c31">الأرض</text>' +
-          '<text x="333" y="158" font-size="11" fill="#864c31">القمر</text>' +
-          '<path d="M55 175 H365" stroke="#d8994d" stroke-dasharray="2 5"/>' +
-          '<text x="130" y="194" font-size="10" fill="#7c7265">رصد متزامن: كاث وبغداد</text>' +
-        '</svg>' +
-        '<figcaption>رسم تخطيطي حديث يشرح فكرة الخسوف والرصد المتزامن؛ ليس صورةً لأداة تاريخية بعينها.</figcaption>' +
-      '</figure>' +
+      figureHTML(e) +
       '<div class="kh-filtergroup"><span>التصنيف</span><div class="kh-tags">' + tagRow(e.sciences,'sci') + tagRow(e.persons,'person') + tagRow(e.civilizations,'civ') + '</div></div>' +
       '<h4>مراجع المادة</h4>' + sourceHTML(e) +
       '<h4 style="margin-top:1.3rem">روابط ذات صلة</h4><ul class="kh-linklist">' + relationHTML(e) + '</ul>';
