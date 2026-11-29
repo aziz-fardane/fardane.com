@@ -50,48 +50,6 @@ keywords: خدمات بحثية, استشارات علمية, تحرير أكا�
     .sv-list li{position:relative;padding-inline-start:.9rem;font-size:.78rem;color:var(--graphite)}
     .sv-list li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:.3rem;height:.3rem;border-radius:50%;background:var(--brass-2)}
 
-    /* ---------- PROCESS ---------- */
-    .sv-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem}
-    .sv-step{padding-top:1.3rem;border-top:1px solid var(--line-strong)}
-    .sv-step b{display:block;margin-bottom:.5rem;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--brass-text)}
-    .sv-step h3{font-family:var(--kufi);font-size:.95rem;margin:0 0 .35rem;color:var(--ink)}
-    .sv-step p{font-size:.82rem;line-height:1.95;color:var(--muted);margin:0}
-
-    /* ---------- NOTE ---------- */
-    .sv-note{display:grid;grid-template-columns:1.1fr .9fr;gap:1px;background:var(--line-strong);border:1px solid var(--line-strong)}
-    .sv-note>div{padding:1.6rem;background:var(--paper-2)}
-    .sv-note h3{font-family:var(--kufi);font-size:1rem;margin:0 0 .6rem;color:var(--ink)}
-    .sv-note p{font-size:.85rem;line-height:1.95;color:var(--muted);margin:0}
-
-    /* ---------- PACKAGES ---------- */
-    .sv-packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line-strong);border:1px solid var(--line-strong)}
-    .sv-pack{display:flex;flex-direction:column;gap:.65rem;padding:1.7rem 1.5rem 1.8rem;background:var(--paper-2)}
-    .sv-pack.hl{background:#f7f1e3}
-    .sv-pack .sv-pack-code{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--brass-text);margin:0}
-    .sv-pack h3{font-family:var(--kufi);font-size:1.05rem;margin:0;color:var(--ink)}
-    .sv-pack .sv-pack-scope{margin:0;font-family:var(--kufi);font-size:.74rem;font-weight:600;letter-spacing:.01em;color:var(--brass-text)}
-    .sv-pack p{font-size:.84rem;line-height:1.95;color:var(--muted);margin:0}
-    .sv-pack .sv-list{margin:0}
-    .sv-pack .sv-btn{margin-top:auto;justify-content:center;text-align:center;font-size:.78rem;padding:.72rem 1rem}
-    .sv-pack-note{margin:1.3rem 0 0;font-size:.78rem;color:var(--muted)}
-
-    /* ---------- CONSULTATION BAND ---------- */
-    .sv-consult{display:grid;grid-template-columns:1.5fr auto;gap:1.4rem 2rem;align-items:center;padding:clamp(1.5rem,3vw,2.3rem);border:1px solid var(--line-strong);border-inline-start:3px solid var(--brass-text);background:var(--paper-2)}
-    .sv-consult-code{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--brass-text);margin:0 0 .5rem}
-    .sv-consult h2{font-family:var(--kufi);font-size:clamp(1.1rem,2.2vw,1.45rem);margin:0 0 .45rem;color:var(--ink)}
-    .sv-consult p{margin:0;font-size:.86rem;line-height:1.95;color:var(--muted);max-width:62ch}
-
-    /* ---------- FAQ ---------- */
-    .sv-faq{display:flex;flex-direction:column;gap:.7rem;max-width:840px}
-    .sv-faq details{padding:.9rem 1.1rem;border:1px solid var(--line-strong);background:var(--paper-2)}
-    .sv-faq summary{cursor:pointer;list-style:none;font-family:var(--kufi);font-size:.92rem;font-weight:700;color:var(--ink)}
-    .sv-faq summary::-webkit-details-marker{display:none}
-    .sv-faq summary::after{content:"+";float:left;font-family:var(--mono);color:var(--brass-text)}
-    .sv-faq details[open] summary::after{content:"−"}
-    .sv-faq p{margin:.7rem 0 0;font-size:.84rem;line-height:1.95;color:var(--muted)}
-    .sv-faq p a{color:var(--water);text-decoration:underline;text-underline-offset:2px}
-    .sv-faq p a:hover{color:var(--brass-text)}
-
     /* ---------- FINAL CTA ---------- */
     .sv-cta{padding:clamp(2.6rem,5vw,4rem) 0;background:var(--night);color:#f3f0e7}
     .sv-cta .sv-wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2rem}
@@ -100,29 +58,14 @@ keywords: خدمات بحثية, استشارات علمية, تحرير أكا�
     .sv-cta .sv-btn{background:var(--brass-2);color:var(--night)}
     .sv-cta .sv-btn:hover{background:#f3f0e7;color:var(--night)}
 
-    /* ---------- PROOF (published work) ---------- */
-    .sv-proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line-strong);border:1px solid var(--line-strong)}
-    .sv-proof a{display:flex;flex-direction:column;gap:.5rem;padding:1.4rem 1.3rem;background:var(--paper-2);text-decoration:none;transition:background .2s ease}
-    .sv-proof a:hover{background:#f7f1e3}
-    .sv-proof-cat{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--brass-text)}
-    .sv-proof-title{font-family:var(--kufi);font-size:.9rem;font-weight:700;line-height:1.8;color:var(--ink)}
-    .sv-proof-meta{margin-top:auto;font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--muted)}
-    .sv-proof-lede{margin:0 0 1.3rem;max-width:62ch;font-size:.9rem;line-height:1.95;color:var(--muted)}
-    .sv-proof-all{display:inline-flex;align-items:center;gap:.4rem;margin-top:1.2rem;font-family:var(--kufi);font-size:.78rem;font-weight:700;color:var(--brass-text);text-decoration:none}
-    .sv-proof-all:hover{color:var(--water)}
-
     /* ---------- RESPONSIVE ---------- */
     @media (max-width:1100px){
         .sv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     }
     @media (max-width:980px){
-        .sv-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-        .sv-packs{grid-template-columns:1fr}
-        .sv-proof{grid-template-columns:1fr}
     }
     @media (max-width:680px){
-        .sv-grid,.sv-steps,.sv-note{grid-template-columns:1fr}
-        .sv-consult{grid-template-columns:1fr}
+        .sv-grid{grid-template-columns:1fr}
         .sv-cta .sv-wrap{align-items:flex-start}
     }
     @media (prefers-reduced-motion:reduce){
@@ -251,188 +194,6 @@ keywords: خدمات بحثية, استشارات علمية, تحرير أكا�
                 </ul>
             </article>
         </div>
-    </div>
-</section>
-
-<section class="sv-section alt" id="packages">
-    <div class="sv-wrap">
-        <div class="sv-head">
-            <h2>باقات العمل</h2>
-            <p>03 · PACKAGES</p>
-        </div>
-
-        <div class="sv-packs">
-            <article class="sv-pack">
-                <p class="sv-pack-code">01 · مراجعة وضبط</p>
-                <h3>قراءة نقدية</h3>
-                <p class="sv-pack-scope">للمذكرة أو الفصل الواحد</p>
-                <p>مراجعة الإشكالية والخطة أو فصل واحد، بملاحظات مكتوبة وجلسة نقاش.</p>
-                <ul class="sv-list">
-                    <li>ملاحظات مكتوبة مفصّلة</li>
-                    <li>تصحيح المنهج والتوثيق</li>
-                    <li>جلسة 45 دقيقة</li>
-                </ul>
-                <a class="sv-btn sv-btn-ghost" href="{{ '/contact/' | relative_url }}">اطلب هذه الباقة <span aria-hidden="true">←</span></a>
-            </article>
-
-            <article class="sv-pack hl">
-                <p class="sv-pack-code">02 · من الفكرة إلى النشر</p>
-                <h3>المرافقة الكاملة</h3>
-                <p class="sv-pack-scope">مشروع كامل، من الفكرة إلى النشر</p>
-                <p>من ضبط الإشكالية إلى ملف جاهز للنشر، مع متابعة مرحلية ومراجعة نهائية.</p>
-                <ul class="sv-list">
-                    <li>إشكالية وخطة ومصادر</li>
-                    <li>مراجعة النص والتوثيق</li>
-                    <li>تنسيق ملف النشر</li>
-                    <li>خرائط أو مخطّط توضيحي</li>
-                </ul>
-                <a class="sv-btn" href="{{ '/contact/' | relative_url }}">اطلب هذه الباقة <span aria-hidden="true">←</span></a>
-            </article>
-
-            <article class="sv-pack">
-                <p class="sv-pack-code">03 · مؤسسات</p>
-                <h3>مشاريع وورشات</h3>
-                <p class="sv-pack-scope">ورشات ومشاريع المؤسسات</p>
-                <p>ورشات تدريبية، خرائط وتوثيق بصري، أو مرافقة فريق بحثي في مشروع تراثي.</p>
-                <ul class="sv-list">
-                    <li>ورشة حضوريّة أو عن بُعد</li>
-                    <li>خرائط ووثائق بصرية</li>
-                    <li>مرافقة فريق بحثي</li>
-                </ul>
-                <a class="sv-btn sv-btn-ghost" href="{{ '/contact/' | relative_url }}">اطلب عرضاً <span aria-hidden="true">←</span></a>
-            </article>
-        </div>
-
-        <p class="sv-pack-note">
-            يُحدَّد نطاق كل باقة ومدّة تنفيذها في عرض مكتوب بعد جلسة التشخيص، ويُسلَّم قبل أي التزام.
-        </p>
-    </div>
-</section>
-
-<section class="sv-section" id="consultation">
-    <div class="sv-wrap">
-        <div class="sv-consult">
-            <div>
-                <p class="sv-consult-code">START HERE · 30–90 MIN</p>
-                <h2>لست متأكداً من البداية؟</h2>
-                <p>
-                    جلسة تشخيص واحدة تكفي لتحديد الإشكالية والخطوة التالية، مع ملخص مكتوب وقائمة مهام —
-                    قبل أي التزام بباقة.
-                </p>
-            </div>
-            <a class="sv-btn" href="{{ '/consultation/' | relative_url }}" data-cta="consultation">احجز جلسة تشخيص <span aria-hidden="true">←</span></a>
-        </div>
-    </div>
-</section>
-
-<section class="sv-section alt" id="process">
-    <div class="sv-wrap">
-        <div class="sv-head">
-            <h2>طريقة العمل</h2>
-            <p>04 · STEPS</p>
-        </div>
-
-        <div class="sv-steps">
-            <div class="sv-step">
-                <b>01</b>
-                <h3>التواصل</h3>
-                <p>أرسل وصفاً موجزاً للمشروع: الهدف، المادة المتوفرة، والمدة المتاحة.</p>
-            </div>
-            <div class="sv-step">
-                <b>02</b>
-                <h3>التشخيص</h3>
-                <p>نحدّد معاً نطاق العمل والمنهج والمخرجات المتوقعة.</p>
-            </div>
-            <div class="sv-step">
-                <b>03</b>
-                <h3>العرض</h3>
-                <p>عرض مكتوب بالتكلفة والمدة قبل أي التزام.</p>
-            </div>
-            <div class="sv-step">
-                <b>04</b>
-                <h3>التنفيذ</h3>
-                <p>تسليم مرحلي ومراجعة حتى النسخة النهائية.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="sv-section">
-    <div class="sv-wrap">
-        <div class="sv-note">
-            <div>
-                <h3>الأخلاقيات الأكاديمية</h3>
-                <p>
-                    المرافقة المنهجية والتوجيه والمراجعة، لا كتابة الأعمال الجامعية بدلاً عن أصحابها.
-                    تبقى المسؤولية العلمية عن البحث محفوظة لصاحبه.
-                </p>
-            </div>
-            <div>
-                <h3>التكلفة والمدة</h3>
-                <p>
-                    تُحدَّد التكلفة حسب نطاق العمل والمدة، ويُقدَّم عرض مكتوب قبل البدء.
-                    لا تكاليف خفية، ولا التزام قبل الموافقة على العرض.
-                </p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="sv-section alt" id="faq">
-    <div class="sv-wrap">
-        <div class="sv-head">
-            <h2>أسئلة متكررة</h2>
-            <p>FAQ</p>
-        </div>
-
-        <div class="sv-faq">
-            <details>
-                <summary>هل تعمل مع طلبة الماستر والدكتوراه؟</summary>
-                <p>نعم، في حدود الأخلاقيات الأكاديمية: توجيه منهجي، مناقشة الإشكالية، ومراجعة النص. لا أكتب العمل الجامعي بدل الطالب.</p>
-            </details>
-            <details>
-                <summary>هل توجد جلسة واحدة دون الالتزام بباقة؟</summary>
-                <p>نعم، جلسة تشخيص من 30 إلى 90 دقيقة عن بُعد، تخرج منها بملخص مكتوب وخطة عمل. <a href="{{ '/consultation/' | relative_url }}">تفاصيل الجلسة والحجز</a>.</p>
-            </details>
-            <details>
-                <summary>هل تُنجز الخرائط من الصفر؟</summary>
-                <p>نعم، انطلاقاً من مصادر ووثائق موثقة، مع تسليم ملفات المصدر والبيانات المستعملة لتسهيل التحقق والتحديث.</p>
-            </details>
-            <details>
-                <summary>ما مدة إنجاز المشروع؟</summary>
-                <p>تتراوح عادة بين أسبوع وثلاثة أشهر حسب النطاق، وتُحدَّد بدقة في العرض المكتوب قبل البدء.</p>
-            </details>
-            <details>
-                <summary>هل تعمل عن بُعد؟</summary>
-                <p>نعم، مع اجتماعات عبر الإنترنت وتسليم رقمي للملفات، وإمكانية اللقاء المباشر عند الحاجة داخل مراكش.</p>
-            </details>
-        </div>
-    </div>
-</section>
-
-<section class="sv-section" id="published">
-    <div class="sv-wrap">
-        <div class="sv-head">
-            <h2>اقرأ قبل أن تطلب</h2>
-            <p>03 · PUBLISHED</p>
-        </div>
-        <p class="sv-proof-lede">
-            هذه أعمال منشورة يمكنك قراءتها الآن. المنهج والتوثيق اللذان تجدهما فيها هما ما ستتعامل معه في أي خدمة.
-        </p>
-        {%- assign proof_water = site.posts | where: "category", "تاريخ-الماء" -%}
-        {%- assign proof_res = site.posts | where: "category", "الموارد-المائية" -%}
-        {%- assign proof_env = site.posts | where: "category", "التاريخ-البيئي" -%}
-        {%- assign proof_posts = proof_water | concat: proof_res | concat: proof_env | sort: "date" | reverse -%}
-        <div class="sv-proof">
-            {%- for post in proof_posts limit:3 %}
-            <a href="{{ post.url | relative_url }}" data-cta="article-proof">
-                <span class="sv-proof-cat">{{ post.category | replace: '-', ' ' }}</span>
-                <span class="sv-proof-title">{{ post.title }}</span>
-                <span class="sv-proof-meta">{{ post.date | date: "%Y" }} · {{ post.content | strip_html | number_of_words | plus: 179 | divided_by: 180 | at_least: 1 }} دقيقة قراءة</span>
-            </a>
-            {%- endfor %}
-        </div>
-        <a class="sv-proof-all" href="{{ '/articles/' | relative_url }}">كل المقالات والدراسات <span aria-hidden="true">←</span></a>
     </div>
 </section>
 
