@@ -1,0 +1,539 @@
+---
+layout: default
+page_schema: true
+title: "في مثل هذا اليوم... حكاية من تاريخ المعرفة"
+description: "من صفحات التاريخ، نستعيد لحظات صنعت المعرفة، ونكتشف كيف أسهم العلماء والحضارات في بناء العالم الذي نعرفه اليوم"
+permalink: /on-this-day/
+lang: ar
+direction: rtl
+---
+
+{%- assign kh_entries = site.data.knowledge_history.entries | where: "status", "published" -%}
+<script id="khData" type="application/json">
+{"meta":{{ site.data.knowledge_history.meta | jsonify }},"entries":[{% for e in kh_entries %}{{ e | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}]}
+</script>
+
+<style>
+.kh-shell{max-width:1180px;margin:0 auto;padding:0 1.25rem}
+.kh-hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#3a1f16 0%,#693e2c 46%,#7a2f0a 100%);color:#f7f1e4;border-bottom:4px solid #d8994d}
+.kh-hero::before{content:"";position:absolute;inset:0;opacity:.18;background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(255,232,190,.22) 28px,transparent 29px),repeating-linear-gradient(90deg,transparent 0 38px,rgba(255,232,190,.10) 39px,transparent 40px)}
+.kh-hero::after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(255,220,150,.22);border-radius:50%;left:-120px;top:-170px;box-shadow:0 0 0 34px rgba(255,220,150,.035),0 0 0 78px rgba(255,220,150,.025)}
+.kh-hero-inner{position:relative;z-index:1;padding:4.5rem 0 5.2rem;text-align:center}
+.kh-eyebrow{display:inline-block;border:1px solid rgba(255,218,152,.45);border-radius:999px;padding:.4rem 1rem;font-size:.78rem;letter-spacing:.04em;color:#ffd9a0;margin-bottom:1.4rem;background:rgba(0,0,0,.14)}
+.kh-hero h1{margin:0 auto 1.1rem;max-width:940px;font-size:2.35rem;line-height:1.35;color:#fff8e9;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.kh-subtitle{max-width:820px;margin:0 auto;color:#f1dcbb;font-size:1.05rem;line-height:2}
+.kh-slogan{max-width:840px;margin:2rem auto 0;padding:1rem 1.3rem;border-top:1px solid rgba(255,220,160,.4);border-bottom:1px solid rgba(255,220,160,.4);color:#ffd89f;font-size:1rem;line-height:1.9}
+.kh-hero-status{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem;margin-top:2rem}
+.kh-hero-status span{background:rgba(20,10,5,.28);border:1px solid rgba(255,220,160,.25);border-radius:8px;padding:.55rem .9rem;font-size:.82rem;color:#f4e2c4}
+.kh-main{background:#fbf8f1;color:#2d261e}
+.kh-section{padding:3.2rem 0}
+.kh-section.alt{background:#f4efe4;border-top:1px solid #e5d9c2;border-bottom:1px solid #e5d9c2}
+.kh-section-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.7rem}
+.kh-section-head h2{margin:0;font-size:1.75rem;color:#7a2f0a;line-height:1.5}
+.kh-section-head p{margin:.4rem 0 0;color:#6c6859;font-size:.9rem;line-height:1.8}
+.kh-count{font-size:.82rem;color:#864c31;background:#fff8eb;border:1px solid #ead09b;border-radius:999px;padding:.4rem .85rem}
+.kh-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,.8fr);gap:1.5rem;align-items:start}
+.kh-card{background:#fff;border:1px solid #e5d9c2;border-radius:14px;box-shadow:0 8px 26px rgba(80,50,20,.06)}
+.kh-feature{position:relative;overflow:hidden}
+.kh-feature::before{content:"";position:absolute;right:0;top:0;width:120px;height:120px;border-left:1px solid rgba(168,94,51,.18);border-bottom:1px solid rgba(168,94,51,.18);transform:rotate(45deg) translate(35px,-70px);pointer-events:none}
+.kh-feature-body{padding:2rem 2.1rem}
+.kh-kicker{display:inline-flex;flex-wrap:wrap;gap:.5rem;align-items:center;color:#a85e33;font-size:.82rem;font-weight:600;margin-bottom:1rem}
+.kh-kicker span{border:1px solid #ead09b;background:#fff8eb;border-radius:999px;padding:.3rem .7rem}
+.kh-feature h3{margin:0 0 .8rem;font-size:1.9rem;line-height:1.55;color:#3a1f16}
+.kh-lead{margin:0 0 1.6rem;color:#4d4236;font-size:1rem;line-height:2}
+.kh-datebox{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.8rem;margin:1.4rem 0 1.8rem}
+.kh-datebox div{border:1px solid #ead09b;background:#fdf9f0;border-radius:10px;padding:.9rem 1rem}
+.kh-datebox small{display:block;color:#864c31;font-size:.75rem;margin-bottom:.35rem}
+.kh-datebox strong{font-size:1.02rem;color:#3a1f16;line-height:1.7}
+.kh-block{margin:1.6rem 0}
+.kh-block h4{margin:0 0 .65rem;color:#7a2f0a;font-size:1.05rem;border-right:3px solid #d8994d;padding-right:.7rem}
+.kh-block p,.kh-block li{color:#51473b;line-height:1.95;font-size:.94rem}
+.kh-block p{margin:0}
+.kh-block ul{margin:0;padding-inline-start:1.2rem}
+.kh-block li+li{margin-top:.4rem}
+.kh-note{background:#fff8eb;border:1px dashed #d8994d;border-radius:10px;padding:.9rem 1rem;color:#6b4a2e;font-size:.84rem;line-height:1.9}
+.kh-side{padding:1.4rem;position:sticky;top:1rem}
+.kh-side h4{margin:0 0 .9rem;color:#7a2f0a;font-size:1.05rem}
+.kh-figure{margin:0 0 1.2rem;border:1px solid #e5d9c2;border-radius:10px;background:#fffdf7;padding:.8rem}
+.kh-figure svg{display:block;width:100%;height:auto}
+.kh-figure figcaption{font-size:.74rem;color:#7c7265;line-height:1.8;margin-top:.6rem}
+.kh-tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.2rem}
+.kh-tags button,.kh-chip{border:1px solid #e1cfa8;background:#fff8eb;color:#864c31;border-radius:999px;padding:.35rem .7rem;font-size:.76rem;cursor:pointer}
+.kh-tags button[aria-pressed="true"],.kh-chip.on{background:#7a2f0a;border-color:#7a2f0a;color:#fff}
+.kh-linklist{list-style:none;margin:0;padding:0}
+.kh-linklist li+li{margin-top:.55rem}
+.kh-linklist a,.kh-source a{color:#864c31;text-decoration:none;border-bottom:1px dotted #d8994d}
+.kh-linklist a:hover,.kh-source a:hover{color:#7a2f0a}
+.kh-source{padding:.75rem 0;border-top:1px solid #eee3cf;font-size:.82rem;line-height:1.85;color:#5c5247}
+.kh-source strong{display:block;color:#3f3529;font-size:.86rem}
+.kh-source span{display:block;color:#7c7265}
+.kh-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.3rem}
+.kh-btn{border:1px solid #7a2f0a;background:#7a2f0a;color:#fff;border-radius:8px;padding:.55rem .95rem;font-size:.82rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem}
+.kh-btn.secondary{background:#fff;color:#7a2f0a}
+.kh-btn:focus-visible,.kh-chip:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #d8994d;outline-offset:2px}
+.kh-tools-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:1.5rem}
+.kh-panel{padding:1.4rem}
+.kh-panel h3{margin:0 0 1rem;font-size:1.1rem;color:#7a2f0a}
+.kh-input{width:100%;box-sizing:border-box;border:1px solid #dccdb4;background:#fffdf8;border-radius:9px;padding:.75rem .9rem;color:#2d261e;font-size:.92rem}
+.kh-field{margin-bottom:1.1rem}
+.kh-field label{display:block;font-size:.8rem;color:#6c5f50;margin-bottom:.4rem}
+.kh-filtergroup{margin-bottom:1rem}
+.kh-filtergroup>span{display:block;font-size:.78rem;font-weight:600;color:#7a2f0a;margin-bottom:.5rem}
+.kh-calendar-head{display:flex;align-items:center;gap:.5rem;margin-bottom:1rem}
+.kh-calendar-head select{flex:1}
+.kh-nav-btn{width:2.4rem;height:2.4rem;border:1px solid #dccdb4;background:#fffdf8;border-radius:8px;cursor:pointer;color:#7a2f0a}
+.kh-months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.4rem;margin-bottom:1rem}
+.kh-days{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.35rem}
+.kh-day{border:1px solid #e5d9c2;background:#fff;border-radius:7px;padding:.45rem .2rem;font-size:.76rem;cursor:pointer;color:#4d4236}
+.kh-day.has{border-color:#a85e33;background:#fff2d8;color:#7a2f0a;font-weight:700}
+.kh-day[disabled]{opacity:.38;cursor:not-allowed;background:#f7f4ee}
+.kh-archive-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.kh-archive-card{padding:1.2rem;cursor:pointer;transition:border-color .2s,transform .2s}
+.kh-archive-card:hover{border-color:#d8994d;transform:translateY(-2px)}
+.kh-archive-card small{color:#a85e33;font-size:.76rem}
+.kh-archive-card h3{margin:.5rem 0;font-size:1.05rem;line-height:1.7;color:#3a1f16}
+.kh-archive-card p{margin:0;color:#6c6256;font-size:.85rem;line-height:1.85}
+.kh-detail{margin-top:1.5rem;padding:1.6rem;display:none}
+.kh-detail.open{display:block}
+.kh-detail h3{margin:0 0 .5rem;color:#7a2f0a;font-size:1.3rem;line-height:1.6}
+.kh-close{float:left;border:1px solid #dccdb4;background:#fff;border-radius:7px;padding:.35rem .7rem;cursor:pointer;color:#6c5f50;font-size:.78rem}
+.kh-para{display:grid;grid-template-columns:150px 1fr;gap:1rem;padding:.8rem 0;border-top:1px solid #eee3cf;font-size:.9rem;line-height:1.9}
+.kh-para strong{color:#7a2f0a}
+.kh-editor-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.8fr);gap:1.5rem}
+.kh-editor pre{white-space:pre-wrap;word-break:break-word;background:#2d261e;color:#f4e2c4;border-radius:10px;padding:1rem;font-size:.76rem;line-height:1.7;max-height:420px;overflow:auto;direction:ltr;text-align:left}
+.kh-warning{background:#fff8eb;border:1px solid #ead09b;border-radius:9px;padding:.8rem 1rem;color:#6b4a2e;font-size:.84rem;line-height:1.9;margin-top:.9rem}
+.kh-empty{padding:2rem;text-align:center;color:#7c7265;border:1px dashed #dccdb4;border-radius:12px;background:#fffdf8;line-height:1.9}
+@media(max-width:900px){.kh-grid,.kh-tools-grid,.kh-editor-grid{grid-template-columns:1fr}.kh-side{position:static}.kh-hero h1{font-size:1.85rem}.kh-hero-inner{padding:3.3rem 0 3.8rem}.kh-feature-body{padding:1.4rem}.kh-para{grid-template-columns:1fr;gap:.2rem}}
+@media(max-width:520px){.kh-months{grid-template-columns:repeat(4,minmax(0,1fr))}.kh-days{grid-template-columns:repeat(6,minmax(0,1fr))}}
+</style>
+
+<header class="kh-hero">
+  <div class="kh-shell kh-hero-inner">
+    <p class="kh-eyebrow">نافذة يومية على تاريخ المعرفة</p>
+    <h1 class="font-maghrebi">في مثل هذا اليوم... حكاية من تاريخ المعرفة</h1>
+    <p class="kh-subtitle">من صفحات التاريخ، نستعيد لحظات صنعت المعرفة، ونكتشف كيف أسهم العلماء والحضارات في بناء العالم الذي نعرفه اليوم</p>
+    <div class="kh-slogan">«حين كان العالم يتهجّى حروف الهجاء، كان العلماء يؤلفون ويترجمون ويبتكرون»</div>
+    <div class="kh-hero-status">
+      <span id="khTodayLabel">جارٍ تجهيز مادة اليوم</span>
+      <span id="khTodayMode">اختيار يومي موثق</span>
+    </div>
+  </div>
+</header>
+
+<main class="kh-main">
+  <section class="kh-section" aria-labelledby="khDailyTitle">
+    <div class="kh-shell">
+      <div class="kh-section-head">
+        <div>
+          <h2 id="khDailyTitle" class="font-maghrebi">حكاية اليوم</h2>
+          <p>حدث واحد، وسياقه العلمي، وما كان يجري في عالمه المعاصر. لا تُعرض مادة إلا بعد اكتمال مراجعتها ومصادرها.</p>
+        </div>
+        <span class="kh-count" id="khApprovedCount"></span>
+      </div>
+      <div class="kh-grid">
+        <article id="khDaily" class="kh-card kh-feature" aria-live="polite"></article>
+        <aside id="khSide" class="kh-card kh-side" aria-label="ملحق المادة"></aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="kh-section alt" aria-labelledby="khToolsTitle">
+    <div class="kh-shell">
+      <div class="kh-section-head">
+        <div>
+          <h2 id="khToolsTitle" class="font-maghrebi">استكشف الأرشيف</h2>
+          <p>ابحث باسم عالم أو كتاب أو ظاهرة، وصفِّ حسب العلم أو الشخصية أو الحضارة، وانتقل بين السنوات والأيام التي لها مادة منشورة.</p>
+        </div>
+      </div>
+      <div class="kh-tools-grid">
+        <div class="kh-card kh-panel">
+          <h3>البحث والتصنيف</h3>
+          <div class="kh-field">
+            <label for="khQuery">كلمة بحث</label>
+            <input class="kh-input" type="search" id="khQuery" autocomplete="off" placeholder="البيروني، خسوف، بغداد، تحديد الأماكن">
+          </div>
+          <div class="kh-filtergroup"><span>العلوم</span><div class="kh-tags" id="khSciFilters"></div></div>
+          <div class="kh-filtergroup"><span>الشخصيات</span><div class="kh-tags" id="khPersonFilters"></div></div>
+          <div class="kh-filtergroup"><span>الحضارات والمناطق</span><div class="kh-tags" id="khCivFilters"></div></div>
+          <button type="button" class="kh-btn secondary" id="khResetFilters">إزالة الفلاتر</button>
+        </div>
+        <div class="kh-card kh-panel">
+          <h3>التقويم التاريخي التفاعلي</h3>
+          <div class="kh-calendar-head">
+            <button type="button" class="kh-nav-btn" id="khPrevYear" aria-label="السنة السابقة">‹</button>
+            <select class="kh-input" id="khYear" aria-label="اختر السنة الميلادية"></select>
+            <button type="button" class="kh-nav-btn" id="khNextYear" aria-label="السنة التالية">›</button>
+          </div>
+          <div class="kh-months" id="khMonths"></div>
+          <div class="kh-days" id="khDays"></div>
+          <p class="kh-note" id="khCalendarNote" style="margin-top:1rem"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="kh-section" aria-labelledby="khArchiveTitle">
+    <div class="kh-shell">
+      <div class="kh-section-head">
+        <div>
+          <h2 id="khArchiveTitle" class="font-maghrebi">الأحداث السابقة</h2>
+          <p>كل بطاقة تفتح المادة كاملة بمراجعها وسياقها المقارن. الأرشيف ينمو بإضافة المواد المعتمدة.</p>
+        </div>
+        <span class="kh-count" id="khResultCount" role="status" aria-live="polite"></span>
+      </div>
+      <div id="khArchive" class="kh-archive-grid"></div>
+      <article id="khDetail" class="kh-card kh-detail" aria-live="polite"></article>
+    </div>
+  </section>
+
+  <section class="kh-section alt" id="khEditorial" aria-labelledby="khEditorialTitle">
+    <div class="kh-shell">
+      <div class="kh-section-head">
+        <div>
+          <h2 id="khEditorialTitle" class="font-maghrebi">إدارة المحتوى والمراجعة</h2>
+          <p>الملف <code>_data/knowledge_history.yml</code> هو المصدر الوحيد للمواد. هذا النموذج يُنتج مخططاً أولياً بين يدي المحرر؛ لا ينشر شيئاً تلقائياً.</p>
+        </div>
+      </div>
+      <div class="kh-editor-grid">
+        <form class="kh-card kh-panel" id="khEditorForm">
+          <h3>مسوّدة إضافة حدث</h3>
+          <div class="kh-field"><label for="khEdTitle">عنوان الحدث</label><input class="kh-input" id="khEdTitle" required></div>
+          <div class="kh-field"><label for="khEdDate">التاريخ الميلادي</label><input class="kh-input" type="date" id="khEdDate" required></div>
+          <div class="kh-field"><label for="khEdHijri">التاريخ الهجري</label><input class="kh-input" id="khEdHijri" required placeholder="مثال: 13 جمادى الأولى 388هـ"></div>
+          <div class="kh-field"><label for="khEdPerson">الشخصية أو المؤسسة</label><input class="kh-input" id="khEdPerson" required></div>
+          <div class="kh-field"><label for="khEdCirc">الظروف التاريخية والعلمية</label><textarea class="kh-input" id="khEdCirc" rows="3" required></textarea></div>
+          <div class="kh-field"><label for="khEdImpact">الأثر العلمي والحضاري</label><textarea class="kh-input" id="khEdImpact" rows="3" required></textarea></div>
+          <div class="kh-field"><label for="khEdSources">المراجع — سطر لكل مرجع: العنوان | الرابط أو الوصف الورقي</label><textarea class="kh-input" id="khEdSources" rows="4" required></textarea></div>
+          <button class="kh-btn" type="submit">توليد مخطط YAML</button>
+        </form>
+        <div class="kh-card kh-panel">
+          <h3>حالة النشر</h3>
+          <div class="kh-note">
+            <p style="margin:0 0 .6rem">دورة المادة: مسوّدة <code>draft</code> ← مراجعة <code>pending</code> ← نشر <code>approved</code>.</p>
+            <p style="margin:0">لا تُعرض المادة في الصفحة قبل أن تكون <code>status: published</code> و<code>review.status: approved</code> ومصادرها مكتملة.</p>
+          </div>
+          <div id="khEditorWarnings" class="kh-warning" hidden></div>
+          <pre id="khEditorOutput" hidden></pre>
+          <button type="button" class="kh-btn secondary" id="khCopyYaml" hidden>نسخ المخطط</button>
+          <p class="kh-note" style="margin-top:1rem">قواعد التحرير الكاملة في <code>editorial/on-this-day/README.md</code> داخل المستودع.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  var raw = document.getElementById('khData').textContent;
+  var data = {meta:{},entries:[]};
+  try { data = JSON.parse(raw) || data; } catch(err) { data = {meta:{},entries:[]}; }
+  var entries = (data.entries || []).filter(function(e){
+    return e && e.status === 'published' && e.review && e.review.status === 'approved';
+  });
+  var monthNames = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var state = {q:'', sci:'', person:'', civ:'', year:null, month:null, day:null};
+  var daily = null;
+
+  function norm(v){
+    return String(v == null ? '' : v).toLowerCase()
+      .replace(/[\u064B-\u065F\u0670]/g,'')
+      .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+      .replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ـ/g,'')
+      .replace(/[٠-٩]/g,function(d){return '0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)];})
+      .trim();
+  }
+  function esc(v){
+    return String(v == null ? '' : v).replace(/[&<>"']/g,function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function safeUrl(u){
+    u = String(u || '').trim();
+    return /^https?:\/\//i.test(u) || /^\/[^\/]/.test(u) ? u : '';
+  }
+  function list(arr){
+    return (arr || []).map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('');
+  }
+  function tagRow(arr, group){
+    return (arr || []).map(function(x){
+      return '<button type="button" class="kh-chip" data-filter-group="' + group + '" data-value="' + esc(x) + '" aria-pressed="false">' + esc(x) + '</button>';
+    }).join('');
+  }
+  function canonical(){
+    var c = document.querySelector('link[rel="canonical"]');
+    return c && c.href ? c.href : String(location.origin + location.pathname);
+  }
+  function todayParts(){
+    var zone = (data.meta && data.meta.timezone) || 'Africa/Casablanca';
+    try {
+      var parts = new Intl.DateTimeFormat('en-GB',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+      var out = {};
+      parts.forEach(function(p){ out[p.type] = p.value; });
+      return {y:parseInt(out.year,10), m:parseInt(out.month,10), d:parseInt(out.day,10)};
+    } catch(err){
+      var n = new Date();
+      return {y:n.getFullYear(), m:n.getMonth()+1, d:n.getDate()};
+    }
+  }
+  function dayOfYear(p){
+    var start = Date.UTC(p.y,0,1), now = Date.UTC(p.y,p.m-1,p.d);
+    return Math.floor((now-start)/86400000)+1;
+  }
+  function pickDaily(){
+    if(!entries.length) return null;
+    var p = todayParts(), md = String(p.m).padStart(2,'0') + '-' + String(p.d).padStart(2,'0');
+    var exact = entries.filter(function(e){ return e.date && e.date.month_day === md; });
+    if(exact.length) return {entry:exact[0],mode:'date'};
+    return {entry:entries[dayOfYear(p) % entries.length],mode:'rotation'};
+  }
+  function sourceHTML(entry){
+    return (entry.sources || []).map(function(s){
+      var u = safeUrl(s.url), title = u
+        ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(s.title) + '</a>'
+        : esc(s.title);
+      return '<div class="kh-source"><strong>' + title + '</strong><span>' + esc([s.author,s.publisher,s.year,s.type].filter(Boolean).join(' · ')) + '</span><span>' + esc(s.note || '') + '</span></div>';
+    }).join('');
+  }
+  function parallelHTML(entry){
+    return (entry.parallels || []).map(function(p){
+      return '<div class="kh-para"><strong>' + esc(p.region) + '<br><small style="color:#8f8a7c">' + esc(p.when || '') + '</small></strong><div>' + esc(p.text) + '</div></div>';
+    }).join('');
+  }
+  function relationHTML(entry){
+    return (entry.related || []).map(function(r){
+      var u = safeUrl(r.url);
+      return u ? '<li><a href="' + esc(u) + '">' + esc(r.label) + '</a></li>' : '';
+    }).join('');
+  }
+  function certaintyHTML(entry){
+    return '<div class="kh-note"><strong>التوثيق:</strong> ' + esc(entry.date.certainty || '') + ' · ' + esc(entry.date.calendar || '') + '<br>' + esc(entry.date.note || '') + '<br><strong>التحويل الهجري:</strong> ' + esc(entry.date.hijri_basis || '') + '</div>';
+  }
+  function renderDaily(){
+    var box = document.getElementById('khDaily'), side = document.getElementById('khSide');
+    daily = pickDaily();
+    if(!daily){
+      box.innerHTML = '<div class="kh-empty">لا توجد مادة معتمدة بعد.</div>';
+      side.innerHTML = '';
+      return;
+    }
+    var e = daily.entry, d = e.date || {};
+    document.getElementById('khTodayLabel').textContent = 'مادة اليوم: ' + (d.gregorian_display || '');
+    document.getElementById('khTodayMode').textContent = daily.mode === 'date'
+      ? 'مناسبة هذا اليوم في السجل التاريخي'
+      : 'مادة معتمدة من الأرشيف — لا مناسبة يومية مؤكدة';
+    document.getElementById('khApprovedCount').textContent = entries.length + ' مادة معتمدة';
+    box.innerHTML =
+      '<div class="kh-feature-body">' +
+        '<div class="kh-kicker"><span>' + esc(e.event_type || '') + '</span><span>' + esc(e.place || '') + '</span></div>' +
+        '<h3 class="font-maghrebi">' + esc(e.title) + '</h3>' +
+        '<p class="kh-lead">' + esc(e.summary) + '</p>' +
+        '<div class="kh-datebox">' +
+          '<div><small>التاريخ الميلادي</small><strong>' + esc(d.gregorian_display || '') + '</strong></div>' +
+          '<div><small>التاريخ الهجري</small><strong>' + esc(d.hijri || '') + '</strong></div>' +
+          '<div><small>الشخصية أو المؤسسة</small><strong>' + esc(((e.people || []).map(function(p){return p.name;}).concat(e.institutions || [])).join(' · ')) + '</strong></div>' +
+        '</div>' +
+        '<div class="kh-block"><h4>الظروف التاريخية والعلمية</h4><p>' + esc(e.circumstances) + '</p></div>' +
+        certaintyHTML(e) +
+        '<div class="kh-block"><h4>المعرفة التي أنتجها الحدث</h4><ul>' + list(e.knowledge) + '</ul></div>' +
+        '<div class="kh-block"><h4>الأثر في تاريخ العلوم والحضارة</h4><ul>' + list(e.impact) + '</ul></div>' +
+        '<div class="kh-block"><h4>ما كان يحدث في مناطق أخرى</h4>' + parallelHTML(e) + '</div>' +
+        '<div class="kh-actions">' +
+          '<button type="button" class="kh-btn" data-copy-link>نسخ رابط المادة</button>' +
+          '<button type="button" class="kh-btn secondary" data-open-id="' + esc(e.id) + '">فتح في الأرشيف</button>' +
+        '</div>' +
+      '</div>';
+    side.innerHTML =
+      '<h4>ورقة الحدث</h4>' +
+      '<figure class="kh-figure">' +
+        '<svg viewBox="0 0 420 210" role="img" aria-label="رسم تخطيطي لخسوف القمر بين كاث وبغداد">' +
+          '<rect x="1" y="1" width="418" height="208" rx="8" fill="#fffdf7" stroke="#e5d9c2"/>' +
+          '<circle cx="55" cy="105" r="27" fill="#f3c66a" stroke="#a85e33"/>' +
+          '<path d="M90 78 L214 96 L214 114 L90 132 Z" fill="#ead09b" opacity=".38"/>' +
+          '<circle cx="230" cy="105" r="22" fill="#8fb7c9" stroke="#3a1f16"/>' +
+          '<path d="M250 92 Q315 105 250 118 L350 150 Q310 105 350 60 Z" fill="#3a1f16" opacity=".16"/>' +
+          '<circle cx="352" cy="105" r="12" fill="#6c6859" stroke="#3a1f16"/>' +
+          '<circle cx="352" cy="105" r="15" fill="none" stroke="#a85e33" stroke-dasharray="3 4"/>' +
+          '<text x="45" y="158" font-size="11" fill="#864c31">الشمس</text>' +
+          '<text x="216" y="158" font-size="11" fill="#864c31">الأرض</text>' +
+          '<text x="333" y="158" font-size="11" fill="#864c31">القمر</text>' +
+          '<path d="M55 175 H365" stroke="#d8994d" stroke-dasharray="2 5"/>' +
+          '<text x="130" y="194" font-size="10" fill="#7c7265">رصد متزامن: كاث وبغداد</text>' +
+        '</svg>' +
+        '<figcaption>رسم تخطيطي حديث يشرح فكرة الخسوف والرصد المتزامن؛ ليس صورةً لأداة تاريخية بعينها.</figcaption>' +
+      '</figure>' +
+      '<div class="kh-filtergroup"><span>التصنيف</span><div class="kh-tags">' + tagRow(e.sciences,'sci') + tagRow(e.persons,'person') + tagRow(e.civilizations,'civ') + '</div></div>' +
+      '<h4>مراجع المادة</h4>' + sourceHTML(e) +
+      '<h4 style="margin-top:1.3rem">روابط ذات صلة</h4><ul class="kh-linklist">' + relationHTML(e) + '</ul>';
+  }
+  function renderFilterButtons(){
+    var groups = [
+      ['khSciFilters','sci','sciences','كل العلوم'],
+      ['khPersonFilters','person','persons','كل الشخصيات'],
+      ['khCivFilters','civ','civilizations','كل الحضارات']
+    ];
+    groups.forEach(function(g){
+      var box = document.getElementById(g[0]), vals = [];
+      entries.forEach(function(e){ (e[g[2]] || []).forEach(function(v){ if(vals.indexOf(v) === -1) vals.push(v); }); });
+      box.innerHTML = '<button type="button" class="kh-chip" data-filter-group="' + g[1] + '" data-value="" aria-pressed="' + (state[g[1]] ? 'false':'true') + '">' + g[3] + '</button>' + vals.map(function(v){
+        return '<button type="button" class="kh-chip" data-filter-group="' + g[1] + '" data-value="' + esc(v) + '" aria-pressed="' + (state[g[1]] === v ? 'true':'false') + '">' + esc(v) + '</button>';
+      }).join('');
+    });
+    document.querySelectorAll('[data-filter-group]').forEach(function(b){
+      var g = b.getAttribute('data-filter-group'), v = b.getAttribute('data-value') || '';
+      if((state[g] || '') === v){ b.classList.add('on'); b.setAttribute('aria-pressed','true'); }
+      else { b.classList.remove('on'); b.setAttribute('aria-pressed','false'); }
+    });
+  }
+  function filtered(){
+    var q = norm(state.q);
+    return entries.filter(function(e){
+      var hay = [e.title,e.summary,e.event_type,e.place,e.circumstances].concat(e.sciences || [],e.persons || [],e.civilizations || []).join(' ');
+      if(state.sci && (e.sciences || []).indexOf(state.sci) === -1) return false;
+      if(state.person && (e.persons || []).indexOf(state.person) === -1) return false;
+      if(state.civ && (e.civilizations || []).indexOf(state.civ) === -1) return false;
+      return !q || norm(hay).indexOf(q) !== -1;
+    }).sort(function(a,b){ return String(b.date.gregorian).localeCompare(String(a.date.gregorian)); });
+  }
+  function renderArchive(){
+    var rows = filtered(), box = document.getElementById('khArchive');
+    document.getElementById('khResultCount').textContent = rows.length + ' من ' + entries.length + ' مادة';
+    if(!rows.length){ box.innerHTML = '<div class="kh-empty">لا توجد مادة مطابقة. جرّب كلمة أخرى أو أزل أحد الفلاتر.</div>'; return; }
+    box.innerHTML = rows.map(function(e){
+      return '<article class="kh-card kh-archive-card" data-open-id="' + esc(e.id) + '" tabindex="0" role="button">' +
+        '<small>' + esc(e.date.gregorian_display) + ' · ' + esc(e.date.hijri || '') + '</small>' +
+        '<h3>' + esc(e.title) + '</h3><p>' + esc(e.summary) + '</p></article>';
+    }).join('');
+  }
+  function openDetail(id){
+    var e = entries.filter(function(x){ return x.id === id; })[0];
+    if(!e) return;
+    var box = document.getElementById('khDetail');
+    box.innerHTML =
+      '<button type="button" class="kh-close" data-close-detail>إغلاق</button>' +
+      '<h3>' + esc(e.title) + '</h3>' +
+      '<p style="color:#6c6256;line-height:1.9">' + esc(e.summary) + '</p>' + certaintyHTML(e) +
+      '<div class="kh-para"><strong>الظروف</strong><div>' + esc(e.circumstances) + '</div></div>' +
+      '<div class="kh-para"><strong>المعرفة</strong><div><ul>' + list(e.knowledge) + '</ul></div></div>' +
+      '<div class="kh-para"><strong>الأثر</strong><div><ul>' + list(e.impact) + '</ul></div></div>' +
+      '<div class="kh-para"><strong>السياق العالمي</strong><div>' + parallelHTML(e) + '</div></div>' +
+      '<div class="kh-para"><strong>روابط</strong><div><ul class="kh-linklist">' + relationHTML(e) + '</ul></div></div>' +
+      '<div class="kh-para"><strong>المراجع</strong><div>' + sourceHTML(e) + '</div></div>' +
+      '<div class="kh-actions"><button type="button" class="kh-btn" data-copy-link>نسخ رابط المادة</button></div>';
+    box.classList.add('open');
+    box.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function renderCalendar(){
+    var sel = document.getElementById('khYear'), years = [];
+    entries.forEach(function(e){ if(e.date && e.date.year && years.indexOf(e.date.year) === -1) years.push(e.date.year); });
+    years.sort(function(a,b){ return b-a; });
+    if(!state.year) state.year = years[0] || todayParts().y;
+    sel.innerHTML = years.map(function(y){ return '<option value="' + y + '"' + (y === state.year ? ' selected':'') + '>' + y + ' ميلادي</option>'; }).join('');
+    document.getElementById('khMonths').innerHTML = monthNames.map(function(m,i){
+      var n = i+1, count = entries.filter(function(e){ return e.date && e.date.year === state.year && parseInt(e.date.gregorian.split('-')[1],10) === n; }).length;
+      return '<button type="button" class="kh-chip' + (state.month === n ? ' on':'') + '" data-cal-month="' + n + '" aria-pressed="' + (state.month === n ? 'true':'false') + '">' + m + (count ? ' · ' + count : '') + '</button>';
+    }).join('');
+    var m = state.month || 1, days = new Date(state.year,m,0).getDate();
+    var html = '';
+    for(var i=1;i<=days;i++){
+      var found = entries.filter(function(e){
+        return e.date && e.date.year === state.year && parseInt(e.date.gregorian.split('-')[1],10) === m && parseInt(e.date.gregorian.split('-')[2],10) === i;
+      })[0];
+      html += '<button type="button" class="kh-day' + (found ? ' has':'') + '"' + (found ? ' data-open-id="' + esc(found.id) + '"' : ' disabled') + ' aria-label="' + i + ' ' + monthNames[m-1] + '">' + i + '</button>';
+    }
+    document.getElementById('khDays').innerHTML = html;
+    document.getElementById('khCalendarNote').textContent = (data.meta && data.meta.calendar_note) || '';
+  }
+  function copyText(text, btn){
+    function done(msg){
+      var old = btn.textContent; btn.textContent = msg;
+      window.setTimeout(function(){ btn.textContent = old; }, 1800);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done('تم النسخ'); },function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done('تم النسخ'); } catch(err){ done('تعذّر النسخ'); }
+      document.body.removeChild(ta);
+    }
+  }
+  function yamlQuote(v){ return '"' + String(v || '').replace(/\\/g,'\\\\').replace(/"/g,'\\"') + '"'; }
+  function generateYaml(ev){
+    ev.preventDefault();
+    var title = document.getElementById('khEdTitle').value.trim();
+    var date = document.getElementById('khEdDate').value;
+    var hijri = document.getElementById('khEdHijri').value.trim();
+    var person = document.getElementById('khEdPerson').value.trim();
+    var circ = document.getElementById('khEdCirc').value.trim();
+    var impact = document.getElementById('khEdImpact').value.trim();
+    var lines = document.getElementById('khEdSources').value.split(/\n+/).map(function(x){return x.trim();}).filter(Boolean);
+    var warnings = [];
+    if(!lines.length) warnings.push('أضف مصدراً واحداً على الأقل قبل المراجعة.');
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(date)) warnings.push('التاريخ الميلادي يجب أن يكون يوماً محدداً.');
+    if(!hijri) warnings.push('أدخل التاريخ الهجري وبيان ما إذا كان حسابياً أم مؤكداً.');
+    if(!person) warnings.push('حدّد الشخصية أو المؤسسة المرتبطة بالحدث.');
+    var wbox = document.getElementById('khEditorWarnings');
+    wbox.hidden = warnings.length === 0;
+    wbox.textContent = warnings.length ? warnings.join(' ') : 'المخطط جاهز للمراجعة؛ لا يُنشر قبل اعتماد التحرير.';
+    var y = '# أضف هذا العنصر داخل entries في _data/knowledge_history.yml\n';
+    y += '  - id: ' + yamlQuote(norm(title).replace(/\s+/g,'-').slice(0,48) || 'new-event') + '\n';
+    y += '    status: "draft"\n    title: ' + yamlQuote(title) + '\n';
+    y += '    date:\n      gregorian: ' + yamlQuote(date) + '\n';
+    y += '      gregorian_display: ' + yamlQuote(date) + '\n';
+    y += '      month_day: ' + yamlQuote(date.slice(5)) + '\n      year: ' + (date.slice(0,4) || '0') + '\n';
+    y += '      hijri: ' + yamlQuote(hijri) + '\n      precision: "exact_day"\n';
+    y += '      certainty: "يُحدَّد بعد مراجعة المصدر"\n      note: "بيّن التقويم وأي خلاف في اليوم."\n';
+    y += '    people:\n      - name: ' + yamlQuote(person) + '\n        role: "دور الشخصية أو المؤسسة"\n';
+    y += '    circumstances: >-\n      ' + circ + '\n';
+    y += '    knowledge:\n      - "المعرفة المنتَجة، بصيغة موثقة."\n    impact:\n      - ' + yamlQuote(impact) + '\n';
+    y += '    parallels:\n      - region: "منطقة أخرى"\n        when: "الفترة الزمنية نفسها"\n        text: "التفاعل وانتقال المعرفة، بلا حكم تفاضلي."\n';
+    y += '    related: []\n    sources:\n';
+    lines.forEach(function(line,i){
+      var parts = line.split('|'), t = (parts[0] || '').trim(), u = (parts[1] || '').trim();
+      y += '      - id: "source-' + (i+1) + '"\n        type: "مرجع"\n        title: ' + yamlQuote(t) + '\n        url: ' + yamlQuote(u) + '\n        note: "سبب الاستشهاد بهذا المرجع."\n';
+    });
+    y += '    review:\n      status: "pending"\n      reviewer: ""\n      reviewed_on: ""\n      checks: []\n';
+    var out = document.getElementById('khEditorOutput');
+    out.textContent = y; out.hidden = false;
+    document.getElementById('khCopyYaml').hidden = false;
+  }
+  document.addEventListener('click',function(ev){
+    var t = ev.target;
+    if(t.closest('[data-open-id]')){ openDetail(t.closest('[data-open-id]').getAttribute('data-open-id')); return; }
+    if(t.closest('[data-close-detail]')){ document.getElementById('khDetail').classList.remove('open'); return; }
+    if(t.closest('[data-copy-link]')){ copyText(canonical(),t.closest('[data-copy-link]')); return; }
+    if(t.closest('[data-filter-group]')){
+      var b = t.closest('[data-filter-group]'), g = b.getAttribute('data-filter-group');
+      state[g] = b.getAttribute('data-value') || '';
+      renderFilterButtons(); renderArchive(); return;
+    }
+    if(t.closest('[data-cal-month]')){
+      state.month = parseInt(t.closest('[data-cal-month]').getAttribute('data-cal-month'),10);
+      renderCalendar(); return;
+    }
+    if(t.closest('#khPrevYear') || t.closest('#khNextYear')){
+      var years = entries.map(function(e){ return e.date && e.date.year; }).filter(Boolean).sort(function(a,b){return a-b;});
+      var i = years.indexOf(state.year), step = t.closest('#khNextYear') ? 1 : -1;
+      if(i === -1){ i = step > 0 ? 0 : years.length-1; } else { i = Math.min(years.length-1,Math.max(0,i+step)); }
+      state.year = years[i]; state.month = null; renderCalendar(); return;
+    }
+    if(t.closest('#khResetFilters')){
+      state.q = state.sci = state.person = state.civ = '';
+      document.getElementById('khQuery').value = '';
+      renderFilterButtons(); renderArchive(); return;
+    }
+    if(t.closest('#khCopyYaml')){ copyText(document.getElementById('khEditorOutput').textContent,t.closest('#khCopyYaml')); return; }
+  });
+  document.addEventListener('keydown',function(ev){
+    if((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches('[data-open-id]')){
+      ev.preventDefault(); openDetail(ev.target.getAttribute('data-open-id'));
+    }
+  });
+  document.getElementById('khQuery').addEventListener('input',function(){ state.q = this.value; renderArchive(); });
+  document.getElementById('khYear').addEventListener('change',function(){ state.year = parseInt(this.value,10); state.month = null; renderCalendar(); });
+  document.getElementById('khEditorForm').addEventListener('submit',generateYaml);
+  renderDaily(); renderFilterButtons(); renderArchive(); renderCalendar();
+})();
+</script>
