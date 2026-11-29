@@ -551,6 +551,56 @@ html .atlas,html .tl,html .rd-ui,html .wl-ui{background:#f3f0e7!important;color:
   .ke-vision li b{color:var(--color-brass-text,#8f6524)}
   .ke-source-note{margin:10px 0 0;font-size:10px;color:var(--color-muted,#6f6a5c);word-break:break-word}
   .ke-empty{padding:14px;text-align:center;color:var(--color-muted,#6f6a5c);font-size:12px}
+  .ke-root [hidden]{display:none!important}
+  .ke-views{
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center;
+    margin:12px 0 14px;padding:3px;border:1px solid var(--color-line,#ded7c5);
+    border-radius:999px;background:var(--color-plaster,#f4f1e9);
+  }
+  .ke-views .ke-mini{border-color:transparent;background:transparent}
+  .ke-views .ke-mini[aria-pressed="true"]{
+    border-color:var(--color-brass,#a67a2e);background:var(--color-paper,#faf8f2);
+  }
+  .ke-textarea{
+    width:100%;box-sizing:border-box;min-height:120px;resize:vertical;
+    padding:10px 12px;border:1px solid var(--color-line,#ded7c5);border-radius:10px;
+    background:var(--color-paper,#faf8f2);color:var(--color-ink,#14201c);
+    font:inherit;font-size:13px;line-height:1.75;
+  }
+  .ke-textarea:focus{outline:2px solid var(--color-water,#2e6f68);outline-offset:2px}
+  .ke-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+  .ke-action{
+    padding:8px 14px;border:1px solid var(--color-water,#2e6f68);border-radius:999px;
+    background:var(--color-water,#2e6f68);color:var(--color-paper,#faf8f2);
+    font:inherit;font-size:12px;font-weight:650;cursor:pointer;
+  }
+  .ke-action:hover{border-color:var(--color-brass-text,#8f6524);background:var(--color-brass-text,#8f6524)}
+  .ke-status{min-height:18px;margin:8px 0 0;font-size:11px;color:var(--color-muted,#6f6a5c)}
+  .ke-analysis{display:grid;gap:10px;margin-top:10px}
+  .ke-analysis-block{
+    padding:12px;border:1px solid var(--color-line,#ded7c5);border-radius:11px;
+    background:var(--color-paper,#faf8f2);
+  }
+  .ke-analysis-block h4{margin:0 0 8px;font-size:13px;color:var(--color-brass-text,#8f6524)}
+  .ke-analysis-note{margin:0 0 10px;font-size:11px;color:var(--color-muted,#6f6a5c)}
+  .ke-hits{display:grid;gap:7px}
+  .ke-hit{
+    display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px;
+    padding:7px 9px;border-radius:8px;background:var(--color-plaster,#f4f1e9);
+  }
+  .ke-hit button,.ke-hit a{
+    border:0;background:transparent;padding:0;cursor:pointer;text-align:start;
+    color:var(--color-ink,#14201c);font:inherit;font-size:12px;font-weight:650;
+    text-decoration:none;
+  }
+  .ke-hit button:hover,.ke-hit a:hover{color:var(--color-brass-text,#8f6524)}
+  .ke-hit small{font-size:10px;color:var(--color-muted,#6f6a5c)}
+  .ke-hit small a{color:var(--color-water,#2e6f68)}
+  .ke-score{display:flex;flex-wrap:wrap;gap:6px}
+  .ke-score span{
+    padding:4px 8px;border:1px solid var(--color-line,#ded7c5);border-radius:999px;
+    font-size:11px;color:var(--color-water,#2e6f68);
+  }
   @media (max-width:640px){
     .ke-root{inset-inline-end:12px;inset-block-end:12px;inset-inline-start:12px}
     .ke-launcher{width:100%;justify-content:center}
@@ -558,6 +608,8 @@ html .atlas,html .tl,html .rd-ui,html .wl-ui{background:#f3f0e7!important;color:
     .ke-panel{inset-inline-end:0;width:100%;max-height:76vh;padding:14px}
     .ke-panel h2{font-size:17px}
     .ke-stat{flex-basis:70px}
+    .ke-views{width:100%}
+    .ke-textarea{min-height:104px}
   }
   @media print{.ke-root{display:none}}
 </style>
@@ -575,9 +627,9 @@ html .atlas,html .tl,html .rd-ui,html .wl-ui{background:#f3f0e7!important;color:
         <p class="ke-kicker">STAGING · طبقة معرفية تجريبية</p>
         <h2>دليل البحث في تاريخ الماء</h2>
         <p class="ke-lead">
-          بحث ثلاثي اللغة في المصطلحات والمناطق وبطاقات المصادر وصفحات الموقع، مع إحالات
-          متبادلة ومسارات قراءة مبنية على بيانات الموقع الرسمية نفسها. لا تُضاف صفحات
-          جديدة ولا واجهات خارجية.
+          بحث ثلاثي اللغة في المصطلحات والمناطق وبطاقات المصادر وصفحات الموقع، وتحليل
+          نص محلي يقترح المجالات والمناطق والمصادر المرتبطة، مع إحالات ومسارات قراءة
+          مبنية على بيانات الموقع الرسمية نفسها. لا تُضاف صفحات جديدة ولا واجهات خارجية.
         </p>
       </div>
       <button type="button" class="ke-close" id="ke-close">إغلاق</button>
@@ -591,43 +643,67 @@ html .atlas,html .tl,html .rd-ui,html .wl-ui{background:#f3f0e7!important;color:
       <div class="ke-stat"><b id="ke-count-pages">—</b><span>صفحة</span></div>
     </div>
 
-    <label class="ke-field" for="ke-q">
-      <span>ابحث بالعربية أو الإنجليزية أو الفرنسية</span>
-      <input class="ke-search" id="ke-q" type="search" autocomplete="off" placeholder="الخطارة · khettara · partage de l'eau">
-    </label>
+    <div class="ke-views" role="group" aria-label="طريقة العمل">
+      <button type="button" class="ke-mini" data-view="browse" aria-controls="ke-browse-view" aria-pressed="true">استكشاف البيانات</button>
+      <button type="button" class="ke-mini" data-view="analyze" aria-controls="ke-analyze-view" aria-pressed="false">تحليل نص</button>
+    </div>
 
-    <div class="ke-controls">
-      <div class="ke-chips" id="ke-domains" aria-label="تصفية حسب المجال"></div>
-      <div class="ke-langs" role="group" aria-label="لغة العرض">
-        <button type="button" class="ke-mini" data-lang="ar" aria-pressed="true">العربية</button>
-        <button type="button" class="ke-mini" data-lang="en" aria-pressed="false">EN</button>
-        <button type="button" class="ke-mini" data-lang="fr" aria-pressed="false">FR</button>
+    <div id="ke-browse-view">
+      <label class="ke-field" for="ke-q">
+        <span>ابحث بالعربية أو الإنجليزية أو الفرنسية</span>
+        <input class="ke-search" id="ke-q" type="search" autocomplete="off" placeholder="الخطارة · khettara · partage de l'eau">
+      </label>
+
+      <div class="ke-controls">
+        <div class="ke-chips" id="ke-domains" aria-label="تصفية حسب المجال"></div>
+        <div class="ke-langs" role="group" aria-label="لغة العرض">
+          <button type="button" class="ke-mini" data-lang="ar" aria-pressed="true">العربية</button>
+          <button type="button" class="ke-mini" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="ke-mini" data-lang="fr" aria-pressed="false">FR</button>
+        </div>
       </div>
+
+      <div class="ke-tabs" role="group" aria-label="نوع النتيجة">
+        <button type="button" class="ke-mini" data-type="all" aria-pressed="true">الكل</button>
+        <button type="button" class="ke-mini" data-type="term" aria-pressed="false">المصطلحات</button>
+        <button type="button" class="ke-mini" data-type="region" aria-pressed="false">المناطق</button>
+        <button type="button" class="ke-mini" data-type="source" aria-pressed="false">المصادر</button>
+        <button type="button" class="ke-mini" data-type="page" aria-pressed="false">الصفحات</button>
+      </div>
+
+      <div class="ke-results" id="ke-results" aria-live="polite"></div>
+
+      <section class="ke-path" aria-labelledby="ke-path-title">
+        <h3 id="ke-path-title">مسارات قراءة مقترحة</h3>
+        <div class="ke-path-list" id="ke-paths"></div>
+      </section>
+
+      <section class="ke-vision" aria-labelledby="ke-vision-title">
+        <h3 id="ke-vision-title">خارطة الرؤية المعلنة</h3>
+        <p class="ke-lead">من الرؤية المعلنة في الموقع الرسمي:</p>
+        <ol>
+          <li><b>التوثيق والتحقيق —</b> توثيق وتحقيق النصوص التاريخية والمخطوطات المتعلقة بالماء والعمران في التراث العربي الإسلامي، واستخراج المعارف والتقنيات المائية التي طورتها الحضارة الإسلامية.</li>
+          <li><b>الرصد والتحليل —</b> رصد وتحليل العلاقات المتشابكة بين البنى الثقافية والاجتماعية والسياسية والمائية في التشكيلات الحضارية والعمرانية بالمغرب الوسيط.</li>
+          <li><b>الإحياء والتنمية —</b> استثمار التراث المائي في مقاربات التنمية المستدامة المعاصرة، والاستفادة من الحلول التاريخية في معالجة التحديات المائية الراهنة.</li>
+        </ol>
+      </section>
     </div>
 
-    <div class="ke-tabs" role="group" aria-label="نوع النتيجة">
-      <button type="button" class="ke-mini" data-type="all" aria-pressed="true">الكل</button>
-      <button type="button" class="ke-mini" data-type="term" aria-pressed="false">المصطلحات</button>
-      <button type="button" class="ke-mini" data-type="region" aria-pressed="false">المناطق</button>
-      <button type="button" class="ke-mini" data-type="source" aria-pressed="false">المصادر</button>
-      <button type="button" class="ke-mini" data-type="page" aria-pressed="false">الصفحات</button>
-    </div>
-
-    <div class="ke-results" id="ke-results" aria-live="polite"></div>
-
-    <section class="ke-path" aria-labelledby="ke-path-title">
-      <h3 id="ke-path-title">مسارات قراءة مقترحة</h3>
-      <div class="ke-path-list" id="ke-paths"></div>
-    </section>
-
-    <section class="ke-vision" aria-labelledby="ke-vision-title">
-      <h3 id="ke-vision-title">خارطة الرؤية المعلنة</h3>
-      <p class="ke-lead">من الرؤية المعلنة في الموقع الرسمي:</p>
-      <ol>
-        <li><b>التوثيق والتحقيق —</b> توثيق وتحقيق النصوص التاريخية والمخطوطات المتعلقة بالماء والعمران في التراث العربي الإسلامي، واستخراج المعارف والتقنيات المائية التي طورتها الحضارة الإسلامية.</li>
-        <li><b>الرصد والتحليل —</b> رصد وتحليل العلاقات المتشابكة بين البنى الثقافية والاجتماعية والسياسية والمائية في التشكيلات الحضارية والعمرانية بالمغرب الوسيط.</li>
-        <li><b>الإحياء والتنمية —</b> استثمار التراث المائي في مقاربات التنمية المستدامة المعاصرة، والاستفادة من الحلول التاريخية في معالجة التحديات المائية الراهنة.</li>
-      </ol>
+    <section id="ke-analyze-view" hidden aria-labelledby="ke-analyze-title">
+      <h3 id="ke-analyze-title" class="ke-section-title">تحليل نص بالتصنيف المعرفي للموقع</h3>
+      <p class="ke-analysis-note">
+        أداة مساعد للقراءة: تُطابق النص مع المصطلحات والمرادفات المنشورة في بيانات الموقع، داخل المتصفح فقط، دون إرساله أو حفظه.
+      </p>
+      <label class="ke-field" for="ke-text">
+        <span>النص المراد فحصه</span>
+        <textarea class="ke-textarea" id="ke-text" rows="7" placeholder="الصق هنا فقرة من نص عربي أو لاتيني لفحص المصطلحات والمناطق والمصادر المرتبطة بها"></textarea>
+      </label>
+      <div class="ke-actions">
+        <button type="button" class="ke-action" id="ke-analyze">حلّل النص</button>
+        <button type="button" class="ke-mini" id="ke-analyze-clear">مسح النص</button>
+      </div>
+      <p class="ke-status" id="ke-analyze-status" role="status" aria-live="polite"></p>
+      <div class="ke-analysis" id="ke-analysis" aria-live="polite"></div>
     </section>
 
     <p class="ke-source-note">
@@ -651,11 +727,16 @@ html .atlas,html .tl,html .rd-ui,html .wl-ui{background:#f3f0e7!important;color:
   var data;
   try { data = JSON.parse(node.textContent); } catch(e){ return; }
 
-  var state = { q:'', domain:'', type:'all', lang:'ar', pathway:'' };
+  var state = { q:'', domain:'', type:'all', lang:'ar', pathway:'', view:'browse', text:'' };
   var results = document.getElementById('ke-results');
   var chips = document.getElementById('ke-domains');
   var input = document.getElementById('ke-q');
   var pathsBox = document.getElementById('ke-paths');
+  var browseView = document.getElementById('ke-browse-view');
+  var analyzeView = document.getElementById('ke-analyze-view');
+  var textInput = document.getElementById('ke-text');
+  var analysisBox = document.getElementById('ke-analysis');
+  var analyzeStatus = document.getElementById('ke-analyze-status');
 
   var pathways = [
     {
@@ -712,6 +793,8 @@ html .atlas,html .tl,html .rd-ui,html .wl-ui{background:#f3f0e7!important;color:
     items.push(p);
   });
 
+  var matchers = buildMatchers();
+
   function norm(v){
     return String(v == null ? '' : v).toLowerCase()
       .replace(/[\u064B-\u065F\u0670]/g,'')
@@ -762,6 +845,175 @@ html .atlas,html .tl,html .rd-ui,html .wl-ui{background:#f3f0e7!important;color:
     if(lang === 'en'){ return p.en || p.ar || p.id; }
     if(lang === 'fr'){ return p.fr || p.ar || p.id; }
     return p.ar || p.id;
+  }
+
+  function buildMatchers(){
+    var out = [], seen = {};
+    function add(o){
+      if(!o.needle || o.needle.length < 3){ return; }
+      var key = o.kind + ':' + o.id + ':' + o.needle;
+      if(seen[key]){ return; }
+      seen[key] = 1;
+      o.arabic = /[\u0600-\u06FF]/.test(o.needle.charAt(0));
+      out.push(o);
+    }
+    (data.terms || []).forEach(function(t){
+      [t.ar,t.en,t.fr].concat(t.aa || [],t.al || []).forEach(function(raw){
+        var surface = String(raw == null ? '' : raw).trim();
+        add({kind:'term',id:t.id,needle:norm(surface),surface:surface,weight:surface===t.ar?3:2,item:t});
+      });
+    });
+    (data.regions || []).forEach(function(r){
+      [r.ar,r.en,r.fr].forEach(function(raw){
+        var surface = String(raw == null ? '' : raw).trim();
+        add({kind:'region',id:r.id,needle:norm(surface),surface:surface,weight:1,item:r});
+      });
+    });
+    (data.sources || []).forEach(function(s){
+      var surface = String(s.ar == null ? '' : s.ar).trim();
+      add({kind:'source',id:s.id,needle:norm(surface),surface:surface,weight:1,item:s});
+    });
+    return out.sort(function(a,b){ return b.needle.length - a.needle.length; });
+  }
+
+  function isFree(text, at, len, arabic){
+    var letter = /[\u0600-\u06FFa-z0-9]/;
+    var before = at > 0 ? text.charAt(at - 1) : ' ';
+    var after = at + len < text.length ? text.charAt(at + len) : ' ';
+    if(letter.test(after)){ return false; }
+    if(!letter.test(before)){ return true; }
+    if(!arabic){ return false; }
+    return '[وبلكف]'.indexOf(before) !== -1;
+  }
+
+  function analysisEmpty(message){
+    var msg = message || (state.lang === 'en' ? 'No match.' : state.lang === 'fr' ? 'Aucune correspondance.' : 'لا يوجد تطابق.');
+    return '<p class="ke-empty">' + esc(msg) + '</p>';
+  }
+  function analysisBlock(title, body, note){
+    var html = '<section class="ke-analysis-block"><h4>' + esc(title) + '</h4>';
+    if(note){ html += '<p class="ke-analysis-note">' + esc(note) + '</p>'; }
+    return html + body + '</section>';
+  }
+  function hitList(hits){
+    if(!hits.length){ return analysisEmpty(); }
+    return '<div class="ke-hits">' + hits.slice(0,12).map(function(h){
+      var surfaces = Object.keys(h.surfaces || {});
+      var why = surfaces.slice(0,3).join(' · ');
+      if(h.count > 1){ why += ' × ' + h.count; }
+      return '<div class="ke-hit"><button type="button" data-jump-type="'+esc(h.kind)+'" data-jump-id="'+esc(h.id)+'">'+esc(label(h.item,state.lang))+'</button><small>'+esc(why)+'</small></div>';
+    }).join('') + '</div>';
+  }
+  function domainName(d){
+    if(!d){ return ''; }
+    if(state.lang === 'en'){ return d.en || d.ar || d.id; }
+    if(state.lang === 'fr'){ return d.fr || d.ar || d.id; }
+    return d.ar || d.id;
+  }
+  function domainScoreList(scores){
+    var rows = Object.keys(scores).map(function(id){
+      var d = null;
+      (data.domains || []).forEach(function(x){ if(x.id === id){ d = x; } });
+      return {id:id,name:domainName(d) || id,count:scores[id]};
+    }).sort(function(a,b){ return b.count - a.count; });
+    if(!rows.length){ return analysisEmpty(); }
+    return '<div class="ke-score">' + rows.map(function(r){
+      return '<span>' + esc(r.name) + ' · ' + r.count + '</span>';
+    }).join('') + '</div>';
+  }
+  function suggestionList(rows, kind){
+    if(!rows.length){ return analysisEmpty(); }
+    return '<div class="ke-hits">' + rows.map(function(row){
+      var why = row.surface
+        ? ((state.lang === 'en' ? 'Direct mention: ' : state.lang === 'fr' ? 'Mention directe : ' : 'ذكر مباشر: ') + row.surface)
+        : ((state.lang === 'en' ? 'Shared terms: ' : state.lang === 'fr' ? 'Termes partagés : ' : 'يشترك في: ') + row.overlap.slice(0,4).map(function(id){ return termLabel(id,state.lang); }).join(' · '));
+      var link = '';
+      if(kind === 'source' && row.item.url){
+        var linkText = state.lang === 'en' ? 'Open source' : state.lang === 'fr' ? 'Ouvrir la source' : 'فتح المصدر';
+        link = ' <a href="'+esc(row.item.url)+'">'+esc(linkText)+'</a>';
+      }
+      return '<div class="ke-hit"><button type="button" data-jump-type="'+esc(kind)+'" data-jump-id="'+esc(row.item.id)+'">'+esc(label(row.item,state.lang))+'</button><small>'+esc(why)+link+'</small></div>';
+    }).join('') + '</div>';
+  }
+  function pathList(rows){
+    if(!rows.length){ return ''; }
+    return '<div class="ke-hits">' + rows.map(function(row){
+      var why = row.overlap.slice(0,4).map(function(id){ return termLabel(id,state.lang); }).join(' · ');
+      return '<div class="ke-hit"><a href="'+esc(row.item.url)+'">'+esc(pathLabel(row.item,state.lang))+'</a><small>'+esc(why)+'</small></div>';
+    }).join('') + '</div>';
+  }
+
+  function analyzeText(){
+    state.text = textInput ? textInput.value : '';
+    var hay = norm(state.text);
+    if(!hay){
+      analysisBox.innerHTML = '';
+      analyzeStatus.textContent = state.lang === 'en' ? 'Paste text to see matches.' : state.lang === 'fr' ? 'Collez un texte pour voir les correspondances.' : 'الصق نصاً لعرض التطابقات.';
+      return;
+    }
+    var taken = [], hits = {};
+    matchers.forEach(function(m){
+      var at = hay.indexOf(m.needle);
+      while(at !== -1){
+        var end = at + m.needle.length;
+        var overlap = taken.some(function(r){ return at < r[1] && end > r[0]; });
+        if(!overlap && isFree(hay, at, m.needle.length, m.arabic)){
+          taken.push([at,end]);
+          if(!hits[m.id]){ hits[m.id] = {kind:m.kind,id:m.id,item:m.item,count:0,score:0,surfaces:{}}; }
+          hits[m.id].count += 1;
+          hits[m.id].score += m.weight;
+          if(!hits[m.id].surfaces[m.surface]){ hits[m.id].surfaces[m.surface] = 0; }
+          hits[m.id].surfaces[m.surface] += 1;
+        }
+        at = hay.indexOf(m.needle, at + m.needle.length);
+      }
+    });
+    var found = Object.keys(hits).map(function(k){ return hits[k]; });
+    if(!found.length){
+      analysisBox.innerHTML = '<div class="ke-analysis-block">'+analysisEmpty()+'</div>';
+      analyzeStatus.textContent = state.lang === 'en' ? 'No match.' : state.lang === 'fr' ? 'Aucune correspondance.' : 'لا توجد تطابقات.';
+      return;
+    }
+    var terms = found.filter(function(h){ return h.kind === 'term'; });
+    var directRegions = found.filter(function(h){ return h.kind === 'region'; });
+    var directSources = found.filter(function(h){ return h.kind === 'source'; });
+    var signal = {}, domainCounts = {}, regionDirect = {}, sourceDirect = {};
+    terms.forEach(function(h){
+      signal[h.id] = h.score;
+      if(h.item.domain){ domainCounts[h.item.domain] = (domainCounts[h.item.domain] || 0) + 1; }
+    });
+    directRegions.forEach(function(h){ signal[h.id] = h.score; regionDirect[h.id] = h; });
+    directSources.forEach(function(h){ signal[h.id] = h.score; sourceDirect[h.id] = h; });
+    var regionRows = (data.regions || []).map(function(r){
+      var overlap = (r.taxonomy || []).filter(function(id){ return signal[id]; });
+      var score = overlap.reduce(function(sum,id){ return sum + signal[id]; },0) + (regionDirect[r.id] ? regionDirect[r.id].score : 0);
+      var surface = regionDirect[r.id] ? Object.keys(regionDirect[r.id].surfaces)[0] : '';
+      return {item:r,score:score,overlap:overlap,surface:surface};
+    }).filter(function(x){ return x.score > 0; }).sort(function(a,b){ return b.score - a.score; }).slice(0,6);
+    var sourceRows = (data.sources || []).map(function(s){
+      var overlap = (s.taxonomy || []).filter(function(id){ return signal[id]; });
+      var score = overlap.reduce(function(sum,id){ return sum + signal[id]; },0) + (sourceDirect[s.id] ? sourceDirect[s.id].score : 0);
+      var surface = sourceDirect[s.id] ? Object.keys(sourceDirect[s.id].surfaces)[0] : '';
+      return {item:s,score:score,overlap:overlap,surface:surface};
+    }).filter(function(x){ return x.score > 0; }).sort(function(a,b){ return b.score - a.score; }).slice(0,6);
+    var pathRows = pathways.map(function(p){
+      var ids = [].concat(p.terms || [], p.regions || [], p.sources || []);
+      return {item:p,overlap:ids.filter(function(id){ return signal[id]; })};
+    }).filter(function(x){ return x.overlap.length; }).slice(0,3);
+    var note = state.lang === 'en' ? 'Suggestions are derived from published taxonomy overlaps and need human verification.' : state.lang === 'fr' ? 'Les suggestions découlent des chevauchements de la taxonomie publiée et nécessitent une vérification humaine.' : 'الاقتراحات مستنتجة من تطابق المصطلحات المنشورة، وتحتاج تحققاً بشرياً.';
+    var html = '<div class="ke-score">';
+    html += '<span>' + terms.length + ' ' + (state.lang === 'en' ? 'terms' : state.lang === 'fr' ? 'termes' : 'مصطلحاً') + '</span>';
+    html += '<span>' + Object.keys(domainCounts).length + ' ' + (state.lang === 'en' ? 'domains' : state.lang === 'fr' ? 'domaines' : 'مجالاً') + '</span>';
+    html += '<span>' + regionRows.length + ' ' + (state.lang === 'en' ? 'regions' : state.lang === 'fr' ? 'régions' : 'منطقة') + '</span>';
+    html += '<span>' + sourceRows.length + ' ' + (state.lang === 'en' ? 'sources' : state.lang === 'fr' ? 'sources' : 'مصدراً') + '</span>';
+    html += '</div>';
+    html += analysisBlock(state.lang === 'en' ? 'Matched terms' : state.lang === 'fr' ? 'Termes reconnus' : 'المصطلحات المكتشفة', hitList(terms), note);
+    html += analysisBlock(state.lang === 'en' ? 'Closest domains' : state.lang === 'fr' ? 'Domaines les plus proches' : 'المجالات الأقرب', domainScoreList(domainCounts));
+    html += analysisBlock(state.lang === 'en' ? 'Suggested regions' : state.lang === 'fr' ? 'Régions suggérées' : 'مناطق مقترحة للقراءة', suggestionList(regionRows,'region'));
+    html += analysisBlock(state.lang === 'en' ? 'Suggested sources' : state.lang === 'fr' ? 'Sources suggérées' : 'مصادر مقترحة', suggestionList(sourceRows,'source'));
+    if(pathRows.length){ html += analysisBlock(state.lang === 'en' ? 'Suggested reading paths' : state.lang === 'fr' ? 'Parcours de lecture suggérés' : 'مسارات قراءة مقترحة', pathList(pathRows)); }
+    analysisBox.innerHTML = html;
+    analyzeStatus.textContent = state.lang === 'en' ? 'Analysis completed locally.' : state.lang === 'fr' ? 'Analyse terminée localement.' : 'تم التحليل داخل المتصفح.';
   }
 
   function relatedButton(item, text){
@@ -895,6 +1147,7 @@ html .atlas,html .tl,html .rd-ui,html .wl-ui{background:#f3f0e7!important;color:
     });
     renderChips();
     render();
+    if(state.view === 'analyze' && state.text){ analyzeText(); }
   }
 
   function setType(type){
@@ -905,9 +1158,20 @@ html .atlas,html .tl,html .rd-ui,html .wl-ui{background:#f3f0e7!important;color:
     render();
   }
 
+  function setView(view){
+    state.view = view;
+    root.querySelectorAll('[data-view]').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-view') === view ? 'true' : 'false');
+    });
+    if(browseView){ browseView.hidden = view !== 'browse'; }
+    if(analyzeView){ analyzeView.hidden = view !== 'analyze'; }
+    if(view === 'analyze' && textInput){ textInput.focus(); }
+  }
+
   function jump(type, id){
     var item = type === 'term' ? termById(id) : type === 'region' ? regionById(id) : sourceById(id);
     if(!item){ return; }
+    setView('browse');
     state.pathway = '';
     state.domain = '';
     state.type = type;
@@ -930,6 +1194,14 @@ html .atlas,html .tl,html .rd-ui,html .wl-ui{background:#f3f0e7!important;color:
     render();
   });
 
+  if(textInput){
+    textInput.addEventListener('input', function(){
+      state.text = textInput.value;
+      analysisBox.innerHTML = '';
+      analyzeStatus.textContent = '';
+    });
+  }
+
   chips.addEventListener('click', function(e){
     var b = e.target.closest('[data-domain-pick]');
     if(!b){ return; }
@@ -940,6 +1212,16 @@ html .atlas,html .tl,html .rd-ui,html .wl-ui{background:#f3f0e7!important;color:
   });
 
   root.addEventListener('click', function(e){
+    var viewBtn = e.target.closest('[data-view]');
+    if(viewBtn){ setView(viewBtn.getAttribute('data-view')); return; }
+    if(e.target.closest('#ke-analyze')){ analyzeText(); return; }
+    if(e.target.closest('#ke-analyze-clear')){
+      if(textInput){ textInput.value = ''; textInput.focus(); }
+      state.text = '';
+      analysisBox.innerHTML = '';
+      analyzeStatus.textContent = '';
+      return;
+    }
     var jumpBtn = e.target.closest('[data-jump-type]');
     if(jumpBtn){ jump(jumpBtn.getAttribute('data-jump-type'), jumpBtn.getAttribute('data-jump-id')); return; }
     var langBtn = e.target.closest('[data-lang]');
@@ -959,6 +1241,7 @@ html .atlas,html .tl,html .rd-ui,html .wl-ui{background:#f3f0e7!important;color:
     }
   });
 
+  setView('browse');
   renderChips();
   renderPaths();
   render();
