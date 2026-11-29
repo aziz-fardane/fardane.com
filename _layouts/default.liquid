@@ -391,7 +391,7 @@
         </main>
 
         <!-- Newsletter (rendered only when site.newsletter_action is set) -->
-        {% unless page.lang == "en" %}{% include newsletter.liquid %}{% endunless %}
+        {% unless page.lang == "en" or page.no_newsletter %}{% include newsletter.liquid %}{% endunless %}
 
         <!-- Footer -->
         {% if page.lang == "en" %}{% include footer-en.liquid %}{% else %}{% include footer.liquid %}{% endif %}
