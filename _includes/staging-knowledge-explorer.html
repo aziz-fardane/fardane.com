@@ -41,6 +41,18 @@
     {%- unless forloop.first -%},{%- endunless -%}
     {"id":{{ s.id | jsonify }},"ar":{{ s.title | jsonify }},"en":{{ s.title | jsonify }},"fr":{{ s.title | jsonify }},"type":{{ s.type | jsonify }},"summary":{{ s.summary | jsonify }},"url":{{ s.url | jsonify }},"taxonomy":{{ s.taxonomy | jsonify }}}
   {%- endfor -%}
+  ],
+  "pages": [
+  {%- assign ke_page_first = true -%}
+  {%- for p in site.pages -%}
+    {%- unless p.lang == 'en' or p.url contains 'staging-preview' or p.url contains 'staging-panorama-preview' -%}
+      {%- if p.title and p.title != '' -%}
+        {%- unless ke_page_first -%},{%- endunless -%}
+        {%- assign ke_page_first = false -%}
+        {"id":{{ p.url | jsonify }},"ar":{{ p.title | jsonify }},"en":{{ p.title | jsonify }},"fr":{{ p.title | jsonify }},"kind":{{ p.type | default: p.layout | default: 'page' | jsonify }},"summary":{{ p.description | default: '' | truncate: 180 | jsonify }},"url":{{ p.url | relative_url | jsonify }}}
+      {%- endif -%}
+    {%- endunless -%}
+  {%- endfor -%}
   ]
 }
 {%- endcapture -%}
@@ -206,9 +218,9 @@
         <p class="ke-kicker">STAGING · طبقة معرفية تجريبية</p>
         <h2>دليل البحث في تاريخ الماء</h2>
         <p class="ke-lead">
-          بحث ثلاثي اللغة في المصطلحات والمناطق وبطاقات المصادر، مع إحالات متبادلية
-          ومسارات قراءة مبنية على بيانات الموقع الرسمية نفسها. لا تُضاف صفحات جديدة
-          ولا واجهات خارجية.
+          بحث ثلاثي اللغة في المصطلحات والمناطق وبطاقات المصادر وصفحات الموقع، مع إحالات
+          متبادلة ومسارات قراءة مبنية على بيانات الموقع الرسمية نفسها. لا تُضاف صفحات
+          جديدة ولا واجهات خارجية.
         </p>
       </div>
       <button type="button" class="ke-close" id="ke-close">إغلاق</button>
@@ -219,6 +231,7 @@
       <div class="ke-stat"><b id="ke-count-terms">—</b><span>مصطلحاً</span></div>
       <div class="ke-stat"><b id="ke-count-regions">—</b><span>منطقة</span></div>
       <div class="ke-stat"><b id="ke-count-sources">—</b><span>بطاقة مصدر</span></div>
+      <div class="ke-stat"><b id="ke-count-pages">—</b><span>صفحة</span></div>
     </div>
 
     <label class="ke-field" for="ke-q">
@@ -240,6 +253,7 @@
       <button type="button" class="ke-mini" data-type="term" aria-pressed="false">المصطلحات</button>
       <button type="button" class="ke-mini" data-type="region" aria-pressed="false">المناطق</button>
       <button type="button" class="ke-mini" data-type="source" aria-pressed="false">المصادر</button>
+      <button type="button" class="ke-mini" data-type="page" aria-pressed="false">الصفحات</button>
     </div>
 
     <div class="ke-results" id="ke-results" aria-live="polite"></div>
@@ -260,7 +274,7 @@
     </section>
 
     <p class="ke-source-note">
-      البيانات: _data/water_taxonomy.yml · _data/water_regions.yml · _data/water_sources.yml
+      البيانات: _data/water_taxonomy.yml · _data/water_regions.yml · _data/water_sources.yml · فهرس صفحات الموقع
     </p>
   </div>
 </details>
@@ -329,6 +343,11 @@
       .concat((s.taxonomy || []).map(function(id){ return termLabel(id,'ar'); })).join(' '));
     items.push(s);
   });
+  (data.pages || []).forEach(function(p){
+    p._type = 'page';
+    p.hay = norm([p.ar,p.kind,p.summary,p.url].join(' '));
+    items.push(p);
+  });
 
   function norm(v){
     return String(v == null ? '' : v).toLowerCase()
@@ -366,9 +385,9 @@
     return t ? label(t, lang) : id;
   }
   function kindLabel(type){
-    if(state.lang === 'en'){ return {term:'Term',region:'Region',source:'Source'}[type] || type; }
-    if(state.lang === 'fr'){ return {term:'Terme',region:'Région',source:'Source'}[type] || type; }
-    return {term:'مصطلح',region:'منطقة',source:'مصدر'}[type] || type;
+    if(state.lang === 'en'){ return {term:'Term',region:'Region',source:'Source',page:'Page'}[type] || type; }
+    if(state.lang === 'fr'){ return {term:'Terme',region:'Région',source:'Source',page:'Page'}[type] || type; }
+    return {term:'مصطلح',region:'منطقة',source:'مصدر',page:'صفحة'}[type] || type;
   }
   function domainLabel(item){
     if(state.lang === 'en'){ return item.domain_en || item.domain_ar || item.domain || ''; }
@@ -395,6 +414,9 @@
     html += '<h4>'+esc(label(item,state.lang))+'</h4>';
     if(item._type === 'term'){
       html += '<p class="ke-alt">AR: '+esc(item.ar)+' · EN: '+esc(item.en)+' · FR: '+esc(item.fr)+'</p>';
+    } else if(item._type === 'page'){
+      if(item.kind){ html += '<p class="ke-alt">'+esc(item.kind)+'</p>'; }
+      if(item.summary){ html += '<p class="ke-summary">'+esc(item.summary)+'</p>'; }
     } else {
       html += '<p class="ke-alt">'+esc(item.ar)+' · '+esc(item.en)+' · '+esc(item.fr)+'</p>';
       if(item.summary){ html += '<p class="ke-summary">'+esc(item.summary)+'</p>'; }
@@ -426,6 +448,9 @@
     }
     if(item._type === 'source' && item.url){
       html += '<div class="ke-rel"><a href="'+esc(item.url)+'">'+(state.lang === 'en' ? 'Open source' : state.lang === 'fr' ? 'Ouvrir la source' : 'فتح المصدر')+'</a></div>';
+    }
+    if(item._type === 'page' && item.url){
+      html += '<div class="ke-rel"><a href="'+esc(item.url)+'">'+(state.lang === 'en' ? 'Open page' : state.lang === 'fr' ? 'Ouvrir la page' : 'فتح الصفحة')+'</a></div>';
     }
     html += '</article>';
     return html;
@@ -535,6 +560,7 @@
   document.getElementById('ke-count-terms').textContent = (data.terms || []).length;
   document.getElementById('ke-count-regions').textContent = (data.regions || []).length;
   document.getElementById('ke-count-sources').textContent = (data.sources || []).length;
+  document.getElementById('ke-count-pages').textContent = (data.pages || []).length;
 
   input.addEventListener('input', function(){
     state.q = input.value;
