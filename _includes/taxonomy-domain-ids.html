@@ -1,0 +1,12 @@
+{% comment %}
+يُخرج معرّفات المجالات المعرفية المرتبطة بعنصر ما، للاستخدام في فهرس البحث فقط.
+{% endcomment %}
+{%- assign _ids = "" | split: "" -%}
+{%- for _domain in site.data.water_taxonomy.domains -%}
+  {%- assign _hit = false -%}
+  {%- for _tid in include.item.taxonomy -%}
+    {%- if _domain.term_ids contains _tid -%}{%- assign _hit = true -%}{%- endif -%}
+  {%- endfor -%}
+  {%- if _hit -%}{%- assign _ids = _ids | push: _domain.id -%}{%- endif -%}
+{%- endfor -%}
+{{ _ids | jsonify }}

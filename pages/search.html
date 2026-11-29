@@ -56,270 +56,414 @@ permalink: /search/
     </div>
 </header>
 
-<!-- Search and Filter Section - Enhanced for Arabic -->
-<section class="py-12 bg-stone-100 pt-16">
-  <div class="container mx-auto px-8">
-    <!-- Search Bar -->
-    <div class="max-w-3xl mx-auto mb-10">
-      <form action="/search/" method="get" class="relative">
-        <input type="text" name="query" id="searchInput" class="w-full bg-white border border-stone-200 text-stone-800 rounded-lg px-5 py-4 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent shadow-sm" placeholder="ابحث في المدونة عن موضوع معين...">
-        <button type="submit" class="absolute inset-y-0 left-0 px-4 flex items-center">
-          <i class="fas fa-search text-amber-600"></i>
+<!-- Advanced Search and Filter Section -->
+<section class="py-10 bg-stone-100">
+  <div class="container mx-auto px-6 max-w-6xl">
+    <form id="advancedSearchForm" action="/search/" method="get" class="relative" novalidate>
+      <label for="searchInput" class="block text-sm text-stone-600 mb-3">ابحث في المقالات والمستجدات والشخصيات والمصادر والمصطلحات والمناطق</label>
+      <div class="flex flex-col md:flex-row gap-3">
+        <input type="search" name="query" id="searchInput" autocomplete="off"
+               class="flex-1 bg-white border border-stone-200 text-stone-800 rounded-lg px-5 py-4 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent shadow-sm"
+               placeholder="الخطارة · khettara · قسمة المياه · سجلماسة">
+        <button type="submit"
+                class="px-7 py-4 rounded-lg bg-amber-700 text-white font-medium hover:bg-amber-800 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          بحث متقدم
         </button>
-      </form>
-    </div>
+      </div>
+
+      <div class="mt-6 grid md:grid-cols-2 gap-6">
+        <fieldset>
+          <legend class="text-xs font-semibold tracking-wide text-stone-500 mb-2">نوع المحتوى</legend>
+          <div id="typeFilters" class="flex flex-wrap gap-2" aria-label="تصفية حسب نوع المحتوى"></div>
+        </fieldset>
+        <fieldset>
+          <legend class="text-xs font-semibold tracking-wide text-stone-500 mb-2">المجال المعرفي</legend>
+          <div id="domainFilters" class="flex flex-wrap gap-2" aria-label="تصفية حسب المجال المعرفي"></div>
+        </fieldset>
+      </div>
+
+      <p class="mt-4 text-xs leading-relaxed text-stone-500">
+        البحث محلي داخل الصفحات المنشورة وبيانات التصنيف المرفقة بالموقع؛ لا يُرسل النص إلى أي خدمة خارجية، ولا يشمل المحتوى غير المنشور.
+      </p>
+    </form>
   </div>
 </section>
 
 <!-- Search Results Section -->
-<section class="py-16 bg-stone-50">
-  <div class="container mx-auto px-8">
-    <div class="flex items-center justify-between mb-12">
+<section class="py-12 bg-stone-50">
+  <div class="container mx-auto px-6 max-w-6xl">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
       <div class="flex items-center">
-        <div class="h-12 w-1.5 bg-amber-600 mr-4"></div>
-        <h2 class="text-3xl md:text-4xl font-bold text-amber-900 font-maghrebi">نتائج البحث</h2>
+        <div class="h-12 w-1.5 bg-amber-600 ml-4"></div>
+        <h2 class="text-2xl md:text-3xl font-bold text-amber-900 font-maghrebi">النتائج</h2>
       </div>
-      <div id="searchStats" class="text-stone-600">
-        <!-- Search stats will be populated by JavaScript -->
-      </div>
+      <div id="searchStats" class="text-sm text-stone-600" role="status" aria-live="polite"></div>
     </div>
 
-    <div id="searchResults" class="space-y-10">
-      <!-- Search results will be populated by JavaScript -->
-    </div>
+    <div id="searchResults" class="grid gap-5"></div>
 
-    <div id="noResults" class="hidden text-center py-16">
-      <div class="text-6xl text-amber-300 mb-6">
-        <i class="fas fa-search"></i>
-      </div>
-      <h3 class="text-2xl font-bold text-amber-900 mb-4">لم يتم العثور على نتائج</h3>
-      <p class="text-stone-600 mb-8">لم نتمكن من العثور على أي مقالات تطابق بحثك. يرجى تجربة كلمات مفتاحية مختلفة.</p>
-      <a href="/articles/" class="inline-flex items-center px-6 py-3 bg-amber-600 text-white rounded-lg hover:bg-amber-700 transition">
-        <span class="ml-2">العودة إلى المدونة</span>
-        <i class="fas fa-arrow-left"></i>
+    <div id="noResults" class="hidden text-center py-16" hidden>
+      <h3 class="text-xl font-bold text-amber-900 mb-3">لم يتم العثور على نتائج مطابقة</h3>
+      <p class="text-stone-600 mb-6">جرّب مرادفاً عربياً، أو كتابة لاتينية، أو أزل أحد الفلاتر.</p>
+      <a href="/archive/" class="inline-flex items-center px-6 py-3 bg-amber-700 text-white rounded-lg hover:bg-amber-800 transition">
+        افتح الأرشيف الرقمي
       </a>
     </div>
   </div>
 </section>
 
-<!-- Template for search results -->
-<template id="searchResultTemplate">
-  <article class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 border border-stone-100">
-    <div class="flex flex-col md:flex-row">
-      <div class="md:w-1/3">
-        <div class="h-full overflow-hidden">
-          <img src="" alt="" class="post-thumbnail w-full h-full object-cover min-h-[200px] transition-transform duration-500 hover:scale-105">
-        </div>
-      </div>
-      <div class="md:w-2/3 p-6">
-        <div class="post-tags flex flex-wrap gap-2 mb-3">
-          <!-- Tags will be populated by JavaScript -->
-        </div>
-        <h3 class="post-title text-xl font-bold text-amber-900 mb-3 hover:text-amber-700 transition-colors">
-          <a href=""></a>
-        </h3>
-        <div class="flex items-center text-sm text-stone-500 mb-4">
-          <span class="post-date flex items-center ml-5"><i class="far fa-calendar-alt ml-1.5 text-amber-600"></i></span>
-          <span class="post-category flex items-center"><i class="far fa-folder ml-1.5 text-amber-600"></i></span>
-        </div>
-        <p class="post-description text-stone-700 mb-5 leading-relaxed"></p>
-        <div class="flex justify-between items-center">
-          <a href="" class="post-link inline-flex items-center text-amber-700 hover:text-amber-600 font-medium group">
-            <span class="ml-2">قراءة المزيد</span>
-            <i class="fas fa-arrow-left text-xs group-hover:-translate-x-1 transition-transform"></i>
-          </a>
-        </div>
-      </div>
-    </div>
-  </article>
-</template>
+<script id="searchTaxonomy" type="application/json">
+{
+  "domains": [
+  {%- for d in site.data.water_taxonomy.domains -%}
+    {%- unless forloop.first -%},{%- endunless -%}
+    {"id":{{ d.id | jsonify }},"ar":{{ d.label_ar | jsonify }},"en":{{ d.label_en | jsonify }},"fr":{{ d.label_fr | jsonify }},"terms":{{ d.term_ids | jsonify }}}
+  {%- endfor -%}
+  ]
+}
+</script>
 
-<!-- Search data: published posts/news + curated sources. Hidden content is never included. -->
-<script type="application/json" id="postsData">
+<script id="searchIndex" type="application/json">
 [
-  {% assign _first = true %}
-  {% for item in site.posts %}
-    {% unless item.published == false %}
-      {% if _first %}{% else %},{% endif %}{% assign _first = false %}
+  {%- assign _first = true -%}
+  {%- for item in site.posts -%}
+    {%- unless item.published == false -%}
+      {%- unless _first -%},{%- endunless -%}{%- assign _first = false -%}
       {
-        "title": {{ item.title | jsonify }},
-        "url": {{ item.url | relative_url | jsonify }},
-        "date": "{% include arabic-date.html date=item.date %}",
-        "description": {{ item.description | jsonify }},
-        "content": {{ item.content | strip_html | strip_newlines | jsonify }},
-        {% assign _sq_key = item.thumbnail | remove_first: '/' %}
-        "thumbnail": {{ site.data.manifest[_sq_key] | default: item.thumbnail | default: "" | jsonify }},
-        "tags": {{ item.tags | jsonify }},
-        "categories": {% if item.category and item.categories.size == 0 %}{{ item.category | split: '|' | jsonify }}{% else %}{{ item.categories | jsonify }}{% endif %},
-        "synonyms": {% include taxonomy-synonyms.html item=item %}
+        "type":"article",
+        "title":{{ item.title | jsonify }},
+        "url":{{ item.url | relative_url | jsonify }},
+        "date":"{% include arabic-date.html date=item.date %}",
+        "summary":{{ item.description | default: '' | jsonify }},
+        "content":{{ item.content | strip_html | strip_newlines | truncate: 1600 | jsonify }},
+        "tags":{{ item.tags | jsonify }},
+        "categories":{% if item.category and item.categories.size == 0 %}{{ item.category | split: '|' | jsonify }}{% else %}{{ item.categories | jsonify }}{% endif %},
+        "taxonomy":{{ item.taxonomy | default: '' | jsonify }},
+        "aliases":{% include taxonomy-synonyms.html item=item %},
+        "domains":{% include taxonomy-domain-ids.html item=item %}
       }
-    {% endunless %}
-  {% endfor %}
-  {% for item in site.news %}
-    {% unless item.published == false %}
-      {% if _first %}{% else %},{% endif %}{% assign _first = false %}
+    {%- endunless -%}
+  {%- endfor -%}
+  {%- for item in site.news -%}
+    {%- unless item.published == false -%}
+      {%- unless _first -%},{%- endunless -%}{%- assign _first = false -%}
       {
-        "title": {{ item.title | jsonify }},
-        "url": {{ item.url | relative_url | jsonify }},
-        "date": "{% include arabic-date.html date=item.date %}",
-        "description": {{ item.description | jsonify }},
-        "content": {{ item.content | strip_html | strip_newlines | jsonify }},
-        {% assign _nq_key = item.thumbnail | remove_first: '/' %}
-        "thumbnail": {{ site.data.manifest[_nq_key] | default: item.thumbnail | default: "" | jsonify }},
-        "tags": {{ item.tags | jsonify }},
-        "categories": {{ item.categories | jsonify }},
-        "synonyms": {% include taxonomy-synonyms.html item=item %}
+        "type":"news",
+        "title":{{ item.title | jsonify }},
+        "url":{{ item.url | relative_url | jsonify }},
+        "date":"{% include arabic-date.html date=item.date %}",
+        "summary":{{ item.description | default: '' | jsonify }},
+        "content":{{ item.content | strip_html | strip_newlines | truncate: 1200 | jsonify }},
+        "tags":{{ item.tags | jsonify }},
+        "categories":{{ item.categories | jsonify }},
+        "taxonomy":{{ item.taxonomy | default: '' | jsonify }},
+        "aliases":{% include taxonomy-synonyms.html item=item %},
+        "domains":{% include taxonomy-domain-ids.html item=item %}
       }
-    {% endunless %}
-  {% endfor %}
-  {% comment %}Curated registry for documents/manuscripts/books. Never populated from _hidden/ or published:false.{% endcomment %}
-  {% assign _sources = site.data.water_sources | default: "" %}
-  {% if _sources.size > 0 %}
-    {% for item in _sources %}
-      {% unless item.published == false %}
-        {% if _first %}{% else %},{% endif %}{% assign _first = false %}
+    {%- endunless -%}
+  {%- endfor -%}
+  {%- for item in site.scientists -%}
+    {%- unless item.published == false -%}
+      {%- unless _first -%},{%- endunless -%}{%- assign _first = false -%}
+      {
+        "type":"scientist",
+        "title":{{ item.title | jsonify }},
+        "url":{{ item.url | relative_url | jsonify }},
+        "date":"",
+        "summary":{{ item.description | default: '' | jsonify }},
+        "content":{{ item.content | strip_html | strip_newlines | truncate: 1200 | jsonify }},
+        "tags":{{ item.tags | jsonify }},
+        "categories":{{ item.categories | jsonify }},
+        "taxonomy":{{ item.taxonomy | default: '' | jsonify }},
+        "aliases":{% include taxonomy-synonyms.html item=item %},
+        "domains":{% include taxonomy-domain-ids.html item=item %}
+      }
+    {%- endunless -%}
+  {%- endfor -%}
+  {%- for item in site.pages -%}
+    {%- unless item.lang == 'en' or item.url contains 'staging-preview' or item.url contains 'staging-panorama-preview' -%}
+      {%- if item.title and item.title != '' -%}
+        {%- unless _first -%},{%- endunless -%}{%- assign _first = false -%}
         {
-          "title": {{ item.title | jsonify }},
-          "url": {% if item.url contains '://' %}{{ item.url | jsonify }}{% else %}{{ item.url | relative_url | jsonify }}{% endif %},
-          "date": "{% if item.date %}{% include arabic-date.html date=item.date %}{% endif %}",
-          "description": {{ item.description | default: item.summary | default: "" | jsonify }},
-          "content": {{ item.summary | default: item.content | default: "" | strip_html | strip_newlines | jsonify }},
-          {% assign _dq_key = item.thumbnail | remove_first: '/' %}
-          "thumbnail": {{ site.data.manifest[_dq_key] | default: item.thumbnail | default: "" | jsonify }},
-          "tags": {{ item.tags | jsonify }},
-          "categories": {% if item.type %}{{ item.type | split: '|' | jsonify }}{% else %}{{ item.categories | jsonify }}{% endif %},
-          "synonyms": {% include taxonomy-synonyms.html item=item %}
+          "type":"page",
+          "title":{{ item.title | jsonify }},
+          "url":{{ item.url | relative_url | jsonify }},
+          "date":"",
+          "summary":{{ item.description | default: '' | jsonify }},
+          "content":{{ item.content | strip_html | strip_newlines | truncate: 1000 | jsonify }},
+          "tags":{{ item.tags | jsonify }},
+          "categories":{{ item.categories | jsonify }},
+          "taxonomy":{{ item.taxonomy | default: '' | jsonify }},
+          "aliases":{% include taxonomy-synonyms.html item=item %},
+          "domains":{% include taxonomy-domain-ids.html item=item %}
         }
-      {% endunless %}
-    {% endfor %}
-  {% endif %}
+      {%- endif -%}
+    {%- endunless -%}
+  {%- endfor -%}
+  {%- for item in site.data.water_sources.sources -%}
+    {%- unless item.published == false -%}
+      {%- unless _first -%},{%- endunless -%}{%- assign _first = false -%}
+      {
+        "type":"source",
+        "title":{{ item.title | jsonify }},
+        "url":{% if item.url contains '://' %}{{ item.url | jsonify }}{% else %}{{ item.url | relative_url | jsonify }}{% endif %},
+        "date":"",
+        "summary":{{ item.summary | default: '' | jsonify }},
+        "content":{{ item.summary | default: '' | jsonify }},
+        "tags":{{ item.tags | jsonify }},
+        "categories":{% if item.type %}{{ item.type | split: '|' | jsonify }}{% else %}{{ item.categories | jsonify }}{% endif %},
+        "taxonomy":{{ item.taxonomy | jsonify }},
+        "aliases":{% include taxonomy-synonyms.html item=item %},
+        "domains":{% include taxonomy-domain-ids.html item=item %}
+      }
+    {%- endunless -%}
+  {%- endfor -%}
+  {%- for d in site.data.water_taxonomy.domains -%}
+    {%- for tid in d.term_ids -%}
+      {%- assign t = site.data.water_taxonomy.terms[tid] -%}
+      {%- if t -%}
+        {%- unless _first -%},{%- endunless -%}{%- assign _first = false -%}
+        {
+          "type":"term",
+          "title":{{ t.ar | jsonify }},
+          "url":{{ '/archive/#term-' | append: tid | relative_url | jsonify }},
+          "date":"",
+          "summary":{{ d.label_ar | jsonify }},
+          "content":"",
+          "tags":{{ t.aliases_ar | jsonify }},
+          "categories":{{ t.aliases_latin | jsonify }},
+          "taxonomy":{{ tid | jsonify }},
+          "aliases":{{ t.aliases_ar | jsonify }},
+          "domains":[{{ d.id | jsonify }}]
+        }
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  {%- for r in site.data.water_regions.regions -%}
+    {%- unless _first -%},{%- endunless -%}{%- assign _first = false -%}
+    {
+      "type":"region",
+      "title":{{ r.ar | jsonify }},
+      "url":{{ '/archive/#region-' | append: r.id | relative_url | jsonify }},
+      "date":"",
+      "summary":{{ r.summary | default: '' | jsonify }},
+      "content":{{ r.summary | default: '' | jsonify }},
+      "tags":{{ r.taxonomy | jsonify }},
+      "categories":[],
+      "taxonomy":{{ r.taxonomy | jsonify }},
+      "aliases":[{{ r.en | jsonify }},{{ r.fr | jsonify }}],
+      "domains":{% include taxonomy-domain-ids.html item=r %}
+    }
+  {%- endfor -%}
 ]
 </script>
 
 <script>
-  document.addEventListener('DOMContentLoaded', function() {
-    // Get the query parameter from the URL
-    const urlParams = new URLSearchParams(window.location.search);
-    const query = urlParams.get('query');
+(function(){
+  var form = document.getElementById('advancedSearchForm');
+  var input = document.getElementById('searchInput');
+  var stats = document.getElementById('searchStats');
+  var resultsBox = document.getElementById('searchResults');
+  var emptyBox = document.getElementById('noResults');
+  var typeBox = document.getElementById('typeFilters');
+  var domainBox = document.getElementById('domainFilters');
+  var index = [], taxonomy = {domains:[]};
 
-    // If there's a query, populate the search input and perform the search
-    if (query) {
-      document.getElementById('searchInput').value = query;
-      performSearch(query);
+  try { index = JSON.parse(document.getElementById('searchIndex').textContent) || []; }
+  catch(e){ index = []; }
+  try { taxonomy = JSON.parse(document.getElementById('searchTaxonomy').textContent) || {domains:[]}; }
+  catch(e){ taxonomy = {domains:[]}; }
+
+  var typeLabels = {
+    article:'مقال', news:'مستجد', scientist:'شخصية', page:'صفحة',
+    source:'مصدر', term:'مصطلح', region:'منطقة'
+  };
+  var domainLabels = {};
+  (taxonomy.domains || []).forEach(function(d){ domainLabels[d.id] = d.ar || d.id; });
+
+  var params = new URLSearchParams(window.location.search);
+  var state = {
+    q: params.get('query') || '',
+    type: params.get('type') || 'all',
+    domain: params.get('domain') || ''
+  };
+
+  function norm(value){
+    return String(value == null ? '' : value)
+      .toLowerCase()
+      .replace(/[\u064B-\u065F\u0670]/g, '')
+      .replace(/[أإآٱ]/g, 'ا')
+      .replace(/ى/g, 'ي')
+      .replace(/ة/g, 'ه')
+      .replace(/ؤ/g, 'و')
+      .replace(/ئ/g, 'ي')
+      .replace(/ـ/g, '')
+      .replace(/[٠-٩]/g, function(d){ return '0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)]; })
+      .trim();
+  }
+  function tokens(value){
+    return norm(value).split(/[\s,;،؛\/\\-]+/).filter(Boolean);
+  }
+  function fields(item){
+    return {
+      title: norm(item.title),
+      aliases: (item.aliases || []).map(norm).join(' '),
+      tags: ((item.tags || []).concat(item.categories || [])).map(norm).join(' '),
+      summary: norm(item.summary),
+      content: norm(item.content)
+    };
+  }
+  function score(item, terms){
+    var f = fields(item);
+    var hay = [f.title, f.aliases, f.tags, f.summary, f.content].join(' ');
+    if(!terms.every(function(t){ return hay.indexOf(t) !== -1; })){ return 0; }
+    var value = 0;
+    terms.forEach(function(t){
+      if(f.title.indexOf(t) !== -1){ value += 12; }
+      if(f.aliases.indexOf(t) !== -1){ value += 9; }
+      if(f.tags.indexOf(t) !== -1){ value += 6; }
+      if(f.summary.indexOf(t) !== -1){ value += 4; }
+      if(f.content.indexOf(t) !== -1){ value += 1; }
+    });
+    if(f.title === norm(state.q)){ value += 30; }
+    return value;
+  }
+  function makeFilter(label, value, active, group){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    b.setAttribute('data-filter-group', group);
+    b.setAttribute('data-filter-value', value);
+    b.className = 'px-3 py-1.5 rounded-full border text-xs ' + (active
+      ? 'bg-amber-700 border-amber-700 text-white'
+      : 'bg-white border-stone-200 text-stone-700 hover:border-amber-500');
+    return b;
+  }
+  function renderFilters(){
+    typeBox.innerHTML = '';
+    domainBox.innerHTML = '';
+    typeBox.appendChild(makeFilter('الكل', 'all', state.type === 'all', 'type'));
+    Object.keys(typeLabels).forEach(function(key){
+      typeBox.appendChild(makeFilter(typeLabels[key], key, state.type === key, 'type'));
+    });
+    domainBox.appendChild(makeFilter('كل المجالات', '', !state.domain, 'domain'));
+    (taxonomy.domains || []).forEach(function(d){
+      domainBox.appendChild(makeFilter(d.ar || d.id, d.id, state.domain === d.id, 'domain'));
+    });
+  }
+  function badge(text){
+    var span = document.createElement('span');
+    span.textContent = text;
+    span.className = 'inline-block px-2.5 py-1 rounded-full bg-stone-100 text-stone-600 text-[11px]';
+    return span;
+  }
+  function card(item){
+    var article = document.createElement('article');
+    article.className = 'bg-white rounded-xl border border-stone-100 p-6 shadow-sm hover:shadow-md transition-shadow';
+
+    var top = document.createElement('div');
+    top.className = 'flex flex-wrap items-center gap-2 mb-3';
+    top.appendChild(badge(typeLabels[item.type] || item.type));
+    (item.domains || []).forEach(function(id){
+      if(domainLabels[id]){ top.appendChild(badge(domainLabels[id])); }
+    });
+    if(item.date){ top.appendChild(badge(item.date)); }
+    article.appendChild(top);
+
+    var title = document.createElement('h3');
+    title.className = 'text-lg font-bold text-amber-900 mb-2';
+    var link = document.createElement('a');
+    link.href = item.url || '#';
+    link.textContent = item.title || '';
+    link.className = 'hover:text-amber-700';
+    title.appendChild(link);
+    article.appendChild(title);
+
+    if(item.summary){
+      var p = document.createElement('p');
+      p.className = 'text-sm leading-relaxed text-stone-700 mb-4';
+      p.textContent = item.summary;
+      article.appendChild(p);
+    }
+
+    var tags = (item.tags || []).slice(0, 5);
+    if(tags.length){
+      var row = document.createElement('div');
+      row.className = 'flex flex-wrap gap-2';
+      tags.forEach(function(tag){
+        var t = document.createElement('span');
+        t.textContent = tag;
+        t.className = 'px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 text-[11px]';
+        row.appendChild(t);
+      });
+      article.appendChild(row);
+    }
+    return article;
+  }
+  function render(){
+    var terms = tokens(state.q);
+    var rows = [];
+    index.forEach(function(item){
+      if(state.type !== 'all' && item.type !== state.type){ return; }
+      if(state.domain && (item.domains || []).indexOf(state.domain) === -1){ return; }
+      var s = terms.length ? score(item, terms) : 1;
+      if(s > 0){ rows.push({item:item, score:s}); }
+    });
+    rows.sort(function(a,b){
+      if(b.score !== a.score){ return b.score - a.score; }
+      return String(a.item.title || '').localeCompare(String(b.item.title || ''), 'ar');
+    });
+
+    resultsBox.innerHTML = '';
+    rows.slice(0, 120).forEach(function(row){ resultsBox.appendChild(card(row.item)); });
+    var empty = rows.length === 0;
+    emptyBox.hidden = !empty;
+    emptyBox.classList.toggle('hidden', !empty);
+    if(!state.q){
+      stats.textContent = 'اعرض ' + rows.length + ' عنصراً من المحتوى المنشور. اكتب كلمة بحث لتضييق النتائج.';
     } else {
-      // If no query, show a message
-      document.getElementById('searchStats').textContent = 'يرجى إدخال كلمات البحث';
-      document.getElementById('noResults').classList.remove('hidden');
+      stats.textContent = (rows.length ? 'تم العثور على ' + rows.length + ' نتيجة' : 'لا نتائج') + ' لـ «' + state.q + '»';
     }
+  }
+  function updateUrl(){
+    if(window.location.protocol === 'about:' || window.location.protocol === 'file:'){ return; }
+    var q = new URLSearchParams();
+    if(state.q){ q.set('query', state.q); }
+    if(state.type !== 'all'){ q.set('type', state.type); }
+    if(state.domain){ q.set('domain', state.domain); }
+    var suffix = q.toString();
+    history.replaceState(null, '', window.location.pathname + (suffix ? '?' + suffix : ''));
+  }
+  function run(){
+    render();
+    updateUrl();
+  }
 
-    // Normalize Arabic orthography and Latin case so variants match the same term.
-    function normalizeTerm(value) {
-      return String(value || '')
-        .toLowerCase()
-        .replace(/[\u064B-\u065F\u0670]/g, '')
-        .replace(/[أإآٱ]/g, 'ا')
-        .replace(/ى/g, 'ي')
-        .replace(/ة/g, 'ه')
-        .replace(/ؤ/g, 'و')
-        .replace(/ئ/g, 'ي')
-        .replace(/ـ/g, '')
-        .replace(/[٠-٩]/g, function (d) { return '0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)]; })
-        .trim();
-    }
-
-    // Function to perform the search
-    function performSearch(query) {
-      const displayTerm = query.trim();
-      const tokens = normalizeTerm(query).split(/\s+/).filter(Boolean);
-
-      if (!tokens.length) {
-        document.getElementById('searchStats').textContent = 'يرجى إدخال كلمات البحث';
-        document.getElementById('noResults').classList.remove('hidden');
-        return;
-      }
-
-      // Get all search data from the embedded JSON
-      const postsData = document.getElementById('postsData');
-      let posts = [];
-
-      try {
-        posts = JSON.parse(postsData.textContent);
-      } catch (error) {
-        console.error('Error parsing search data:', error);
-        document.getElementById('searchStats').textContent = 'حدث خطأ أثناء البحث';
-        document.getElementById('noResults').classList.remove('hidden');
-        return;
-      }
-
-      // Match every token against title, description, content, tags, categories and taxonomy synonyms.
-      const results = posts.filter(post => {
-        const fields = [post.title, post.description, post.content]
-          .concat(post.tags || [], post.categories || [], post.synonyms || [])
-          .map(normalizeTerm);
-        return tokens.every(token => fields.some(field => field.includes(token)));
-      });
-
-      // Display the results
-      displayResults(results, displayTerm);
-    }
-
-    // Function to display search results
-    function displayResults(results, searchTerm) {
-      const resultsContainer = document.getElementById('searchResults');
-      const noResultsContainer = document.getElementById('noResults');
-      const searchStats = document.getElementById('searchStats');
-      const resultTemplate = document.getElementById('searchResultTemplate');
-
-      // Clear previous results
-      resultsContainer.innerHTML = '';
-
-      // Update search stats
-      if (results.length > 0) {
-        searchStats.textContent = `تم العثور على ${results.length} ${results.length === 1 ? 'نتيجة' : 'نتائج'} لـ "${searchTerm}"`;
-        noResultsContainer.classList.add('hidden');
-      } else {
-        searchStats.textContent = `لم يتم العثور على نتائج لـ "${searchTerm}"`;
-        noResultsContainer.classList.remove('hidden');
-        return;
-      }
-
-      // Create and append result elements
-      results.forEach(post => {
-        const resultElement = document.importNode(resultTemplate.content, true);
-
-        // Set post data
-        resultElement.querySelector('.post-title a').textContent = post.title;
-        resultElement.querySelector('.post-title a').href = post.url;
-        resultElement.querySelector('.post-description').textContent = post.description;
-        resultElement.querySelector('.post-date').innerHTML += ` ${post.date}`;
-        resultElement.querySelector('.post-category').innerHTML += ` ${post.categories[0] || ''}`;
-        resultElement.querySelector('.post-link').href = post.url;
-
-        // Set thumbnail
-        const thumbnailElement = resultElement.querySelector('.post-thumbnail');
-        if (post.thumbnail) {
-          thumbnailElement.src = post.thumbnail;
-          thumbnailElement.alt = post.title;
-          thumbnailElement.hidden = false;
-        } else {
-          thumbnailElement.removeAttribute('src');
-          thumbnailElement.hidden = true;
-        }
-
-        // Add tags
-        const tagsContainer = resultElement.querySelector('.post-tags');
-        if (post.tags && post.tags.length > 0) {
-          post.tags.slice(0, 3).forEach(tag => {
-            const tagElement = document.createElement('span');
-            tagElement.className = 'bg-amber-100 text-amber-800 text-xs font-medium px-3 py-1.5 rounded-full';
-            tagElement.textContent = tag;
-            tagsContainer.appendChild(tagElement);
-          });
-        }
-
-        // Append to results container
-        resultsContainer.appendChild(resultElement);
-      });
-    }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    state.q = input.value.trim();
+    run();
   });
+  input.addEventListener('input', function(){
+    state.q = input.value.trim();
+    run();
+  });
+  [typeBox, domainBox].forEach(function(box){
+    box.addEventListener('click', function(e){
+      var button = e.target.closest('[data-filter-value]');
+      if(!button){ return; }
+      var group = button.getAttribute('data-filter-group');
+      var value = button.getAttribute('data-filter-value');
+      if(group === 'type'){ state.type = value; }
+      else { state.domain = value; }
+      renderFilters();
+      run();
+    });
+  });
+
+  input.value = state.q;
+  renderFilters();
+  render();
+})();
 </script>
