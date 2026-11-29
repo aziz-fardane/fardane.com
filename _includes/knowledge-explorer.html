@@ -1,0 +1,886 @@
+{% comment %}
+    Production knowledge layer. It reads the official data files already
+    shipped with the site (_data/water_taxonomy.yml, water_regions.yml,
+    water_sources.yml) and adds no page, API, font, hidden article or external
+    request. No original Arabic text is edited. The panel is closed by default
+    so the reading view stays quiet; it can be opened from the launcher.
+{% endcomment %}
+{%- assign ke_domains = site.data.water_taxonomy.domains -%}
+{%- assign ke_terms = site.data.water_taxonomy.terms -%}
+{%- assign ke_regions = site.data.water_regions.regions -%}
+{%- assign ke_sources = site.data.water_sources.sources -%}
+{%- capture ke_payload -%}
+{
+  "domains": [
+  {%- for d in ke_domains -%}
+    {%- unless forloop.first -%},{%- endunless -%}
+    {"id":{{ d.id | jsonify }},"ar":{{ d.label_ar | jsonify }},"en":{{ d.label_en | jsonify }},"fr":{{ d.label_fr | jsonify }},"terms":{{ d.term_ids | jsonify }}}
+  {%- endfor -%}
+  ],
+  "terms": [
+  {%- assign ke_first = true -%}
+  {%- for d in ke_domains -%}
+    {%- for tid in d.term_ids -%}
+      {%- assign t = ke_terms[tid] -%}
+      {%- if t -%}
+        {%- unless ke_first -%},{%- endunless -%}
+        {%- assign ke_first = false -%}
+        {"id":{{ tid | jsonify }},"ar":{{ t.ar | jsonify }},"en":{{ t.en | jsonify }},"fr":{{ t.fr | jsonify }},"aa":{{ t.aliases_ar | jsonify }},"al":{{ t.aliases_latin | jsonify }},"domain":{{ d.id | jsonify }},"domain_ar":{{ d.label_ar | jsonify }},"domain_en":{{ d.label_en | jsonify }},"domain_fr":{{ d.label_fr | jsonify }}}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  ],
+  "regions": [
+  {%- for r in ke_regions -%}
+    {%- unless forloop.first -%},{%- endunless -%}
+    {"id":{{ r.id | jsonify }},"ar":{{ r.ar | jsonify }},"en":{{ r.en | jsonify }},"fr":{{ r.fr | jsonify }},"summary":{{ r.summary | jsonify }},"taxonomy":{{ r.taxonomy | jsonify }},"related":{{ r.related | jsonify }}}
+  {%- endfor -%}
+  ],
+  "sources": [
+  {%- for s in ke_sources -%}
+    {%- unless forloop.first -%},{%- endunless -%}
+    {"id":{{ s.id | jsonify }},"ar":{{ s.title | jsonify }},"en":{{ s.title | jsonify }},"fr":{{ s.title | jsonify }},"type":{{ s.type | jsonify }},"summary":{{ s.summary | jsonify }},"url":{{ s.url | jsonify }},"taxonomy":{{ s.taxonomy | jsonify }}}
+  {%- endfor -%}
+  ],
+  "pages": [
+  {%- assign ke_page_first = true -%}
+  {%- for p in site.pages -%}
+    {%- unless p.lang == 'en' or p.url contains 'staging-preview' or p.url contains 'staging-panorama-preview' -%}
+      {%- if p.title and p.title != '' -%}
+        {%- unless ke_page_first -%},{%- endunless -%}
+        {%- assign ke_page_first = false -%}
+        {"id":{{ p.url | jsonify }},"ar":{{ p.title | jsonify }},"en":{{ p.title | jsonify }},"fr":{{ p.title | jsonify }},"kind":{{ p.type | default: p.layout | default: 'page' | jsonify }},"summary":{{ p.description | default: '' | truncate: 180 | jsonify }},"url":{{ p.url | relative_url | jsonify }}}
+      {%- endif -%}
+    {%- endunless -%}
+  {%- endfor -%}
+  ]
+}
+{%- endcapture -%}
+
+<style data-knowledge-explorer>
+  .ke-root{
+    position:fixed;
+    inset-block-end:18px;
+    inset-inline-end:18px;
+    z-index:80;
+    color:var(--color-ink,#14201c);
+    font-family:system-ui,"Segoe UI",Tahoma,sans-serif;
+    font-size:14px;
+    line-height:1.65;
+  }
+  .ke-launcher{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    list-style:none;
+    cursor:pointer;
+    padding:8px 13px;
+    border:1px solid var(--color-line,#ded7c5);
+    border-radius:999px;
+    background:var(--color-paper,#faf8f2);
+    color:inherit;
+    box-shadow:0 10px 28px rgba(20,32,28,.16);
+    user-select:none;
+  }
+  .ke-launcher::-webkit-details-marker{display:none}
+  .ke-launcher::marker{content:""}
+  .ke-launch-mark{
+    width:9px;height:9px;border-radius:50%;
+    background:var(--color-water,#2e6f68);
+    box-shadow:0 0 0 3px rgba(46,111,104,.14);
+  }
+  .ke-launch-label{font-weight:650;letter-spacing:.01em}
+  .ke-launch-sub{color:var(--color-muted,#6f6a5c);font-size:11px;letter-spacing:.04em}
+  .ke-launch-arrow{display:inline-block;color:var(--color-brass-text,#8f6524);transition:transform .18s ease}
+  .ke-root[open] .ke-launch-arrow{transform:rotate(180deg)}
+
+  .ke-panel{
+    position:absolute;
+    inset-block-end:calc(100% + 10px);
+    inset-inline-end:0;
+    width:min(560px,calc(100vw - 24px));
+    max-height:min(78vh,720px);
+    overflow:auto;
+    padding:18px;
+    border:1px solid var(--color-line,#ded7c5);
+    border-radius:14px;
+    background:var(--color-paper,#faf8f2);
+    box-shadow:0 20px 60px rgba(20,32,28,.24);
+  }
+  .ke-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .ke-kicker{margin:0 0 4px;color:var(--color-brass-text,#8f6524);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+  .ke-panel h2{margin:0;font-size:20px;line-height:1.4;color:var(--color-ink,#14201c)}
+  .ke-lead{margin:6px 0 0;color:var(--color-muted,#6f6a5c);font-size:12px;line-height:1.75}
+  .ke-close{
+    flex:0 0 auto;border:1px solid var(--color-line,#ded7c5);border-radius:8px;
+    background:transparent;color:var(--color-muted,#6f6a5c);
+    padding:4px 9px;font-size:12px;cursor:pointer;
+  }
+  .ke-close:hover{border-color:var(--color-brass,#a67a2e);color:var(--color-ink,#14201c)}
+  .ke-stats{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 12px}
+  .ke-stat{
+    flex:1 1 92px;padding:7px 9px;border:1px solid var(--color-line,#ded7c5);
+    border-radius:9px;background:var(--color-plaster,#f4f1e9);
+  }
+  .ke-stat b{display:block;font-size:17px;line-height:1.2;color:var(--color-water,#2e6f68)}
+  .ke-stat span{font-size:11px;color:var(--color-muted,#6f6a5c)}
+  .ke-field{display:block;margin:0 0 10px}
+  .ke-field>span{display:block;margin-bottom:5px;font-size:12px;color:var(--color-muted,#6f6a5c)}
+  .ke-search{
+    width:100%;box-sizing:border-box;padding:10px 12px;
+    border:1px solid var(--color-line,#ded7c5);border-radius:10px;
+    background:var(--color-paper,#faf8f2);color:var(--color-ink,#14201c);
+    font:inherit;font-size:14px;
+  }
+  .ke-search:focus{outline:2px solid var(--color-water,#2e6f68);outline-offset:2px}
+  .ke-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+  .ke-chips,.ke-langs,.ke-tabs{display:flex;flex-wrap:wrap;gap:6px}
+  .ke-chips{flex:1 1 300px}
+  .ke-mini{
+    border:1px solid var(--color-line,#ded7c5);border-radius:999px;
+    background:transparent;color:var(--color-ink,#14201c);
+    padding:4px 9px;font-size:11px;cursor:pointer;
+  }
+  .ke-mini:hover,.ke-mini[aria-pressed="true"]{
+    border-color:var(--color-brass,#a67a2e);
+    background:var(--color-plaster,#f4f1e9);
+    color:var(--color-brass-text,#8f6524);
+  }
+  .ke-tabs{margin:2px 0 10px}
+  .ke-results{display:grid;gap:9px}
+  .ke-section-title{
+    margin:10px 0 2px;font-size:12px;font-weight:650;
+    color:var(--color-brass-text,#8f6524);letter-spacing:.02em;
+  }
+  .ke-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px}
+  .ke-card{
+    padding:11px;border:1px solid var(--color-line,#ded7c5);border-radius:10px;
+    background:var(--color-paper,#faf8f2);
+  }
+  .ke-card-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:5px}
+  .ke-kind,.ke-domain{
+    border-radius:999px;padding:2px 7px;font-size:10px;
+    background:var(--color-plaster,#f4f1e9);color:var(--color-muted,#6f6a5c);
+  }
+  .ke-domain{color:var(--color-water,#2e6f68)}
+  .ke-card h4{margin:0;font-size:14px;line-height:1.5;color:var(--color-ink,#14201c)}
+  .ke-alt{margin:4px 0 0;font-size:11px;color:var(--color-muted,#6f6a5c);word-break:break-word}
+  .ke-summary{margin:6px 0 0;font-size:12px;color:var(--color-ink,#14201c)}
+  .ke-rel{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+  .ke-rel button,.ke-rel a{
+    border:1px solid var(--color-line,#ded7c5);border-radius:7px;
+    background:transparent;color:var(--color-water,#2e6f68);
+    padding:3px 7px;font-size:11px;text-decoration:none;cursor:pointer;
+  }
+  .ke-rel button:hover,.ke-rel a:hover{border-color:var(--color-brass,#a67a2e)}
+  .ke-path{
+    margin-top:14px;padding:12px;border:1px solid var(--color-line,#ded7c5);
+    border-radius:11px;background:var(--color-plaster,#f4f1e9);
+  }
+  .ke-path h3{margin:0 0 8px;font-size:13px;color:var(--color-brass-text,#8f6524)}
+  .ke-path-list{display:grid;gap:7px}
+  .ke-path-item{
+    display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;
+  }
+  .ke-path-item button{
+    border:0;background:transparent;padding:0;cursor:pointer;text-align:start;
+    color:var(--color-ink,#14201c);font:inherit;font-size:12px;font-weight:600;
+  }
+  .ke-path-item button:hover{color:var(--color-brass-text,#8f6524)}
+  .ke-path-item small{color:var(--color-muted,#6f6a5c);font-size:11px}
+  .ke-vision{margin-top:12px;padding-top:12px;border-top:1px solid var(--color-line,#ded7c5)}
+  .ke-vision ol{margin:8px 0 0;padding-inline-start:20px}
+  .ke-vision li{margin-bottom:7px;font-size:12px;color:var(--color-ink,#14201c)}
+  .ke-vision li b{color:var(--color-brass-text,#8f6524)}
+  .ke-source-note{margin:10px 0 0;font-size:10px;color:var(--color-muted,#6f6a5c);word-break:break-word}
+  .ke-empty{padding:14px;text-align:center;color:var(--color-muted,#6f6a5c);font-size:12px}
+  .ke-root [hidden]{display:none!important}
+  .ke-views{
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center;
+    margin:12px 0 14px;padding:3px;border:1px solid var(--color-line,#ded7c5);
+    border-radius:999px;background:var(--color-plaster,#f4f1e9);
+  }
+  .ke-views .ke-mini{border-color:transparent;background:transparent}
+  .ke-views .ke-mini[aria-pressed="true"]{
+    border-color:var(--color-brass,#a67a2e);background:var(--color-paper,#faf8f2);
+  }
+  .ke-textarea{
+    width:100%;box-sizing:border-box;min-height:120px;resize:vertical;
+    padding:10px 12px;border:1px solid var(--color-line,#ded7c5);border-radius:10px;
+    background:var(--color-paper,#faf8f2);color:var(--color-ink,#14201c);
+    font:inherit;font-size:13px;line-height:1.75;
+  }
+  .ke-textarea:focus{outline:2px solid var(--color-water,#2e6f68);outline-offset:2px}
+  .ke-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+  .ke-action{
+    padding:8px 14px;border:1px solid var(--color-water,#2e6f68);border-radius:999px;
+    background:var(--color-water,#2e6f68);color:var(--color-paper,#faf8f2);
+    font:inherit;font-size:12px;font-weight:650;cursor:pointer;
+  }
+  .ke-action:hover{border-color:var(--color-brass-text,#8f6524);background:var(--color-brass-text,#8f6524)}
+  .ke-status{min-height:18px;margin:8px 0 0;font-size:11px;color:var(--color-muted,#6f6a5c)}
+  .ke-analysis{display:grid;gap:10px;margin-top:10px}
+  .ke-analysis-block{
+    padding:12px;border:1px solid var(--color-line,#ded7c5);border-radius:11px;
+    background:var(--color-paper,#faf8f2);
+  }
+  .ke-analysis-block h4{margin:0 0 8px;font-size:13px;color:var(--color-brass-text,#8f6524)}
+  .ke-analysis-note{margin:0 0 10px;font-size:11px;color:var(--color-muted,#6f6a5c)}
+  .ke-hits{display:grid;gap:7px}
+  .ke-hit{
+    display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px;
+    padding:7px 9px;border-radius:8px;background:var(--color-plaster,#f4f1e9);
+  }
+  .ke-hit button,.ke-hit a{
+    border:0;background:transparent;padding:0;cursor:pointer;text-align:start;
+    color:var(--color-ink,#14201c);font:inherit;font-size:12px;font-weight:650;
+    text-decoration:none;
+  }
+  .ke-hit button:hover,.ke-hit a:hover{color:var(--color-brass-text,#8f6524)}
+  .ke-hit small{font-size:10px;color:var(--color-muted,#6f6a5c)}
+  .ke-hit small a{color:var(--color-water,#2e6f68)}
+  .ke-score{display:flex;flex-wrap:wrap;gap:6px}
+  .ke-score span{
+    padding:4px 8px;border:1px solid var(--color-line,#ded7c5);border-radius:999px;
+    font-size:11px;color:var(--color-water,#2e6f68);
+  }
+  @media (max-width:640px){
+    .ke-root{inset-inline-end:12px;inset-block-end:12px;inset-inline-start:12px}
+    .ke-launcher{width:100%;justify-content:center}
+    .ke-launch-sub{display:none}
+    .ke-panel{inset-inline-end:0;width:100%;max-height:76vh;padding:14px}
+    .ke-panel h2{font-size:17px}
+    .ke-stat{flex-basis:70px}
+    .ke-views{width:100%}
+    .ke-textarea{min-height:104px}
+  }
+  @media print{.ke-root{display:none}}
+</style>
+
+<details class="ke-root" id="knowledge-explorer">
+  <summary class="ke-launcher">
+    <span class="ke-launch-mark" aria-hidden="true"></span>
+    <span class="ke-launch-label">دليل البحث</span>
+    <span class="ke-launch-sub">Knowledge Explorer</span>
+    <span class="ke-launch-arrow" aria-hidden="true">⌃</span>
+  </summary>
+  <div class="ke-panel" role="region" aria-label="دليل البحث في تاريخ الماء">
+    <div class="ke-head">
+      <div>
+        <p class="ke-kicker">دليل المعرفة · محتوى الموقع المنشور</p>
+        <h2>دليل البحث في تاريخ الماء</h2>
+        <p class="ke-lead">
+          بحث ثلاثي اللغة في المصطلحات والمناطق وبطاقات المصادر وصفحات الموقع، وتحليل
+          نص محلي يقترح المجالات والمناطق والمصادر المرتبطة، مع إحالات ومسارات قراءة
+          مبنية على بيانات الموقع الرسمية نفسها. لا تُضاف صفحات جديدة ولا واجهات خارجية.
+        </p>
+      </div>
+      <button type="button" class="ke-close" id="ke-close">إغلاق</button>
+    </div>
+
+    <div class="ke-stats" aria-label="حجم البيانات المعروضة">
+      <div class="ke-stat"><b id="ke-count-domains">—</b><span>مجالاً</span></div>
+      <div class="ke-stat"><b id="ke-count-terms">—</b><span>مصطلحاً</span></div>
+      <div class="ke-stat"><b id="ke-count-regions">—</b><span>منطقة</span></div>
+      <div class="ke-stat"><b id="ke-count-sources">—</b><span>بطاقة مصدر</span></div>
+      <div class="ke-stat"><b id="ke-count-pages">—</b><span>صفحة</span></div>
+    </div>
+
+    <div class="ke-views" role="group" aria-label="طريقة العمل">
+      <button type="button" class="ke-mini" data-view="browse" aria-controls="ke-browse-view" aria-pressed="true">استكشاف البيانات</button>
+      <button type="button" class="ke-mini" data-view="analyze" aria-controls="ke-analyze-view" aria-pressed="false">تحليل نص</button>
+    </div>
+
+    <div id="ke-browse-view">
+      <label class="ke-field" for="ke-q">
+        <span>ابحث بالعربية أو الإنجليزية أو الفرنسية</span>
+        <input class="ke-search" id="ke-q" type="search" autocomplete="off" placeholder="الخطارة · khettara · partage de l'eau">
+      </label>
+
+      <div class="ke-controls">
+        <div class="ke-chips" id="ke-domains" aria-label="تصفية حسب المجال"></div>
+        <div class="ke-langs" role="group" aria-label="لغة العرض">
+          <button type="button" class="ke-mini" data-lang="ar" aria-pressed="true">العربية</button>
+          <button type="button" class="ke-mini" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="ke-mini" data-lang="fr" aria-pressed="false">FR</button>
+        </div>
+      </div>
+
+      <div class="ke-tabs" role="group" aria-label="نوع النتيجة">
+        <button type="button" class="ke-mini" data-type="all" aria-pressed="true">الكل</button>
+        <button type="button" class="ke-mini" data-type="term" aria-pressed="false">المصطلحات</button>
+        <button type="button" class="ke-mini" data-type="region" aria-pressed="false">المناطق</button>
+        <button type="button" class="ke-mini" data-type="source" aria-pressed="false">المصادر</button>
+        <button type="button" class="ke-mini" data-type="page" aria-pressed="false">الصفحات</button>
+      </div>
+
+      <div class="ke-results" id="ke-results" aria-live="polite"></div>
+
+      <section class="ke-path" aria-labelledby="ke-path-title">
+        <h3 id="ke-path-title">مسارات قراءة مقترحة</h3>
+        <div class="ke-path-list" id="ke-paths"></div>
+      </section>
+
+      <section class="ke-vision" aria-labelledby="ke-vision-title">
+        <h3 id="ke-vision-title">خارطة الرؤية المعلنة</h3>
+        <p class="ke-lead">من الرؤية المعلنة في الموقع الرسمي:</p>
+        <ol>
+          <li><b>التوثيق والتحقيق —</b> توثيق وتحقيق النصوص التاريخية والمخطوطات المتعلقة بالماء والعمران في التراث العربي الإسلامي، واستخراج المعارف والتقنيات المائية التي طورتها الحضارة الإسلامية.</li>
+          <li><b>الرصد والتحليل —</b> رصد وتحليل العلاقات المتشابكة بين البنى الثقافية والاجتماعية والسياسية والمائية في التشكيلات الحضارية والعمرانية بالمغرب الوسيط.</li>
+          <li><b>الإحياء والتنمية —</b> استثمار التراث المائي في مقاربات التنمية المستدامة المعاصرة، والاستفادة من الحلول التاريخية في معالجة التحديات المائية الراهنة.</li>
+        </ol>
+      </section>
+    </div>
+
+    <section id="ke-analyze-view" hidden aria-labelledby="ke-analyze-title">
+      <h3 id="ke-analyze-title" class="ke-section-title">تحليل نص بالتصنيف المعرفي للموقع</h3>
+      <p class="ke-analysis-note">
+        أداة مساعد للقراءة: تُطابق النص مع المصطلحات والمرادفات المنشورة في بيانات الموقع، داخل المتصفح فقط، دون إرساله أو حفظه.
+      </p>
+      <label class="ke-field" for="ke-text">
+        <span>النص المراد فحصه</span>
+        <textarea class="ke-textarea" id="ke-text" rows="7" placeholder="الصق هنا فقرة من نص عربي أو لاتيني لفحص المصطلحات والمناطق والمصادر المرتبطة بها"></textarea>
+      </label>
+      <div class="ke-actions">
+        <button type="button" class="ke-action" id="ke-analyze">حلّل النص</button>
+        <button type="button" class="ke-mini" id="ke-analyze-clear">مسح النص</button>
+      </div>
+      <p class="ke-status" id="ke-analyze-status" role="status" aria-live="polite"></p>
+      <div class="ke-analysis" id="ke-analysis" aria-live="polite"></div>
+    </section>
+
+    <p class="ke-source-note">
+      البيانات: _data/water_taxonomy.yml · _data/water_regions.yml · _data/water_sources.yml · فهرس صفحات الموقع
+    </p>
+  </div>
+</details>
+
+<script id="ke-data" type="application/json">{{ ke_payload }}</script>
+<script>
+(function(){
+  var root = document.getElementById('knowledge-explorer');
+  var node = document.getElementById('ke-data');
+  if(!root || !node){ return; }
+  var data;
+  try { data = JSON.parse(node.textContent); } catch(e){ return; }
+
+  var state = { q:'', domain:'', type:'all', lang:'ar', pathway:'', view:'browse', text:'' };
+  var results = document.getElementById('ke-results');
+  var chips = document.getElementById('ke-domains');
+  var input = document.getElementById('ke-q');
+  var pathsBox = document.getElementById('ke-paths');
+  var browseView = document.getElementById('ke-browse-view');
+  var analyzeView = document.getElementById('ke-analyze-view');
+  var textInput = document.getElementById('ke-text');
+  var analysisBox = document.getElementById('ke-analysis');
+  var analyzeStatus = document.getElementById('ke-analyze-status');
+
+  var pathways = [
+    {
+      id:'khettara', ar:'من الخطارة إلى تقسيم الماء', en:'From khettara to water division', fr:'De la khettara au partage',
+      note_ar:'من حوض زيز ووادي غريس إلى نوبات السقي.', note_en:'From the Ziz and Rheris basins to irrigation turns.', note_fr:'Des bassins du Ziz et du Rheris aux tours d’irrigation.',
+      terms:['khettara','irrigation-turns','water-division'], regions:['sijilmassa-tafilalt'], sources:[],
+      url:'/articles/سجلماسة-والخطارة/'
+    },
+    {
+      id:'deed', ar:'السقي والوثيقة', en:'Irrigation and the document', fr:'L’irrigation et le document',
+      note_ar:'سجلات النوبات ووثائق الأوقاف، كما في بطاقات المصادر.', note_en:'Turn registers and waqf documents, as listed in the source cards.', note_fr:'Registres des tours et actes de habous, tels que listés dans les fiches sources.',
+      terms:['water-communities','canal-maintenance'], regions:[], sources:['irrigation-turn-registers','water-waqf-documents'],
+      url:'/manuscripts/'
+    },
+    {
+      id:'city', ar:'الماء والمدينة', en:'Water and the city', fr:'L’eau et la ville',
+      note_ar:'السواقي والحرف المائية في العمران.', note_en:'Irrigation channels and water crafts in urban settings.', note_fr:'Canaux d’irrigation et métiers de l’eau en milieu urbain.',
+      terms:['suqaya','water-mills','water-customs'], regions:['marrakech','fez'], sources:[],
+      url:'/publications/#research-topics'
+    },
+    {
+      id:'drought', ar:'الجفاف في الذاكرة التاريخية', en:'Drought in historical memory', fr:'La sécheresse dans la mémoire historique',
+      note_ar:'من مادة الجفاف إلى دراسة 2019–2025.', note_en:'From the drought entry to the 2019–2025 study.', note_fr:'De la notice «sécheresse» à l’étude 2019–2025.',
+      terms:['drought'], regions:[], sources:[],
+      url:'/articles/الجفاف-الكبير-بالمغرب-2019-2025/'
+    }
+  ];
+
+  var items = [];
+  (data.terms || []).forEach(function(t){
+    t._type = 'term';
+    t.hay = norm([t.id,t.ar,t.en,t.fr,t.domain,t.domain_ar,t.domain_en,t.domain_fr]
+      .concat(t.aa || [], t.al || []).join(' '));
+    items.push(t);
+  });
+  (data.regions || []).forEach(function(r){
+    r._type = 'region';
+    r.hay = norm([r.id,r.ar,r.en,r.fr,r.summary]
+      .concat(r.taxonomy || [])
+      .concat((r.taxonomy || []).map(function(id){ return termLabel(id,'ar'); }))
+      .concat((r.related || []).map(function(x){ return x.title || ''; })).join(' '));
+    items.push(r);
+  });
+  (data.sources || []).forEach(function(s){
+    s._type = 'source';
+    s.hay = norm([s.id,s.ar,s.type,s.summary]
+      .concat(s.taxonomy || [])
+      .concat((s.taxonomy || []).map(function(id){ return termLabel(id,'ar'); })).join(' '));
+    items.push(s);
+  });
+  (data.pages || []).forEach(function(p){
+    p._type = 'page';
+    p.hay = norm([p.ar,p.kind,p.summary,p.url].join(' '));
+    items.push(p);
+  });
+
+  var matchers = buildMatchers();
+
+  function norm(v){
+    return String(v == null ? '' : v).toLowerCase()
+      .replace(/[\u064B-\u065F\u0670]/g,'')
+      .replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+      .replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+      .replace(/[^\u0600-\u06FFa-z0-9\s]/g,' ')
+      .replace(/\s+/g,' ').trim();
+  }
+  function esc(v){
+    return String(v == null ? '' : v).replace(/[&<>"']/g,function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function termById(id){
+    for(var i=0;i<items.length;i++){ if(items[i]._type === 'term' && items[i].id === id){ return items[i]; } }
+    return null;
+  }
+  function regionById(id){
+    for(var i=0;i<items.length;i++){ if(items[i]._type === 'region' && items[i].id === id){ return items[i]; } }
+    return null;
+  }
+  function sourceById(id){
+    for(var i=0;i<items.length;i++){ if(items[i]._type === 'source' && items[i].id === id){ return items[i]; } }
+    return null;
+  }
+  function label(item, lang){
+    if(!item){ return ''; }
+    if(lang === 'en'){ return item.en || item.ar || item.id; }
+    if(lang === 'fr'){ return item.fr || item.ar || item.id; }
+    return item.ar || item.id;
+  }
+  function termLabel(id, lang){
+    var t = termById(id);
+    return t ? label(t, lang) : id;
+  }
+  function kindLabel(type){
+    if(state.lang === 'en'){ return {term:'Term',region:'Region',source:'Source',page:'Page'}[type] || type; }
+    if(state.lang === 'fr'){ return {term:'Terme',region:'Région',source:'Source',page:'Page'}[type] || type; }
+    return {term:'مصطلح',region:'منطقة',source:'مصدر',page:'صفحة'}[type] || type;
+  }
+  function domainLabel(item){
+    if(state.lang === 'en'){ return item.domain_en || item.domain_ar || item.domain || ''; }
+    if(state.lang === 'fr'){ return item.domain_fr || item.domain_ar || item.domain || ''; }
+    return item.domain_ar || item.domain || '';
+  }
+  function pathLabel(p, lang, field){
+    if(field === 'note'){ return p['note_' + lang] || p.note_ar || ''; }
+    if(lang === 'en'){ return p.en || p.ar || p.id; }
+    if(lang === 'fr'){ return p.fr || p.ar || p.id; }
+    return p.ar || p.id;
+  }
+
+  function buildMatchers(){
+    var out = [], seen = {};
+    function add(o){
+      if(!o.needle || o.needle.length < 3){ return; }
+      var key = o.kind + ':' + o.id + ':' + o.needle;
+      if(seen[key]){ return; }
+      seen[key] = 1;
+      o.arabic = /[\u0600-\u06FF]/.test(o.needle.charAt(0));
+      out.push(o);
+    }
+    (data.terms || []).forEach(function(t){
+      [t.ar,t.en,t.fr].concat(t.aa || [],t.al || []).forEach(function(raw){
+        var surface = String(raw == null ? '' : raw).trim();
+        add({kind:'term',id:t.id,needle:norm(surface),surface:surface,weight:surface===t.ar?3:2,item:t});
+      });
+    });
+    (data.regions || []).forEach(function(r){
+      [r.ar,r.en,r.fr].forEach(function(raw){
+        var surface = String(raw == null ? '' : raw).trim();
+        add({kind:'region',id:r.id,needle:norm(surface),surface:surface,weight:1,item:r});
+      });
+    });
+    (data.sources || []).forEach(function(s){
+      var surface = String(s.ar == null ? '' : s.ar).trim();
+      add({kind:'source',id:s.id,needle:norm(surface),surface:surface,weight:1,item:s});
+    });
+    return out.sort(function(a,b){ return b.needle.length - a.needle.length; });
+  }
+
+  function isFree(text, at, len, arabic){
+    var letter = /[\u0600-\u06FFa-z0-9]/;
+    var before = at > 0 ? text.charAt(at - 1) : ' ';
+    var after = at + len < text.length ? text.charAt(at + len) : ' ';
+    if(letter.test(after)){ return false; }
+    if(!letter.test(before)){ return true; }
+    if(!arabic){ return false; }
+    return '[وبلكف]'.indexOf(before) !== -1;
+  }
+
+  function analysisEmpty(message){
+    var msg = message || (state.lang === 'en' ? 'No match.' : state.lang === 'fr' ? 'Aucune correspondance.' : 'لا يوجد تطابق.');
+    return '<p class="ke-empty">' + esc(msg) + '</p>';
+  }
+  function analysisBlock(title, body, note){
+    var html = '<section class="ke-analysis-block"><h4>' + esc(title) + '</h4>';
+    if(note){ html += '<p class="ke-analysis-note">' + esc(note) + '</p>'; }
+    return html + body + '</section>';
+  }
+  function hitList(hits){
+    if(!hits.length){ return analysisEmpty(); }
+    return '<div class="ke-hits">' + hits.slice(0,12).map(function(h){
+      var surfaces = Object.keys(h.surfaces || {});
+      var why = surfaces.slice(0,3).join(' · ');
+      if(h.count > 1){ why += ' × ' + h.count; }
+      return '<div class="ke-hit"><button type="button" data-jump-type="'+esc(h.kind)+'" data-jump-id="'+esc(h.id)+'">'+esc(label(h.item,state.lang))+'</button><small>'+esc(why)+'</small></div>';
+    }).join('') + '</div>';
+  }
+  function domainName(d){
+    if(!d){ return ''; }
+    if(state.lang === 'en'){ return d.en || d.ar || d.id; }
+    if(state.lang === 'fr'){ return d.fr || d.ar || d.id; }
+    return d.ar || d.id;
+  }
+  function domainScoreList(scores){
+    var rows = Object.keys(scores).map(function(id){
+      var d = null;
+      (data.domains || []).forEach(function(x){ if(x.id === id){ d = x; } });
+      return {id:id,name:domainName(d) || id,count:scores[id]};
+    }).sort(function(a,b){ return b.count - a.count; });
+    if(!rows.length){ return analysisEmpty(); }
+    return '<div class="ke-score">' + rows.map(function(r){
+      return '<span>' + esc(r.name) + ' · ' + r.count + '</span>';
+    }).join('') + '</div>';
+  }
+  function suggestionList(rows, kind){
+    if(!rows.length){ return analysisEmpty(); }
+    return '<div class="ke-hits">' + rows.map(function(row){
+      var why = row.surface
+        ? ((state.lang === 'en' ? 'Direct mention: ' : state.lang === 'fr' ? 'Mention directe : ' : 'ذكر مباشر: ') + row.surface)
+        : ((state.lang === 'en' ? 'Shared terms: ' : state.lang === 'fr' ? 'Termes partagés : ' : 'يشترك في: ') + row.overlap.slice(0,4).map(function(id){ return termLabel(id,state.lang); }).join(' · '));
+      var link = '';
+      if(kind === 'source' && row.item.url){
+        var linkText = state.lang === 'en' ? 'Open source' : state.lang === 'fr' ? 'Ouvrir la source' : 'فتح المصدر';
+        link = ' <a href="'+esc(row.item.url)+'">'+esc(linkText)+'</a>';
+      }
+      return '<div class="ke-hit"><button type="button" data-jump-type="'+esc(kind)+'" data-jump-id="'+esc(row.item.id)+'">'+esc(label(row.item,state.lang))+'</button><small>'+esc(why)+link+'</small></div>';
+    }).join('') + '</div>';
+  }
+  function pathList(rows){
+    if(!rows.length){ return ''; }
+    return '<div class="ke-hits">' + rows.map(function(row){
+      var why = row.overlap.slice(0,4).map(function(id){ return termLabel(id,state.lang); }).join(' · ');
+      return '<div class="ke-hit"><a href="'+esc(row.item.url)+'">'+esc(pathLabel(row.item,state.lang))+'</a><small>'+esc(why)+'</small></div>';
+    }).join('') + '</div>';
+  }
+
+  function analyzeText(){
+    state.text = textInput ? textInput.value : '';
+    var hay = norm(state.text);
+    if(!hay){
+      analysisBox.innerHTML = '';
+      analyzeStatus.textContent = state.lang === 'en' ? 'Paste text to see matches.' : state.lang === 'fr' ? 'Collez un texte pour voir les correspondances.' : 'الصق نصاً لعرض التطابقات.';
+      return;
+    }
+    var taken = [], hits = {};
+    matchers.forEach(function(m){
+      var at = hay.indexOf(m.needle);
+      while(at !== -1){
+        var end = at + m.needle.length;
+        var overlap = taken.some(function(r){ return at < r[1] && end > r[0]; });
+        if(!overlap && isFree(hay, at, m.needle.length, m.arabic)){
+          taken.push([at,end]);
+          if(!hits[m.id]){ hits[m.id] = {kind:m.kind,id:m.id,item:m.item,count:0,score:0,surfaces:{}}; }
+          hits[m.id].count += 1;
+          hits[m.id].score += m.weight;
+          if(!hits[m.id].surfaces[m.surface]){ hits[m.id].surfaces[m.surface] = 0; }
+          hits[m.id].surfaces[m.surface] += 1;
+        }
+        at = hay.indexOf(m.needle, at + m.needle.length);
+      }
+    });
+    var found = Object.keys(hits).map(function(k){ return hits[k]; });
+    if(!found.length){
+      analysisBox.innerHTML = '<div class="ke-analysis-block">'+analysisEmpty()+'</div>';
+      analyzeStatus.textContent = state.lang === 'en' ? 'No match.' : state.lang === 'fr' ? 'Aucune correspondance.' : 'لا توجد تطابقات.';
+      return;
+    }
+    var terms = found.filter(function(h){ return h.kind === 'term'; });
+    var directRegions = found.filter(function(h){ return h.kind === 'region'; });
+    var directSources = found.filter(function(h){ return h.kind === 'source'; });
+    var signal = {}, domainCounts = {}, regionDirect = {}, sourceDirect = {};
+    terms.forEach(function(h){
+      signal[h.id] = h.score;
+      if(h.item.domain){ domainCounts[h.item.domain] = (domainCounts[h.item.domain] || 0) + 1; }
+    });
+    directRegions.forEach(function(h){ signal[h.id] = h.score; regionDirect[h.id] = h; });
+    directSources.forEach(function(h){ signal[h.id] = h.score; sourceDirect[h.id] = h; });
+    var regionRows = (data.regions || []).map(function(r){
+      var overlap = (r.taxonomy || []).filter(function(id){ return signal[id]; });
+      var score = overlap.reduce(function(sum,id){ return sum + signal[id]; },0) + (regionDirect[r.id] ? regionDirect[r.id].score : 0);
+      var surface = regionDirect[r.id] ? Object.keys(regionDirect[r.id].surfaces)[0] : '';
+      return {item:r,score:score,overlap:overlap,surface:surface};
+    }).filter(function(x){ return x.score > 0; }).sort(function(a,b){ return b.score - a.score; }).slice(0,6);
+    var sourceRows = (data.sources || []).map(function(s){
+      var overlap = (s.taxonomy || []).filter(function(id){ return signal[id]; });
+      var score = overlap.reduce(function(sum,id){ return sum + signal[id]; },0) + (sourceDirect[s.id] ? sourceDirect[s.id].score : 0);
+      var surface = sourceDirect[s.id] ? Object.keys(sourceDirect[s.id].surfaces)[0] : '';
+      return {item:s,score:score,overlap:overlap,surface:surface};
+    }).filter(function(x){ return x.score > 0; }).sort(function(a,b){ return b.score - a.score; }).slice(0,6);
+    var pathRows = pathways.map(function(p){
+      var ids = [].concat(p.terms || [], p.regions || [], p.sources || []);
+      return {item:p,overlap:ids.filter(function(id){ return signal[id]; })};
+    }).filter(function(x){ return x.overlap.length; }).slice(0,3);
+    var note = state.lang === 'en' ? 'Suggestions are derived from published taxonomy overlaps and need human verification.' : state.lang === 'fr' ? 'Les suggestions découlent des chevauchements de la taxonomie publiée et nécessitent une vérification humaine.' : 'الاقتراحات مستنتجة من تطابق المصطلحات المنشورة، وتحتاج تحققاً بشرياً.';
+    var html = '<div class="ke-score">';
+    html += '<span>' + terms.length + ' ' + (state.lang === 'en' ? 'terms' : state.lang === 'fr' ? 'termes' : 'مصطلحاً') + '</span>';
+    html += '<span>' + Object.keys(domainCounts).length + ' ' + (state.lang === 'en' ? 'domains' : state.lang === 'fr' ? 'domaines' : 'مجالاً') + '</span>';
+    html += '<span>' + regionRows.length + ' ' + (state.lang === 'en' ? 'regions' : state.lang === 'fr' ? 'régions' : 'منطقة') + '</span>';
+    html += '<span>' + sourceRows.length + ' ' + (state.lang === 'en' ? 'sources' : state.lang === 'fr' ? 'sources' : 'مصدراً') + '</span>';
+    html += '</div>';
+    html += analysisBlock(state.lang === 'en' ? 'Matched terms' : state.lang === 'fr' ? 'Termes reconnus' : 'المصطلحات المكتشفة', hitList(terms), note);
+    html += analysisBlock(state.lang === 'en' ? 'Closest domains' : state.lang === 'fr' ? 'Domaines les plus proches' : 'المجالات الأقرب', domainScoreList(domainCounts));
+    html += analysisBlock(state.lang === 'en' ? 'Suggested regions' : state.lang === 'fr' ? 'Régions suggérées' : 'مناطق مقترحة للقراءة', suggestionList(regionRows,'region'));
+    html += analysisBlock(state.lang === 'en' ? 'Suggested sources' : state.lang === 'fr' ? 'Sources suggérées' : 'مصادر مقترحة', suggestionList(sourceRows,'source'));
+    if(pathRows.length){ html += analysisBlock(state.lang === 'en' ? 'Suggested reading paths' : state.lang === 'fr' ? 'Parcours de lecture suggérés' : 'مسارات قراءة مقترحة', pathList(pathRows)); }
+    analysisBox.innerHTML = html;
+    analyzeStatus.textContent = state.lang === 'en' ? 'Analysis completed locally.' : state.lang === 'fr' ? 'Analyse terminée localement.' : 'تم التحليل داخل المتصفح.';
+  }
+
+  function relatedButton(item, text){
+    if(!item){ return ''; }
+    return '<button type="button" data-jump-type="'+esc(item._type)+'" data-jump-id="'+esc(item.id)+'">'+esc(text || label(item,state.lang))+'</button>';
+  }
+  function card(item){
+    var html = '<article class="ke-card">';
+    html += '<div class="ke-card-top"><span class="ke-kind">'+esc(kindLabel(item._type))+'</span>';
+    if(item.domain){ html += '<span class="ke-domain">'+esc(domainLabel(item))+'</span>'; }
+    if(item.type && item._type === 'source'){ html += '<span class="ke-domain">'+esc(item.type)+'</span>'; }
+    html += '</div>';
+    html += '<h4>'+esc(label(item,state.lang))+'</h4>';
+    if(item._type === 'term'){
+      html += '<p class="ke-alt">AR: '+esc(item.ar)+' · EN: '+esc(item.en)+' · FR: '+esc(item.fr)+'</p>';
+    } else if(item._type === 'page'){
+      if(item.summary){ html += '<p class="ke-summary">'+esc(item.summary)+'</p>'; }
+    } else {
+      html += '<p class="ke-alt">'+esc(item.ar)+' · '+esc(item.en)+' · '+esc(item.fr)+'</p>';
+      if(item.summary){ html += '<p class="ke-summary">'+esc(item.summary)+'</p>'; }
+    }
+    var rel = [];
+    if(item._type === 'term'){
+      (data.regions || []).forEach(function(r){ if((r.taxonomy || []).indexOf(item.id) !== -1){ rel.push(relatedButton(r)); } });
+      (data.sources || []).forEach(function(s){ if((s.taxonomy || []).indexOf(item.id) !== -1){ rel.push(relatedButton(s)); } });
+      (data.terms || []).forEach(function(t){
+        if(t.domain === item.domain && t.id !== item.id && rel.length < 9){ rel.push(relatedButton(t)); }
+      });
+    } else {
+      (item.taxonomy || []).forEach(function(id){ var t = termById(id); if(t){ rel.push(relatedButton(t)); } });
+      var side = item._type === 'region' ? (data.sources || []) : (data.regions || []);
+      side.forEach(function(x){
+        var hit = (x.taxonomy || []).some(function(id){ return (item.taxonomy || []).indexOf(id) !== -1; });
+        if(hit){ rel.push(relatedButton(x)); }
+      });
+    }
+    if(rel.length){
+      html += '<div class="ke-rel" aria-label="إحالات مرتبطة">'+rel.slice(0,12).join('')+'</div>';
+    }
+    if(item._type === 'region' && item.related && item.related.length){
+      html += '<div class="ke-rel">';
+      item.related.forEach(function(x){
+        html += '<a href="'+esc(x.url)+'">'+esc(x.title)+'</a>';
+      });
+      html += '</div>';
+    }
+    if(item._type === 'source' && item.url){
+      html += '<div class="ke-rel"><a href="'+esc(item.url)+'">'+(state.lang === 'en' ? 'Open source' : state.lang === 'fr' ? 'Ouvrir la source' : 'فتح المصدر')+'</a></div>';
+    }
+    if(item._type === 'page' && item.url){
+      html += '<div class="ke-rel"><a href="'+esc(item.url)+'">'+(state.lang === 'en' ? 'Open page' : state.lang === 'fr' ? 'Ouvrir la page' : 'فتح الصفحة')+'</a></div>';
+    }
+    html += '</article>';
+    return html;
+  }
+
+  function overview(){
+    var html = '<p class="ke-section-title">'+(state.lang === 'en' ? 'Research domains' : state.lang === 'fr' ? 'Domaines de recherche' : 'مجالات البحث')+'</p>';
+    html += '<div class="ke-grid">';
+    (data.domains || []).forEach(function(d){
+      var count = (d.terms || []).length;
+      var sample = (d.terms || []).slice(0,4).map(function(id){ return termLabel(id,state.lang); }).join(' · ');
+      html += '<article class="ke-card"><div class="ke-card-top"><span class="ke-kind">'+esc(d.id)+'</span></div>';
+      html += '<h4>'+esc(d.ar)+' / '+esc(d.en)+' / '+esc(d.fr)+'</h4>';
+      html += '<p class="ke-alt">'+esc(sample)+'</p>';
+      html += '<div class="ke-rel"><button type="button" data-domain-pick="'+esc(d.id)+'">'+count+' '+(state.lang === 'en' ? 'terms' : state.lang === 'fr' ? 'termes' : 'مصطلحاً')+'</button></div>';
+      html += '</article>';
+    });
+    html += '</div>';
+    return html;
+  }
+
+  function renderPaths(){
+    if(!pathsBox){ return; }
+    pathsBox.innerHTML = pathways.map(function(p){
+      return '<div class="ke-path-item"><button type="button" data-path="'+esc(p.id)+'">'+esc(pathLabel(p,'ar'))+' / '+esc(pathLabel(p,'en'))+' / '+esc(pathLabel(p,'fr'))+'</button><small>'+esc(pathLabel(p,state.lang,'note'))+'</small></div>';
+    }).join('');
+  }
+
+  function render(){
+    var q = norm(state.q);
+    var activePath = null;
+    pathways.forEach(function(p){ if(p.id === state.pathway){ activePath = p; } });
+
+    if(!q && !state.domain && state.type === 'all' && !activePath){
+      results.innerHTML = overview();
+      return;
+    }
+
+    var picked = null;
+    if(activePath){
+      var ids = [].concat(activePath.terms || [], activePath.regions || [], activePath.sources || []);
+      picked = items.filter(function(x){ return ids.indexOf(x.id) !== -1; });
+    }
+    var list = (picked || items).filter(function(x){
+      if(state.type !== 'all' && x._type !== state.type){ return false; }
+      if(state.domain && x.domain !== state.domain){ return false; }
+      if(q && x.hay.indexOf(q) === -1){ return false; }
+      return true;
+    });
+
+    var html = '';
+    if(activePath){
+      html += '<div class="ke-card"><div class="ke-card-top"><span class="ke-kind">'+(state.lang === 'en' ? 'Reading path' : state.lang === 'fr' ? 'Parcours de lecture' : 'مسار قراءة')+'</span></div>';
+      html += '<h4>'+esc(pathLabel(activePath,'ar'))+' / '+esc(pathLabel(activePath,'en'))+' / '+esc(pathLabel(activePath,'fr'))+'</h4>';
+      html += '<p class="ke-summary">'+esc(pathLabel(activePath,state.lang,'note'))+'</p>';
+      html += '<div class="ke-rel"><a href="'+esc(activePath.url)+'">'+(state.lang === 'en' ? 'Read the related work' : state.lang === 'fr' ? 'Lire le travail lié' : 'اقرأ العمل المرتبط')+'</a><button type="button" data-clear-path="1">'+(state.lang === 'en' ? 'Clear path' : state.lang === 'fr' ? 'Effacer le parcours' : 'مسح المسار')+'</button></div></div>';
+    }
+    if(list.length){
+      html += '<p class="ke-section-title">'+(state.lang === 'en' ? 'Results' : state.lang === 'fr' ? 'Résultats' : 'النتائج')+' · '+list.length+'</p>';
+      html += '<div class="ke-grid">'+list.map(card).join('')+'</div>';
+    } else {
+      html += '<p class="ke-empty">'+(state.lang === 'en' ? 'No match. Try an Arabic alias or a Latin spelling.' : state.lang === 'fr' ? 'Aucun résultat. Essayez un alias arabe ou une forme latine.' : 'لا توجد نتيجة. جرّب مرادفاً عربياً أو كتابة لاتينية.')+'</p>';
+    }
+    results.innerHTML = html;
+  }
+
+  function renderChips(){
+    var html = '<button type="button" class="ke-mini" data-domain-pick="" aria-pressed="'+(state.domain ? 'false' : 'true')+'">'+(state.lang === 'en' ? 'All' : state.lang === 'fr' ? 'Tous' : 'الكل')+'</button>';
+    (data.domains || []).forEach(function(d){
+      var lab = state.lang === 'en' ? d.en : state.lang === 'fr' ? d.fr : d.ar;
+      html += '<button type="button" class="ke-mini" data-domain-pick="'+esc(d.id)+'" aria-pressed="'+(state.domain === d.id ? 'true' : 'false')+'">'+esc(lab)+'</button>';
+    });
+    chips.innerHTML = html;
+  }
+
+  function setLang(lang){
+    state.lang = lang;
+    root.querySelectorAll('[data-lang]').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
+    });
+    renderChips();
+    render();
+    if(state.view === 'analyze' && state.text){ analyzeText(); }
+  }
+
+  function setType(type){
+    state.type = type;
+    root.querySelectorAll('[data-type]').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-type') === type ? 'true' : 'false');
+    });
+    render();
+  }
+
+  function setView(view){
+    state.view = view;
+    root.querySelectorAll('[data-view]').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-view') === view ? 'true' : 'false');
+    });
+    if(browseView){ browseView.hidden = view !== 'browse'; }
+    if(analyzeView){ analyzeView.hidden = view !== 'analyze'; }
+    if(view === 'analyze' && textInput){ textInput.focus(); }
+  }
+
+  function jump(type, id){
+    var item = type === 'term' ? termById(id) : type === 'region' ? regionById(id) : sourceById(id);
+    if(!item){ return; }
+    setView('browse');
+    state.pathway = '';
+    state.domain = '';
+    state.type = type;
+    state.q = label(item, state.lang);
+    input.value = state.q;
+    setType(type);
+    renderChips();
+    render();
+  }
+
+  document.getElementById('ke-count-domains').textContent = (data.domains || []).length;
+  document.getElementById('ke-count-terms').textContent = (data.terms || []).length;
+  document.getElementById('ke-count-regions').textContent = (data.regions || []).length;
+  document.getElementById('ke-count-sources').textContent = (data.sources || []).length;
+  document.getElementById('ke-count-pages').textContent = (data.pages || []).length;
+
+  input.addEventListener('input', function(){
+    state.q = input.value;
+    state.pathway = '';
+    render();
+  });
+
+  if(textInput){
+    textInput.addEventListener('input', function(){
+      state.text = textInput.value;
+      analysisBox.innerHTML = '';
+      analyzeStatus.textContent = '';
+    });
+  }
+
+  chips.addEventListener('click', function(e){
+    var b = e.target.closest('[data-domain-pick]');
+    if(!b){ return; }
+    state.domain = b.getAttribute('data-domain-pick') || '';
+    state.pathway = '';
+    renderChips();
+    render();
+  });
+
+  root.addEventListener('click', function(e){
+    var viewBtn = e.target.closest('[data-view]');
+    if(viewBtn){ setView(viewBtn.getAttribute('data-view')); return; }
+    if(e.target.closest('#ke-analyze')){ analyzeText(); return; }
+    if(e.target.closest('#ke-analyze-clear')){
+      if(textInput){ textInput.value = ''; textInput.focus(); }
+      state.text = '';
+      analysisBox.innerHTML = '';
+      analyzeStatus.textContent = '';
+      return;
+    }
+    var jumpBtn = e.target.closest('[data-jump-type]');
+    if(jumpBtn){ jump(jumpBtn.getAttribute('data-jump-type'), jumpBtn.getAttribute('data-jump-id')); return; }
+    var langBtn = e.target.closest('[data-lang]');
+    if(langBtn){ setLang(langBtn.getAttribute('data-lang')); return; }
+    var typeBtn = e.target.closest('[data-type]');
+    if(typeBtn){ setType(typeBtn.getAttribute('data-type')); return; }
+    var pathBtn = e.target.closest('[data-path]');
+    if(pathBtn){ state.pathway = pathBtn.getAttribute('data-path'); state.q = ''; input.value = ''; state.domain = ''; state.type = 'all'; setType('all'); renderChips(); render(); return; }
+    if(e.target.closest('[data-clear-path]')){ state.pathway = ''; render(); return; }
+    if(e.target.closest('#ke-close')){ root.open = false; root.querySelector('.ke-launcher').focus(); return; }
+    var domBtn = e.target.closest('[data-domain-pick]');
+    if(domBtn && !chips.contains(domBtn)){
+      state.domain = domBtn.getAttribute('data-domain-pick') || '';
+      state.pathway = '';
+      renderChips();
+      render();
+    }
+  });
+
+  setView('browse');
+  renderChips();
+  renderPaths();
+  render();
+})();
+</script>
