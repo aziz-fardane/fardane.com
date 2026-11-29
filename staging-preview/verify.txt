@@ -1,9 +1,9 @@
-html_files=65
+html_files=67
 sitemap_in_output=no
 feed_in_output=no
-noindex_pages=64
+noindex_pages=66
 ga_tag_present=0
-staging_banner=53
+staging_banner=55
 nested_preview=no
 empty_pages=0
 fake_url_pages=0
