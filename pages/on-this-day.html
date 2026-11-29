@@ -6,6 +6,7 @@ description: "من صفحات التاريخ، نستعيد لحظات صنعت 
 permalink: /on-this-day/
 lang: ar
 direction: rtl
+no_newsletter: true
 ---
 
 {%- assign kh_entries = site.data.knowledge_history.entries | where: "status", "published" -%}
@@ -141,11 +142,8 @@ direction: rtl
 .kh-close{float:left;border:1px solid #dccdb4;background:#fff;border-radius:7px;padding:.35rem .7rem;cursor:pointer;color:#6c5f50;font-size:.78rem}
 .kh-para{display:grid;grid-template-columns:150px 1fr;gap:1rem;padding:.8rem 0;border-top:1px dashed #e4d5b8;font-size:.9rem;line-height:1.9}
 .kh-para strong{color:var(--kh-amber-900)}
-.kh-editor-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.8fr);gap:1.5rem}
-.kh-editor pre{white-space:pre-wrap;word-break:break-word;background:linear-gradient(180deg,#2b2016,#3a1f16);border:1px solid #5a3a24;color:#f7e7c8;border-radius:10px;padding:1rem;font-size:.76rem;line-height:1.7;max-height:420px;overflow:auto;direction:ltr;text-align:left}
-.kh-warning{background:linear-gradient(180deg,#fff8eb,#fff3df);border:1px solid var(--kh-sand-300);border-radius:9px;padding:.8rem 1rem;color:#6b4a2e;font-size:.84rem;line-height:1.9;margin-top:.9rem}
 .kh-empty{padding:2rem;text-align:center;color:#6c6859;border:1px dashed #dccdb4;border-radius:12px;background:#fffdf8;line-height:1.9}
-@media(max-width:900px){.kh-grid,.kh-tools-grid,.kh-editor-grid{grid-template-columns:1fr}.kh-side{position:static}.kh-hero h1{font-size:1.85rem}.kh-hero-inner{padding:3.3rem 0 3.8rem}.kh-feature-body{padding:1.4rem}.kh-para{grid-template-columns:1fr;gap:.2rem}}
+@media(max-width:900px){.kh-grid,.kh-tools-grid{grid-template-columns:1fr}.kh-side{position:static}.kh-hero h1{font-size:1.85rem}.kh-hero-inner{padding:3.3rem 0 3.8rem}.kh-feature-body{padding:1.4rem}.kh-para{grid-template-columns:1fr;gap:.2rem}}
 @media(max-width:520px){.kh-months{grid-template-columns:repeat(4,minmax(0,1fr))}.kh-days{grid-template-columns:repeat(6,minmax(0,1fr))}}
 </style>
 
@@ -228,40 +226,6 @@ direction: rtl
     </div>
   </section>
 
-  <section class="kh-section alt" id="khEditorial" aria-labelledby="khEditorialTitle">
-    <div class="kh-shell">
-      <div class="kh-section-head">
-        <div>
-          <h2 id="khEditorialTitle" class="font-maghrebi">إدارة المحتوى والمراجعة</h2>
-          <p>الملف <code>_data/knowledge_history.yml</code> هو المصدر الوحيد للمواد. هذا النموذج يُنتج مخططاً أولياً بين يدي المحرر؛ لا ينشر شيئاً تلقائياً.</p>
-        </div>
-      </div>
-      <div class="kh-editor-grid">
-        <form class="kh-card kh-panel" id="khEditorForm">
-          <h3>مسوّدة إضافة حدث</h3>
-          <div class="kh-field"><label for="khEdTitle">عنوان الحدث</label><input class="kh-input" id="khEdTitle" required></div>
-          <div class="kh-field"><label for="khEdDate">التاريخ الميلادي</label><input class="kh-input" type="date" id="khEdDate" required></div>
-          <div class="kh-field"><label for="khEdHijri">التاريخ الهجري</label><input class="kh-input" id="khEdHijri" required placeholder="مثال: 13 جمادى الأولى 387هـ"></div>
-          <div class="kh-field"><label for="khEdPerson">الشخصية أو المؤسسة</label><input class="kh-input" id="khEdPerson" required></div>
-          <div class="kh-field"><label for="khEdCirc">الظروف التاريخية والعلمية</label><textarea class="kh-input" id="khEdCirc" rows="3" required></textarea></div>
-          <div class="kh-field"><label for="khEdImpact">الأثر العلمي والحضاري</label><textarea class="kh-input" id="khEdImpact" rows="3" required></textarea></div>
-          <div class="kh-field"><label for="khEdSources">المراجع — سطر لكل مرجع: العنوان | الرابط أو الوصف الورقي</label><textarea class="kh-input" id="khEdSources" rows="4" required></textarea></div>
-          <button class="kh-btn" type="submit">توليد مخطط YAML</button>
-        </form>
-        <div class="kh-card kh-panel">
-          <h3>حالة النشر</h3>
-          <div class="kh-note">
-            <p style="margin:0 0 .6rem">دورة المادة: مسوّدة <code>draft</code> ← مراجعة <code>pending</code> ← نشر <code>approved</code>.</p>
-            <p style="margin:0">لا تُعرض المادة في الصفحة قبل أن تكون <code>status: published</code> و<code>review.status: approved</code> ومصادرها مكتملة.</p>
-          </div>
-          <div id="khEditorWarnings" class="kh-warning" hidden></div>
-          <pre id="khEditorOutput" hidden></pre>
-          <button type="button" class="kh-btn secondary" id="khCopyYaml" hidden>نسخ المخطط</button>
-          <p class="kh-note" style="margin-top:1rem">قواعد التحرير الكاملة في <code>editorial/on-this-day/README.md</code> داخل المستودع.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
 
 <script>
@@ -545,46 +509,6 @@ direction: rtl
       document.body.removeChild(ta);
     }
   }
-  function yamlQuote(v){ return '"' + String(v || '').replace(/\\/g,'\\\\').replace(/"/g,'\\"') + '"'; }
-  function generateYaml(ev){
-    ev.preventDefault();
-    var title = document.getElementById('khEdTitle').value.trim();
-    var date = document.getElementById('khEdDate').value;
-    var hijri = document.getElementById('khEdHijri').value.trim();
-    var person = document.getElementById('khEdPerson').value.trim();
-    var circ = document.getElementById('khEdCirc').value.trim();
-    var impact = document.getElementById('khEdImpact').value.trim();
-    var lines = document.getElementById('khEdSources').value.split(/\n+/).map(function(x){return x.trim();}).filter(Boolean);
-    var warnings = [];
-    if(!lines.length) warnings.push('أضف مصدراً واحداً على الأقل قبل المراجعة.');
-    if(!/^\d{4}-\d{2}-\d{2}$/.test(date)) warnings.push('التاريخ الميلادي يجب أن يكون يوماً محدداً.');
-    if(!hijri) warnings.push('أدخل التاريخ الهجري وبيان ما إذا كان حسابياً أم مؤكداً.');
-    if(!person) warnings.push('حدّد الشخصية أو المؤسسة المرتبطة بالحدث.');
-    var wbox = document.getElementById('khEditorWarnings');
-    wbox.hidden = warnings.length === 0;
-    wbox.textContent = warnings.length ? warnings.join(' ') : 'المخطط جاهز للمراجعة؛ لا يُنشر قبل اعتماد التحرير.';
-    var y = '# أضف هذا العنصر داخل entries في _data/knowledge_history.yml\n';
-    y += '  - id: ' + yamlQuote(norm(title).replace(/\s+/g,'-').slice(0,48) || 'new-event') + '\n';
-    y += '    status: "draft"\n    title: ' + yamlQuote(title) + '\n';
-    y += '    date:\n      gregorian: ' + yamlQuote(date) + '\n';
-    y += '      gregorian_display: ' + yamlQuote(date) + '\n';
-    y += '      month_day: ' + yamlQuote(date.slice(5)) + '\n      year: ' + (date.slice(0,4) || '0') + '\n';
-    y += '      hijri: ' + yamlQuote(hijri) + '\n      precision: "exact_day"\n';
-    y += '      certainty: "يُحدَّد بعد مراجعة المصدر"\n      note: "بيّن التقويم وأي خلاف في اليوم."\n';
-    y += '    people:\n      - name: ' + yamlQuote(person) + '\n        role: "دور الشخصية أو المؤسسة"\n';
-    y += '    circumstances: >-\n      ' + circ + '\n';
-    y += '    knowledge:\n      - "المعرفة المنتَجة، بصيغة موثقة."\n    impact:\n      - ' + yamlQuote(impact) + '\n';
-    y += '    parallels:\n      - region: "منطقة أخرى"\n        when: "الفترة الزمنية نفسها"\n        text: "التفاعل وانتقال المعرفة، بلا حكم تفاضلي."\n';
-    y += '    related: []\n    sources:\n';
-    lines.forEach(function(line,i){
-      var parts = line.split('|'), t = (parts[0] || '').trim(), u = (parts[1] || '').trim();
-      y += '      - id: "source-' + (i+1) + '"\n        type: "مرجع"\n        title: ' + yamlQuote(t) + '\n        url: ' + yamlQuote(u) + '\n        note: "سبب الاستشهاد بهذا المرجع."\n';
-    });
-    y += '    review:\n      status: "pending"\n      reviewer: ""\n      reviewed_on: ""\n      checks: []\n';
-    var out = document.getElementById('khEditorOutput');
-    out.textContent = y; out.hidden = false;
-    document.getElementById('khCopyYaml').hidden = false;
-  }
   document.addEventListener('click',function(ev){
     var t = ev.target;
     if(t.closest('[data-open-id]')){ openDetail(t.closest('[data-open-id]').getAttribute('data-open-id')); return; }
@@ -610,7 +534,6 @@ direction: rtl
       document.getElementById('khQuery').value = '';
       renderFilterButtons(); renderArchive(); return;
     }
-    if(t.closest('#khCopyYaml')){ copyText(document.getElementById('khEditorOutput').textContent,t.closest('#khCopyYaml')); return; }
   });
   document.addEventListener('keydown',function(ev){
     if((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches('[data-open-id]')){
@@ -619,7 +542,6 @@ direction: rtl
   });
   document.getElementById('khQuery').addEventListener('input',function(){ state.q = this.value; renderArchive(); });
   document.getElementById('khYear').addEventListener('change',function(){ state.year = parseInt(this.value,10); state.month = null; renderCalendar(); });
-  document.getElementById('khEditorForm').addEventListener('submit',generateYaml);
   renderDaily(); renderFilterButtons(); renderArchive(); renderCalendar();
 })();
 </script>
