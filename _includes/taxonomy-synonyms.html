@@ -5,7 +5,10 @@
 {% endcomment %}
 {%- assign _syn = "" | split: "" -%}
 {%- for _tid in include.item.taxonomy -%}
-  {%- assign _term = site.data.water_taxonomy.terms[_tid] -%}
+  {%- assign _term = nil -%}
+  {%- for _candidate in site.data.water_taxonomy.terms -%}
+    {%- if _candidate.id == _tid -%}{%- assign _term = _candidate -%}{%- endif -%}
+  {%- endfor -%}
   {%- if _term -%}
     {%- assign _syn = _syn | push: _term.ar -%}
     {%- for _alias in _term.aliases_ar -%}{%- assign _syn = _syn | push: _alias -%}{%- endfor -%}
