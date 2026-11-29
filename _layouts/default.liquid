@@ -95,6 +95,9 @@
         <!-- Canonical URL -->
         <link rel="canonical" href="{{ page.url | absolute_url }}">
 
+        <!-- Sitemap discovery for search engines -->
+        <link rel="sitemap" type="application/xml" title="Sitemap" href="{{ '/sitemap.xml' | absolute_url }}">
+
         <!-- Language alternates -->
         {% if page.alt_url %}
         <link rel="alternate" hreflang="{% if page.lang == 'en' %}ar{% else %}en{% endif %}" href="{{ page.alt_url | absolute_url }}">
@@ -201,7 +204,7 @@
               "publisher": { "@id": "{{ site.url }}/#person" },
               "potentialAction": {
                 "@type": "SearchAction",
-                "target": "{{ site.url }}/search/?query={search_term_string}",
+                "target": "{{ '/search/' | absolute_url }}?query={search_term_string}",
                 "query-input": "required name=search_term_string"
               }
             }

@@ -7,6 +7,7 @@ permalink: /on-this-day/
 lang: ar
 direction: rtl
 no_newsletter: true
+last_modified_at: 2026-11-29
 ---
 
 {%- assign kh_entries = site.data.knowledge_history.entries | where: "status", "published" -%}
@@ -114,6 +115,10 @@ no_newsletter: true
 .kh-btn.secondary{background:#fffdf8;color:var(--kh-amber-900);border-color:#d7b77f;box-shadow:none}
 .kh-btn:focus-visible,.kh-chip:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--kh-sand-500);outline-offset:2px}
 .kh-tools-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:1.5rem}
+.kh-section-links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.75rem}
+.kh-section-links a{font-size:.82rem;color:var(--kh-amber-900);text-decoration:none;border-bottom:1px solid var(--kh-sand-300);padding-bottom:.15rem}
+.kh-section-links a:hover{border-color:var(--kh-amber-700)}
+.kh-section-links a:focus-visible{outline:2px solid var(--kh-sand-500);outline-offset:2px}
 .kh-panel{padding:1.4rem;background:linear-gradient(180deg,#fffdf8,#fcf8ef)}
 .kh-panel h3{margin:0 0 1rem;font-size:1.1rem;color:var(--kh-amber-900)}
 .kh-input{width:100%;box-sizing:border-box;border:1px solid #dccdb4;background:#fffdf8;border-radius:9px;padding:.75rem .9rem;color:var(--kh-ink);font-size:.92rem}
@@ -183,6 +188,10 @@ no_newsletter: true
         <div>
           <h2 id="khToolsTitle" class="font-maghrebi">استكشف الأرشيف</h2>
           <p>ابحث باسم عالم أو كتاب أو ظاهرة، وصفِّ حسب العلم أو الشخصية أو الحضارة، وانتقل بين السنوات والأيام التي لها مادة منشورة.</p>
+          <div class="kh-section-links">
+            <a href="{{ '/archive/' | relative_url }}">الأرشيف الرقمي</a>
+            <a href="{{ '/search/' | relative_url }}">البحث في الموقع</a>
+          </div>
         </div>
       </div>
       <div class="kh-tools-grid">

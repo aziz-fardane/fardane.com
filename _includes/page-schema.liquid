@@ -3,17 +3,36 @@
   Activated only with page_schema: true in front matter.
 {% endcomment %}
 {% if page.page_schema %}
+{% assign seo_page_type = 'WebPage' %}
+{% if page.url == '/articles/' or page.url == '/research/' or page.url == '/scientists/' or page.url == '/water-library/' or page.url == '/archive/' or page.url == '/on-this-day/' %}
+{% assign seo_page_type = 'CollectionPage' %}
+{% endif %}
+{% if page.url == '/search/' %}
+{% assign seo_page_type = 'SearchResultsPage' %}
+{% endif %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "{% if page.url == '/articles/' or page.url == '/research/' or page.url == '/scientists/' or page.url == '/water-library/' %}CollectionPage{% else %}WebPage{% endif %}",
+  "@type": "{{ seo_page_type }}",
   "@id": "{{ page.url | absolute_url }}#webpage",
   "url": "{{ page.url | absolute_url }}",
-  "name": "{{ page.title | escape }}",
-  "description": "{{ page.description | escape }}",
-  "inLanguage": "ar",
+  "name": {{ page.title | default: site.title | jsonify }},
+  "description": {{ page.description | default: site.description | jsonify }},
+  "inLanguage": {{ page.lang | default: site.lang | jsonify }},
   "isPartOf": { "@id": "{{ site.url }}/#website" },
-  "about": { "@id": "{{ site.url }}/#person" }{% if page.last_modified_at %},
+  "about": { "@id": "{{ site.url }}/#person" },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "{{ site.url }}/" },
+      { "@type": "ListItem", "position": 2, "name": {{ page.title | default: site.title | jsonify }}, "item": "{{ page.url | absolute_url }}" }
+    ]
+  }{% if page.url == '/search/' %},
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "{{ '/search/' | absolute_url }}?query={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }{% endif %}{% if page.last_modified_at %},
   "dateModified": "{{ page.last_modified_at | date_to_xmlschema }}"{% endif %}
 }
 </script>
