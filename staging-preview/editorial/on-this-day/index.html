@@ -2902,7 +2902,7 @@ html .atlas,html .tl,html .rd-ui,html .wl-ui{background:#EFE6D5!important;color:
   <li>يُذكر التاريخ الميلادي كما ورد في المصدر، ويُبيّن التقويم المستخدم إن كان يوليانياً أو ميلادياً.</li>
   <li>التاريخ الهجري حسابي ما لم يرد في مصدر تاريخي؛ ويُوسَم بذلك صراحةً.</li>
   <li>لا يُنسب اختراع أو اكتشاف أو تاريخ إلى شخصية دون مصدر.</li>
-  <li>إن اختلفت المصادر في اليوم أو السنة، تُذكر المادة بوصفها «مختلفاً فيها» ولا تُعرض كمناسبة يومية مؤكدة.</li>
+  <li>إن اختلفت المصادر في اليوم أو السنة، تُذكر المادة بوصفها «مختلفاً فيها» ولا تُعرض كمناسبة يومية مؤكدة. إن كان الخلاف في عمل لاحق لا في الفعل المؤرَّخ، فيُثبت المقال بالفعل المؤرَّخ ويُذكر الخلاف صراحةً في <code class="language-plaintext highlighter-rouge">date.note</code>.</li>
   <li>المقارنة الحضارية تُظهر انتقال المعرفة وتفاعلها، ولا تُستخدم لإصدار أحكام تفاضلية.</li>
   <li>كل مادة منشورة تحتوي مراجع، وكل مرجع له سبب استشهاد في حقل <code class="language-plaintext highlighter-rouge">note</code>.</li>
 </ol>
@@ -2952,6 +2952,7 @@ html .atlas,html .tl,html .rd-ui,html .wl-ui{background:#EFE6D5!important;color:
       <li><code class="language-plaintext highlighter-rouge">date.gregorian</code>, <code class="language-plaintext highlighter-rouge">date.gregorian_display</code>, <code class="language-plaintext highlighter-rouge">date.month_day</code>, <code class="language-plaintext highlighter-rouge">date.year</code></li>
       <li><code class="language-plaintext highlighter-rouge">date.hijri</code>, <code class="language-plaintext highlighter-rouge">date.hijri_basis</code>, <code class="language-plaintext highlighter-rouge">date.calendar</code>, <code class="language-plaintext highlighter-rouge">date.precision</code>, <code class="language-plaintext highlighter-rouge">date.certainty</code>, <code class="language-plaintext highlighter-rouge">date.note</code></li>
       <li><code class="language-plaintext highlighter-rouge">people</code>, <code class="language-plaintext highlighter-rouge">institutions</code>, <code class="language-plaintext highlighter-rouge">place</code>, <code class="language-plaintext highlighter-rouge">event_type</code></li>
+      <li><code class="language-plaintext highlighter-rouge">illustration.kind</code> (<code class="language-plaintext highlighter-rouge">eclipse</code> أو <code class="language-plaintext highlighter-rouge">phonograph</code> أو أي قيمة أخرى للرسم العام) و<code class="language-plaintext highlighter-rouge">illustration.caption</code></li>
       <li><code class="language-plaintext highlighter-rouge">sciences</code>, <code class="language-plaintext highlighter-rouge">persons</code>, <code class="language-plaintext highlighter-rouge">civilizations</code></li>
       <li><code class="language-plaintext highlighter-rouge">circumstances</code>, <code class="language-plaintext highlighter-rouge">knowledge</code>, <code class="language-plaintext highlighter-rouge">impact</code>, <code class="language-plaintext highlighter-rouge">parallels</code>, <code class="language-plaintext highlighter-rouge">related</code>, <code class="language-plaintext highlighter-rouge">sources</code></li>
       <li><code class="language-plaintext highlighter-rouge">review.status</code>, <code class="language-plaintext highlighter-rouge">review.reviewer</code>, <code class="language-plaintext highlighter-rouge">review.reviewed_on</code>, <code class="language-plaintext highlighter-rouge">review.checks</code></li>
@@ -2971,7 +2972,7 @@ html .atlas,html .tl,html .rd-ui,html .wl-ui{background:#EFE6D5!important;color:
 <h2 id="قواعد-التاريخ-والهجري">قواعد التاريخ والهجري</h2>
 
 <ul>
-  <li>مثال مضبوط: <code class="language-plaintext highlighter-rouge">gregorian: "997-05-24"</code> و<code class="language-plaintext highlighter-rouge">month_day: "05-24"</code>.</li>
+  <li>مثال مضبوط: <code class="language-plaintext highlighter-rouge">gregorian: "997-05-24"</code> و<code class="language-plaintext highlighter-rouge">month_day: "05-24"</code>. حقل <code class="language-plaintext highlighter-rouge">month_day</code> هو الذي يحدد عرض المادة بوصفها مناسبةً في يومها، وإلا دخلت في دوران الأرشيف.</li>
   <li>إن كان اليوم مختلفاً فيه بين المصادر، اكتب <code class="language-plaintext highlighter-rouge">precision: "disputed_day"</code> وضع <code class="language-plaintext highlighter-rouge">status: draft</code> حتى يُحسم.</li>
   <li>إن كان الشهر أو السنة فقط معروفين، اكتب <code class="language-plaintext highlighter-rouge">precision: "year_only"</code> أو <code class="language-plaintext highlighter-rouge">month_only</code>؛ لا يُعرض هذا العنصر في التقويم اليومي.</li>
   <li>لا تكتب رابطاً لم يفتح أو لم يتحقق منه. إن كان المرجع كتاباً أو بحثاً ورقياً، اترك <code class="language-plaintext highlighter-rouge">url</code> فارغاً واذكر العنوان والدار والسنة.</li>
