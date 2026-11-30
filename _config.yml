@@ -121,3 +121,7 @@ defaults:
             path: "google7ebe28c3c91d498b.html"
         values:
             sitemap: false
+    -   scope:
+            path: "editorial/on-this-day/README.md"
+        values:
+            sitemap: false
