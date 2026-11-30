@@ -81,8 +81,6 @@ entries:
         url: "/timeline/"
       - label: "موسوعة العلماء والمخترعين"
         url: "/scientists/"
-      - label: "في مثل هذا اليوم"
-        url: "/on-this-day/"
     sources:
       - id: "ethw-phonograph"
         type: "موسوعة هندسية أكاديمية"
