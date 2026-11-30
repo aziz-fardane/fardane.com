@@ -11,6 +11,9 @@ last_modified_at: 2026-11-29
 ---
 
 {%- assign kh_entries = site.data.knowledge_history.entries | where: "status", "published" -%}
+{%- assign kh_md = site.time | date: '%m-%d' -%}
+{%- assign kh_exact = kh_entries | where_exp: "e", "e.date.month_day == kh_md" -%}
+{%- assign kh_fallback = kh_exact.first | default: kh_entries.first -%}
 <script id="khData" type="application/json">
 {"meta":{{ site.data.knowledge_history.meta | jsonify }},"entries":[{% for e in kh_entries %}{{ e | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}]}
 </script>
@@ -159,8 +162,8 @@ last_modified_at: 2026-11-29
     <p class="kh-subtitle">من صفحات التاريخ، نستعيد لحظات صنعت المعرفة، ونكتشف كيف أسهم العلماء والحضارات في بناء العالم الذي نعرفه اليوم</p>
     <div class="kh-slogan">«حين كان العالم يتهجّى حروف الهجاء، كان العلماء يؤلفون ويترجمون ويبتكرون»</div>
     <div class="kh-hero-status">
-      <span id="khTodayLabel">جارٍ تجهيز مادة اليوم</span>
-      <span id="khTodayMode">اختيار يومي موثق</span>
+      <span id="khTodayLabel">مادة اليوم: {{ kh_fallback.date.gregorian_display | escape }}</span>
+      <span id="khTodayMode">مادة معتمدة من الأرشيف — لا مناسبة يومية مؤكدة</span>
     </div>
   </div>
 </header>
@@ -176,8 +179,91 @@ last_modified_at: 2026-11-29
         <span class="kh-count" id="khApprovedCount"></span>
       </div>
       <div class="kh-grid">
-        <article id="khDaily" class="kh-card kh-feature" aria-live="polite"></article>
-        <aside id="khSide" class="kh-card kh-side" aria-label="ملحق المادة"></aside>
+        <article id="khDaily" class="kh-card kh-feature" aria-live="polite">
+          <div class="kh-feature-body">
+            <div class="kh-kicker">
+              <span>{{ kh_fallback.event_type | escape }}</span>
+              <span>{{ kh_fallback.place | escape }}</span>
+            </div>
+            <h3 class="font-maghrebi">{{ kh_fallback.title | escape }}</h3>
+            <p class="kh-lead">{{ kh_fallback.summary | escape }}</p>
+
+            <div class="kh-datebox">
+              <div><small>التاريخ الميلادي</small><strong>{{ kh_fallback.date.gregorian_display | escape }}</strong></div>
+              <div><small>التاريخ الهجري</small><strong>{{ kh_fallback.date.hijri | escape }}</strong></div>
+              <div><small>الشخصية أو المؤسسة</small><strong>
+                {%- assign kh_actors = kh_fallback.people | map: 'name' | join: ' · ' -%}
+                {{ kh_actors | escape }}{% if kh_fallback.institutions and kh_fallback.institutions != empty %} · {{ kh_fallback.institutions | join: ' · ' | escape }}{% endif %}
+              </strong></div>
+            </div>
+
+            <div class="kh-block">
+              <h4>الظروف التاريخية والعلمية</h4>
+              <p>{{ kh_fallback.circumstances | escape }}</p>
+            </div>
+
+            <div class="kh-note">
+              <strong>التوثيق:</strong> {{ kh_fallback.date.certainty | escape }} · {{ kh_fallback.date.calendar | escape }}<br>
+              {{ kh_fallback.date.note | escape }}<br>
+              <strong>التحويل الهجري:</strong> {{ kh_fallback.date.hijri_basis | escape }}
+            </div>
+
+            <div class="kh-block">
+              <h4>المعرفة التي أنتجها الحدث</h4>
+              <ul>{% for x in kh_fallback.knowledge %}<li>{{ x | escape }}</li>{% endfor %}</ul>
+            </div>
+
+            <div class="kh-block">
+              <h4>الأثر في تاريخ العلوم والحضارة</h4>
+              <ul>{% for x in kh_fallback.impact %}<li>{{ x | escape }}</li>{% endfor %}</ul>
+            </div>
+
+            <div class="kh-block">
+              <h4>ما كان يحدث في مناطق أخرى</h4>
+              {% for p in kh_fallback.parallels %}
+              <div class="kh-para">
+                <strong>{{ p.region | escape }}<br><small style="color:#8f8a7c">{{ p.when | escape }}</small></strong>
+                <div>{{ p.text | escape }}</div>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </article>
+
+        <aside id="khSide" class="kh-card kh-side" aria-label="ملحق المادة">
+          <h4>ورقة الحدث</h4>
+
+          <div class="kh-filtergroup">
+            <span>التصنيف</span>
+            <div class="kh-tags">
+              {% for x in kh_fallback.sciences %}<span class="kh-chip">{{ x | escape }}</span>{% endfor %}
+              {% for x in kh_fallback.persons %}<span class="kh-chip">{{ x | escape }}</span>{% endfor %}
+              {% for x in kh_fallback.civilizations %}<span class="kh-chip">{{ x | escape }}</span>{% endfor %}
+            </div>
+          </div>
+
+          <h4>مراجع المادة</h4>
+          {% for s in kh_fallback.sources %}
+          <div class="kh-source">
+            <strong>
+              {% if s.url and s.url != empty %}
+                <a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.title | escape }}</a>
+              {% else %}
+                {{ s.title | escape }}
+              {% endif %}
+            </strong>
+            <span>{{ s.author | escape }} · {{ s.publisher | escape }} · {{ s.year | escape }}</span>
+            <span>{{ s.note | escape }}</span>
+          </div>
+          {% endfor %}
+
+          <h4 style="margin-top:1.3rem">روابط ذات صلة</h4>
+          <ul class="kh-linklist">
+            {% for r in kh_fallback.related %}
+              <li><a href="{{ r.url | relative_url }}">{{ r.label | escape }}</a></li>
+            {% endfor %}
+          </ul>
+        </aside>
       </div>
     </div>
   </section>
