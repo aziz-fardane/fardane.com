@@ -219,7 +219,7 @@
 
 .site-nav-link {
     display: block;
-    padding-block: 0.3rem;
+    padding-block: 0.45rem;
     font-family: var(--font-reading);
     font-size: 0.95rem;
     line-height: 1.6;
@@ -276,6 +276,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
     padding: 0.55rem;
     border: 0;
     background: none;
@@ -319,8 +321,13 @@
 
 .site-mobile-close {
     position: absolute;
-    top: 1rem;
-    inset-inline-end: 1rem;
+    top: 0.75rem;
+    inset-inline-end: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
     padding: 0.6rem;
     border: 0;
     background: none;
@@ -340,8 +347,9 @@
 
 .site-mobile-list a {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     gap: 0.9rem;
+    min-height: 48px;
     padding: 0.95rem 0;
     border-bottom: 1px solid var(--id-line);
     font-family: var(--font-heading);
@@ -376,13 +384,34 @@
     }
 }
 
+/* The open mobile menu is a full sheet; the fixed reading controls must not
+   float above it. */
+body.menu-open .nm-toggle,
+body.menu-open .ke-root,
+body.menu-open .rd-tools,
+body.menu-open #back-to-top,
+body.menu-open .wl-gauge {
+    display: none !important;
+}
+
+/* The explorer launcher sits at the inline-end edge (the left edge on RTL
+   pages), where back-to-top also lives. Keep back-to-top on the dock line
+   above the launcher at every width, not only on mobile. */
+#back-to-top {
+    z-index: 75;
+    left: clamp(0.5rem, 1.5vw, 1.1rem);
+    bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px));
+}
+
 /* --------------------------------------------------------------------------
    Footer — one dark band, one ornament, nothing else.
    -------------------------------------------------------------------------- */
 .site-footer {
     position: relative;
     overflow: hidden;
-    padding: clamp(2.4rem, 5vw, 3.4rem) 0 1.6rem;
+    /* Keep the last footer line clear of the fixed reading dock (explorer
+       launcher, night toggle, reader tools and back-to-top). */
+    padding: clamp(2.4rem, 5vw, 3.4rem) 0 clamp(7rem, 11vw, 8rem);
     border-top: 1px solid var(--id-brass);
     background: var(--id-night);
     color: rgba(244, 241, 233, 0.74);
@@ -541,6 +570,15 @@
 
 .site-footer-bottom p {
     margin: 0;
+}
+
+@media (pointer: coarse) {
+    .site-footer-list a,
+    .site-footer-social a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
 }
 
 @media (max-width: 900px) {

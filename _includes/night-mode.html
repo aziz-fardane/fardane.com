@@ -86,10 +86,13 @@ html[data-night="on"] .id-palette-a,html[data-night="on"] .id-palette-b,html[dat
   html:not([data-night="off"]) .id-palette-a,html:not([data-night="off"]) .id-palette-b,html:not([data-night="off"]) .id-palette-c,html:not([data-night="off"]) .id-palette-d,html:not([data-night="off"]) .id-palette-e{ {{ _nm_palette }} }
   {{ _nm_hard_auto }}
 }
-.nm-toggle{position:fixed;z-index:95;right:clamp(.5rem,1.5vw,1.1rem);bottom:clamp(.6rem,1.5vw,1rem);width:34px;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid var(--color-line,#ded7c5);background:var(--color-plaster,#f3f0e7);color:var(--color-brass-text,#8f6524);cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.16);transition:background .2s,border-color .2s,color .2s}
+.nm-toggle{position:fixed;z-index:70;right:clamp(.5rem,1.5vw,1.1rem);bottom:calc(4.4rem + env(safe-area-inset-bottom,0px));width:44px;height:44px;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--color-line,#ded7c5);background:var(--color-plaster,#f3f0e7);color:var(--color-brass-text,#8f6524);cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.16);transition:background .2s,border-color .2s,color .2s}
+/* On article pages the reader-mode tools sit to the inline-end; keep the
+   night toggle beside them so the two controls never overlap. */
+body.post-page .nm-toggle{right:calc(clamp(.5rem,1.5vw,1.1rem) + 200px)}
 .nm-toggle:hover{border-color:var(--color-brass,#a67a2e);color:var(--color-brass,#a67a2e)}
 .nm-toggle:focus-visible{outline:2px solid var(--color-water,#2e6f68);outline-offset:2px}
-.nm-toggle svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.nm-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .nm-toggle .nm-sun{display:none}
 .nm-toggle[aria-pressed="true"] .nm-moon{display:none}
 .nm-toggle[aria-pressed="true"] .nm-sun{display:block}
