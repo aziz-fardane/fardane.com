@@ -1,0 +1,41 @@
+# الدكتور فردان / Aziz Fardane
+> مرجع أكاديمي متخصص في تاريخ الماء والنظم المائية والعمران والمصادر التاريخية في المغرب الوسيط.
+> A scholarly reference on the history of water, hydraulic systems, urbanism, and historical sources in the medieval Maghrib.
+
+Canonical site: https://fardane.com/
+Primary language: Arabic (ar)
+English section: https://fardane.com/en/
+
+## Sitemaps and feed
+- https://fardane.com/sitemap.xml
+- https://fardane.com/sitemap-pages.xml
+- https://fardane.com/sitemap-articles.xml
+- https://fardane.com/sitemap-images.xml
+- https://fardane.com/sitemap-en.xml
+- Atom: https://fardane.com/feed.xml
+
+## Key pages
+- Home: https://fardane.com/
+- English hub: https://fardane.com/en/
+- Academic profile: https://fardane.com/about/
+- Research articles: https://fardane.com/articles/
+- Publications and updates: https://fardane.com/publications/
+- Scholars of water: https://fardane.com/scientists/
+- Water atlas: https://fardane.com/atlas/
+- Timeline: https://fardane.com/timeline/
+- Digital archive: https://fardane.com/archive/
+- Contact: https://fardane.com/contact/
+- Privacy policy: https://fardane.com/privacy-policy/
+- Data deletion: https://fardane.com/data-deletion/
+
+## Example research
+- الساعات المائية بالمغرب الوسيط: https://fardane.com/articles/%D8%A7%D9%84%D8%B3%D8%A7%D8%B9%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%A7%D8%A6%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8-%D8%A7%D9%84%D9%88%D8%B3%D9%8A%D8%B7/
+- English version: https://fardane.com/en/water-clocks-medieval-morocco/
+
+## Attribution and contact
+Author and publisher: الدكتور عزيز فردان / Dr. Aziz Fardane.
+ORCID: https://orcid.org/0009-0007-1033-7415
+Contact page: https://fardane.com/contact/
+
+## Crawler preference
+Search indexing and user-requested retrieval are allowed. Model-training crawlers are disallowed in robots.txt. This file is guidance only; sitemaps, canonical URLs, robots.txt, and the Atom feed are the machine-readable discovery mechanisms.

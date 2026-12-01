@@ -1,0 +1,19 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% for p in site.pages %}
+  {% unless p.url and p.sitemap != false and p.noindex != true and p.published != false %}
+    {% continue %}
+  {% endunless %}
+  {% unless p.url contains '/en/' %}
+    {% continue %}
+  {% endunless %}
+  {% assign modified = p.last_modified_at | default: p.date %}
+  <url>
+    <loc>{{ p.url | absolute_url | xml_escape }}</loc>
+    {% if modified %}<lastmod>{{ modified | date_to_xmlschema }}</lastmod>{% endif %}
+  </url>
+{% endfor %}
+</urlset>

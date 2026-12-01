@@ -1,5 +1,78 @@
+# fardane.com crawler policy — updated 2026-12-01
+# Allowed: search indexing crawlers and user-requested retrieval/fetchers.
+# Disallowed: crawlers/tokens used only for AI-model training or large-scale dataset building.
+
+# Google Search (including AI Overviews / AI Mode), Images, Video and News
+User-agent: Googlebot
+User-agent: Googlebot-Image
+User-agent: Googlebot-Video
+User-agent: Googlebot-News
+Allow: /
+Disallow: /editorial/
+
+# Microsoft Bing, Yahoo and Copilot search indexing
+User-agent: Bingbot
+User-agent: Bingbot-Image
+User-agent: msnbot
+User-agent: Yahoo! Slurp
+Allow: /
+Disallow: /editorial/
+
+# DuckDuckGo search crawler and AI-assisted-answer fetcher (not a training crawler)
+User-agent: DuckDuckBot
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /editorial/
+
+# Brave Search does not advertise a distinct user agent; it follows Googlebot crawlability.
+
+# Other international search crawlers
+User-agent: Baiduspider
+User-agent: Baiduspider-image
+User-agent: YandexBot
+User-agent: YandexImages
+User-agent: YandexVideo
+User-agent: Yeti
+User-agent: Naverbot
+User-agent: SeznamBot
+User-agent: MojeekBot
+User-agent: Applebot
+Allow: /
+Disallow: /editorial/
+
+# OpenAI: search indexing and user-requested retrieval
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /editorial/
+
+# Perplexity: search indexing and user-requested retrieval
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+Disallow: /editorial/
+
+# Anthropic: search indexing and user-requested retrieval
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+Allow: /
+Disallow: /editorial/
+
+# Training-only crawlers / AI-training opt-out tokens
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+Disallow: /
+
+# Default for all other legitimate crawlers
 User-agent: *
 Allow: /
 Disallow: /editorial/
 
 Sitemap: https://fardane.com/sitemap.xml
+Sitemap: https://fardane.com/sitemap-pages.xml
+Sitemap: https://fardane.com/sitemap-articles.xml
+Sitemap: https://fardane.com/sitemap-images.xml
+Sitemap: https://fardane.com/sitemap-en.xml
