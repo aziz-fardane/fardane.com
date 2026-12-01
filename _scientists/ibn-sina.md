@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-11-11
 layout: scientist
 name: أبو علي ابن سينا
 dates: 980-1037م (370-428هـ)

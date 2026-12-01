@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-11-11
 layout: scientist
 name: بديع الزمان الجزري
 dates: 1136-1206م (530-603هـ)

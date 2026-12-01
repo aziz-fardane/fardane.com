@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-11-11
 layout: scientist
 name: شهاب الدين القرافي
 dates: 1228-1285م (626-684هـ)

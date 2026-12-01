@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-11-11
 layout: scientist
 name: الحسن بن الهيثم
 dates: 965-1040م (354-430هـ)

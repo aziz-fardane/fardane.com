@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-11-11
 layout: scientist
 name: أبو العلاء بن زهر
 dates: 1094-1162م (487-557هـ)

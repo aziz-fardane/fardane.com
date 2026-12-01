@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-11-11
 layout: scientist
 name: محمد الإدريسي
 dates: 1100-1165م (493-560هـ)

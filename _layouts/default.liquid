@@ -115,6 +115,9 @@
         <!-- Sitemap discovery for search engines -->
         <link rel="sitemap" type="application/xml" title="Sitemap" href="{{ '/sitemap.xml' | absolute_url }}">
 
+        <!-- Atom feed discovery for new and updated content -->
+        <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | absolute_url }}">
+
         <!-- Language alternates -->
         {% if page.alt_url %}
         <link rel="alternate" hreflang="{% if page.lang == 'en' %}ar{% else %}en{% endif %}" href="{{ page.alt_url | absolute_url }}">

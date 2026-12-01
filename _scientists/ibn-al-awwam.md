@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-11-11
 layout: scientist
 name: ابن العوام الإشبيلي
 dates: القرن 12 الميلادي (القرن 6 الهجري)

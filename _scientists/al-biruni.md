@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-01
 layout: scientist
 name: أبو الريحان البيروني
 dates: 973-1048م (362-440هـ)
