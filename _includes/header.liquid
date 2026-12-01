@@ -18,7 +18,7 @@
                 </ul>
             </nav>
 
-            <button type="button" class="site-menu-btn" data-action="click->header#toggleMenu" aria-label="قائمة" data-header-target="menuButton">
+            <button type="button" class="site-menu-btn" data-action="click->header#toggleMenu" aria-label="قائمة" aria-expanded="false" aria-controls="site-mobile-menu" data-header-target="menuButton">
                 <span class="site-burger">
                     <span class="site-burger-line" data-header-target="hamburgerLine"></span>
                     <span class="site-burger-line" data-header-target="hamburgerLine"></span>
@@ -27,7 +27,7 @@
             </button>
         </div>
 
-        <div class="site-mobile invisible opacity-0 -translate-y-full transition-all duration-500" data-header-target="mobileMenu">
+        <div id="site-mobile-menu" class="site-mobile invisible opacity-0 -translate-y-full transition-all duration-500" data-header-target="mobileMenu">
             <div class="site-shell site-mobile-body">
                 <button type="button" class="site-mobile-close" data-action="click->header#closeMenu" aria-label="إغلاق القائمة">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -44,6 +44,7 @@
                         <li><a href="{{ '/scientists/' | relative_url }}" data-action="click->header#closeMenu"><span class="site-mobile-num">05</span><span>شخصيات تاريخية</span></a></li>
                         <li><a href="{{ '/services/' | relative_url }}" data-action="click->header#closeMenu"><span class="site-mobile-num">06</span><span>الخدمات</span></a></li>
                         <li><a href="{{ '/about/' | relative_url }}" data-action="click->header#closeMenu"><span class="site-mobile-num">07</span><span>السيرة الذاتية</span></a></li>
+                        <li><a href="{{ '/contact/' | relative_url }}" data-action="click->header#closeMenu"><span class="site-mobile-num">08</span><span>اتصل بنا</span></a></li>
                     </ul>
                 </nav>
             </div>

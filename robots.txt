@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /editorial/
 
 Sitemap: https://fardane.com/sitemap.xml

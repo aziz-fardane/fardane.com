@@ -2,10 +2,12 @@
 layout: default
 title: الماء في تاريخ المغرب الوسيط
 description: "تاريخ الماء في المغرب: دراسات أكاديمية في النظم المائية والعمران والمصادر التاريخية من العصر الوسيط إلى العصر الحديث. مرجع عربي متخصص في حضارة الماء والتاريخ الجغرافي للمغرب. Water history in Morocco, historical hydraulics, oases and manuscripts. Histoire de l'eau au Maroc."
+seo_description: "مرجع أكاديمي متخصص في تاريخ الماء والنظم المائية والعمران بالمغرب الوسيط: دراسات، مصادر، مخطوطات، وخرائط تاريخية."
 keywords: "تاريخ الماء في المغرب, الماء في تاريخ المغرب, النظم المائية بالمغرب, حضارة الماء, العمران والماء, المغرب الوسيط, مصادر تاريخ الماء, الخطارة, السدود, الواحات, Water history Morocco, water systems Morocco, historical hydraulics, histoire de l'eau Maroc"
 image: /dist/images/profile.jpg
 last_modified_at: 2026-11-19
 permalink: /
+alt_url: /en/
 ---
 
 <style>
@@ -848,7 +850,7 @@ permalink: /
                 <a class="hp-study" href="{{ post.url | relative_url }}">
                     <div class="hp-study-thumb{% unless post.thumbnail %} is-plain{% endunless %}">
                         {% if post.thumbnail %}
-                        {% include picture.html src=post.thumbnail alt="" %}
+                        {% include picture.html src=post.thumbnail alt=post.title %}
                         {% endif %}
                     </div>
                     <div class="hp-study-body">
