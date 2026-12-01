@@ -3,6 +3,7 @@ layout: default
 page_schema: true
 title: مدونة الدراسات التاريخية والمائية
 description: مدونة علمية متخصصة في تاريخ النظم المائية والعمران في المغرب الوسيط
+seo_description: "أبحاث ومقالات محكّمة في تاريخ الماء والنظم المائية والعمران بالمغرب الوسيط: الخطّارة، النواعير، المدن، الواحات، والمصادر التاريخية."
 keywords: "تاريخ الماء في المغرب, النظم المائية, العمران والماء, مقالات تاريخية, حضارة الماء, Water history Morocco, histoire de l'eau Maroc"
 image: /dist/images/profile.jpg
 last_modified_at: 2026-11-19
@@ -115,7 +116,7 @@ permalink: /articles/
 
                             <a class="ar-thumb{% unless post.thumbnail %} is-plain{% endunless %}" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
                                 {% if post.thumbnail %}
-                                {% include picture.html src=post.thumbnail alt="" %}
+                                {% include picture.html src=post.thumbnail alt=post.title %}
                                 {% endif %}
                             </a>
 
@@ -269,7 +270,7 @@ permalink: /articles/
                                 <a href="{{ post.url | relative_url }}">
                                     <span class="ar-latest-thumb{% unless post.thumbnail %} is-plain{% endunless %}">
                                         {% if post.thumbnail %}
-                                        {% include picture.html src=post.thumbnail alt="" %}
+                                        {% include picture.html src=post.thumbnail alt=post.title %}
                                         {% endif %}
                                     </span>
                                     <span>

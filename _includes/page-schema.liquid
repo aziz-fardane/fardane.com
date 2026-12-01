@@ -17,7 +17,7 @@
   "@id": "{{ page.url | absolute_url }}#webpage",
   "url": "{{ page.url | absolute_url }}",
   "name": {{ page.title | default: site.title | jsonify }},
-  "description": {{ page.description | default: site.description | jsonify }},
+  "description": {{ page.seo_description | default: page.description | default: site.description | jsonify }},
   "inLanguage": {{ page.lang | default: site.lang | jsonify }},
   "isPartOf": { "@id": "{{ site.url }}/#website" },
   "about": { "@id": "{{ site.url }}/#person" },

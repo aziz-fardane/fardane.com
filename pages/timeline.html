@@ -3,6 +3,7 @@ layout: default
 title: خط الزمن
 description: "خط زمني تفاعلي لأبحاث ومقالات تاريخ الماء بالمغرب، مبني على تواريخ المقالات المنشورة في الموقع."
 permalink: /timeline/
+page_schema: true
 ---
 
 {% assign _tl_posts = site.posts | where_exp: "p", "p.published != false" | sort: "date" %}

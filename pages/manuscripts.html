@@ -385,7 +385,7 @@ noindex: true
         b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
         b.dataset.doc = String(i);
         b.innerHTML =
-            '<img src="' + BASE + doc.thumb + '" alt="" width="34" height="46" loading="lazy" decoding="async">' +
+            '<img src="' + BASE + doc.thumb + '" alt="' + ((doc.title || '').replace(/"/g, '&quot;')) + '" width="34" height="46" loading="lazy" decoding="async">' +
             '<span class="pick-txt">' +
                 '<span class="pick-kind">' + doc.kind + '</span>' +
                 '<span class="pick-title">' + doc.title.split(' — ')[0] + '</span>' +

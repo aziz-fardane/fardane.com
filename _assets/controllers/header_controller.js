@@ -22,6 +22,9 @@ export default class extends Controller {
     openMenu() {
         // Show mobile menu with animation
         this.mobileMenuTarget.classList.remove("invisible");
+        if (this.hasMenuButtonTarget) {
+            this.menuButtonTarget.setAttribute("aria-expanded", "true");
+        }
 
         // Add small delay to ensure visibility before animating
         setTimeout(() => {
@@ -36,6 +39,9 @@ export default class extends Controller {
     closeMenu() {
         // Hide mobile menu with animation
         this.mobileMenuTarget.classList.add("opacity-0", "-translate-y-full");
+        if (this.hasMenuButtonTarget) {
+            this.menuButtonTarget.setAttribute("aria-expanded", "false");
+        }
 
         // Reset hamburger
         this.animateHamburgerToX(false);
