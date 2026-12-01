@@ -44,7 +44,15 @@
         {% if page.lang == 'en' %}{% assign _seo_suffix = 'Aziz Fardane' %}{% endif %}
         {% capture _full_title %}{% if _seo_title %}{{ _seo_title }} | {% endif %}{{ _seo_suffix }}{% endcapture %}
         {% assign _full_title = _full_title | strip %}
-        {% if _full_title.size > 65 %}{% assign _full_title = _seo_title | default: _seo_suffix %}{% endif %}
+        {% if _full_title.size > 65 %}
+          {% if page.seo_title %}
+            {% assign _full_title = page.seo_title %}
+          {% elsif page.title %}
+            {% assign _full_title = page.title | truncate: 60 %}
+          {% else %}
+            {% assign _full_title = _seo_suffix %}
+          {% endif %}
+        {% endif %}
         <title>{{ _full_title }}</title>
         {% assign _seo_desc = page.seo_description | default: page.description | default: site.description %}
         <meta name="description" content="{{ _seo_desc }}">
