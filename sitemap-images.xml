@@ -1,0 +1,32 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+{% assign all_pages = site.pages | concat: site.posts | concat: site.news | concat: site.scientists %}
+{% for p in all_pages %}
+  {% unless p.url and p.sitemap != false and p.noindex != true and p.published != false %}
+    {% continue %}
+  {% endunless %}
+  {% assign img = p.image | default: p.thumbnail %}
+  {% unless img %}
+    {% continue %}
+  {% endunless %}
+  {% if img contains '://' %}
+    {% continue %}
+  {% endif %}
+  {% assign img_key = img | remove_first: '/' %}
+  {% assign img_path = site.data.manifest[img_key] | default: img %}
+  {% assign title = p.title | default: p.name | default: site.title %}
+  {% assign modified = p.last_modified_at | default: p.date %}
+  <url>
+    <loc>{{ p.url | absolute_url | xml_escape }}</loc>
+    {% if modified %}<lastmod>{{ modified | date_to_xmlschema }}</lastmod>{% endif %}
+    <image:image>
+      <image:loc>{{ img_path | absolute_url | xml_escape }}</image:loc>
+      <image:title>{{ title | strip_html | xml_escape }}</image:title>
+    </image:image>
+  </url>
+{% endfor %}
+</urlset>

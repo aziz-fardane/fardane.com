@@ -1,0 +1,47 @@
+name: IndexNow
+
+on:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    if: >
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_branch == 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Notify IndexNow with current sitemap URLs
+        shell: bash
+        run: |
+          set -euo pipefail
+          KEY="c7840b8e42664382814285e193156faf"
+          HOST="fardane.com"
+          KEY_LOCATION="https://${HOST}/${KEY}.txt"
+          STAMP="$(date +%s)"
+
+          curl -fsSL "${KEY_LOCATION}?v=${STAMP}" -o /tmp/indexnow-key.txt
+          test "$(tr -d '[:space:]' < /tmp/indexnow-key.txt)" = "${KEY}"
+
+          curl -fsSL "https://${HOST}/sitemap.xml?v=${STAMP}" -o /tmp/sitemap.xml
+          grep -o '<loc>[^<]*</loc>' /tmp/sitemap.xml \
+            | sed -e 's#<loc>##' -e 's#</loc>##' > /tmp/urls.txt
+          test -s /tmp/urls.txt
+
+          jq -n \
+            --arg host "${HOST}" \
+            --arg key "${KEY}" \
+            --arg keyLocation "${KEY_LOCATION}" \
+            --rawfile urls /tmp/urls.txt \
+            '{host:$host, key:$key, keyLocation:$keyLocation, urlList:($urls | split("\n") | map(select(length>0)))}' \
+            > /tmp/payload.json
+
+          curl -fsS -X POST \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            --data-binary @/tmp/payload.json \
+            -w '\nIndexNow HTTP %{http_code}\n' \
+            https://api.indexnow.org/indexnow
