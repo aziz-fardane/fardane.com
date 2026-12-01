@@ -29,7 +29,7 @@ export default class extends Controller {
         // Add small delay to ensure visibility before animating
         setTimeout(() => {
             this.mobileMenuTarget.classList.remove("opacity-0", "-translate-y-full");
-            document.body.classList.add("overflow-hidden");
+            document.body.classList.add("overflow-hidden", "menu-open");
 
             // Transform hamburger to X
             this.animateHamburgerToX(true);
@@ -49,7 +49,7 @@ export default class extends Controller {
         // Delay setting invisible until animation completes
         setTimeout(() => {
             this.mobileMenuTarget.classList.add("invisible");
-            document.body.classList.remove("overflow-hidden");
+            document.body.classList.remove("overflow-hidden", "menu-open");
         }, 500); // Match the duration in the CSS
     }
 

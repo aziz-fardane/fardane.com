@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="{{ page.lang | default: 'ar' }}" dir="{% if page.lang == 'en' %}ltr{% else %}rtl{% endif %}" class="scroll-smooth">
     <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         {% unless site.staging %}
         <!-- Google tag (gtag.js) -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-QJ3JS479R0"></script>
@@ -35,8 +37,6 @@
         </script>
         {% endunless %}
 
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="referrer" content="strict-origin-when-cross-origin">
         <meta name="theme-color" content="#f4efe4">
         {% assign _seo_title = page.seo_title | default: page.title %}
@@ -332,24 +332,11 @@
 
         {% include page-schema.liquid %}
 
-        <!-- In your layout file -->
-        {% if jekyll.environment == "development" %}
-          <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-          <meta http-equiv="Pragma" content="no-cache" />
-          <meta http-equiv="Expires" content="0" />
-        {% else %}
-          <!-- Different cache times for different content types -->
-          {% if page.layout == "post" or page.layout == "post-feature" or page.layout == "page" %}
-            <!-- Content pages get shorter cache times -->
-            <meta http-equiv="Cache-Control" content="public, max-age=1800" /> <!-- 30 minutes -->
-          {% elsif page.url == "/index.html" or page.url == "/" %}
-            <!-- Homepage gets medium cache time -->
-            <meta http-equiv="Cache-Control" content="public, max-age=3600" /> <!-- 1 hour -->
-          {% else %}
-            <!-- Other assets get longer cache times -->
-            <meta http-equiv="Cache-Control" content="public, max-age=86400" /> <!-- 24 hours -->
-          {% endif %}
-        {% endif %}
+        {% comment %}
+          Cache policy belongs to the server/CDN response headers. The former
+          <meta http-equiv="Cache-Control"> block was ignored by browsers and
+          invalid HTML, so it has been removed instead of being duplicated here.
+        {% endcomment %}
 
         <!-- Styles -->
         {% include id-palettes.liquid %}
@@ -388,6 +375,33 @@
             }
             .skip-link:focus { top: 1rem; }
         </style>
+
+        {% comment %}
+          The mobile menu is an overlay driven by Stimulus. Without JavaScript
+          the trigger cannot open it, so on small screens the same navigation is
+          revealed as a static list and the trigger/close controls are hidden.
+        {% endcomment %}
+        <noscript>
+            <style>
+                @media (max-width: 1023px) {
+                    .site-menu-btn { display: none !important; }
+                    .site-mobile {
+                        position: static !important;
+                        inset: auto !important;
+                        visibility: visible !important;
+                        opacity: 1 !important;
+                        transform: none !important;
+                        overflow: visible !important;
+                        background: transparent !important;
+                    }
+                    .site-mobile-body {
+                        min-height: 0;
+                        padding-block: 0.25rem 1rem;
+                    }
+                    .site-mobile-close { display: none !important; }
+                }
+            </style>
+        </noscript>
 
         <!-- Scripts -->
         <script defer src="{{ site.data.manifest['dist/main.js'] }}"></script>
