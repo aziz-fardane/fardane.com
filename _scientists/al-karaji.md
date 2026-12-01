@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-11-11
 layout: scientist
 name: أبو بكر الكرجي
 dates: توفي حوالي 1029م (420هـ

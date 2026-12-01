@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-11-11
 layout: scientist
 name: غياث الدين الكاشاني
 dates: 1380-1429م (783-833هـ)

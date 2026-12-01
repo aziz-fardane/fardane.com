@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-11-11
 layout: scientist
 name: عبد الرحمن بن خلدون
 dates: 1332-1406م (732-808هـ)

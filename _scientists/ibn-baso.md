@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-01
 layout: scientist
 name: ابن عاصم الغرناطي
 dates: عاش في القرن 8–9 الهجري (14–15 الميلادي)

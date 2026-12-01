@@ -1,4 +1,5 @@
 ---
+last_modified_at: 2026-12-01
 layout: scientist
 name: أبو الحسن المسعودي
 dates: 896-956م (283-345هـ)
