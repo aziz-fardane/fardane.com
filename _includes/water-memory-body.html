@@ -40,8 +40,8 @@
 }
 .wm-hero-inner{position:relative;z-index:1;padding:4.2rem 0 4.6rem;text-align:center}
 .wm-eyebrow{display:inline-block;border:1px solid rgba(160,225,214,.45);border-radius:999px;padding:.4rem 1rem;font-size:.78rem;letter-spacing:.04em;color:#a9e3d9;margin-bottom:1.3rem;background:linear-gradient(180deg,rgba(242,251,248,.12),rgba(8,38,42,.35))}
-.wm-hero h1{margin:0 auto .55rem;max-width:960px;font-size:clamp(1.9rem,4.4vw,2.9rem);line-height:1.35;color:#fbfffd;text-shadow:0 2px 18px rgba(0,20,20,.4)}
-.wm-hero h1 small{display:block;font-size:.44em;font-weight:400;color:#bfe6dd;margin-top:.9rem;letter-spacing:.01em}
+.wm-hero h2{margin:0 auto .55rem;max-width:960px;font-size:clamp(1.9rem,4.4vw,2.9rem);line-height:1.35;color:#fbfffd;text-shadow:0 2px 18px rgba(0,20,20,.4)}
+.wm-hero h2 small{display:block;font-size:.44em;font-weight:400;color:#bfe6dd;margin-top:.9rem;letter-spacing:.01em}
 .wm-subtitle{max-width:800px;margin:1.1rem auto 0;color:#d8ece7;font-size:1.02rem;line-height:2}
 .wm-slogan{max-width:860px;margin:2rem auto 0;padding:1rem 1.3rem;border-top:1px solid rgba(160,225,214,.35);border-bottom:1px solid rgba(160,225,214,.35);background:linear-gradient(90deg,rgba(160,225,214,.05),rgba(242,251,248,.10),rgba(160,225,214,.05));color:#c9ecdf;font-size:1rem;line-height:1.9}
 .wm-hero-status{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:1.9rem}
@@ -200,9 +200,9 @@
 <header class="wm-hero" aria-labelledby="wmTitle">
   <div class="wm-shell wm-hero-inner">
     <p class="wm-eyebrow">ركن توثيقي · تاريخ الماء في المغرب</p>
-    <h1 id="wmTitle" class="font-maghrebi">ذاكرة الماء
+    <h2 id="wmTitle" class="font-maghrebi">ذاكرة الماء
       <small>حدث في مثل هذا اليوم</small>
-    </h1>
+    </h2>
     <p class="wm-subtitle">نافذة يومية تستحضر التشريع والسدود والنزاعات وحقوق الماء وذاكرة الأسماء، وتُعرض بتاريخ وقوعها. لا نملأ الصفحة بواقعة غير مثبتة: كل بطاقة تحمل مصدرها.</p>
     <div class="wm-slogan" id="wmSlogan">الماء لا ينسى: لكل نهر وكل سد وكل قانون تاريخٌ يُروى</div>
     <div class="wm-hero-status">
@@ -214,7 +214,7 @@
   </div>
 </header>
 
-<main class="wm-main">
+<div class="wm-main">
   <section class="wm-section" aria-labelledby="wmTodayTitle">
     <div class="wm-shell">
       <div class="wm-section-head">
@@ -354,7 +354,7 @@
     </div>
   </section>
 
-</main>
+</div>
 
 <script>
 (function(){
@@ -365,7 +365,7 @@
   var entries = (data.events || []).filter(function(e){
     return e && e.status === 'published' && e.review && e.review.status === 'approved';
   });
-  var monthNames = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليوز','غشت','شتنبر','أكتوبر','نونبر','دجنبر'];
+  var monthNames = ['يناير','فبراير','مارس','أبريل','ماي','يونيو','يوليوز','غشت','شتنبر','أكتوبر','نونبر','دجنبر'];
   var monthNamesFr = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
   var state = {q:'', domain:'', era:'', region:'', year:null, month:null, yearFilter:null};
 
