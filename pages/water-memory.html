@@ -1,0 +1,18 @@
+---
+layout: default
+page_schema: true
+title: "ذاكرة الماء — حدث في مثل هذا اليوم"
+description: "نافذة يومية على تاريخ الماء في المغرب: تشريع وسدود ونزاعات وحقوق وذاكرة أسماء، موثقة بمصادرها، تُعرض في مثل هذا اليوم أو في مثل هذه السنة."
+permalink: /water-memory/
+lang: ar
+direction: rtl
+no_newsletter: true
+last_modified_at: 2026-12-02
+---
+
+{%- assign wm_events = site.data.water_memory.events | where: "status", "published" | where_exp: "e", "e.review.status == 'approved'" -%}
+{%- capture wm_payload -%}
+{"meta":{{ site.data.water_memory.meta | jsonify }},"eras":{{ site.data.water_memory.eras | jsonify }},"regions":{{ site.data.water_memory.regions | jsonify }},"domains":{{ site.data.water_memory.domains | jsonify }},"events":[{% for e in wm_events %}{{ e | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}]}
+{%- endcapture -%}
+
+{% include water-memory-body.html payload=wm_payload events=wm_events %}
