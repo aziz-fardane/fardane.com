@@ -700,7 +700,7 @@
       if(!isYearOnly(e) && e.date.gregorian_display_fr){
         fr = ' <span class="wm-fr" lang="fr" dir="ltr">' + esc(e.date.gregorian_display_fr) + '</span>';
       }
-      return '<article class="wm-card wm-archive-card" data-open-id="' + esc(e.id) + '" tabindex="0" role="button">'
+      return '<article id="' + esc(e.id) + '" class="wm-card wm-archive-card" data-open-id="' + esc(e.id) + '" tabindex="0" role="button">'
         + '<small>' + small + fr + ' · ' + esc(e.place) + '</small>'
         + '<h3>' + esc(e.title) + '</h3><p>' + esc(e.summary) + '</p>' + badge + '</article>';
     }).join('');
