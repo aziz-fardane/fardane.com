@@ -1,0 +1,869 @@
+<!-- WATER-MEMORY:DATA:START -->
+<script id="wmData" type="application/json">{{ include.payload }}</script>
+<!-- WATER-MEMORY:DATA:END -->
+
+<style>
+.wm-shell{max-width:1180px;margin:0 auto;padding:0 1.25rem}
+.wm-hero,.wm-main{
+  --wm-abyss:#08262a;
+  --wm-deep:#0f3d42;
+  --wm-water:#2b7a74;
+  --wm-water-2:#3f9a92;
+  --wm-water-soft:#e7f2ef;
+  --wm-brass:#b3863c;
+  --wm-brass-soft:#f5e9d2;
+  --wm-sand:#e9dfc9;
+  --wm-paper:#fbf8f1;
+  --wm-paper-2:#f6f1e5;
+  --wm-ink:#1c2624;
+  --wm-ink-soft:#4f5c58;
+  --wm-muted:#6d7873;
+  --wm-line:#dbd2be;
+  --wm-red:#8c3b26;
+}
+.wm-hero{
+  position:relative;overflow:hidden;color:#f2fbf8;border-bottom:4px solid var(--wm-brass);
+  background:
+    radial-gradient(900px 420px at 84% -14%,rgba(126,214,201,.22),transparent 66%),
+    radial-gradient(640px 320px at 4% 116%,rgba(179,134,60,.20),transparent 70%),
+    linear-gradient(128deg,#061e21 0%,var(--wm-deep) 46%,#0a2c31 100%);
+}
+.wm-hero::before{
+  content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+  background-image:
+    repeating-linear-gradient(0deg,transparent 0 26px,rgba(180,230,222,.055) 27px,transparent 28px),
+    repeating-linear-gradient(90deg,transparent 0 44px,rgba(180,230,222,.03) 45px,transparent 46px);
+}
+.wm-hero::after{
+  content:"";position:absolute;width:520px;height:520px;border:1px solid rgba(160,225,214,.16);border-radius:50%;inset-inline-start:-180px;top:-230px;pointer-events:none;
+  box-shadow:0 0 0 38px rgba(160,225,214,.05),0 0 0 86px rgba(160,225,214,.03),0 0 0 140px rgba(160,225,214,.018);
+}
+.wm-hero-inner{position:relative;z-index:1;padding:4.2rem 0 4.6rem;text-align:center}
+.wm-eyebrow{display:inline-block;border:1px solid rgba(160,225,214,.45);border-radius:999px;padding:.4rem 1rem;font-size:.78rem;letter-spacing:.04em;color:#a9e3d9;margin-bottom:1.3rem;background:linear-gradient(180deg,rgba(242,251,248,.12),rgba(8,38,42,.35))}
+.wm-hero h1{margin:0 auto .55rem;max-width:960px;font-size:clamp(1.9rem,4.4vw,2.9rem);line-height:1.35;color:#fbfffd;text-shadow:0 2px 18px rgba(0,20,20,.4)}
+.wm-hero h1 small{display:block;font-size:.44em;font-weight:400;color:#bfe6dd;margin-top:.9rem;letter-spacing:.01em}
+.wm-subtitle{max-width:800px;margin:1.1rem auto 0;color:#d8ece7;font-size:1.02rem;line-height:2}
+.wm-slogan{max-width:860px;margin:2rem auto 0;padding:1rem 1.3rem;border-top:1px solid rgba(160,225,214,.35);border-bottom:1px solid rgba(160,225,214,.35);background:linear-gradient(90deg,rgba(160,225,214,.05),rgba(242,251,248,.10),rgba(160,225,214,.05));color:#c9ecdf;font-size:1rem;line-height:1.9}
+.wm-hero-status{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:1.9rem}
+.wm-hero-status span{background:rgba(6,30,33,.5);border:1px solid rgba(160,225,214,.28);border-radius:8px;padding:.5rem .9rem;font-size:.8rem;color:#d9efe9;backdrop-filter:blur(4px)}
+.wm-hero-status b{color:#f2d79c;font-weight:600}
+
+.wm-main{background:linear-gradient(180deg,#fcfaf4 0%,#f7f2e7 60%,#f3ede0 100%);color:var(--wm-ink)}
+.wm-section{padding:3rem 0}
+.wm-section.alt{background:linear-gradient(180deg,rgba(243,237,224,.7),rgba(236,227,209,.9));border-top:1px solid var(--wm-sand);border-bottom:1px solid var(--wm-sand)}
+.wm-section-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.6rem}
+.wm-section-head h2{margin:0;font-size:1.7rem;color:var(--wm-deep);line-height:1.5}
+.wm-section-head p{margin:.45rem 0 0;color:var(--wm-ink-soft);font-size:.9rem;line-height:1.85;max-width:760px}
+.wm-count{font-size:.8rem;color:#2b5f59;background:#f3fbf8;border:1px solid #bcd9d2;border-radius:999px;padding:.4rem .85rem;white-space:nowrap}
+
+.wm-card{background:var(--wm-paper);border:1px solid #e2d8c3;border-radius:14px;box-shadow:0 10px 30px rgba(20,40,36,.06)}
+.wm-grid{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(280px,.82fr);gap:1.5rem;align-items:start}
+.wm-feature{position:relative;overflow:hidden}
+.wm-feature::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--wm-water),var(--wm-brass),var(--wm-water-2))}
+.wm-feature-body{padding:2rem 2.1rem}
+.wm-kicker{display:inline-flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-size:.8rem;font-weight:600;margin-bottom:1rem}
+.wm-kicker span{border:1px solid #e2c08a;background:#fbf0d9;color:#7a4d16;border-radius:999px;padding:.3rem .7rem}
+.wm-kicker span:last-child{border-color:#bcd9d2;background:var(--wm-water-soft);color:#22564f}
+.wm-feature h3{margin:0 0 .8rem;font-size:clamp(1.35rem,2.4vw,1.85rem);line-height:1.55;color:var(--wm-ink)}
+.wm-lead{margin:0 0 1.5rem;color:var(--wm-ink-soft);font-size:1rem;line-height:2}
+.wm-datebox{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.75rem;margin:1.3rem 0 1.7rem}
+.wm-datebox div{border:1px solid #e3d6b9;border-inline-start:3px solid var(--wm-brass);background:linear-gradient(180deg,#fffdf8,#faf3e4);border-radius:10px;padding:.85rem 1rem}
+.wm-datebox div:nth-child(2){border-inline-start-color:var(--wm-water)}
+.wm-datebox div:nth-child(3){border-inline-start-color:#7c8a58}
+.wm-datebox small{display:block;color:#7a4d16;font-size:.74rem;margin-bottom:.35rem}
+.wm-datebox strong{font-size:1rem;color:var(--wm-ink);line-height:1.7;font-weight:600}
+.wm-date-fr{display:block;font-size:.72rem;color:#7a847e;font-weight:400;margin-top:.18rem;letter-spacing:.01em}
+.wm-fr{font-size:.68rem;color:#7a847e;font-weight:400}
+.wm-months .wm-chip{line-height:1.35;padding:.42rem .2rem}
+.wm-months .wm-chip .wm-fr{display:block;font-size:.58rem;margin:0;letter-spacing:0;opacity:.9}
+.wm-archive-card .wm-fr{white-space:nowrap}
+.wm-block{margin:1.5rem 0}
+.wm-block h4{margin:0 0 .6rem;color:var(--wm-deep);font-size:1.04rem;border-right:3px solid var(--wm-brass);padding-right:.7rem}
+.wm-block p,.wm-block li{color:var(--wm-ink-soft);line-height:1.95;font-size:.94rem}
+.wm-block p{margin:0}
+.wm-block ul{margin:0;padding-inline-start:1.15rem}
+.wm-block li+li{margin-top:.45rem}
+.wm-note{background:linear-gradient(180deg,#fbf6e9,#f7efdd);border:1px solid #e0cda6;border-inline-start:3px solid var(--wm-brass);border-radius:10px;padding:.9rem 1rem;color:#63502f;font-size:.83rem;line-height:1.9}
+.wm-quote{margin:1.6rem 0;padding:1rem 1.2rem;background:#f2faf7;border:1px solid #c8e0da;border-inline-start:4px solid var(--wm-water);border-radius:10px}
+.wm-quote blockquote{margin:0;color:#204a45;font-size:.96rem;line-height:2}
+.wm-quote figcaption{margin-top:.6rem;font-size:.76rem;color:#5b6f6a}
+.wm-quote[dir="ltr"] blockquote{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:.86rem}
+
+.wm-side{padding:1.3rem;position:sticky;top:1rem;background:linear-gradient(180deg,#fffdf8,#f9f3e6)}
+.wm-side h4{margin:0 0 .85rem;color:var(--wm-deep);font-size:1.02rem}
+.wm-figure{margin:0 0 1.1rem;border:1px solid #e2d8c3;border-radius:10px;background:#fffdf7;padding:.7rem;box-shadow:inset 0 0 0 1px rgba(233,223,201,.5)}
+.wm-figure svg{display:block;width:100%;height:auto}
+.wm-figure figcaption{font-size:.73rem;color:#6c756f;line-height:1.8;margin-top:.55rem}
+.wm-map{width:100%;height:210px;border:1px solid #d9cfb8;border-radius:10px;display:block;background:#eef3f0}
+.wm-map-link{display:inline-block;margin-top:.45rem;font-size:.78rem;color:#2b5f59;text-decoration:none;border-bottom:1px dotted #9bbdb5}
+
+.wm-tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.1rem}
+.wm-chip{border:1px solid #dfd3bb;background:#fffdf8;color:#4f5c58;border-radius:999px;padding:.34rem .7rem;font-size:.76rem;cursor:pointer;line-height:1.6;font-family:inherit}
+.wm-chip[aria-pressed="true"],.wm-chip.on{background:var(--wm-deep);border-color:var(--wm-deep);color:#f4fbf9}
+.wm-chip[data-group="era"]{--c:#7a4d16}
+.wm-chip[data-group="domain"]{--c:#22564f}
+.wm-chip[data-group="region"]{--c:#5c6b3a}
+.wm-chip[data-group="era"][aria-pressed="true"]{background:#7a4d16;border-color:#7a4d16}
+.wm-chip[data-group="domain"][aria-pressed="true"]{background:#22564f;border-color:#22564f}
+.wm-chip[data-group="region"][aria-pressed="true"]{background:#5c6b3a;border-color:#5c6b3a}
+
+.wm-linklist{list-style:none;margin:0;padding:0}
+.wm-linklist li+li{margin-top:.5rem}
+.wm-linklist a,.wm-source a{color:#2b5f59;text-decoration:none;border-bottom:1px dotted #9bbdb5}
+.wm-linklist a:hover,.wm-source a:hover{color:var(--wm-deep);border-bottom-style:solid}
+.wm-source{padding:.7rem 0;border-top:1px solid #ece2cf;font-size:.81rem;line-height:1.85;color:var(--wm-ink-soft)}
+.wm-source strong{display:block;color:var(--wm-ink);font-size:.85rem;font-weight:600}
+.wm-source span{display:block;color:#68746f}
+.wm-source .loc{color:#7a4d16;font-size:.76rem}
+
+.wm-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem}
+.wm-btn{border:1px solid #0b3a3f;background:linear-gradient(180deg,var(--wm-deep),#0a3035);color:#f5fdfa;border-radius:8px;padding:.55rem .95rem;font-size:.82rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;font-family:inherit;box-shadow:0 4px 12px rgba(15,61,66,.18)}
+.wm-btn.secondary{background:#fffdf8;color:var(--wm-deep);border-color:#cdbf9f;box-shadow:none}
+.wm-btn.ghost{background:transparent;color:#2b5f59;border-color:#bcd9d2;box-shadow:none}
+.wm-btn:focus-visible,.wm-chip:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--wm-brass);outline-offset:2px}
+
+.wm-tools{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:1.4rem}
+.wm-panel{padding:1.35rem;background:linear-gradient(180deg,#fffdf8,#fbf5e9)}
+.wm-panel h3{margin:0 0 .95rem;font-size:1.08rem;color:var(--wm-deep)}
+.wm-field{margin-bottom:1rem}
+.wm-field label{display:block;font-size:.8rem;color:#5c665f;margin-bottom:.4rem}
+.wm-input{width:100%;box-sizing:border-box;border:1px solid #d8ccb3;background:#fffdf8;border-radius:9px;padding:.72rem .9rem;color:var(--wm-ink);font-size:.92rem;font-family:inherit}
+.wm-filtergroup{margin-bottom:.95rem}
+.wm-filtergroup>span{display:block;font-size:.78rem;font-weight:600;color:var(--wm-deep);margin-bottom:.45rem}
+.wm-cal-head{display:flex;align-items:center;gap:.5rem;margin-bottom:.9rem}
+.wm-cal-head select{flex:1}
+.wm-navbtn{width:2.35rem;height:2.35rem;border:1px solid #d8ccb3;background:#fffdf8;border-radius:8px;cursor:pointer;color:var(--wm-deep);font-size:1rem}
+.wm-months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.35rem;margin-bottom:.9rem}
+.wm-days{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.32rem}
+.wm-day{border:1px solid #e2d8c3;background:#fff;border-radius:7px;padding:.45rem .15rem;font-size:.75rem;cursor:default;color:#7b857f;font-family:inherit}
+.wm-day.has{border-color:#2b7a74;background:linear-gradient(180deg,#e9f7f3,#d3ede6);color:#14524c;font-weight:700;cursor:pointer}
+.wm-day.has-disputed{border-color:#b3863c;background:linear-gradient(180deg,#fbf1dc,#f3e2c1);color:#7a4d16;font-weight:700;cursor:pointer;border-style:dashed}
+.wm-cal-legend{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:.9rem;font-size:.74rem;color:#68746f}
+.wm-cal-legend i{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;margin-inline-end:.3rem;vertical-align:middle}
+.wm-cal-legend .k1{background:#d3ede6;border:1px solid #2b7a74}
+.wm-cal-legend .k2{background:#f3e2c1;border:1px dashed #b3863c}
+
+.wm-empty{padding:2.1rem 1.6rem;text-align:center;border:1px dashed #cbbfa4;border-radius:14px;background:linear-gradient(180deg,#fffdf8,#faf4e7);line-height:1.95}
+.wm-empty .mark{font-size:1.7rem;color:#2b7a74;opacity:.65;line-height:1}
+.wm-empty h3{margin:.5rem 0 .6rem;font-size:1.25rem;color:var(--wm-deep)}
+.wm-empty p{margin:0 auto;max-width:640px;color:var(--wm-ink-soft);font-size:.92rem}
+.wm-empty .sub{margin-top:1.3rem;font-size:.8rem;color:#7a4d16;font-weight:600}
+.wm-empty-list{list-style:none;margin:.7rem auto 0;padding:0;max-width:720px;text-align:right}
+.wm-empty-list li{border-top:1px solid #ece2cf;padding:.55rem .2rem;font-size:.86rem}
+.wm-empty-list li:first-child{border-top:0}
+.wm-empty-list button{border:0;background:none;color:#2b5f59;font:inherit;cursor:pointer;text-align:right;padding:0;line-height:1.8}
+.wm-empty-list button:hover{text-decoration:underline}
+.wm-empty-list small{color:#7a847e}
+
+.wm-archive{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.wm-archive-card{position:relative;padding:1.15rem 1.2rem;cursor:pointer;border-top:3px solid var(--wm-sand);transition:border-color .2s,box-shadow .2s,transform .2s}
+.wm-archive-card:hover{border-top-color:var(--wm-water);box-shadow:0 12px 26px rgba(20,40,36,.1);transform:translateY(-2px)}
+.wm-archive-card small{color:#7a4d16;font-size:.75rem;display:block}
+.wm-archive-card h3{margin:.5rem 0;font-size:1.02rem;line-height:1.7;color:var(--wm-ink)}
+.wm-archive-card p{margin:0;color:var(--wm-ink-soft);font-size:.84rem;line-height:1.85}
+.wm-badge{display:inline-block;margin-top:.7rem;font-size:.7rem;border-radius:999px;padding:.22rem .6rem;border:1px solid #d4c7ac;color:#6a5a3c;background:#f8f1e1}
+.wm-badge.exact{border-color:#bcd9d2;color:#22564f;background:#eef8f5}
+.wm-badge.disputed{border-color:#e2c08a;color:#7a4d16;background:#fbf0d9;border-style:dashed}
+
+.wm-detail{margin-top:1.4rem;padding:1.5rem;display:none}
+.wm-detail.open{display:block}
+.wm-detail-head{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;flex-wrap:wrap}
+.wm-detail h3{margin:.2rem 0 .5rem;color:var(--wm-deep);font-size:1.3rem;line-height:1.6}
+.wm-close{border:1px solid #d8ccb3;background:#fff;border-radius:7px;padding:.35rem .75rem;cursor:pointer;color:#5c665f;font-size:.78rem;font-family:inherit}
+.wm-para{display:grid;grid-template-columns:160px 1fr;gap:1rem;padding:.75rem 0;border-top:1px dashed #e2d8c3;font-size:.9rem;line-height:1.9}
+.wm-para strong{color:var(--wm-deep)}
+
+.wm-years{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
+.wm-year-card{padding:1.1rem 1.2rem}
+.wm-year-card h3{margin:0 0 .6rem;font-size:1.3rem;color:var(--wm-brass);font-family:'IBM Plex Mono',ui-monospace,monospace}
+.wm-year-card ul{list-style:none;margin:0;padding:0}
+.wm-year-card li+li{margin-top:.45rem}
+.wm-year-card button{border:0;background:none;color:var(--wm-ink);font:inherit;font-size:.86rem;line-height:1.75;cursor:pointer;text-align:right;padding:0}
+.wm-year-card button:hover{color:var(--wm-water);text-decoration:underline}
+.wm-year-card small{display:block;color:#7a847e;font-size:.74rem}
+
+.wm-method p,.wm-method li{color:var(--wm-ink-soft);line-height:1.95;font-size:.9rem}
+.wm-method ul{padding-inline-start:1.1rem}
+.wm-method-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+
+@media(max-width:900px){
+  .wm-grid,.wm-tools{grid-template-columns:1fr}
+  .wm-side{position:static}
+  .wm-feature-body{padding:1.35rem}
+  .wm-para{grid-template-columns:1fr;gap:.2rem}
+  .wm-hero-inner{padding:3.1rem 0 3.5rem}
+}
+@media(max-width:520px){
+  .wm-months{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .wm-days{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .wm-section{padding:2.2rem 0}
+}
+@media(prefers-reduced-motion:reduce){.wm-archive-card{transition:none}}
+</style>
+
+<header class="wm-hero" aria-labelledby="wmTitle">
+  <div class="wm-shell wm-hero-inner">
+    <p class="wm-eyebrow">ركن توثيقي · تاريخ الماء في المغرب</p>
+    <h1 id="wmTitle" class="font-maghrebi">ذاكرة الماء
+      <small>حدث في مثل هذا اليوم</small>
+    </h1>
+    <p class="wm-subtitle">نافذة يومية تستحضر التشريع والسدود والنزاعات وحقوق الماء وذاكرة الأسماء، وتُعرض بتاريخ وقوعها. لا نملأ الصفحة بواقعة غير مثبتة: كل بطاقة تحمل مصدرها.</p>
+    <div class="wm-slogan" id="wmSlogan">الماء لا ينسى: لكل نهر وكل سد وكل قانون تاريخٌ يُروى</div>
+    <div class="wm-hero-status">
+      <span id="wmTodayDate">تاريخ اليوم: —</span>
+      <span><b id="wmStatCount">0</b> حدثاً موثقاً</span>
+      <span><b id="wmStatYears">0</b> سنة في الأرشيف</span>
+      <span id="wmTodayMode">قاعدة صارمة: لا حدث بلا مصدر</span>
+    </div>
+  </div>
+</header>
+
+<main class="wm-main">
+  <section class="wm-section" aria-labelledby="wmTodayTitle">
+    <div class="wm-shell">
+      <div class="wm-section-head">
+        <div>
+          <h2 id="wmTodayTitle" class="font-maghrebi">حدث اليوم</h2>
+          <p>يُختار الحدث تلقائياً بحسب تاريخ الزيارة. إن لم يوجد في هذا اليوم حدث ثبت يومه وشهره، لا نعرض واقعة بديلة.</p>
+        </div>
+        <span class="wm-count" id="wmApprovedCount"></span>
+      </div>
+      <div class="wm-grid">
+        <article id="wmTodayBody" class="wm-card wm-feature" aria-live="polite">
+          <div class="wm-feature-body">
+            <div class="wm-empty">
+              <div class="mark">◌</div>
+              <h3>جارٍ تحميل ذاكرة اليوم…</h3>
+              <p>إن لم يعمل السكربت، تجد الأرشيف الكامل أسفل الصفحة.</p>
+            </div>
+          </div>
+        </article>
+        <aside id="wmTodaySide" class="wm-card wm-side" aria-label="ملحق حدث اليوم"></aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="wm-section alt" aria-labelledby="wmYearTitle">
+    <div class="wm-shell">
+      <div class="wm-section-head">
+        <div>
+          <h2 id="wmYearTitle" class="font-maghrebi">حدث في مثل هذه السنة</h2>
+          <p>أحداث ثبتت سنتها دون يومها وشهرها. تُعرض هنا منفصلة، لأنها لا تصلح لمناسبة يومية مؤكدة.</p>
+        </div>
+        <span class="wm-count" id="wmYearCount"></span>
+      </div>
+      <div id="wmYearBody" class="wm-archive"></div>
+    </div>
+  </section>
+
+  <section class="wm-section" aria-labelledby="wmToolsTitle">
+    <div class="wm-shell">
+      <div class="wm-section-head">
+        <div>
+          <h2 id="wmToolsTitle" class="font-maghrebi">استكشف الأرشيف</h2>
+          <p>ابحث باسم وادٍ أو مدينة أو قانون، وصفِّ حسب نوع الحدث والعصر والمجال، وتنقّل في التقويم بين الأيام التي لها مادة منشورة.</p>
+        </div>
+      </div>
+      <div class="wm-tools">
+        <div class="wm-card wm-panel">
+          <h3>البحث والتصنيف</h3>
+          <div class="wm-field">
+            <label for="wmQuery">كلمة بحث</label>
+            <input class="wm-input" type="search" id="wmQuery" autocomplete="off" placeholder="قانون الماء، ظهير 1925، وادي المخازن، سد المسيرة…">
+          </div>
+          <div class="wm-filtergroup"><span>نوع الحدث</span><div class="wm-tags" id="wmDomainFilters"></div></div>
+          <div class="wm-filtergroup"><span>العصر</span><div class="wm-tags" id="wmEraFilters"></div></div>
+          <div class="wm-filtergroup"><span>المجال الجغرافي</span><div class="wm-tags" id="wmRegionFilters"></div></div>
+          <button type="button" class="wm-btn secondary" id="wmResetFilters">إزالة الفلاتر</button>
+        </div>
+        <div class="wm-card wm-panel">
+          <h3>التقويم التاريخي</h3>
+          <div class="wm-cal-head">
+            <button type="button" class="wm-navbtn" id="wmPrevYear" aria-label="السنة السابقة">‹</button>
+            <select class="wm-input" id="wmYear" aria-label="اختر السنة الميلادية"></select>
+            <button type="button" class="wm-navbtn" id="wmNextYear" aria-label="السنة التالية">›</button>
+          </div>
+          <div class="wm-months" id="wmMonths"></div>
+          <div class="wm-days" id="wmDays"></div>
+          <div class="wm-cal-legend">
+            <span><i class="k1"></i>تاريخ مؤكد</span>
+            <span><i class="k2"></i>مختلف في تاريخه</span>
+          </div>
+          <p class="wm-note" id="wmCalendarNote" style="margin-top:.9rem"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wm-section alt" aria-labelledby="wmArchiveTitle">
+    <div class="wm-shell">
+      <div class="wm-section-head">
+        <div>
+          <h2 id="wmArchiveTitle" class="font-maghrebi">الأحداث السابقة</h2>
+          <p>كل بطاقة تفتح المادة كاملة بسياقها ومقتبسها ومراجعها. الأرشيف ينمو بإضافة المواد المعتمدة فقط.</p>
+        </div>
+        <span class="wm-count" id="wmResultCount" role="status" aria-live="polite"></span>
+      </div>
+
+      <noscript><p class="wm-note">هذه الصفحة تعمل كاملة دون جافاسكربت للقراءة، لكن التصفية والتقويم يحتاجان تفعيله.</p></noscript>
+
+      <div id="wmArchive" class="wm-archive">
+        {%- for e in include.events -%}
+        <article class="wm-card wm-archive-card" data-open-id="{{ e.id | escape }}" tabindex="0" role="button">
+          <small>{{ e.date.gregorian_display | escape }}{% if e.date.gregorian_display_fr and e.precision != "year_only" %} <span class="wm-fr" lang="fr" dir="ltr">{{ e.date.gregorian_display_fr | escape }}</span>{% endif %} · {{ e.place | escape }}</small>
+          <h3>{{ e.title | escape }}</h3>
+          <p>{{ e.summary | escape }}</p>
+          {%- if e.precision == "exact_day" -%}
+          <span class="wm-badge exact">تاريخ مؤكد</span>
+          {%- elsif e.precision == "year_only" -%}
+          <span class="wm-badge">سنة فقط</span>
+          {%- else -%}
+          <span class="wm-badge disputed">مختلف في تاريخه</span>
+          {%- endif -%}
+        </article>
+        {%- endfor -%}
+      </div>
+
+      <article id="wmDetail" class="wm-card wm-detail" aria-live="polite"></article>
+    </div>
+  </section>
+
+  <section class="wm-section" aria-labelledby="wmYearsTitle">
+    <div class="wm-shell">
+      <div class="wm-section-head">
+        <div>
+          <h2 id="wmYearsTitle" class="font-maghrebi">الأرشيف السنوي</h2>
+          <p>الأحداث مجمّعة حسب السنة الميلادية. اضغط على سنة لتصفية الأرشيف، أو على عنوان لفتح البطاقة.</p>
+        </div>
+      </div>
+      <div id="wmYears" class="wm-years">
+        {%- assign wm_years = include.events | map: "date" | map: "year" | uniq | sort | reverse -%}
+        {%- for y in wm_years -%}
+        <div class="wm-card wm-year-card">
+          <h3>{{ y }}</h3>
+          <ul>
+            {%- for e in include.events -%}
+              {%- if e.date.year == y -%}
+              <li>
+                <button type="button" data-open-id="{{ e.id | escape }}">{{ e.title | escape }}</button>
+                <small>{{ e.date.gregorian_display | escape }}{% if e.date.gregorian_display_fr and e.precision != "year_only" %} <span class="wm-fr" lang="fr" dir="ltr">{{ e.date.gregorian_display_fr | escape }}</span>{% endif %} · {{ e.place | escape }}</small>
+              </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+          <button type="button" class="wm-chip" data-year-filter="{{ y }}" style="margin-top:.8rem">تصفية سنة {{ y }}</button>
+        </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+
+  <section class="wm-section alt wm-method" aria-labelledby="wmMethodTitle">
+    <div class="wm-shell">
+      <div class="wm-section-head">
+        <div>
+          <h2 id="wmMethodTitle" class="font-maghrebi">قاعدة التوثيق</h2>
+          <p>هذا الركن لا يعتمد النقل المتداول، بل يثبت التاريخ من مصدره ثم يعرضه.</p>
+        </div>
+      </div>
+      <div class="wm-method-grid">
+        <div class="wm-card wm-panel">
+          <h3>ثلاث درجات لليقين</h3>
+          <ul>
+            <li><strong>تاريخ مؤكد:</strong> ثبت اليوم والشهر والسنة في مصدر، فيُعرض في «في مثل هذا اليوم».</li>
+            <li><strong>سنة فقط:</strong> ثبتت السنة دون اليوم، فيُعرض في «حدث في مثل هذه السنة».</li>
+            <li><strong>مختلف في تاريخه:</strong> تباينت المصادر في يومه، فيُعرض بوسمه ولا يُستعمل في بطاقة اليوم.</li>
+          </ul>
+        </div>
+        <div class="wm-card wm-panel">
+          <h3>ما لا نجيزه</h3>
+          <ul>
+            <li>اختلاق حدث أو تاريخ أو مرجع.</li>
+            <li>إدراج أحداث كوارث معاصرة أو إعادة نشر أرقام ضحايا منقولات؛ السياق هنا تاريخي موثق.</li>
+            <li>ملء يومٍ خالٍ بواقعة غير مثبتة لمجرد إبقاء الصفحة مأهولة.</li>
+          </ul>
+        </div>
+        <div class="wm-card wm-panel">
+          <h3>كيف يُضاف حدث؟</h3>
+          <ul>
+            <li>يُضاف في ملف البيانات <code>_data/water_memory.yml</code> بحالة <code>draft</code>.</li>
+            <li>تُرفق المراجع مع موضع الاستشهاد (صفحة، مادة، رقم وثيقة).</li>
+            <li>لا يُنشر إلا بعد مراجعة تُحوّله إلى <code>published</code> و<code>approved</code>، ويمرّ عبر سكربت التحقق.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  var raw = document.getElementById('wmData').textContent;
+  var data = {meta:{}, eras:[], regions:[], domains:[], events:[]};
+  try { data = JSON.parse(raw) || data; } catch(err) { data = {meta:{}, eras:[], regions:[], domains:[], events:[]}; }
+  var entries = (data.events || []).filter(function(e){
+    return e && e.status === 'published' && e.review && e.review.status === 'approved';
+  });
+  var monthNames = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليوز','غشت','شتنبر','أكتوبر','نونبر','دجنبر'];
+  var monthNamesFr = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  var state = {q:'', domain:'', era:'', region:'', year:null, month:null, yearFilter:null};
+
+  function norm(v){
+    return String(v == null ? '' : v).toLowerCase()
+      .replace(/[\u064B-\u065F\u0670]/g,'')
+      .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+      .replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ـ/g,'')
+      .replace(/[٠-٩]/g,function(d){return '0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)];})
+      .trim();
+  }
+  function esc(v){
+    return String(v == null ? '' : v).replace(/[&<>"']/g,function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function safeUrl(u){
+    u = String(u || '').trim();
+    return /^https?:\/\//i.test(u) || /^\/[^\/]/.test(u) ? u : '';
+  }
+  function labelFor(list, id){
+    var found = (list || []).filter(function(x){ return x.id === id; })[0];
+    return found ? found.label_ar : id;
+  }
+  function list(arr){
+    return (arr || []).map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('');
+  }
+  function canonical(){
+    var c = document.querySelector('link[rel="canonical"]');
+    return c && c.href ? c.href : String(location.origin + location.pathname);
+  }
+  function baseUrl(){ return canonical().split('#')[0]; }
+  function todayParts(){
+    var zone = (data.meta && data.meta.timezone) || 'Africa/Casablanca';
+    try {
+      var parts = new Intl.DateTimeFormat('en-GB',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+      var out = {};
+      parts.forEach(function(p){ out[p.type] = p.value; });
+      return {y:parseInt(out.year,10), m:parseInt(out.month,10), d:parseInt(out.day,10)};
+    } catch(err){
+      var n = new Date();
+      return {y:n.getFullYear(), m:n.getMonth()+1, d:n.getDate()};
+    }
+  }
+  function mdOf(p){ return String(p.m).padStart(2,'0') + '-' + String(p.d).padStart(2,'0'); }
+  function dayOfYear(p){
+    var start = Date.UTC(p.y,0,1), now = Date.UTC(p.y,p.m-1,p.d);
+    return Math.floor((now-start)/86400000)+1;
+  }
+  function daysUntil(target, now){
+    var a = dayOfYear(now), b = target;
+    return b >= a ? b - a : (365 - a + b);
+  }
+  function isExact(e){ return e.precision === 'exact_day' && e.date && e.date.month_day; }
+  function isYearOnly(e){ return e.precision === 'year_only'; }
+  function isDisputed(e){ return e.precision === 'disputed'; }
+
+  function sourceHTML(entry){
+    return (entry.sources || []).map(function(s){
+      var u = safeUrl(s.url), title = u
+        ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(s.title) + '</a>'
+        : esc(s.title);
+      return '<div class="wm-source"><strong>' + title + '</strong>'
+        + '<span>' + esc([s.author, s.publisher, s.year, s.type].filter(Boolean).join(' · ')) + '</span>'
+        + (s.locator ? '<span class="loc">موضع الاستشهاد: ' + esc(s.locator) + '</span>' : '')
+        + '<span>' + esc(s.note || '') + '</span></div>';
+    }).join('');
+  }
+  function relationHTML(entry){
+    return (entry.related || []).map(function(r){
+      var u = safeUrl(r.url);
+      return u ? '<li><a href="' + esc(u) + '">' + esc(r.label) + '</a></li>' : '';
+    }).join('');
+  }
+  function certaintyHTML(entry){
+    var d = entry.date || {};
+    var prec = 'تاريخ مؤكد';
+    if(entry.precision === 'year_only') prec = 'ثبتت السنة فقط';
+    if(entry.precision === 'disputed') prec = 'مختلف في تاريخه';
+    return '<div class="wm-note"><strong>درجة اليقين:</strong> ' + esc(prec) + '<br>'
+      + '<strong>التوثيق:</strong> ' + esc(d.certainty || '') + '<br>'
+      + '<strong>التحويل الهجري:</strong> ' + esc(d.hijri_basis || '') + '<br>'
+      + esc(d.note || '') + '</div>';
+  }
+  function dateBoxHTML(entry){
+    var d = entry.date || {};
+    return '<div class="wm-datebox">'
+      + '<div><small>التاريخ الميلادي</small><strong>' + esc(d.gregorian_display || '') + '</strong>'
+      + (d.gregorian_display_fr ? '<span class="wm-date-fr" lang="fr" dir="ltr">' + esc(d.gregorian_display_fr) + '</span>' : '')
+      + '</div>'
+      + '<div><small>التاريخ الهجري</small><strong>' + esc(d.hijri || 'غير مثبت') + '</strong></div>'
+      + '<div><small>المكان</small><strong>' + esc(entry.place || '') + (entry.place_detail ? ' — ' + esc(entry.place_detail) : '') + '</strong></div>'
+      + '</div>';
+  }
+  function quoteHTML(entry){
+    var q = entry.quote;
+    if(!q || !q.text) return '';
+    return '<figure class="wm-quote"' + (q.lang === 'fr' ? ' dir="ltr"' : '') + '>'
+      + '<blockquote>«' + esc(q.text) + '»</blockquote>'
+      + '<figcaption>المصدر: ' + esc(q.source_title || '') + '</figcaption></figure>';
+  }
+  function mapHTML(entry){
+    if(entry.hide_map) return '';
+    var c = entry.coords;
+    if(!c || !c.lat || !c.lon) return '';
+    var lat = Number(c.lat), lon = Number(c.lon);
+    var bbox = [lon-0.08, lat-0.05, lon+0.08, lat+0.05].map(function(n){ return n.toFixed(4); }).join('%2C');
+    var src = 'https://www.openstreetmap.org/export/embed.html?bbox=' + bbox + '&layer=mapnik&marker=' + lat + '%2C' + lon;
+    return '<h4 style="margin-top:1.2rem">الموقع على الخريطة</h4>'
+      + '<iframe class="wm-map" loading="lazy" title="خريطة موقع: ' + esc(entry.place) + '" src="' + src + '" referrerpolicy="no-referrer"></iframe>'
+      + '<a class="wm-map-link" href="https://www.openstreetmap.org/?mlat=' + lat + '&mlon=' + lon + '#map=9/' + lat + '/' + lon + '" target="_blank" rel="noopener noreferrer">فتح الخريطة في نافذة جديدة</a>';
+  }
+  function shareHTML(entry){
+    var url = baseUrl() + '#' + encodeURIComponent(entry.id);
+    var text = entry.title + ' — ذاكرة الماء بالمغرب';
+    var u = encodeURIComponent(url), t = encodeURIComponent(text);
+    return '<div class="wm-actions" aria-label="مشاركة الحدث">'
+      + '<a class="wm-btn" href="https://api.whatsapp.com/send?text=' + t + '%20' + u + '" target="_blank" rel="noopener noreferrer">واتساب</a>'
+      + '<a class="wm-btn secondary" href="https://t.me/share/url?url=' + u + '&text=' + t + '" target="_blank" rel="noopener noreferrer">تيليغرام</a>'
+      + '<a class="wm-btn secondary" href="https://twitter.com/intent/tweet?text=' + t + '&url=' + u + '" target="_blank" rel="noopener noreferrer">إكس</a>'
+      + '<a class="wm-btn secondary" href="https://www.facebook.com/sharer/sharer.php?u=' + u + '" target="_blank" rel="noopener noreferrer">فيسبوك</a>'
+      + '<button type="button" class="wm-btn ghost" data-copy="' + esc(url) + '">نسخ الرابط</button>'
+      + '</div>';
+  }
+  function figureHTML(entry){
+    var ill = entry.illustration || {};
+    var kind = ill.kind || '';
+    var caption = ill.caption || 'رسم تخطيطي حديث؛ ليس وثيقة تاريخية.';
+    var svg = '';
+    if(kind === 'river'){
+      svg = '<svg viewBox="0 0 420 210" role="img" aria-label="رسم تخطيطي لوادٍ ينحدر من الجبل">'
+        + '<rect x="1" y="1" width="418" height="208" rx="8" fill="#fbfdfc" stroke="#dbe4de"/>'
+        + '<path d="M0 44 L120 20 L196 62 L286 30 L420 56 L420 0 L0 0 Z" fill="#dfe9e3"/>'
+        + '<path d="M0 44 L120 20 L196 62 L286 30 L420 56" fill="none" stroke="#a9bdb4" stroke-width="1.5"/>'
+        + '<path d="M330 96 C280 112 300 142 238 154 C190 164 210 186 150 196" fill="none" stroke="#2b7a74" stroke-width="8" stroke-linecap="round" opacity=".85"/>'
+        + '<path d="M330 96 C280 112 300 142 238 154 C190 164 210 186 150 196" fill="none" stroke="#8fd0c6" stroke-width="2.5" stroke-linecap="round"/>'
+        + '<path d="M318 70 L330 96 M300 72 L330 96" stroke="#2b7a74" stroke-width="2"/>'
+        + '<circle cx="150" cy="196" r="5" fill="#b3863c"/>'
+        + '<text x="24" y="188" font-size="10" fill="#5d6a66">منحدر جبلي</text>'
+        + '<text x="300" y="188" font-size="10" fill="#5d6a66">سهل</text>'
+        + '</svg>';
+    } else if(kind === 'dam'){
+      svg = '<svg viewBox="0 0 420 210" role="img" aria-label="رسم تخطيطي لمقطع سد وحقينة">'
+        + '<rect x="1" y="1" width="418" height="208" rx="8" fill="#fbfdfc" stroke="#dbe4de"/>'
+        + '<path d="M20 150 L110 40 L150 40 L110 150 Z" fill="#e6dcc6" stroke="#c4b596"/>'
+        + '<path d="M96 150 L150 40 L156 40 L102 150 Z" fill="#d9ccb0" stroke="#c4b596"/>'
+        + '<path d="M20 120 Q80 104 110 118" fill="none" stroke="#2b7a74" stroke-width="6" opacity=".55"/>'
+        + '<path d="M18 150 H402" stroke="#b9c9c1" stroke-width="2"/>'
+        + '<path d="M156 150 H400 V196 H156 Z" fill="#e2f0ec" stroke="#c7ddd7"/>'
+        + '<text x="30" y="176" font-size="10" fill="#5d6a66">حقينة</text>'
+        + '<text x="160" y="176" font-size="10" fill="#5d6a66">مجرى أسفل السد</text>'
+        + '<text x="60" y="34" font-size="10" fill="#7a4d16">سد</text>'
+        + '</svg>';
+    } else if(kind === 'law'){
+      svg = '<svg viewBox="0 0 420 210" role="img" aria-label="رسم تخطيطي لطبقات النص القانوني">'
+        + '<rect x="1" y="1" width="418" height="208" rx="8" fill="#fbfdfc" stroke="#dbe4de"/>'
+        + '<rect x="54" y="34" width="230" height="150" rx="4" fill="#faf6ec" stroke="#d8c9a8"/>'
+        + '<rect x="70" y="50" width="230" height="150" rx="4" fill="#fbf8ef" stroke="#d8c9a8"/>'
+        + '<rect x="86" y="66" width="230" height="120" rx="4" fill="#fffdf8" stroke="#c9b992"/>'
+        + '<path d="M106 92 H292 M106 112 H292 M106 132 H262 M106 152 H292" stroke="#c9b992"/>'
+        + '<circle cx="300" cy="168" r="20" fill="none" stroke="#b3863c" stroke-width="2"/>'
+        + '<circle cx="300" cy="168" r="14" fill="none" stroke="#b3863c" stroke-width="1"/>'
+        + '<text x="96" y="180" font-size="10" fill="#7a4d16">ظهير · قانون · مرسوم</text>'
+        + '</svg>';
+    } else {
+      svg = '<svg viewBox="0 0 420 210" role="img" aria-label="رسم تخطيطي لأرشيف">'
+        + '<rect x="1" y="1" width="418" height="208" rx="8" fill="#fbfdfc" stroke="#dbe4de"/>'
+        + '<rect x="100" y="30" width="220" height="150" rx="4" fill="#fffdf8" stroke="#d8c9a8"/>'
+        + '<path d="M126 66 H294 M126 88 H294 M126 110 H270 M126 132 H294" stroke="#c9b992"/>'
+        + '<text x="126" y="168" font-size="10" fill="#5d6a66">أرشيف ذاكرة الماء</text>'
+        + '</svg>';
+    }
+    return '<figure class="wm-figure">' + svg + '<figcaption>' + esc(caption) + '</figcaption></figure>';
+  }
+
+  function featureHTML(entry, opts){
+    opts = opts || {};
+    var era = labelFor(data.eras, entry.era);
+    return '<div class="wm-feature-body">'
+      + '<div class="wm-kicker"><span>' + esc(entry.event_type || '') + '</span><span>' + esc(era) + '</span><span>' + esc(entry.place || '') + '</span></div>'
+      + '<h3 class="font-maghrebi">' + esc(entry.title) + '</h3>'
+      + '<p class="wm-lead">' + esc(entry.summary) + '</p>'
+      + dateBoxHTML(entry)
+      + '<div class="wm-block"><h4>السرد التاريخي</h4><p>' + esc(entry.narrative) + '</p></div>'
+      + quoteHTML(entry)
+      + '<div class="wm-block"><h4>الخلفية التاريخية</h4><p>' + esc(entry.context) + '</p></div>'
+      + '<div class="wm-block"><h4>الأهمية في تاريخ الماء</h4><ul>' + list(entry.significance) + '</ul></div>'
+      + certaintyHTML(entry)
+      + shareHTML(entry)
+      + (opts.archiveLink === false ? '' : '<div class="wm-actions"><button type="button" class="wm-btn secondary" data-open-id="' + esc(entry.id) + '">فتح البطاقة الكاملة</button></div>')
+      + '</div>';
+  }
+  function sideHTML(entry){
+    return '<h4>ورقة الحدث</h4>'
+      + figureHTML(entry)
+      + '<div class="wm-filtergroup"><span>التصنيف</span><div class="wm-tags">'
+      + (entry.domains || []).map(function(d){ return '<span class="wm-chip">' + esc(labelFor(data.domains, d)) + '</span>'; }).join('')
+      + '</div></div>'
+      + (entry.tags || []).length ? '<div class="wm-filtergroup"><span>كلمات مفتاحية</span><div class="wm-tags">' + entry.tags.map(function(t){ return '<span class="wm-chip">' + esc(t) + '</span>'; }).join('') + '</div></div>' : ''
+      + mapHTML(entry)
+      + '<h4 style="margin-top:1.2rem">المراجع</h4>' + sourceHTML(entry)
+      + '<h4 style="margin-top:1.2rem">روابط ذات صلة</h4><ul class="wm-linklist">' + relationHTML(entry) + '</ul>';
+  }
+
+  function renderToday(){
+    var box = document.getElementById('wmTodayBody');
+    var side = document.getElementById('wmTodaySide');
+    var p = todayParts(), md = mdOf(p);
+    var dateLabel = p.d + ' ' + monthNames[p.m-1] + ' ' + p.y;
+    var dateLabelFr = p.d + ' ' + monthNamesFr[p.m-1] + ' ' + p.y;
+    var elDate = document.getElementById('wmTodayDate');
+    if(elDate) elDate.innerHTML = esc('تاريخ اليوم: ' + dateLabel)
+      + ' · <span class="wm-fr" lang="fr" dir="ltr">' + esc(dateLabelFr) + '</span>';
+
+    var exact = entries.filter(function(e){ return isExact(e) && e.date.month_day === md; });
+    var mode = document.getElementById('wmTodayMode');
+
+    if(exact.length){
+      var e = exact[0];
+      box.innerHTML = featureHTML(e);
+      side.innerHTML = sideHTML(e);
+      if(mode) mode.textContent = 'حدث مؤكد في مثل هذا اليوم';
+    } else {
+      var upcoming = entries.filter(isExact).map(function(e){
+        var bits = e.date.month_day.split('-');
+        var doy = dayOfYear({y:p.y, m:parseInt(bits[0],10), d:parseInt(bits[1],10)});
+        return {e:e, dist:daysUntil(doy,p)};
+      }).sort(function(a,b){ return a.dist - b.dist; }).slice(0,3);
+      box.innerHTML = '<div class="wm-feature-body"><div class="wm-empty">'
+        + '<div class="mark">◌</div>'
+        + '<h3>لا يوجد في هذا اليوم حدثٌ ثبت يومه وشهره</h3>'
+        + '<p>لا نعرض واقعة غير مثبتة لمجرد ملء الصفحة. هذا الركن يفضّل الصمت على التخمين، ويدعوك إلى استكشاف ما ثبت من ذاكرة الماء.</p>'
+        + (upcoming.length ? '<p class="sub">أقرب الأحداث المؤكدة</p><ul class="wm-empty-list">' + upcoming.map(function(x){
+            return '<li><button type="button" data-open-id="' + esc(x.e.id) + '">' + esc(x.e.title) + '</button><br><small>' + esc(x.e.date.gregorian_display)
+              + (x.e.date.gregorian_display_fr ? ' · <span class="wm-fr" lang="fr" dir="ltr">' + esc(x.e.date.gregorian_display_fr) + '</span>' : '')
+              + ' · ' + esc(x.e.place) + ' — بعد ' + x.dist + ' يوماً</small></li>';
+          }).join('') + '</ul>' : '')
+        + '<div class="wm-actions" style="justify-content:center"><button type="button" class="wm-btn" data-scroll="wmArchive">تصفح الأرشيف الكامل</button></div>'
+        + '</div></div>';
+      side.innerHTML = '<h4>لماذا صفحة فارغة؟</h4><p style="font-size:.86rem;line-height:1.95;color:#4f5c58">لأن قاعدة الركن تمنع اختلاق تاريخ. عدد الأحداث ذات اليوم المؤكد محدود اليوم، وينمو كلما أضفنا مادة موثقة. ما ثبتت سنته فقط تجده في قسم «حدث في مثل هذه السنة» أسفل الصفحة.</p>'
+        + '<h4 style="margin-top:1.2rem">روابط سريعة</h4><ul class="wm-linklist"><li><a href="#wmYearTitle">حدث في مثل هذه السنة</a></li><li><a href="#wmArchiveTitle">الأرشيف الكامل</a></li><li><a href="/timeline/">خط الزمن</a></li></ul>';
+      if(mode) mode.textContent = 'لا مناسبة يومية مؤكدة — نعرض البدائل الموثقة';
+    }
+    document.getElementById('wmStatCount').textContent = entries.length;
+    var years = entries.map(function(e){ return e.date && e.date.year; }).filter(Boolean);
+    document.getElementById('wmStatYears').textContent = years.filter(function(v,i,a){ return a.indexOf(v) === i; }).length;
+    document.getElementById('wmApprovedCount').textContent = exact.length ? 'حدث مطابق ليوم الزيارة' : 'لا حدث مطابق اليوم';
+  }
+
+  function renderYearOnly(){
+    var rows = entries.filter(isYearOnly).sort(function(a,b){ return b.date.year - a.date.year; });
+    var box = document.getElementById('wmYearBody');
+    var count = document.getElementById('wmYearCount');
+    if(count) count.textContent = rows.length + ' أحداث';
+    if(!rows.length){ box.innerHTML = '<div class="wm-empty"><p>لا توجد بعد أحداث ثبتت سنتها فقط.</p></div>'; return; }
+    box.innerHTML = rows.map(function(e){
+      return '<article class="wm-card wm-archive-card" data-open-id="' + esc(e.id) + '" tabindex="0" role="button">'
+        + '<small>سنة ' + esc(e.date.year) + ' · ' + esc(e.place) + '</small>'
+        + '<h3>' + esc(e.title) + '</h3><p>' + esc(e.summary) + '</p>'
+        + '<span class="wm-badge">سنة فقط</span></article>';
+    }).join('');
+  }
+
+  function buildChips(boxId, group, values, labeler, allLabel){
+    var box = document.getElementById(boxId);
+    if(!box) return;
+    var html = '<button type="button" class="wm-chip" data-group="' + group + '" data-value="" aria-pressed="' + (state[group] ? 'false' : 'true') + '">' + allLabel + '</button>';
+    values.forEach(function(v){
+      html += '<button type="button" class="wm-chip" data-group="' + group + '" data-value="' + esc(v) + '" aria-pressed="' + (state[group] === v ? 'true' : 'false') + '">' + esc(labeler(v)) + '</button>';
+    });
+    box.innerHTML = html;
+  }
+  function renderFilters(){
+    var domains = [], eras = [], regions = [];
+    entries.forEach(function(e){
+      (e.domains || []).forEach(function(d){ if(domains.indexOf(d) === -1) domains.push(d); });
+      if(e.era && eras.indexOf(e.era) === -1) eras.push(e.era);
+      if(e.region && regions.indexOf(e.region) === -1) regions.push(e.region);
+    });
+    buildChips('wmDomainFilters','domain',domains,function(v){ return labelFor(data.domains,v); },'كل الأنواع');
+    buildChips('wmEraFilters','era',eras,function(v){ return labelFor(data.eras,v); },'كل العصور');
+    buildChips('wmRegionFilters','region',regions,function(v){ return labelFor(data.regions,v); },'كل المجالات');
+  }
+
+  function filtered(){
+    var q = norm(state.q);
+    return entries.filter(function(e){
+      var d = e.date || {};
+      var hay = [e.title,e.summary,e.narrative,e.context,e.event_type,e.place,e.place_detail,
+        d.gregorian,d.gregorian_display,d.gregorian_display_fr,d.hijri,d.year]
+        .concat(e.tags || [], (e.domains || []).map(function(x){ return labelFor(data.domains,x); }))
+        .join(' ');
+      if(state.domain && (e.domains || []).indexOf(state.domain) === -1) return false;
+      if(state.era && e.era !== state.era) return false;
+      if(state.region && e.region !== state.region) return false;
+      if(state.yearFilter && (!e.date || e.date.year !== state.yearFilter)) return false;
+      return !q || norm(hay).indexOf(q) !== -1;
+    }).sort(function(a,b){
+      var ay = (a.date && a.date.year) || 0, by = (b.date && b.date.year) || 0;
+      if(ay !== by) return by - ay;
+      return String(b.date && b.date.gregorian || '').localeCompare(String(a.date && a.date.gregorian || ''));
+    });
+  }
+  function renderArchive(){
+    var rows = filtered(), box = document.getElementById('wmArchive');
+    var rc = document.getElementById('wmResultCount');
+    if(rc) rc.textContent = rows.length + ' من ' + entries.length + ' حدثاً';
+    if(!rows.length){
+      box.innerHTML = '<div class="wm-empty"><h3>لا يوجد حدث مطابق</h3><p>جرّب كلمة أخرى أو أزل أحد الفلاتر.</p></div>';
+      return;
+    }
+    box.innerHTML = rows.map(function(e){
+      var badge = '<span class="wm-badge">سنة فقط</span>';
+      var small = 'سنة ' + esc(e.date.year);
+      var fr = '';
+      if(isExact(e)){ badge = '<span class="wm-badge exact">تاريخ مؤكد</span>'; small = esc(e.date.gregorian_display); }
+      if(isDisputed(e)){ badge = '<span class="wm-badge disputed">مختلف في تاريخه</span>'; small = esc(e.date.gregorian_display); }
+      if(!isYearOnly(e) && e.date.gregorian_display_fr){
+        fr = ' <span class="wm-fr" lang="fr" dir="ltr">' + esc(e.date.gregorian_display_fr) + '</span>';
+      }
+      return '<article class="wm-card wm-archive-card" data-open-id="' + esc(e.id) + '" tabindex="0" role="button">'
+        + '<small>' + small + fr + ' · ' + esc(e.place) + '</small>'
+        + '<h3>' + esc(e.title) + '</h3><p>' + esc(e.summary) + '</p>' + badge + '</article>';
+    }).join('');
+  }
+
+  function openDetail(id){
+    var e = entries.filter(function(x){ return x.id === id; })[0];
+    if(!e) return;
+    var box = document.getElementById('wmDetail');
+    box.innerHTML = '<div class="wm-detail-head"><div><div class="wm-kicker"><span>' + esc(e.event_type || '') + '</span><span>' + esc(labelFor(data.eras,e.era)) + '</span><span>' + esc(e.place || '') + '</span></div>'
+      + '<h3>' + esc(e.title) + '</h3></div><button type="button" class="wm-close" data-close-detail>إغلاق</button></div>'
+      + '<p style="color:#4f5c58;line-height:1.95">' + esc(e.summary) + '</p>'
+      + dateBoxHTML(e) + certaintyHTML(e)
+      + '<div class="wm-para"><strong>السرد</strong><div>' + esc(e.narrative) + '</div></div>'
+      + (e.quote && e.quote.text ? '<div class="wm-para"><strong>نص من المصدر</strong><div>' + quoteHTML(e) + '</div></div>' : '')
+      + '<div class="wm-para"><strong>الخلفية</strong><div>' + esc(e.context) + '</div></div>'
+      + '<div class="wm-para"><strong>الأهمية</strong><div><ul>' + list(e.significance) + '</ul></div></div>'
+      + '<div class="wm-para"><strong>الموقع</strong><div>' + (mapHTML(e) || esc(e.place_detail || e.place || '')) + '</div></div>'
+      + '<div class="wm-para"><strong>المراجع</strong><div>' + sourceHTML(e) + '</div></div>'
+      + '<div class="wm-para"><strong>روابط</strong><div><ul class="wm-linklist">' + relationHTML(e) + '</ul></div></div>'
+      + shareHTML(e);
+    box.classList.add('open');
+    if(history && history.replaceState){ try{ history.replaceState(null,'','#' + e.id); }catch(err){} }
+    box.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+
+  function renderCalendar(){
+    var sel = document.getElementById('wmYear'), years = [];
+    entries.forEach(function(e){ if(e.date && e.date.year && years.indexOf(e.date.year) === -1) years.push(e.date.year); });
+    years.sort(function(a,b){ return b-a; });
+    if(!state.year) state.year = years[0] || todayParts().y;
+    if(!state.month){
+      var first = entries.filter(function(e){ return e.date && e.date.year === state.year && e.date.gregorian; })[0];
+      if(first) state.month = parseInt(first.date.gregorian.split('-')[1],10);
+    }
+    sel.innerHTML = years.map(function(y){ return '<option value="' + y + '"' + (y === state.year ? ' selected' : '') + '>' + y + ' ميلادي</option>'; }).join('');
+    document.getElementById('wmMonths').innerHTML = monthNames.map(function(m,i){
+      var n = i+1, count = entries.filter(function(e){ return e.date && e.date.year === state.year && e.date.gregorian && parseInt(e.date.gregorian.split('-')[1],10) === n; }).length;
+      return '<button type="button" class="wm-chip' + (state.month === n ? ' on' : '') + '" data-cal-month="' + n + '" aria-pressed="' + (state.month === n ? 'true' : 'false') + '">'
+        + m + (count ? ' · ' + count : '')
+        + '<span class="wm-fr" lang="fr" dir="ltr">' + esc(monthNamesFr[i]) + '</span></button>';
+    }).join('');
+    var m = state.month || 1, days = new Date(state.year, m, 0).getDate(), html = '';
+    for(var i=1;i<=days;i++){
+      var ex = entries.filter(function(e){ return isExact(e) && e.date.year === state.year && parseInt(e.date.gregorian.split('-')[1],10) === m && parseInt(e.date.gregorian.split('-')[2],10) === i; })[0];
+      var di = entries.filter(function(e){ return isDisputed(e) && e.date.year === state.year && parseInt(e.date.gregorian.split('-')[1],10) === m && parseInt(e.date.gregorian.split('-')[2],10) === i; })[0];
+      if(ex) html += '<button type="button" class="wm-day has" data-open-id="' + esc(ex.id) + '" aria-label="' + i + ' ' + monthNames[m-1] + ' / ' + i + ' ' + esc(monthNamesFr[m-1]) + ' — حدث مؤكد">' + i + '</button>';
+      else if(di) html += '<button type="button" class="wm-day has-disputed" data-open-id="' + esc(di.id) + '" aria-label="' + i + ' ' + monthNames[m-1] + ' / ' + i + ' ' + esc(monthNamesFr[m-1]) + ' — تاريخ مختلف فيه">' + i + '</button>';
+      else html += '<button type="button" class="wm-day" disabled>' + i + '</button>';
+    }
+    document.getElementById('wmDays').innerHTML = html;
+    document.getElementById('wmCalendarNote').textContent = (data.meta && data.meta.calendar_note) || '';
+  }
+
+  function copyText(text, btn){
+    function done(msg){ var old = btn.textContent; btn.textContent = msg; window.setTimeout(function(){ btn.textContent = old; }, 1800); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done('تم النسخ'); }, fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done('تم النسخ'); } catch(err){ done('تعذّر النسخ'); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  document.addEventListener('click', function(ev){
+    var t = ev.target;
+    var opener = t.closest('[data-open-id]');
+    if(opener){ openDetail(opener.getAttribute('data-open-id')); return; }
+    if(t.closest('[data-close-detail]')){ document.getElementById('wmDetail').classList.remove('open'); return; }
+    var cp = t.closest('[data-copy]');
+    if(cp){ copyText(cp.getAttribute('data-copy'), cp); return; }
+    var chip = t.closest('[data-group]');
+    if(chip){ state[chip.getAttribute('data-group')] = chip.getAttribute('data-value') || ''; renderFilters(); renderArchive(); return; }
+    var cm = t.closest('[data-cal-month]');
+    if(cm){ state.month = parseInt(cm.getAttribute('data-cal-month'),10); renderCalendar(); return; }
+    if(t.closest('#wmPrevYear') || t.closest('#wmNextYear')){
+      var years = entries.map(function(e){ return e.date && e.date.year; }).filter(Boolean).sort(function(a,b){ return a-b; });
+      var i = years.indexOf(state.year), step = t.closest('#wmNextYear') ? 1 : -1;
+      if(i === -1){ i = step > 0 ? 0 : years.length-1; } else { i = Math.min(years.length-1, Math.max(0, i+step)); }
+      state.year = years[i]; state.month = null; renderCalendar(); return;
+    }
+    var yf = t.closest('[data-year-filter]');
+    if(yf){
+      var yfYear = parseInt(yf.getAttribute('data-year-filter'),10);
+      state.yearFilter = yfYear; state.year = yfYear; state.month = null;
+      renderCalendar(); renderArchive();
+      var target = document.getElementById('wmArchiveTitle');
+      if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+      return;
+    }
+    if(t.closest('#wmResetFilters')){
+      state.q = state.domain = state.era = state.region = '';
+      state.year = null; state.month = null; state.yearFilter = null;
+      document.getElementById('wmQuery').value = '';
+      renderFilters(); renderArchive(); renderCalendar(); return;
+    }
+    var sc = t.closest('[data-scroll]');
+    if(sc){ var el = document.getElementById(sc.getAttribute('data-scroll')); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); return; }
+  });
+  document.addEventListener('keydown', function(ev){
+    if((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches('[data-open-id]')){
+      ev.preventDefault(); openDetail(ev.target.getAttribute('data-open-id'));
+    }
+  });
+  document.getElementById('wmQuery').addEventListener('input', function(){ state.q = this.value; renderArchive(); });
+  document.getElementById('wmYear').addEventListener('change', function(){ state.year = parseInt(this.value,10); state.month = null; renderCalendar(); });
+
+  renderToday(); renderYearOnly(); renderFilters(); renderArchive(); renderCalendar();
+  if(location.hash){
+    var id = decodeURIComponent(location.hash.replace('#',''));
+    if(entries.some(function(e){ return e.id === id; })) openDetail(id);
+  }
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "ذاكرة الماء بالمغرب: في مثل هذا اليوم",
+  "description": "أحداث مائية موثقة من تاريخ المغرب، مرتبة حسب تاريخ وقوعها، مع تمييز ما ثبت يومه عما ثبتت سنته فقط.",
+  "inLanguage": "ar",
+  "isPartOf": { "@id": "{{ site.url }}/#website" },
+  "numberOfItems": {{ include.events | size }},
+  "itemListElement": [
+    {%- for e in include.events -%}
+    {
+      "@type": "ListItem",
+      "position": {{ forloop.index }},
+      "name": {{ e.title | jsonify }},
+      "description": {{ e.summary | strip_html | truncate: 200 | jsonify }},
+      "url": "{{ page.url | absolute_url }}#{{ e.id }}"
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
+</script>

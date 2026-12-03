@@ -21,10 +21,11 @@ last_modified_at: 2026-12-01
 <nav class="hub-toc" aria-label="دليل الصفحة">
   <ul>
     <li><a href="#latest-news">1 · المستجدات</a></li>
-    <li><a href="#research-topics">2 · محاور البحث والمنهج</a></li>
-    <li><a href="#publications">3 · المنشورات</a></li>
-    <li><a href="#water-library">4 · مكتبة الماء</a></li>
-    <li><a href="#water-taxonomy">5 · المعجم والمناطق والمصادر</a></li>
+    <li><a href="#water-memory">2 · ذاكرة الماء</a></li>
+    <li><a href="#research-topics">3 · محاور البحث والمنهج</a></li>
+    <li><a href="#publications">4 · المنشورات</a></li>
+    <li><a href="#water-library">5 · مكتبة الماء</a></li>
+    <li><a href="#water-taxonomy">6 · المعجم والمناطق والمصادر</a></li>
   </ul>
 </nav>
 <div id="top"></div>
@@ -165,6 +166,50 @@ last_modified_at: 2026-12-01
     </div>
 </section>
 {% endif %}
+<!-- ذاكرة الماء: ركن يومي موثق، يُعرض داخل صفحة المستجدات ويحيل إلى صفحته الكاملة -->
+{%- assign wm_hub_events = site.data.water_memory.events | where: "status", "published" | where_exp: "e", "e.review.status == 'approved'" -%}
+{%- assign wm_hub_years = wm_hub_events | map: "date" | map: "year" | uniq | size -%}
+<section id="water-memory" class="py-14 dir-rtl border-b border-stone-200" style="background:linear-gradient(135deg,#08262a 0%,#0f3d42 58%,#123f3a 100%)">
+    <div class="container mx-auto px-8">
+        <div class="max-w-5xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+                <div class="lg:col-span-2">
+                    <span class="inline-block mb-4 px-4 py-1 rounded-full text-xs font-semibold" style="background:rgba(179,134,60,.18);color:#f0d9a8;border:1px solid rgba(179,134,60,.45)">ركن يومي · تاريخ الماء</span>
+                    <h2 class="text-3xl md:text-4xl font-bold font-maghrebi mb-4" style="color:#f4fbf8">ذاكرة الماء — حدث في مثل هذا اليوم</h2>
+                    <p class="text-base md:text-lg leading-relaxed mb-6" style="color:#cfe5df">
+                        نافذة يومية على التشريع والسدود والنزاعات وحقوق الماء وذاكرة الأسماء في تاريخ المغرب. كل بطاقة تحمل تاريخها ومصدرها وموضع الاستشهاد؛ وما لم يثبت يومه يُعرض في «حدث في مثل هذه السنة»، وما اختلف في تاريخه يُوسَم صراحةً.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="{{ '/water-memory/' | relative_url }}" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-bold transition-transform hover:-translate-y-0.5" style="background:#b3863c;color:#0b201f">
+                            افتح ذاكرة اليوم <i class="fas fa-arrow-left"></i>
+                        </a>
+                        <a href="{{ '/water-memory/#wmArchiveTitle' | relative_url }}" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold" style="border:1px solid rgba(207,229,223,.4);color:#e7f5f1">
+                            تصفح الأرشيف الكامل
+                        </a>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="rounded-xl p-4 text-center" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)">
+                        <strong class="block text-3xl font-bold" style="color:#f0d9a8">{{ wm_hub_events | size }}</strong>
+                        <span class="text-xs" style="color:#bfd8d2">حدثاً موثقاً</span>
+                    </div>
+                    <div class="rounded-xl p-4 text-center" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)">
+                        <strong class="block text-3xl font-bold" style="color:#f0d9a8">{{ wm_hub_years }}</strong>
+                        <span class="text-xs" style="color:#bfd8d2">سنة في الأرشيف</span>
+                    </div>
+                    <div class="rounded-xl p-4 text-center" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)">
+                        <strong class="block text-3xl font-bold" style="color:#f0d9a8">3</strong>
+                        <span class="text-xs" style="color:#bfd8d2">درجات يقين</span>
+                    </div>
+                    <div class="rounded-xl p-4 text-center" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)">
+                        <strong class="block text-xl font-bold leading-tight" style="color:#f0d9a8">بلا اختلاق</strong>
+                        <span class="text-xs" style="color:#bfd8d2">قاعدة التحرير</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 <!-- محاور البحث: بنية موضوعية مرئية وقابلة للفهرسة داخل الصفحة نفسها -->
 <section id="research-topics" class="py-14 bg-stone-50 dir-rtl border-y border-stone-200">
     <div class="container mx-auto px-8">
