@@ -1,15 +1,16 @@
 ---
 layout: default
 title: "الأبحاث والمنشورات والمستجدات"
-description: "المستجدات ومحاور البحث والمنشورات ومكتبة الماء في مصادر تاريخ المغرب الوسيط — صفحة مرجعية واحدة."
-keywords: "بحوث ومنشورات, مستجدات, مكتبة الماء, تاريخ النظم المائية, تاريخ المغرب الوسيط, عزيز فردان"
+description: "المستجدات ومحاور البحث والمنشورات وذاكرة الماء ومكتبة الماء في مصادر تاريخ المغرب الوسيط — صفحة مرجعية واحدة."
+keywords: "بحوث ومنشورات, مستجدات, ذاكرة الماء, مكتبة الماء, تاريخ النظم المائية, تاريخ المغرب الوسيط, عزيز فردان"
 image: /dist/images/publications-og-water-1200x630.jpg
 permalink: /publications/
 page_schema: true
 redirect_from:
   - "/research/"
   - "/water-library/"
-last_modified_at: 2026-12-01
+  - "/water-memory/"
+last_modified_at: 2026-12-03
 ---
 
 <style>
@@ -166,49 +167,13 @@ last_modified_at: 2026-12-01
     </div>
 </section>
 {% endif %}
-<!-- ذاكرة الماء: ركن يومي موثق، يُعرض داخل صفحة المستجدات ويحيل إلى صفحته الكاملة -->
-{%- assign wm_hub_events = site.data.water_memory.events | where: "status", "published" | where_exp: "e", "e.review.status == 'approved'" -%}
-{%- assign wm_hub_years = wm_hub_events | map: "date" | map: "year" | uniq | size -%}
-<section id="water-memory" class="py-14 dir-rtl border-b border-stone-200" style="background:linear-gradient(135deg,#08262a 0%,#0f3d42 58%,#123f3a 100%)">
-    <div class="container mx-auto px-8">
-        <div class="max-w-5xl mx-auto">
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
-                <div class="lg:col-span-2">
-                    <span class="inline-block mb-4 px-4 py-1 rounded-full text-xs font-semibold" style="background:rgba(179,134,60,.18);color:#f0d9a8;border:1px solid rgba(179,134,60,.45)">ركن يومي · تاريخ الماء</span>
-                    <h2 class="text-3xl md:text-4xl font-bold font-maghrebi mb-4" style="color:#f4fbf8">ذاكرة الماء — حدث في مثل هذا اليوم</h2>
-                    <p class="text-base md:text-lg leading-relaxed mb-6" style="color:#cfe5df">
-                        نافذة يومية على التشريع والسدود والنزاعات وحقوق الماء وذاكرة الأسماء في تاريخ المغرب. كل بطاقة تحمل تاريخها ومصدرها وموضع الاستشهاد؛ وما لم يثبت يومه يُعرض في «حدث في مثل هذه السنة»، وما اختلف في تاريخه يُوسَم صراحةً.
-                    </p>
-                    <div class="flex flex-wrap gap-3">
-                        <a href="{{ '/water-memory/' | relative_url }}" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-bold transition-transform hover:-translate-y-0.5" style="background:#b3863c;color:#0b201f">
-                            افتح ذاكرة اليوم <i class="fas fa-arrow-left"></i>
-                        </a>
-                        <a href="{{ '/water-memory/#wmArchiveTitle' | relative_url }}" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold" style="border:1px solid rgba(207,229,223,.4);color:#e7f5f1">
-                            تصفح الأرشيف الكامل
-                        </a>
-                    </div>
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div class="rounded-xl p-4 text-center" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)">
-                        <strong class="block text-3xl font-bold" style="color:#f0d9a8">{{ wm_hub_events | size }}</strong>
-                        <span class="text-xs" style="color:#bfd8d2">حدثاً موثقاً</span>
-                    </div>
-                    <div class="rounded-xl p-4 text-center" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)">
-                        <strong class="block text-3xl font-bold" style="color:#f0d9a8">{{ wm_hub_years }}</strong>
-                        <span class="text-xs" style="color:#bfd8d2">سنة في الأرشيف</span>
-                    </div>
-                    <div class="rounded-xl p-4 text-center" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)">
-                        <strong class="block text-3xl font-bold" style="color:#f0d9a8">3</strong>
-                        <span class="text-xs" style="color:#bfd8d2">درجات يقين</span>
-                    </div>
-                    <div class="rounded-xl p-4 text-center" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)">
-                        <strong class="block text-xl font-bold leading-tight" style="color:#f0d9a8">بلا اختلاق</strong>
-                        <span class="text-xs" style="color:#bfd8d2">قاعدة التحرير</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+<!-- ذاكرة الماء: ركن يومي موثق داخل صفحة المستجدات -->
+{%- assign wm_events = site.data.water_memory.events | where: "status", "published" | where_exp: "e", "e.review.status == 'approved'" -%}
+{%- capture wm_payload -%}
+{"meta":{{ site.data.water_memory.meta | jsonify }},"eras":{{ site.data.water_memory.eras | jsonify }},"regions":{{ site.data.water_memory.regions | jsonify }},"domains":{{ site.data.water_memory.domains | jsonify }},"events":[{% for e in wm_events %}{{ e | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}]}
+{%- endcapture -%}
+<section id="water-memory" class="dir-rtl" aria-labelledby="wmTitle">
+    {% include water-memory-body.html payload=wm_payload events=wm_events %}
 </section>
 <!-- محاور البحث: بنية موضوعية مرئية وقابلة للفهرسة داخل الصفحة نفسها -->
 <section id="research-topics" class="py-14 bg-stone-50 dir-rtl border-y border-stone-200">
