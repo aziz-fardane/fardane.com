@@ -13,22 +13,81 @@ redirect_from:
 last_modified_at: 2026-12-03
 ---
 
+{% assign latest_news = site.news | sort: 'date' | reverse | limit: 3 %}
+{%- assign wm_events = site.data.water_memory.events | where: "status", "published" | where_exp: "e", "e.review.status == 'approved'" -%}
 <style>
-    .hub-toc { position: sticky; top: 0; z-index: 40; background: rgba(255,251,235,.96); backdrop-filter: blur(8px); border-bottom: 1px solid #e7d7b5; box-shadow: 0 2px 12px rgba(60,42,14,.06); }
-    .hub-toc ul { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; list-style: none; margin: 0; padding: .6rem 1rem; }
-    .hub-toc a { display: inline-block; padding: .35rem .85rem; border: 1px solid #d9c49a; border-radius: 999px; color: #78350f; text-decoration: none; font: 600 13px/1.6 "Noto Kufi Arabic", sans-serif; }
-    .hub-toc a:hover { background: #78350f; color: #fffbeb; }
+    /* === Publications hub: portal, rail, unified section language === */
+    .hub-shell { max-width: 1180px; margin: 0 auto; padding-inline: clamp(1rem, 4vw, 2rem); }
+
+    .hub-index { position: relative; background: linear-gradient(180deg, #fffbeb 0%, #f7f3e9 100%); border-bottom: 1px solid #e7d7b5; padding-block: clamp(2.2rem, 5vw, 3.6rem); }
+    .hub-index::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(circle at 12% 0%, rgba(180,131,60,.09), transparent 46%), radial-gradient(circle at 88% 100%, rgba(43,122,116,.07), transparent 46%); }
+    .hub-index .hub-shell { position: relative; }
+    .hub-index-head { max-width: 800px; margin: 0 auto clamp(1.6rem, 3vw, 2.4rem); text-align: center; }
+    .hub-eyebrow { margin: 0 0 .6rem; font: 600 .74rem/1.6 "Noto Kufi Arabic", sans-serif; letter-spacing: .14em; color: #9a6a1f; }
+    .hub-index-head h2 { margin: 0 0 .7rem; font: 700 clamp(1.5rem, 3vw, 2rem)/1.4 "Reem Kufi", "Noto Kufi Arabic", sans-serif; color: #4a2d0c; }
+    .hub-index-head p { margin: 0; color: #5b5346; font-size: .95rem; line-height: 2; }
+
+    .hub-levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: clamp(.9rem, 2vw, 1.4rem); align-items: start; }
+    .hub-level { display: flex; flex-direction: column; gap: .65rem; padding: 1.15rem; border: 1px solid #e4d6b9; border-radius: 16px; background: rgba(255,253,247,.74); box-shadow: 0 10px 30px rgba(60,42,14,.04); }
+    .hub-level-head { padding: .2rem .35rem .6rem; border-bottom: 1px solid #eadfc8; }
+    .hub-level-num { display: inline-block; margin-bottom: .35rem; font: 600 .68rem/1.4 "Noto Kufi Arabic", sans-serif; letter-spacing: .08em; color: #8a6a3c; }
+    .hub-level-head h3 { margin: 0; font: 700 1.1rem/1.4 "Noto Kufi Arabic", sans-serif; color: #4a2d0c; }
+    .hub-level-head p { margin: .35rem 0 0; color: #6b6355; font-size: .78rem; line-height: 1.8; }
+    .hub-door { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .7rem; align-items: center; padding: .8rem .85rem; border: 1px solid #e7d7b5; border-radius: 12px; background: #fffdf8; color: inherit; text-decoration: none; transition: border-color .2s, box-shadow .2s, transform .2s; }
+    .hub-door:hover, .hub-door:focus-visible { border-color: #b98a3e; box-shadow: 0 8px 22px rgba(60,42,14,.09); transform: translateY(-2px); }
+    .hub-door-num { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: #f5e9d2; color: #8a5a12; font: 700 .78rem/1 "Noto Kufi Arabic", sans-serif; }
+    .hub-door-title { display: block; font: 700 .98rem/1.5 "Noto Kufi Arabic", sans-serif; color: #4a2d0c; }
+    .hub-door-desc { display: block; margin-top: .15rem; color: #746b5c; font-size: .75rem; line-height: 1.7; }
+    .hub-door-arrow { color: #a67c2e; transition: transform .2s; }
+    .hub-door:hover .hub-door-arrow { transform: translateX(-4px); }
+    .hub-level--live .hub-door-num { background: #e5f2ee; color: #1f5d56; }
+    .hub-level--core .hub-door-num { background: #f5e9d2; color: #8a5a12; }
+    .hub-level--ref .hub-door-num { background: #eef1e2; color: #56622f; }
+
+    .hub-rail { position: sticky; top: 4.4rem; z-index: 20; background: rgba(255,251,235,.97); backdrop-filter: blur(10px); border-block: 1px solid #e7d7b5; box-shadow: 0 3px 14px rgba(60,42,14,.05); }
+    .hub-rail-inner { display: flex; align-items: center; justify-content: center; gap: .35rem; overflow-x: auto; padding: .5rem clamp(.75rem, 3vw, 1.5rem); scrollbar-width: none; scroll-behavior: smooth; }
+    .hub-rail-inner::-webkit-scrollbar { display: none; }
+    .hub-rail a { flex: 0 0 auto; display: inline-flex; align-items: center; gap: .4rem; padding: .38rem .78rem; border: 1px solid #d9c49a; border-radius: 999px; color: #78350f; text-decoration: none; white-space: nowrap; font: 600 12.5px/1.6 "Noto Kufi Arabic", sans-serif; transition: background .2s, color .2s, border-color .2s; }
+    .hub-rail a:hover { background: #f5e9d2; }
+    .hub-rail a.is-active { background: #78350f; border-color: #78350f; color: #fffbeb; }
+    .hub-rail-num { font-size: .68rem; opacity: .7; }
+    .hub-rail a.is-active .hub-rail-num { opacity: .85; }
+
+    .hub-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: start; max-width: 900px; margin: 0 auto clamp(1.4rem, 3vw, 2.2rem); }
+    .hub-head-num { display: grid; place-items: center; width: 3rem; height: 3rem; border: 1px solid #d9c49a; border-radius: 50%; background: #fffbeb; color: #92400e; font: 700 1rem/1 "Noto Kufi Arabic", sans-serif; }
+    .hub-head-kicker { margin: .15rem 0 .35rem; font: 600 .72rem/1.6 "Noto Kufi Arabic", sans-serif; letter-spacing: .1em; color: #9a6a1f; }
+    .hub-head h2 { margin: 0; font: 700 clamp(1.35rem, 2.6vw, 1.9rem)/1.45 "Reem Kufi", "Noto Kufi Arabic", sans-serif; color: #4a2d0c; }
+    .hub-head-lead { margin: .5rem 0 0; max-width: 760px; color: #6b6355; font-size: .92rem; line-height: 2; }
+
+    #latest-news, #water-memory, #research-topics, #publications, #water-library, #water-taxonomy,
+    #water-terms, #water-regions, #water-sources, #methodology, #axis-khattara, #top { scroll-margin-top: calc(4.4rem + 3.6rem); }
+
+    #filters .filter-btn { border: 1px solid #e7d7b5; }
+    #filters .filter-btn.active { background: #b45309; border-color: #b45309; color: #fff; }
+    #filters .filter-btn:not(.active) { background: #fff; color: #92400e; }
+    #filters .filter-btn:not(.active):hover { background: #fffbeb; }
+    .publication-card.is-hidden { display: none !important; }
+    .pub-filter-status { margin: -1.5rem 0 2rem; text-align: center; font-size: .8rem; color: #78716c; }
+
+    .hub-method { margin-top: 2rem; border: 1px solid #e4d6b9; border-radius: 16px; background: #fffdf8; overflow: hidden; }
+    .hub-method > summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; cursor: pointer; list-style: none; font: 700 1rem/1.6 "Noto Kufi Arabic", sans-serif; color: #4a2d0c; }
+    .hub-method > summary::-webkit-details-marker { display: none; }
+    .hub-method > summary .hub-chev { color: #a67c2e; transition: transform .2s; }
+    .hub-method[open] > summary .hub-chev { transform: rotate(180deg); }
+    .hub-method-body { padding: 0 1.25rem 1.25rem; border-top: 1px solid #eadfc8; }
+
+    @media (max-width: 900px) {
+        .hub-rail-inner { justify-content: flex-start; }
+        .hub-head { grid-template-columns: 2.5rem minmax(0, 1fr); gap: .8rem; }
+        .hub-head-num { width: 2.5rem; height: 2.5rem; font-size: .85rem; }
+    }
+    @media (max-width: 640px) {
+        .hub-index { padding-block: 2rem; }
+        .hub-index-head { text-align: start; }
+        .hub-level { padding: 1rem; }
+        .hub-rail a { font-size: 12px; padding: .34rem .68rem; }
+    }
 </style>
-<nav class="hub-toc" aria-label="دليل الصفحة">
-  <ul>
-    <li><a href="#latest-news">1 · المستجدات</a></li>
-    <li><a href="#water-memory">2 · ذاكرة الماء</a></li>
-    <li><a href="#research-topics">3 · محاور البحث والمنهج</a></li>
-    <li><a href="#publications">4 · المنشورات</a></li>
-    <li><a href="#water-library">5 · مكتبة الماء</a></li>
-    <li><a href="#water-taxonomy">6 · المعجم والمناطق والمصادر</a></li>
-  </ul>
-</nav>
 <div id="top"></div>
 <header class="relative py-28 overflow-hidden dir-rtl">
     <div class="absolute inset-0 bg-gradient-to-b from-amber-50 to-stone-100">
@@ -73,6 +132,89 @@ last_modified_at: 2026-12-03
         </svg>
     </div>
 </header>
+<!-- بوابة الصفحة: ستة مداخل موزّعة على ثلاثة مستويات مترابطة -->
+<section id="hub-index" class="hub-index dir-rtl" aria-labelledby="hubIndexTitle">
+    <div class="hub-shell">
+        <div class="hub-index-head">
+            <p class="hub-eyebrow">خريطة الصفحة</p>
+            <h2 id="hubIndexTitle">ثلاثة مستويات، ستة مداخل</h2>
+            <p>تنتظم الصفحة في ثلاثة مستويات مترابطة: واجهة حيّة تُطلعك على الجديد، وعمل بحثي يعرض المحاور والمنشورات، وجهاز مرجعي يضم المكتبة والمعجم والمصادر. ابدأ من أي مدخل، ثم تنقّل عبر الشريط الثابت.</p>
+        </div>
+        <div class="hub-levels">
+            <section class="hub-level hub-level--live" aria-labelledby="hubLevelLive">
+                <header class="hub-level-head">
+                    <span class="hub-level-num">المستوى الأول</span>
+                    <h3 id="hubLevelLive">الواجهة الحيّة</h3>
+                    <p>ما يتجدّد ويُتابَع: الأخبار والتحديثات، والأرشيف اليومي الموثّق.</p>
+                </header>
+                <a class="hub-door" href="#latest-news">
+                    <span class="hub-door-num">01</span>
+                    <span class="hub-door-body">
+                        <span class="hub-door-title">المستجدات</span>
+                        <span class="hub-door-desc">{{ latest_news.size }} عناصر · إعلانات وتحديثات ونشاطات علمية</span>
+                    </span>
+                    <span class="hub-door-arrow" aria-hidden="true">←</span>
+                </a>
+                <a class="hub-door" href="#water-memory">
+                    <span class="hub-door-num">02</span>
+                    <span class="hub-door-body">
+                        <span class="hub-door-title">ذاكرة الماء</span>
+                        <span class="hub-door-desc">{{ wm_events.size }} أحداث موثقة · بلا حدث غير مثبت</span>
+                    </span>
+                    <span class="hub-door-arrow" aria-hidden="true">←</span>
+                </a>
+            </section>
+
+            <section class="hub-level hub-level--core" aria-labelledby="hubLevelCore">
+                <header class="hub-level-head">
+                    <span class="hub-level-num">المستوى الثاني</span>
+                    <h3 id="hubLevelCore">العمل البحثي</h3>
+                    <p>ما يُنتَج: الإطار النظري والمنهج، ثم المقالات والكتب والمساهمات المحكّمة.</p>
+                </header>
+                <a class="hub-door" href="#research-topics">
+                    <span class="hub-door-num">03</span>
+                    <span class="hub-door-body">
+                        <span class="hub-door-title">محاور البحث والمنهج</span>
+                        <span class="hub-door-desc">خمسة محاور ومنهج متعدد التخصصات</span>
+                    </span>
+                    <span class="hub-door-arrow" aria-hidden="true">←</span>
+                </a>
+                <a class="hub-door" href="#publications">
+                    <span class="hub-door-num">04</span>
+                    <span class="hub-door-body">
+                        <span class="hub-door-title">المنشورات</span>
+                        <span class="hub-door-desc">مقالات وكتب ومساهمات في مؤتمرات</span>
+                    </span>
+                    <span class="hub-door-arrow" aria-hidden="true">←</span>
+                </a>
+            </section>
+
+            <section class="hub-level hub-level--ref" aria-labelledby="hubLevelRef">
+                <header class="hub-level-head">
+                    <span class="hub-level-num">المستوى الثالث</span>
+                    <h3 id="hubLevelRef">جهاز المرجع</h3>
+                    <p>ما يسند البحث ويثبّت مصطلحاته: الببليوغرافيا والمعجم والمناطق والوثائق.</p>
+                </header>
+                <a class="hub-door" href="#water-library">
+                    <span class="hub-door-num">05</span>
+                    <span class="hub-door-body">
+                        <span class="hub-door-title">مكتبة الماء</span>
+                        <span class="hub-door-desc">16 مصدراً ببليوغرافياً في تاريخ الماء</span>
+                    </span>
+                    <span class="hub-door-arrow" aria-hidden="true">←</span>
+                </a>
+                <a class="hub-door" href="#water-taxonomy">
+                    <span class="hub-door-num">06</span>
+                    <span class="hub-door-body">
+                        <span class="hub-door-title">المعجم والمناطق والمصادر</span>
+                        <span class="hub-door-desc">{{ site.data.water_taxonomy.domains | size }} مجالات · {{ site.data.water_regions.regions | size }} مناطق · {{ site.data.water_sources.sources | size }} مصادر</span>
+                    </span>
+                    <span class="hub-door-arrow" aria-hidden="true">←</span>
+                </a>
+            </section>
+        </div>
+    </div>
+</section>
 <!-- تعريف موجز يستهدف المقتطف المميز لمحرك البحث حول العبارة الرئيسية -->
 <section class="py-12 bg-white dir-rtl border-b border-stone-200">
     <div class="container mx-auto px-8">
@@ -123,10 +265,20 @@ last_modified_at: 2026-12-03
         </div>
     </div>
 </section>
+<!-- شريط الأقسام: يثبت تحت ترويسة الموقع، ويُبرز القسم الجاري -->
+<nav class="hub-rail" id="hubRail" aria-label="أقسام الصفحة">
+    <div class="hub-rail-inner">
+        <a href="#latest-news"><span class="hub-rail-num">01</span><span>المستجدات</span></a>
+        <a href="#water-memory"><span class="hub-rail-num">02</span><span>ذاكرة الماء</span></a>
+        <a href="#research-topics"><span class="hub-rail-num">03</span><span>محاور البحث والمنهج</span></a>
+        <a href="#publications"><span class="hub-rail-num">04</span><span>المنشورات</span></a>
+        <a href="#water-library"><span class="hub-rail-num">05</span><span>مكتبة الماء</span></a>
+        <a href="#water-taxonomy"><span class="hub-rail-num">06</span><span>المعجم والمناطق والمصادر</span></a>
+    </div>
+</nav>
 <!-- شريط المستجدات: يُعرض أعلى صفحة المنشورات دون خلطه بقوائم الأبحاث -->
-{% assign latest_news = site.news | sort: 'date' | reverse | limit: 3 %}
 {% if latest_news.size > 0 %}
-<section id="latest-news" class="py-12 dir-rtl bg-white border-b border-stone-200">
+<section id="latest-news" class="py-12 dir-rtl bg-white border-b border-stone-200" aria-labelledby="latest-news-title">
     <style>
         #latest-news summary::-webkit-details-marker{display:none}
         #latest-news summary{list-style:none}
@@ -135,10 +287,14 @@ last_modified_at: 2026-12-03
     </style>
     <div class="container mx-auto px-8">
         <div class="max-w-4xl mx-auto">
-            <div class="flex items-center mb-8">
-                <div class="h-10 w-1.5 bg-amber-600 ml-4"></div>
-                <h2 class="text-2xl md:text-3xl font-bold text-amber-900 font-maghrebi">آخر المستجدات</h2>
-            </div>
+            <header class="hub-head">
+                <span class="hub-head-num" aria-hidden="true">01</span>
+                <div>
+                    <p class="hub-head-kicker">الواجهة الحيّة · ما يتجدّد</p>
+                    <h2 id="latest-news-title">آخر المستجدات</h2>
+                    <p class="hub-head-lead">إعلانات وتحديثات ونشاطات علمية حديثة. كل بطاقة تُفتح على التفاصيل الكاملة دون مغادرة الصفحة.</p>
+                </div>
+            </header>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {% for item in latest_news %}
                 <details class="group bg-stone-50 rounded-xl border border-stone-200 overflow-hidden">
@@ -168,21 +324,24 @@ last_modified_at: 2026-12-03
 </section>
 {% endif %}
 <!-- ذاكرة الماء: ركن يومي موثق داخل صفحة المستجدات -->
-{%- assign wm_events = site.data.water_memory.events | where: "status", "published" | where_exp: "e", "e.review.status == 'approved'" -%}
 {%- capture wm_payload -%}
 {"meta":{{ site.data.water_memory.meta | jsonify }},"eras":{{ site.data.water_memory.eras | jsonify }},"regions":{{ site.data.water_memory.regions | jsonify }},"domains":{{ site.data.water_memory.domains | jsonify }},"events":[{% for e in wm_events %}{{ e | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}]}
 {%- endcapture -%}
-<section id="water-memory" class="dir-rtl" aria-labelledby="wmTitle">
+<section id="water-memory" class="dir-rtl" aria-labelledby="water-memory-title">
     {% include water-memory-body.html payload=wm_payload events=wm_events %}
 </section>
 <!-- محاور البحث: بنية موضوعية مرئية وقابلة للفهرسة داخل الصفحة نفسها -->
-<section id="research-topics" class="py-14 bg-stone-50 dir-rtl border-y border-stone-200">
+<section id="research-topics" class="py-14 bg-stone-50 dir-rtl border-y border-stone-200" aria-labelledby="research-topics-title">
     <div class="container mx-auto px-8">
         <div class="max-w-4xl mx-auto">
-            <div class="flex items-center mb-8">
-                <div class="h-10 w-1.5 bg-amber-600 ml-4"></div>
-                <h2 class="text-2xl md:text-3xl font-bold text-amber-900 font-maghrebi">محاور البحث في تاريخ الماء بالمغرب الوسيط</h2>
-            </div>
+            <header class="hub-head">
+                <span class="hub-head-num" aria-hidden="true">03</span>
+                <div>
+                    <p class="hub-head-kicker">العمل البحثي · الإطار النظري</p>
+                    <h2 id="research-topics-title">محاور البحث والمنهج</h2>
+                    <p class="hub-head-lead">خمسة محاور تُنظّم دراسة الماء في المغرب الوسيط، يقوم عليها منهج متعدد التخصصات يجمع النص التاريخي والوثيقة الفقهية والمعطى الأنثروبولوجي.</p>
+                </div>
+            </header>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
                 <div id="axis-khattara" class="bg-white rounded-xl p-6 border border-stone-200">
@@ -211,11 +370,49 @@ last_modified_at: 2026-12-03
                 </div>
 
             </div>
-            <p class="mt-8 text-stone-600">
-                من المستجدات ذات الصلة:
-                <a href="/news/%D9%82%D8%B1%D8%A7%D8%A1%D8%A9-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A%D8%A9-%D9%81%D9%8A-%D8%B2%D9%85%D9%86-%D8%A7%D9%84%D9%82%D8%B1%D9%86-%D8%A7%D9%84%D8%B9%D8%B4%D8%B1%D9%8A%D9%86/" class="text-amber-700 hover:text-amber-600 font-medium underline">قراءة تاريخية في زمن القرن العشرين — حالة آيت دادس</a>
-                · <a href="/articles/سجلماسة-والخطارة/" class="text-amber-700 hover:text-amber-600 font-medium underline">الخطارة ضمن حضارة الماء: متى ظهر الري الجوفي بتافيلالت؟</a>
-            </p>
+
+            <!-- المنهجية: كانت قسماً مستقلاً، وأُدمجت هنا للحفاظ على وحدة المحور النظري -->
+            <details class="hub-method" id="methodology">
+                <summary>
+                    <span>المنهجية البحثية بالتفصيل — المصادر والمناهج</span>
+                    <i class="fas fa-chevron-down hub-chev" aria-hidden="true"></i>
+                </summary>
+                <div class="hub-method-body">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-5">
+                        <div class="bg-amber-50/50 p-6 rounded-xl border border-amber-200">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 rounded-full bg-amber-100 flex items-center justify-center text-amber-700 ml-4">
+                                    <i class="fas fa-book text-xl"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-amber-900">المصادر والمراجع</h3>
+                            </div>
+                            <p class="text-stone-700 mb-4 leading-relaxed">تعتمد أبحاثي على مجموعة متنوعة من المصادر التاريخية الأصلية والثانوية:</p>
+                            <ul class="space-y-3">
+                                <li class="flex items-start"><i class="fas fa-check-circle text-amber-500 ml-3 mt-1.5"></i><span>المخطوطات والوثائق التاريخية.</span></li>
+                                <li class="flex items-start"><i class="fas fa-check-circle text-amber-500 ml-3 mt-1.5"></i><span>كتب النوازل والوثائق الفقهية.</span></li>
+                                <li class="flex items-start"><i class="fas fa-check-circle text-amber-500 ml-3 mt-1.5"></i><span>الدراسات الأنثروبولوجية.</span></li>
+                                <li class="flex items-start"><i class="fas fa-check-circle text-amber-500 ml-3 mt-1.5"></i><span>الأطالس والخرائط التاريخية.</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-amber-50/50 p-6 rounded-xl border border-amber-200">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 rounded-full bg-amber-100 flex items-center justify-center text-amber-700 ml-4">
+                                    <i class="fas fa-microscope text-xl"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-amber-900">المناهج المعتمدة</h3>
+                            </div>
+                            <p class="text-stone-700 mb-4 leading-relaxed">أتبنى منهجية متعددة التخصصات في دراسة النظم المائية التاريخية:</p>
+                            <ul class="space-y-3">
+                                <li class="flex items-start"><i class="fas fa-check-circle text-amber-500 ml-3 mt-1.5"></i><span>المنهج التاريخي التحليلي.</span></li>
+                                <li class="flex items-start"><i class="fas fa-check-circle text-amber-500 ml-3 mt-1.5"></i><span>المنهج الأنثروبولوجي الثقافي.</span></li>
+                                <li class="flex items-start"><i class="fas fa-check-circle text-amber-500 ml-3 mt-1.5"></i><span>المنهج المقارن بين النماذج المائية.</span></li>
+                                <li class="flex items-start"><i class="fas fa-check-circle text-amber-500 ml-3 mt-1.5"></i><span>مقاربة خلدونية جديدة في تحليل العمران.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </details>
 
             <div class="mt-8 pt-6 border-t border-stone-200 grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
@@ -234,76 +431,41 @@ last_modified_at: 2026-12-03
                     </p>
                 </div>
             </div>
+
+            <p class="mt-8 text-stone-600">
+                من المستجدات ذات الصلة:
+                <a href="/news/%D9%82%D8%B1%D8%A7%D8%A1%D8%A9-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A%D8%A9-%D9%81%D9%8A-%D8%B2%D9%85%D9%86-%D8%A7%D9%84%D9%82%D8%B1%D9%86-%D8%A7%D9%84%D8%B9%D8%B4%D8%B1%D9%8A%D9%86/" class="text-amber-700 hover:text-amber-600 font-medium underline">قراءة تاريخية في زمن القرن العشرين — حالة آيت دادس</a>
+                · <a href="/articles/سجلماسة-والخطارة/" class="text-amber-700 hover:text-amber-600 font-medium underline">الخطارة ضمن حضارة الماء: متى ظهر الري الجوفي بتافيلالت؟</a>
+            </p>
         </div>
     </div>
 </section>
-<section class="py-16 bg-stone-50 dir-rtl">
+<section id="publications" class="py-16 dir-rtl bg-white" aria-labelledby="publications-title">
     <div class="container mx-auto px-8">
-        <div class="max-w-5xl mx-auto">
-            <div class="flex items-center mb-10">
-                <div class="h-10 w-1.5 bg-amber-500 ml-4"></div>
-                <h2 class="text-3xl font-bold text-amber-900 font-maghrebi">المنهجية البحثية</h2>
+        <header class="hub-head">
+            <span class="hub-head-num" aria-hidden="true">04</span>
+            <div>
+                <p class="hub-head-kicker">العمل البحثي · ما يُنتَج</p>
+                <h2 id="publications-title">المنشورات والأبحاث</h2>
+                <p class="hub-head-lead">مقالات محكّمة وكتب وأطروحات ومساهمات في مؤتمرات. استخدم المرشّحات للوصول السريع إلى نوع المنشور.</p>
             </div>
+        </header>
 
-            <div class="bg-white rounded-2xl p-8 shadow-xl mb-10" data-controller="reveal-animation">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-                    <div class="bg-amber-50/50 p-6 rounded-xl border border-amber-200">
-                        <div class="flex items-center mb-4">
-                            <div class="w-12 h-12 rounded-full bg-amber-100 flex items-center justify-center text-amber-700 ml-4">
-                                <i class="fas fa-book text-xl"></i>
-                            </div>
-                            <h3 class="text-xl font-bold text-amber-900">المصادر والمراجع</h3>
-                        </div>
-                        <p class="text-stone-700 mb-4 leading-relaxed">تعتمد أبحاثي على مجموعة متنوعة من المصادر التاريخية الأصلية والثانوية:</p>
-                        <ul class="space-y-3">
-                            <li class="flex items-start"><i class="fas fa-check-circle text-amber-500 ml-3 mt-1.5"></i><span>المخطوطات والوثائق التاريخية.</span></li>
-                            <li class="flex items-start"><i class="fas fa-check-circle text-amber-500 ml-3 mt-1.5"></i><span>كتب النوازل والوثائق الفقهية.</span></li>
-                            <li class="flex items-start"><i class="fas fa-check-circle text-amber-500 ml-3 mt-1.5"></i><span>الدراسات الأنثروبولوجية.</span></li>
-                            <li class="flex items-start"><i class="fas fa-check-circle text-amber-500 ml-3 mt-1.5"></i><span>الأطالس والخرائط التاريخية.</span></li>
-                        </ul>
-                    </div>
-
-                    <div class="bg-amber-50/50 p-6 rounded-xl border border-amber-200">
-                        <div class="flex items-center mb-4">
-                            <div class="w-12 h-12 rounded-full bg-amber-100 flex items-center justify-center text-amber-700 ml-4">
-                                <i class="fas fa-microscope text-xl"></i>
-                            </div>
-                            <h3 class="text-xl font-bold text-amber-900">المناهج المعتمدة</h3>
-                        </div>
-                        <p class="text-stone-700 mb-4 leading-relaxed">أتبنى منهجية متعددة التخصصات في دراسة النظم المائية التاريخية:</p>
-                        <ul class="space-y-3">
-                            <li class="flex items-start"><i class="fas fa-check-circle text-amber-500 ml-3 mt-1.5"></i><span>المنهج التاريخي التحليلي.</span></li>
-                            <li class="flex items-start"><i class="fas fa-check-circle text-amber-500 ml-3 mt-1.5"></i><span>المنهج الأنثروبولوجي الثقافي.</span></li>
-                            <li class="flex items-start"><i class="fas fa-check-circle text-amber-500 ml-3 mt-1.5"></i><span>المنهج المقارن بين النماذج المائية.</span></li>
-                            <li class="flex items-start"><i class="fas fa-check-circle text-amber-500 ml-3 mt-1.5"></i><span>مقاربة خلدونية جديدة في تحليل العمران.</span></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-<section id="publications" class="py-16 dir-rtl bg-white">
-    <div class="container mx-auto px-8">
-        <div class="flex items-center mb-12">
-            <div class="h-12 w-1.5 bg-amber-600 ml-4"></div>
-            <h2 class="text-3xl md:text-4xl font-bold text-amber-900 font-maghrebi">المنشورات والأبحاث</h2>
-        </div>
-
-        <div class="flex flex-wrap justify-center gap-4 mb-12" id="filters">
-            <button class="filter-btn active px-5 py-3 bg-amber-700 text-white rounded-full transition shadow-sm font-medium" data-filter="all">
+        <div class="flex flex-wrap justify-center gap-4 mb-6" id="filters" role="group" aria-label="تصفية المنشورات حسب النوع">
+            <button class="filter-btn active px-5 py-3 bg-amber-700 text-white rounded-full transition shadow-sm font-medium" data-filter="all" aria-pressed="true">
                 <i class="fas fa-globe-africa ml-2"></i>الكل
             </button>
-            <button class="filter-btn px-5 py-3 bg-white text-amber-800 rounded-full hover:bg-amber-50 transition shadow-sm font-medium" data-filter="book">
+            <button class="filter-btn px-5 py-3 bg-white text-amber-800 rounded-full hover:bg-amber-50 transition shadow-sm font-medium" data-filter="book" aria-pressed="false">
                 <i class="fas fa-book ml-2"></i>كتب
             </button>
-            <button class="filter-btn px-5 py-3 bg-white text-amber-800 rounded-full hover:bg-amber-50 transition shadow-sm font-medium" data-filter="article">
+            <button class="filter-btn px-5 py-3 bg-white text-amber-800 rounded-full hover:bg-amber-50 transition shadow-sm font-medium" data-filter="article" aria-pressed="false">
                 <i class="fas fa-newspaper ml-2"></i>مقالات
             </button>
-            <button class="filter-btn px-5 py-3 bg-white text-amber-800 rounded-full hover:bg-amber-50 transition shadow-sm font-medium" data-filter="conference">
+            <button class="filter-btn px-5 py-3 bg-white text-amber-800 rounded-full hover:bg-amber-50 transition shadow-sm font-medium" data-filter="conference" aria-pressed="false">
                 <i class="fas fa-chalkboard-teacher ml-2"></i>مساهمات في مؤتمرات
             </button>
         </div>
+        <p class="pub-filter-status" id="pubFilterStatus" role="status" aria-live="polite">المعروض: 4 من 4 منشورات</p>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="publications-grid">
 
@@ -475,15 +637,42 @@ last_modified_at: 2026-12-03
         .ob-shelf-light:before{display:none}
         .ob-list.js-reveal .ob-item{opacity:1;transform:none}
     }
-    .ob-inner{position:relative;max-width:920px;margin:0 auto}
-    .ob-list{display:flex;flex-direction:column;gap:18px}
-    .ob-item{
-        display:grid;grid-template-columns:1fr 72px 1fr;
-        background:#fff;border:1px solid #e5d9bf;border-radius:10px;
-        box-shadow:0 2px 10px rgba(60,42,14,.05);overflow:hidden;
-        transition:border-color .2s,box-shadow .2s
-    }
-    .ob-item:hover{border-color:#c8a25c;box-shadow:0 4px 16px rgba(60,42,14,.09)}
+    .ob-inner{position:relative;max-width:960px;margin:0 auto}
+    .ob-list{display:flex;flex-direction:column;gap:14px}
+
+    /* Catalogue toolbar */
+    .ob-toolbar{display:grid;grid-template-columns:minmax(240px,1fr) auto;gap:.9rem 1.2rem;align-items:end;margin:0 0 1.5rem;padding:1rem 1.1rem;border:1px solid #e5d9bf;border-radius:14px;background:rgba(255,253,247,.92);box-shadow:0 6px 20px rgba(60,42,14,.05)}
+    .ob-search{display:block}
+    .ob-search span{display:block;margin-bottom:.35rem;font:600 11px/1.6 "Noto Kufi Arabic",sans-serif;letter-spacing:.06em;color:#8a6528}
+    .ob-search input{width:100%;box-sizing:border-box;border:1px solid #e0d2b2;border-radius:999px;background:#fffdf8;padding:.62rem 1rem;font:400 14px/1.7 "Noto Naskh Arabic",serif;color:#173a32}
+    .ob-search input:focus{outline:2px solid #c8a25c;outline-offset:1px}
+    .ob-filters{display:flex;flex-wrap:wrap;gap:.35rem}
+    .ob-chip{display:inline-flex;align-items:center;gap:.35rem;border:1px solid #d9c49a;background:#fffdf8;color:#78350f;border-radius:999px;padding:.42rem .72rem;font:600 11.5px/1.4 "Noto Kufi Arabic",sans-serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+    .ob-chip b{font-size:.9em;font-weight:600;opacity:.65}
+    .ob-chip:hover{background:#f5e9d2}
+    .ob-chip[aria-pressed="true"]{background:#78350f;border-color:#78350f;color:#fffbeb}
+    .ob-chip[aria-pressed="true"] b{opacity:.85}
+    .ob-count-line{grid-column:1/-1;margin:0;text-align:start;font:500 11.5px/1.6 "Noto Kufi Arabic",sans-serif;color:#8a6a3c}
+    .ob-empty-state{margin:1rem 0;padding:1rem;text-align:center;border:1px dashed #cbbfa4;border-radius:10px;background:#fffdf8;color:#6f6959;font-size:.86rem}
+
+    details.ob-item{display:block;background:#fff;border:1px solid #e5d9bf;border-radius:12px;box-shadow:0 2px 10px rgba(60,42,14,.05);overflow:hidden;transition:border-color .2s,box-shadow .2s}
+    details.ob-item:hover{border-color:#c8a25c;box-shadow:0 4px 16px rgba(60,42,14,.09)}
+    details.ob-item[hidden]{display:none!important}
+    details.ob-item>summary{display:grid;grid-template-columns:3rem minmax(0,1fr) auto 1.4rem;gap:.85rem;align-items:center;padding:.85rem 1rem;cursor:pointer;list-style:none}
+    details.ob-item>summary::-webkit-details-marker{display:none}
+    details.ob-item>summary::marker{content:""}
+    details.ob-item>summary:focus-visible{outline:2px solid #c8a25c;outline-offset:-2px}
+    .ob-summary-num{display:grid;place-items:center;min-height:2.45rem;padding:.3rem;border:1px solid #e0d2b2;border-radius:8px;background:linear-gradient(180deg,#f0e6cf,#faf4e5);font:700 18px/1 Georgia,serif;color:#956619}
+    .ob-summary-main{display:block;min-width:0}
+    .ob-summary-title{display:block;font:700 17px/1.6 "Amiri","Noto Naskh Arabic",serif;color:#173a32}
+    .ob-summary-meta{display:block;margin-top:.12rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:11.5px/1.7 "Noto Naskh Arabic",serif;color:#6f6959}
+    .ob-summary-tag{display:inline-block;border:1px solid #e2d3b4;border-radius:999px;background:#fbf6e9;padding:.22rem .55rem;font:500 10.5px/1.4 "Noto Kufi Arabic",sans-serif;color:#8a6528;white-space:nowrap}
+    .ob-summary-chev{color:#a67c2e;text-align:center}
+    .ob-summary-chev i{transition:transform .2s}
+    details.ob-item[open] .ob-summary-chev i{transform:rotate(180deg)}
+    details.ob-item[open]>summary{border-bottom:1px solid #e5d9bf;background:#fffdf8}
+    .ob-detail-body{display:grid;grid-template-columns:1fr 72px 1fr;animation:obOpen .22s ease}
+    @keyframes obOpen{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
     .ob-spine{
         background:linear-gradient(180deg,#f0e6cf,#faf4e5);
         border-right:1px solid #e0d2b2;border-left:1px solid #e0d2b2;
@@ -515,7 +704,11 @@ last_modified_at: 2026-12-03
     .ob-desc-en{font:13.5px/1.8 Georgia,serif;color:#5d574b;margin:11px 0 0}
     .ob-foot{text-align:center;margin-top:28px;font:12px/1.9 "Noto Naskh Arabic",serif;color:#8f6524}
     @media(max-width:780px){
-        .ob-item{grid-template-columns:1fr}
+        .ob-toolbar{grid-template-columns:1fr}
+        details.ob-item>summary{grid-template-columns:2.6rem minmax(0,1fr) 1.2rem;gap:.65rem;padding:.75rem .8rem}
+        .ob-summary-title{font-size:16px}
+        .ob-summary-tag{display:none}
+        .ob-detail-body{grid-template-columns:1fr}
         .ob-spine{
             flex-direction:row;gap:12px;padding:9px;
             border-right:0;border-left:0;border-bottom:1px solid #e0d2b2
@@ -527,8 +720,12 @@ last_modified_at: 2026-12-03
         .ob-title-ar{font-size:19px}
         .ob-desc-ar{font-size:14px}
     }
+    @media(max-width:520px){
+        .ob-summary-meta{white-space:normal}
+        .ob-count-line{font-size:11px}
+    }
 </style>
-<section class="py-16 dir-rtl ob-sec" id="water-library">
+<section class="py-16 dir-rtl ob-sec" id="water-library" aria-labelledby="water-library-title">
     <div class="ob-shelves" aria-hidden="true">
         <svg viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -569,17 +766,49 @@ last_modified_at: 2026-12-03
     <div class="ob-shelf-light" aria-hidden="true"></div>
     <div class="container mx-auto px-8">
         <div class="ob-inner">
+            <header class="hub-head">
+                <span class="hub-head-num" aria-hidden="true">05</span>
+                <div>
+                    <p class="hub-head-kicker">جهاز المرجع · الببليوغرافيا</p>
+                    <h2 id="water-library-title">مكتبة الماء</h2>
+                    <p class="hub-head-lead">ستة عشر مصدراً من الجغرافيا والرحلات والتاريخ والفقه والإدارة، بالعربية والإنجليزية. ابحث في البطاقات أو صفِّها حسب المجال، ثم افتح البطاقة لقراءة التعريف الكامل.</p>
+                </div>
+            </header>
             <div class="ob-flow" aria-hidden="true">
                 <span class="ob-flow__line"></span>
                 <span class="ob-flow__drop"><i class="fas fa-tint"></i></span>
                 <span class="ob-flow__line"></span>
             </div>
+            <div class="ob-toolbar">
+                <label class="ob-search" for="obQuery">
+                    <span>ابحث في المكتبة</span>
+                    <input type="search" id="obQuery" placeholder="اسم كتاب، مؤلف، مجال، قرن…" autocomplete="off">
+                </label>
+                <div class="ob-filters" id="obFilters" role="group" aria-label="تصفية حسب المجال">
+                    <button type="button" class="ob-chip" data-kind="all" aria-pressed="true">الكل <b>16</b></button>
+                    <button type="button" class="ob-chip" data-kind="geo" aria-pressed="false">جغرافيا ورحلات <b>8</b></button>
+                    <button type="button" class="ob-chip" data-kind="history" aria-pressed="false">تاريخ وعمران <b>5</b></button>
+                    <button type="button" class="ob-chip" data-kind="fiqh" aria-pressed="false">فقه ونوازل <b>2</b></button>
+                    <button type="button" class="ob-chip" data-kind="admin" aria-pressed="false">إدارة ودواوين <b>1</b></button>
+                </div>
+                <p class="ob-count-line" id="obCount" role="status" aria-live="polite">16 من 16 مصدراً</p>
+            </div>
             <div class="ob-list">
 
-                <article class="ob-item">
+                                <details class="ob-item" data-kind="geo">
+                    <summary class="ob-summary">
+                        <span class="ob-summary-num">01</span>
+                        <span class="ob-summary-main">
+                            <span class="ob-summary-title">صورة الأرض</span>
+                            <span class="ob-summary-meta">أبو القاسم محمد بن حوقل النصيبي · القرن 4هـ / 10م</span>
+                        </span>
+                        <span class="ob-summary-tag">رحلات وبلدان</span>
+                        <span class="ob-summary-chev" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="ob-detail-body">
                     <div class="ob-side ob-side--ar">
                         <p class="ob-kicker">01 · رحلات وبلدان</p>
-                        <h2 class="ob-title-ar">صورة الأرض</h2>
+                        <h3 class="ob-title-ar">صورة الأرض</h3>
                         <p class="ob-author-ar">أبو القاسم محمد بن حوقل النصيبي · القرن 4هـ / 10م</p>
                         <p class="ob-desc-ar">وصف الأقاليم والمدن وأنهارها وبحارها ومسافاتها وأحوالها الاقتصادية؛ شاهد مبكر على العلاقة بين الماء والاقتصاد والعمران.</p>
                     </div>
@@ -591,16 +820,27 @@ last_modified_at: 2026-12-03
                     </div>
                     <div class="ob-side ob-side--en">
                         <p class="ob-kicker" lang="en" dir="ltr">01 · Travel & Lands</p>
-                        <h3 class="ob-title-en" lang="en" dir="ltr">Ṣūrat al-Arḍ</h3>
+                        <h4 class="ob-title-en" lang="en" dir="ltr">Ṣūrat al-Arḍ</h4>
                         <p class="ob-author-en" lang="en" dir="ltr">Abū al-Qāsim Muḥammad ibn Ḥawqal al-Naṣībī · 10th century CE</p>
                         <p class="ob-desc-en" lang="en" dir="ltr">A description of regions and cities, their rivers and seas, distances, and economic conditions — an early witness to the relationship between water, economy, and urban settlement.</p>
                     </div>
-                </article>
+                </div>
+                </details>
 
-                <article class="ob-item">
+                                <details class="ob-item" data-kind="geo">
+                    <summary class="ob-summary">
+                        <span class="ob-summary-num">02</span>
+                        <span class="ob-summary-main">
+                            <span class="ob-summary-title">المسالك والممالك</span>
+                            <span class="ob-summary-meta">أبو عبيد عبد الله بن عبد العزيز البكري · ت 487هـ / 1094م</span>
+                        </span>
+                        <span class="ob-summary-tag">جغرافيا</span>
+                        <span class="ob-summary-chev" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="ob-detail-body">
                     <div class="ob-side ob-side--ar">
                         <p class="ob-kicker">02 · جغرافيا</p>
-                        <h2 class="ob-title-ar">المسالك والممالك</h2>
+                        <h3 class="ob-title-ar">المسالك والممالك</h3>
                         <p class="ob-author-ar">أبو عبيد عبد الله بن عبد العزيز البكري · ت 487هـ / 1094م</p>
                         <p class="ob-desc-ar">وصف المسالك والممالك، مع عناية خاصة ببلاد المغرب وإفريقية؛ ومادته أساس لتتبّع المواضع والمسافات وما يرد فيها من ماء وعمران.</p>
                     </div>
@@ -612,16 +852,27 @@ last_modified_at: 2026-12-03
                     </div>
                     <div class="ob-side ob-side--en">
                         <p class="ob-kicker" lang="en" dir="ltr">02 · Geography</p>
-                        <h3 class="ob-title-en" lang="en" dir="ltr">al-Masālik wa-l-Mamālik</h3>
+                        <h4 class="ob-title-en" lang="en" dir="ltr">al-Masālik wa-l-Mamālik</h4>
                         <p class="ob-author-en" lang="en" dir="ltr">Abū ʿUbayd ʿAbd Allāh ibn ʿAbd al-ʿAzīz al-Bakrī · d. 1094</p>
                         <p class="ob-desc-en" lang="en" dir="ltr">Routes and kingdoms described with particular attention to the Maghreb and Ifriqiya; its material is foundational for tracing places, distances, and what they record of water and settlement.</p>
                     </div>
-                </article>
+                </div>
+                </details>
 
-                <article class="ob-item">
+                                <details class="ob-item" data-kind="fiqh">
+                    <summary class="ob-summary">
+                        <span class="ob-summary-num">03</span>
+                        <span class="ob-summary-main">
+                            <span class="ob-summary-title">رسالة في القضاء والحسبة</span>
+                            <span class="ob-summary-meta">محمد بن أحمد بن عبدون التجيبي الإشبيلي · القرن 5–6هـ / 11–12م</span>
+                        </span>
+                        <span class="ob-summary-tag">قضاء وحسبة</span>
+                        <span class="ob-summary-chev" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="ob-detail-body">
                     <div class="ob-side ob-side--ar">
                         <p class="ob-kicker">03 · قضاء وحسبة</p>
-                        <h2 class="ob-title-ar">رسالة في القضاء والحسبة</h2>
+                        <h3 class="ob-title-ar">رسالة في القضاء والحسبة</h3>
                         <p class="ob-author-ar">محمد بن أحمد بن عبدون التجيبي الإشبيلي · القرن 5–6هـ / 11–12م</p>
                         <p class="ob-ed-ar">تحقيق ليفي-بروفنسال · باريس 1948</p>
                         <p class="ob-desc-ar">رسالة أندلسية في أحكام القضاء والحسبة؛ تتضمن شروط المحتسب وتنظيم الحرف في المدن والأسواق.</p>
@@ -634,17 +885,28 @@ last_modified_at: 2026-12-03
                     </div>
                     <div class="ob-side ob-side--en">
                         <p class="ob-kicker" lang="en" dir="ltr">03 · Justice & Inspection</p>
-                        <h3 class="ob-title-en" lang="en" dir="ltr">Risāla fī al-Qaḍāʾ wa-l-Ḥisba</h3>
+                        <h4 class="ob-title-en" lang="en" dir="ltr">Risāla fī al-Qaḍāʾ wa-l-Ḥisba</h4>
                         <p class="ob-author-en" lang="en" dir="ltr">Muḥammad ibn Aḥmad ibn ʿAbdūn al-Tujībī al-Ishbīlī · 11th–12th century</p>
                         <p class="ob-ed-en" lang="en" dir="ltr">Ed. Lévi-Provençal · Paris 1948</p>
                         <p class="ob-desc-en" lang="en" dir="ltr">An Andalusi treatise on the rules of the judiciary and market inspection (ḥisba), including the qualifications of the inspector and the regulation of crafts in cities and markets.</p>
                     </div>
-                </article>
+                </div>
+                </details>
 
-                <article class="ob-item">
+                                <details class="ob-item" data-kind="geo">
+                    <summary class="ob-summary">
+                        <span class="ob-summary-num">04</span>
+                        <span class="ob-summary-main">
+                            <span class="ob-summary-title">نزهة المشتاق في اختراق الآفاق</span>
+                            <span class="ob-summary-meta">الشريف الإدريسي، أبو عبد الله محمد بن محمد · ت 560هـ / 1165م</span>
+                        </span>
+                        <span class="ob-summary-tag">جغرافيا</span>
+                        <span class="ob-summary-chev" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="ob-detail-body">
                     <div class="ob-side ob-side--ar">
                         <p class="ob-kicker">04 · جغرافيا</p>
-                        <h2 class="ob-title-ar">نزهة المشتاق في اختراق الآفاق</h2>
+                        <h3 class="ob-title-ar">نزهة المشتاق في اختراق الآفاق</h3>
                         <p class="ob-author-ar">الشريف الإدريسي، أبو عبد الله محمد بن محمد · ت 560هـ / 1165م</p>
                         <p class="ob-ed-ar">أُلفت سنة 548هـ / 1154م</p>
                         <p class="ob-desc-ar">وصف جغرافي للعالم المعروف في عصره، ألّفه لروجر الثاني ملك صقلية؛ يضم خرائط وأوصاف أنهار ومدن ومسالك، منها ما يتصل بالمغرب.</p>
@@ -657,17 +919,28 @@ last_modified_at: 2026-12-03
                     </div>
                     <div class="ob-side ob-side--en">
                         <p class="ob-kicker" lang="en" dir="ltr">04 · Geography</p>
-                        <h3 class="ob-title-en" lang="en" dir="ltr">Nuzhat al-Mushtāq fī Ikhtirāq al-Āfāq</h3>
+                        <h4 class="ob-title-en" lang="en" dir="ltr">Nuzhat al-Mushtāq fī Ikhtirāq al-Āfāq</h4>
                         <p class="ob-author-en" lang="en" dir="ltr">al-Sharīf al-Idrīsī · d. 1165</p>
                         <p class="ob-ed-en" lang="en" dir="ltr">Composed in 548 AH / 1154 CE</p>
                         <p class="ob-desc-en" lang="en" dir="ltr">A geographical account of the known world, composed for Roger II of Sicily; it contains maps and descriptions of rivers, cities, and routes, including material connected with the Maghreb.</p>
                     </div>
-                </article>
+                </div>
+                </details>
 
-                <article class="ob-item">
+                                <details class="ob-item" data-kind="geo">
+                    <summary class="ob-summary">
+                        <span class="ob-summary-num">05</span>
+                        <span class="ob-summary-main">
+                            <span class="ob-summary-title">الاستبصار في عجائب الأمصار</span>
+                            <span class="ob-summary-meta">مؤلف مجهول · كاتب مراكشي من القرن 6هـ / 12م</span>
+                        </span>
+                        <span class="ob-summary-tag">وصف المغرب</span>
+                        <span class="ob-summary-chev" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="ob-detail-body">
                     <div class="ob-side ob-side--ar">
                         <p class="ob-kicker">05 · وصف المغرب</p>
-                        <h2 class="ob-title-ar">الاستبصار في عجائب الأمصار</h2>
+                        <h3 class="ob-title-ar">الاستبصار في عجائب الأمصار</h3>
                         <p class="ob-author-ar">مؤلف مجهول · كاتب مراكشي من القرن 6هـ / 12م</p>
                         <p class="ob-desc-ar">وصف الأمصار ومسالكها، نشره وحقّقه سعد زغلول عبد الحميد؛ يُقرأ في أحوال المدن المغربية وما تحمله أخبارها من إشارات إلى الماء والعمران.</p>
                     </div>
@@ -679,16 +952,27 @@ last_modified_at: 2026-12-03
                     </div>
                     <div class="ob-side ob-side--en">
                         <p class="ob-kicker" lang="en" dir="ltr">05 · Description of Morocco</p>
-                        <h3 class="ob-title-en" lang="en" dir="ltr">al-Ibṣār fī ʿAjāʾib al-Amṣār</h3>
+                        <h4 class="ob-title-en" lang="en" dir="ltr">al-Ibṣār fī ʿAjāʾib al-Amṣār</h4>
                         <p class="ob-author-en" lang="en" dir="ltr">Anonymous · A Marrakesh writer of the 12th century</p>
                         <p class="ob-desc-en" lang="en" dir="ltr">A description of cities and their routes, edited and published by Saʿd Zaghlūl ʿAbd al-Ḥamīd; read for the conditions of Moroccan cities and the references to water and urban life in their reports.</p>
                     </div>
-                </article>
+                </div>
+                </details>
 
-                <article class="ob-item">
+                                <details class="ob-item" data-kind="history">
+                    <summary class="ob-summary">
+                        <span class="ob-summary-num">06</span>
+                        <span class="ob-summary-main">
+                            <span class="ob-summary-title">أخبار المهدي بن تومرت وبداية دولة الموحدين</span>
+                            <span class="ob-summary-meta">أبو بكر بن علي الصنهاجي، المعروف بالبيذق · القرن 6هـ / 12م</span>
+                        </span>
+                        <span class="ob-summary-tag">أخبار الموحدين</span>
+                        <span class="ob-summary-chev" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="ob-detail-body">
                     <div class="ob-side ob-side--ar">
                         <p class="ob-kicker">06 · أخبار الموحدين</p>
-                        <h2 class="ob-title-ar">أخبار المهدي بن تومرت وبداية دولة الموحدين</h2>
+                        <h3 class="ob-title-ar">أخبار المهدي بن تومرت وبداية دولة الموحدين</h3>
                         <p class="ob-author-ar">أبو بكر بن علي الصنهاجي، المعروف بالبيذق · القرن 6هـ / 12م</p>
                         <p class="ob-desc-ar">شهادة معاصرة لدعوة ابن تومرت وتأسيس الدولة الموحدية؛ مصدر لأخبار المغرب في زمن التحول، وما رافقه من تنقّلات وإعمار للمدن.</p>
                     </div>
@@ -700,16 +984,27 @@ last_modified_at: 2026-12-03
                     </div>
                     <div class="ob-side ob-side--en">
                         <p class="ob-kicker" lang="en" dir="ltr">06 · Almohad Chronicles</p>
-                        <h3 class="ob-title-en" lang="en" dir="ltr">Akhbār al-Mahdī ibn Tūmart wa-Bidāyat Dawlat al-Muwaḥḥidīn</h3>
+                        <h4 class="ob-title-en" lang="en" dir="ltr">Akhbār al-Mahdī ibn Tūmart wa-Bidāyat Dawlat al-Muwaḥḥidīn</h4>
                         <p class="ob-author-en" lang="en" dir="ltr">Abū Bakr ibn ʿAlī al-Ṣanhājī, known as al-Baydhaq · 12th century</p>
                         <p class="ob-desc-en" lang="en" dir="ltr">A contemporary testimony to Ibn Tūmart's movement and the founding of the Almohad state; a source for events in the Maghreb at a time of transformation, and for the migrations and rebuilding of cities that accompanied them.</p>
                     </div>
-                </article>
+                </div>
+                </details>
 
-                <article class="ob-item">
+                                <details class="ob-item" data-kind="geo">
+                    <summary class="ob-summary">
+                        <span class="ob-summary-num">07</span>
+                        <span class="ob-summary-main">
+                            <span class="ob-summary-title">معجم البلدان</span>
+                            <span class="ob-summary-meta">شهاب الدين أبو عبد الله ياقوت بن عبد الله الحموي · 574–626هـ / 1178–1229م</span>
+                        </span>
+                        <span class="ob-summary-tag">معجم جغرافي</span>
+                        <span class="ob-summary-chev" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="ob-detail-body">
                     <div class="ob-side ob-side--ar">
                         <p class="ob-kicker">07 · معجم جغرافي</p>
-                        <h2 class="ob-title-ar">معجم البلدان</h2>
+                        <h3 class="ob-title-ar">معجم البلدان</h3>
                         <p class="ob-author-ar">شهاب الدين أبو عبد الله ياقوت بن عبد الله الحموي · 574–626هـ / 1178–1229م</p>
                         <p class="ob-ed-ar">بيروت: دار صادر، 1977</p>
                         <p class="ob-desc-ar">معجم جغرافي تاريخي مرتّب على حروف المعجم، يعرّف بالبلدان ومسالكها وأنهارها؛ مادة لتتبّع أسماء المواضع وموارد الماء.</p>
@@ -722,17 +1017,28 @@ last_modified_at: 2026-12-03
                     </div>
                     <div class="ob-side ob-side--en">
                         <p class="ob-kicker" lang="en" dir="ltr">07 · Geographical Dictionary</p>
-                        <h3 class="ob-title-en" lang="en" dir="ltr">Muʿjam al-Buldān</h3>
+                        <h4 class="ob-title-en" lang="en" dir="ltr">Muʿjam al-Buldān</h4>
                         <p class="ob-author-en" lang="en" dir="ltr">Shihāb al-Dīn Yāqūt ibn ʿAbd Allāh al-Ḥamawī · 1178–1229</p>
                         <p class="ob-ed-en" lang="en" dir="ltr">Beirut: Dār Ṣādir, 1977</p>
                         <p class="ob-desc-en" lang="en" dir="ltr">A historical-geographical dictionary arranged alphabetically, defining countries, their routes, and rivers; material for tracing place names and water sources.</p>
                     </div>
-                </article>
+                </div>
+                </details>
 
-                <article class="ob-item">
+                                <details class="ob-item" data-kind="history">
+                    <summary class="ob-summary">
+                        <span class="ob-summary-num">08</span>
+                        <span class="ob-summary-main">
+                            <span class="ob-summary-title">البيان المغرب في أخبار الأندلس والمغرب</span>
+                            <span class="ob-summary-meta">أبو عبد الله محمد بن محمد ابن عذارى المراكشي · ت نحو 695هـ / 1295م</span>
+                        </span>
+                        <span class="ob-summary-tag">تاريخ المغرب والأندلس</span>
+                        <span class="ob-summary-chev" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="ob-detail-body">
                     <div class="ob-side ob-side--ar">
                         <p class="ob-kicker">08 · تاريخ المغرب والأندلس</p>
-                        <h2 class="ob-title-ar">البيان المغرب في أخبار الأندلس والمغرب</h2>
+                        <h3 class="ob-title-ar">البيان المغرب في أخبار الأندلس والمغرب</h3>
                         <p class="ob-author-ar">أبو عبد الله محمد بن محمد ابن عذارى المراكشي · ت نحو 695هـ / 1295م</p>
                         <p class="ob-desc-ar">تاريخ للأندلس والمغرب منذ الفتح الإسلامي؛ مرجع للأحداث والدول التي تشكّل الإطار التاريخي الذي تُقرأ فيه نظم الماء والعمران.</p>
                     </div>
@@ -744,16 +1050,27 @@ last_modified_at: 2026-12-03
                     </div>
                     <div class="ob-side ob-side--en">
                         <p class="ob-kicker" lang="en" dir="ltr">08 · History of the Maghreb & al-Andalus</p>
-                        <h3 class="ob-title-en" lang="en" dir="ltr">al-Bayān al-Mughrib fī Akhbār al-Andalus wa-l-Maghrib</h3>
+                        <h4 class="ob-title-en" lang="en" dir="ltr">al-Bayān al-Mughrib fī Akhbār al-Andalus wa-l-Maghrib</h4>
                         <p class="ob-author-en" lang="en" dir="ltr">Abū ʿAbd Allāh Muḥammad ibn Muḥammad Ibn ʿIdhārī al-Marrākushī · d. c. 1295</p>
                         <p class="ob-desc-en" lang="en" dir="ltr">A history of al-Andalus and the Maghreb from the Islamic conquest; a reference for the events and dynasties that form the historical framework within which water systems and urbanism are read.</p>
                     </div>
-                </article>
+                </div>
+                </details>
 
-                <article class="ob-item">
+                                <details class="ob-item" data-kind="history">
+                    <summary class="ob-summary">
+                        <span class="ob-summary-num">09</span>
+                        <span class="ob-summary-main">
+                            <span class="ob-summary-title">الأنيس المطرب بروض القرطاس في أخبار ملوك المغرب وتاريخ مدينة فاس</span>
+                            <span class="ob-summary-meta">أبو الحسن علي بن أبي زرع الفاسي · ت 741هـ / 1341م</span>
+                        </span>
+                        <span class="ob-summary-tag">تاريخ المغرب</span>
+                        <span class="ob-summary-chev" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="ob-detail-body">
                     <div class="ob-side ob-side--ar">
                         <p class="ob-kicker">09 · تاريخ المغرب</p>
-                        <h2 class="ob-title-ar">الأنيس المطرب بروض القرطاس في أخبار ملوك المغرب وتاريخ مدينة فاس</h2>
+                        <h3 class="ob-title-ar">الأنيس المطرب بروض القرطاس في أخبار ملوك المغرب وتاريخ مدينة فاس</h3>
                         <p class="ob-author-ar">أبو الحسن علي بن أبي زرع الفاسي · ت 741هـ / 1341م</p>
                         <p class="ob-desc-ar">تاريخ للمغرب ومدينة فاس؛ يمدّ البحث في العمران والمدن بمادة عن التأسيس والحوادث وأحوال الأقاليم.</p>
                     </div>
@@ -765,16 +1082,27 @@ last_modified_at: 2026-12-03
                     </div>
                     <div class="ob-side ob-side--en">
                         <p class="ob-kicker" lang="en" dir="ltr">09 · History of Morocco</p>
-                        <h3 class="ob-title-en" lang="en" dir="ltr">al-Anīs al-Muṭrib bi-Rawḍ al-Qirṭās fī Akhbār Mulūk al-Maghrib wa-Tārīkh Madīnat Fās</h3>
+                        <h4 class="ob-title-en" lang="en" dir="ltr">al-Anīs al-Muṭrib bi-Rawḍ al-Qirṭās fī Akhbār Mulūk al-Maghrib wa-Tārīkh Madīnat Fās</h4>
                         <p class="ob-author-en" lang="en" dir="ltr">Abū al-Ḥasan ʿAlī ibn Abī Zarʿ al-Fāsī · d. 1341</p>
                         <p class="ob-desc-en" lang="en" dir="ltr">A history of the Maghreb and the city of Fez; it supplies research on urbanism and cities with material on foundations, events, and the conditions of the regions.</p>
                     </div>
-                </article>
+                </div>
+                </details>
 
-                <article class="ob-item">
+                                <details class="ob-item" data-kind="geo">
+                    <summary class="ob-summary">
+                        <span class="ob-summary-num">10</span>
+                        <span class="ob-summary-main">
+                            <span class="ob-summary-title">تحفة النظّار في غرائب الأمصار وعجائب الأسفار</span>
+                            <span class="ob-summary-meta">أبو عبد الله محمد بن بطوطة · ت 779هـ / 1377م</span>
+                        </span>
+                        <span class="ob-summary-tag">رحلات</span>
+                        <span class="ob-summary-chev" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="ob-detail-body">
                     <div class="ob-side ob-side--ar">
                         <p class="ob-kicker">10 · رحلات</p>
-                        <h2 class="ob-title-ar">تحفة النظّار في غرائب الأمصار وعجائب الأسفار</h2>
+                        <h3 class="ob-title-ar">تحفة النظّار في غرائب الأمصار وعجائب الأسفار</h3>
                         <p class="ob-author-ar">أبو عبد الله محمد بن بطوطة · ت 779هـ / 1377م</p>
                         <p class="ob-desc-ar">يعرف برحلة ابن بطوطة؛ يصف الأمصار التي زارها وما فيها من أنهار ومسالك وأحوال معيشة، فتكون مادة مباشرة لدراسة المدن والماء في العالم الإسلامي.</p>
                     </div>
@@ -786,16 +1114,27 @@ last_modified_at: 2026-12-03
                     </div>
                     <div class="ob-side ob-side--en">
                         <p class="ob-kicker" lang="en" dir="ltr">10 · Travel</p>
-                        <h3 class="ob-title-en" lang="en" dir="ltr">Tuḥfat al-Naẓẓār fī Gharāʾib al-Amṣār wa-ʿAjāʾib al-Asfār</h3>
+                        <h4 class="ob-title-en" lang="en" dir="ltr">Tuḥfat al-Naẓẓār fī Gharāʾib al-Amṣār wa-ʿAjāʾib al-Asfār</h4>
                         <p class="ob-author-en" lang="en" dir="ltr">Abū ʿAbd Allāh Muḥammad ibn Baṭṭūṭa · d. 1377</p>
                         <p class="ob-desc-en" lang="en" dir="ltr">Known as the Journey of Ibn Baṭṭūṭa; it describes the cities he visited, their rivers, routes, and living conditions, providing direct material for the study of cities and water in the Islamic world.</p>
                     </div>
-                </article>
+                </div>
+                </details>
 
-                <article class="ob-item">
+                                <details class="ob-item" data-kind="history">
+                    <summary class="ob-summary">
+                        <span class="ob-summary-num">11</span>
+                        <span class="ob-summary-main">
+                            <span class="ob-summary-title">المقدمة</span>
+                            <span class="ob-summary-meta">عبد الرحمن بن خلدون · 732–808هـ / 1332–1406م</span>
+                        </span>
+                        <span class="ob-summary-tag">تاريخ وعمران</span>
+                        <span class="ob-summary-chev" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="ob-detail-body">
                     <div class="ob-side ob-side--ar">
                         <p class="ob-kicker">11 · تاريخ وعمران</p>
-                        <h2 class="ob-title-ar">المقدمة</h2>
+                        <h3 class="ob-title-ar">المقدمة</h3>
                         <p class="ob-author-ar">عبد الرحمن بن خلدون · 732–808هـ / 1332–1406م</p>
                         <p class="ob-ed-ar">تحقيق علي عبد الواحد وافي · القاهرة: دار نهضة مصر، 2004</p>
                         <p class="ob-desc-ar">مقدمة في التاريخ والاجتماع والعمران؛ إطار نظري لقراءة العلاقة بين الماء والمدن والاقتصاد في التاريخ المغربي.</p>
@@ -808,17 +1147,28 @@ last_modified_at: 2026-12-03
                     </div>
                     <div class="ob-side ob-side--en">
                         <p class="ob-kicker" lang="en" dir="ltr">11 · History & Urbanism</p>
-                        <h3 class="ob-title-en" lang="en" dir="ltr">al-Muqaddima</h3>
+                        <h4 class="ob-title-en" lang="en" dir="ltr">al-Muqaddima</h4>
                         <p class="ob-author-en" lang="en" dir="ltr">ʿAbd al-Raḥmān ibn Khaldūn · 1332–1406</p>
                         <p class="ob-ed-en" lang="en" dir="ltr">Ed. ʿAlī ʿAbd al-Wāḥid Wāfī · Cairo: Dār Nahḍat Miṣr, 2004</p>
                         <p class="ob-desc-en" lang="en" dir="ltr">An introduction to history, society, and urban civilization; a theoretical framework for reading the relationship between water, cities, and the economy in Moroccan history.</p>
                     </div>
-                </article>
+                </div>
+                </details>
 
-                <article class="ob-item">
+                                <details class="ob-item" data-kind="admin">
+                    <summary class="ob-summary">
+                        <span class="ob-summary-num">12</span>
+                        <span class="ob-summary-main">
+                            <span class="ob-summary-title">صبح الأعشى في صناعة الإنشا</span>
+                            <span class="ob-summary-meta">أحمد بن علي القلقشندي · 756–821هـ / 1355–1418م</span>
+                        </span>
+                        <span class="ob-summary-tag">دواوين وإدارة</span>
+                        <span class="ob-summary-chev" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="ob-detail-body">
                     <div class="ob-side ob-side--ar">
                         <p class="ob-kicker">12 · دواوين وإدارة</p>
-                        <h2 class="ob-title-ar">صبح الأعشى في صناعة الإنشا</h2>
+                        <h3 class="ob-title-ar">صبح الأعشى في صناعة الإنشا</h3>
                         <p class="ob-author-ar">أحمد بن علي القلقشندي · 756–821هـ / 1355–1418م</p>
                         <p class="ob-desc-ar">موسوعة ديوانية وجغرافية وتاريخية في 14 جزءاً؛ تفيد في دراسة وصف الأقاليم وتدبير الدواوين، وما يتصل بذلك من إدارة الماء وتوزيعه.</p>
                     </div>
@@ -830,16 +1180,27 @@ last_modified_at: 2026-12-03
                     </div>
                     <div class="ob-side ob-side--en">
                         <p class="ob-kicker" lang="en" dir="ltr">12 · Chancery & Administration</p>
-                        <h3 class="ob-title-en" lang="en" dir="ltr">Ṣubḥ al-Aʿshā fī Ṣināʿat al-Inshāʾ</h3>
+                        <h4 class="ob-title-en" lang="en" dir="ltr">Ṣubḥ al-Aʿshā fī Ṣināʿat al-Inshāʾ</h4>
                         <p class="ob-author-en" lang="en" dir="ltr">Aḥmad ibn ʿAlī al-Qalqashandī · 1355–1418</p>
                         <p class="ob-desc-en" lang="en" dir="ltr">A chancery, geographical, and historical encyclopedia in fourteen volumes; useful for studying the description of regions, the administration of government offices, and the management and distribution of water connected with them.</p>
                     </div>
-                </article>
+                </div>
+                </details>
 
-                <article class="ob-item">
+                                <details class="ob-item" data-kind="fiqh">
+                    <summary class="ob-summary">
+                        <span class="ob-summary-num">13</span>
+                        <span class="ob-summary-main">
+                            <span class="ob-summary-title">المعيار المعرَّب والجامع المُغرِب عن فتاوى أهل إفريقية والأندلس والمغرب</span>
+                            <span class="ob-summary-meta">أبو العباس أحمد بن يحيى الونشريسي · ت 914هـ / 1508م</span>
+                        </span>
+                        <span class="ob-summary-tag">فتاوى ونوازل</span>
+                        <span class="ob-summary-chev" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="ob-detail-body">
                     <div class="ob-side ob-side--ar">
                         <p class="ob-kicker">13 · فتاوى ونوازل</p>
-                        <h2 class="ob-title-ar">المعيار المعرَّب والجامع المُغرِب عن فتاوى أهل إفريقية والأندلس والمغرب</h2>
+                        <h3 class="ob-title-ar">المعيار المعرَّب والجامع المُغرِب عن فتاوى أهل إفريقية والأندلس والمغرب</h3>
                         <p class="ob-author-ar">أبو العباس أحمد بن يحيى الونشريسي · ت 914هـ / 1508م</p>
                         <p class="ob-desc-ar">يجمع فتاوى علماء إفريقية والأندلس والمغرب؛ تُقرأ فيه مسائل الملك والمرافق وما يتصل بها من أحكام الماء في حياة المدن والقرى.</p>
                     </div>
@@ -851,16 +1212,27 @@ last_modified_at: 2026-12-03
                     </div>
                     <div class="ob-side ob-side--en">
                         <p class="ob-kicker" lang="en" dir="ltr">13 · Legal Opinions</p>
-                        <h3 class="ob-title-en" lang="en" dir="ltr">al-Miʿyār al-Muʿrib wa-l-Jāmiʿ al-Mughrib ʿan Fatāwā Ahl Ifrīqiya wa-l-Andalus wa-l-Maghrib</h3>
+                        <h4 class="ob-title-en" lang="en" dir="ltr">al-Miʿyār al-Muʿrib wa-l-Jāmiʿ al-Mughrib ʿan Fatāwā Ahl Ifrīqiya wa-l-Andalus wa-l-Maghrib</h4>
                         <p class="ob-author-en" lang="en" dir="ltr">Abū al-ʿAbbās Aḥmad ibn Yaḥyā al-Wansharīsī · d. 1508</p>
                         <p class="ob-desc-en" lang="en" dir="ltr">A collection of legal opinions from the scholars of Ifriqiya, al-Andalus, and the Maghreb; read for questions of ownership and public utilities, and the rulings on water that bear on the life of cities and villages.</p>
                     </div>
-                </article>
+                </div>
+                </details>
 
-                <article class="ob-item">
+                                <details class="ob-item" data-kind="geo">
+                    <summary class="ob-summary">
+                        <span class="ob-summary-num">14</span>
+                        <span class="ob-summary-main">
+                            <span class="ob-summary-title">وصف إفريقيا</span>
+                            <span class="ob-summary-meta">الحسن بن محمد الوزّان الفاسي، المعروف بليون الأفريقي · ت نحو 957هـ / نحو 1550م</span>
+                        </span>
+                        <span class="ob-summary-tag">وصف جغرافي</span>
+                        <span class="ob-summary-chev" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="ob-detail-body">
                     <div class="ob-side ob-side--ar">
                         <p class="ob-kicker">14 · وصف جغرافي</p>
-                        <h2 class="ob-title-ar">وصف إفريقيا</h2>
+                        <h3 class="ob-title-ar">وصف إفريقيا</h3>
                         <p class="ob-author-ar">الحسن بن محمد الوزّان الفاسي، المعروف بليون الأفريقي · ت نحو 957هـ / نحو 1550م</p>
                         <p class="ob-desc-ar">وصف للأقاليم والمدن والأنهار والعوائد بالمغرب وإفريقيا؛ مادة جغرافية لتتبّع العلاقة بين الماء والعمران والاقتصاد.</p>
                     </div>
@@ -872,16 +1244,27 @@ last_modified_at: 2026-12-03
                     </div>
                     <div class="ob-side ob-side--en">
                         <p class="ob-kicker" lang="en" dir="ltr">14 · Geographical Description</p>
-                        <h3 class="ob-title-en" lang="en" dir="ltr">Ṣifat Ifrīqiya</h3>
+                        <h4 class="ob-title-en" lang="en" dir="ltr">Ṣifat Ifrīqiya</h4>
                         <p class="ob-author-en" lang="en" dir="ltr">al-Ḥasan ibn Muḥammad al-Wazzān al-Fāsī, known as Leo Africanus · d. c. 1550</p>
                         <p class="ob-desc-en" lang="en" dir="ltr">A description of the regions, cities, rivers, and customs of the Maghreb and Africa; geographical material for tracing the relationship between water, urbanism, and the economy.</p>
                     </div>
-                </article>
+                </div>
+                </details>
 
-                <article class="ob-item">
+                                <details class="ob-item" data-kind="geo">
+                    <summary class="ob-summary">
+                        <span class="ob-summary-num">15</span>
+                        <span class="ob-summary-main">
+                            <span class="ob-summary-title">إفريقيا · Descripción general de África</span>
+                            <span class="ob-summary-meta">لويس مارمول كربخال · 1520–1600م (كتب بين 1573–1599م)</span>
+                        </span>
+                        <span class="ob-summary-tag">وصف جغرافي</span>
+                        <span class="ob-summary-chev" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="ob-detail-body">
                     <div class="ob-side ob-side--ar">
                         <p class="ob-kicker">15 · وصف جغرافي</p>
-                        <h2 class="ob-title-ar">إفريقيا · Descripción general de África</h2>
+                        <h3 class="ob-title-ar">إفريقيا · Descripción general de África</h3>
                         <p class="ob-author-ar">لويس مارمول كربخال · 1520–1600م (كتب بين 1573–1599م)</p>
                         <p class="ob-desc-ar">وصف عام لإفريقيا وشعوبها وتاريخها، كتبه مؤرخ إسباني عاش في المغرب؛ يوازي وصف الوزان ويمدّ البحث بمادة عن المدن والمسالك والماء.</p>
                     </div>
@@ -893,16 +1276,27 @@ last_modified_at: 2026-12-03
                     </div>
                     <div class="ob-side ob-side--en">
                         <p class="ob-kicker" lang="en" dir="ltr">15 · Geographical Description</p>
-                        <h3 class="ob-title-en" lang="en" dir="ltr">Ifrīqiya · Descripción general de África</h3>
+                        <h4 class="ob-title-en" lang="en" dir="ltr">Ifrīqiya · Descripción general de África</h4>
                         <p class="ob-author-en" lang="en" dir="ltr">Luis de Marmol Carvajal · 1520–1600 (written 1573–1599)</p>
                         <p class="ob-desc-en" lang="en" dir="ltr">A general description of Africa, its peoples, and its history, written by a Spanish chronicler who lived in Morocco; it parallels Leo Africanus's account and supplies material on cities, routes, and water.</p>
                     </div>
-                </article>
+                </div>
+                </details>
 
-                <article class="ob-item">
+                                <details class="ob-item" data-kind="history">
+                    <summary class="ob-summary">
+                        <span class="ob-summary-num">16</span>
+                        <span class="ob-summary-main">
+                            <span class="ob-summary-title">الاستقصا لأخبار دول المغرب الأقصى</span>
+                            <span class="ob-summary-meta">أبو العباس أحمد بن خالد الناصري · ت 1315هـ / 1897م</span>
+                        </span>
+                        <span class="ob-summary-tag">تاريخ المغرب الأقصى</span>
+                        <span class="ob-summary-chev" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="ob-detail-body">
                     <div class="ob-side ob-side--ar">
                         <p class="ob-kicker">16 · تاريخ المغرب الأقصى</p>
-                        <h2 class="ob-title-ar">الاستقصا لأخبار دول المغرب الأقصى</h2>
+                        <h3 class="ob-title-ar">الاستقصا لأخبار دول المغرب الأقصى</h3>
                         <p class="ob-author-ar">أبو العباس أحمد بن خالد الناصري · ت 1315هـ / 1897م</p>
                         <p class="ob-desc-ar">مرجع تاريخي للمغرب الأقصى من الفتح الإسلامي إلى زمن المؤلف؛ يُفيد في تتبّع أخبار المدن والدول والحوادث ذات الصلة بالماء والعمران.</p>
                     </div>
@@ -914,13 +1308,16 @@ last_modified_at: 2026-12-03
                     </div>
                     <div class="ob-side ob-side--en">
                         <p class="ob-kicker" lang="en" dir="ltr">16 · History of the Far Maghreb</p>
-                        <h3 class="ob-title-en" lang="en" dir="ltr">al-Istiqṣāʾ li-Akhbār Dawal al-Maghrib al-Aqṣā</h3>
+                        <h4 class="ob-title-en" lang="en" dir="ltr">al-Istiqṣāʾ li-Akhbār Dawal al-Maghrib al-Aqṣā</h4>
                         <p class="ob-author-en" lang="en" dir="ltr">Abū al-ʿAbbās Aḥmad ibn Khālid al-Nāṣirī · d. 1897</p>
                         <p class="ob-desc-en" lang="en" dir="ltr">A historical reference for Morocco from the Islamic conquest to the author's own time; useful for tracing accounts of cities, dynasties, and events connected with water and urbanism.</p>
                     </div>
-                </article>
+                </div>
+                </details>
 
             </div>
+
+            <p class="ob-empty-state" id="obEmpty" role="status" hidden>لا توجد بطاقة تطابق البحث. جرّب كلمة أخرى أو أزل المرشّح.</p>
 
             <p class="mt-6 text-center text-sm"><a href="#top" class="text-amber-700 hover:text-amber-600 font-medium">↑ العودة إلى دليل الصفحة</a></p>
 
@@ -929,16 +1326,17 @@ last_modified_at: 2026-12-03
     </div>
 </section>
 <!-- قسم معرفي داخل الصفحة نفسها: لا permalink جديد، ولا صفحات منفصلة، ولا مصادر من المجلد المخفي -->
-<section id="water-taxonomy" class="py-16 dir-rtl bg-stone-50 border-t border-stone-200">
+<section id="water-taxonomy" class="py-16 dir-rtl bg-stone-50 border-t border-stone-200" aria-labelledby="water-taxonomy-title">
     <div class="container mx-auto px-8">
         <div class="max-w-5xl mx-auto">
-            <div class="flex items-center mb-6">
-                <div class="h-10 w-1.5 bg-amber-600 ml-4"></div>
-                <h2 class="text-2xl md:text-3xl font-bold text-amber-900 font-maghrebi">المعجم التاريخي للماء بالمغرب: المصطلحات والمناطق والمصادر</h2>
-            </div>
-            <p class="text-stone-600 leading-relaxed mb-4 max-w-3xl">
-                مدخل معرفي واحد يجمع المصطلحات العربية ومقابلاتها الفرنسية والإنجليزية، والمناطق التي ارتبطت بها، وبطاقات المصادر والوثائق. يُستمد هذا القسم من ملفات البيانات نفسها التي يستخدمها البحث الداخلي، فتبقى التسمية موحّدة في كل مكان.
-            </p>
+            <header class="hub-head">
+                <span class="hub-head-num" aria-hidden="true">06</span>
+                <div>
+                    <p class="hub-head-kicker">جهاز المرجع · المعجم والوثائق</p>
+                    <h2 id="water-taxonomy-title">المعجم التاريخي للماء: المصطلحات والمناطق والمصادر</h2>
+                    <p class="hub-head-lead">مدخل معرفي واحد يجمع المصطلحات العربية ومقابلاتها الفرنسية والإنجليزية، والمناطق التي ارتبطت بها، وبطاقات المصادر والوثائق. يُستمد هذا القسم من ملفات البيانات نفسها التي يستخدمها البحث الداخلي، فتبقى التسمية موحّدة في كل مكان.</p>
+                </div>
+            </header>
             <nav aria-label="أقسام المعجم" class="flex flex-wrap gap-4 mb-12 text-sm">
                 <a href="#water-terms" class="text-amber-700 hover:text-amber-600 font-medium underline">المصطلحات</a>
                 <a href="#water-regions" class="text-amber-700 hover:text-amber-600 font-medium underline">المناطق</a>
@@ -1039,7 +1437,7 @@ last_modified_at: 2026-12-03
 document.addEventListener('DOMContentLoaded', function () {
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Reveal each source page as it enters the viewport
+    /* 1. Reveal each catalogue record as it enters the viewport */
     var list = document.querySelector('.ob-list');
     if (list && 'IntersectionObserver' in window && !reduce) {
         var items = list.querySelectorAll('.ob-item');
@@ -1054,5 +1452,158 @@ document.addEventListener('DOMContentLoaded', function () {
         }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
         items.forEach(function (item) { observer.observe(item); });
     }
+
+    /* 2. Sticky section rail: active state follows the scroll position */
+    (function () {
+        var rail = document.getElementById('hubRail');
+        if (!rail) return;
+        var railInner = rail.querySelector('.hub-rail-inner') || rail;
+        var links = Array.prototype.slice.call(rail.querySelectorAll('a[href^="#"]'));
+        var sections = links.map(function (link) {
+            return document.getElementById(link.getAttribute('href').slice(1));
+        }).filter(Boolean);
+        if (!sections.length) return;
+
+        var siteHeader = document.querySelector('.site-header');
+        var activeId = '';
+
+        function setActive(id) {
+            if (id === activeId) return;
+            activeId = id;
+            links.forEach(function (link) {
+                var on = link.getAttribute('href') === '#' + id;
+                link.classList.toggle('is-active', on);
+                if (on) {
+                    link.setAttribute('aria-current', 'true');
+                    if (railInner.scrollWidth > railInner.clientWidth + 4) {
+                        link.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
+                    }
+                } else {
+                    link.removeAttribute('aria-current');
+                }
+            });
+        }
+
+        function currentSection() {
+            var offset = (siteHeader ? siteHeader.offsetHeight : 0) + rail.offsetHeight + 24;
+            var y = window.pageYOffset + offset;
+            var current = sections[0];
+            sections.forEach(function (section) {
+                var top = section.getBoundingClientRect().top + window.pageYOffset;
+                if (top <= y) current = section;
+            });
+            if (window.innerHeight + window.pageYOffset >= document.body.scrollHeight - 4) {
+                current = sections[sections.length - 1];
+            }
+            return current ? current.id : '';
+        }
+
+        var ticking = false;
+        function onScroll() {
+            if (ticking) return;
+            ticking = true;
+            window.requestAnimationFrame(function () {
+                setActive(currentSection());
+                ticking = false;
+            });
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        window.addEventListener('hashchange', onScroll);
+        onScroll();
+    })();
+
+    /* 3. Publication type filters */
+    (function () {
+        var bar = document.getElementById('filters');
+        if (!bar) return;
+        var buttons = Array.prototype.slice.call(bar.querySelectorAll('.filter-btn'));
+        var cards = Array.prototype.slice.call(document.querySelectorAll('#publications-grid .publication-card'));
+        var status = document.getElementById('pubFilterStatus');
+
+        function setFilter(category) {
+            var shown = 0;
+            cards.forEach(function (card) {
+                var on = category === 'all' || card.getAttribute('data-category') === category;
+                card.classList.toggle('is-hidden', !on);
+                if (on) shown++;
+            });
+            buttons.forEach(function (button) {
+                var on = button.getAttribute('data-filter') === category;
+                button.classList.toggle('active', on);
+                button.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+            if (status) status.textContent = 'المعروض: ' + shown + ' من ' + cards.length + ' منشورات';
+        }
+
+        buttons.forEach(function (button) {
+            button.addEventListener('click', function () {
+                setFilter(button.getAttribute('data-filter'));
+            });
+        });
+    })();
+
+    /* 4. Water-library search and category filters */
+    (function () {
+        var library = document.getElementById('water-library');
+        if (!library) return;
+        var query = document.getElementById('obQuery');
+        var chips = Array.prototype.slice.call(library.querySelectorAll('.ob-chip'));
+        var entries = Array.prototype.slice.call(library.querySelectorAll('details.ob-item'));
+        var count = document.getElementById('obCount');
+        var empty = document.getElementById('obEmpty');
+        var kind = 'all';
+        var touched = false;
+
+        function normalise(value) {
+            var text = String(value == null ? '' : value).toLowerCase();
+            try { text = text.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (err) {}
+            return text
+                .replace(/[\u064B-\u065F\u0670]/g, '')
+                .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+                .replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ـ/g, '')
+                .trim();
+        }
+
+        function apply() {
+            var term = normalise(query ? query.value : '');
+            var shown = 0;
+            entries.forEach(function (entry) {
+                var haystack = entry.getAttribute('data-search');
+                if (!haystack) {
+                    haystack = normalise(entry.textContent);
+                    entry.setAttribute('data-search', haystack);
+                }
+                var matchKind = kind === 'all' || entry.getAttribute('data-kind') === kind;
+                var matchTerm = !term || haystack.indexOf(term) !== -1;
+                var on = matchKind && matchTerm;
+                entry.hidden = !on;
+                if (on) {
+                    shown++;
+                    if (touched) entry.classList.add('is-in');
+                }
+            });
+            chips.forEach(function (chip) {
+                chip.setAttribute('aria-pressed', chip.getAttribute('data-kind') === kind ? 'true' : 'false');
+            });
+            if (count) count.textContent = shown + ' من ' + entries.length + ' مصدراً';
+            if (empty) empty.hidden = shown !== 0;
+        }
+
+        chips.forEach(function (chip) {
+            chip.addEventListener('click', function () {
+                kind = chip.getAttribute('data-kind');
+                touched = true;
+                apply();
+            });
+        });
+        if (query) {
+            query.addEventListener('input', function () { touched = true; apply(); });
+            query.addEventListener('search', function () { touched = true; apply(); });
+        }
+
+        apply();
+    })();
 });
 </script>
