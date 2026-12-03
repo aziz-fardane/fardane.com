@@ -8,7 +8,7 @@
   {% if site.staging %}
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
   {% endif %}
-  <script>location.replace({{ page.redirect.to_js }});</script>
+  <script>location.replace({{ page.redirect.to_js | default: page.redirect.to | jsonify }});</script>
 </head>
 <body>
   <p>جارٍ التحويل إلى <a href="{{ page.redirect.to }}">{{ page.redirect.to }}</a>…</p>
