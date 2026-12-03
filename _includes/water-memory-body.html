@@ -182,10 +182,6 @@
 .wm-year-card button:hover{color:var(--wm-water);text-decoration:underline}
 .wm-year-card small{display:block;color:#7a847e;font-size:.74rem}
 
-.wm-method p,.wm-method li{color:var(--wm-ink-soft);line-height:1.95;font-size:.9rem}
-.wm-method ul{padding-inline-start:1.1rem}
-.wm-method-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
-
 @media(max-width:900px){
   .wm-grid,.wm-tools{grid-template-columns:1fr}
   .wm-side{position:static}
@@ -358,42 +354,6 @@
     </div>
   </section>
 
-  <section class="wm-section alt wm-method" aria-labelledby="wmMethodTitle">
-    <div class="wm-shell">
-      <div class="wm-section-head">
-        <div>
-          <h2 id="wmMethodTitle" class="font-maghrebi">قاعدة التوثيق</h2>
-          <p>هذا الركن لا يعتمد النقل المتداول، بل يثبت التاريخ من مصدره ثم يعرضه.</p>
-        </div>
-      </div>
-      <div class="wm-method-grid">
-        <div class="wm-card wm-panel">
-          <h3>ثلاث درجات لليقين</h3>
-          <ul>
-            <li><strong>تاريخ مؤكد:</strong> ثبت اليوم والشهر والسنة في مصدر، فيُعرض في «في مثل هذا اليوم».</li>
-            <li><strong>سنة فقط:</strong> ثبتت السنة دون اليوم، فيُعرض في «حدث في مثل هذه السنة».</li>
-            <li><strong>مختلف في تاريخه:</strong> تباينت المصادر في يومه، فيُعرض بوسمه ولا يُستعمل في بطاقة اليوم.</li>
-          </ul>
-        </div>
-        <div class="wm-card wm-panel">
-          <h3>ما لا نجيزه</h3>
-          <ul>
-            <li>اختلاق حدث أو تاريخ أو مرجع.</li>
-            <li>إدراج أحداث كوارث معاصرة أو إعادة نشر أرقام ضحايا منقولات؛ السياق هنا تاريخي موثق.</li>
-            <li>ملء يومٍ خالٍ بواقعة غير مثبتة لمجرد إبقاء الصفحة مأهولة.</li>
-          </ul>
-        </div>
-        <div class="wm-card wm-panel">
-          <h3>كيف يُضاف حدث؟</h3>
-          <ul>
-            <li>يُضاف في ملف البيانات <code>_data/water_memory.yml</code> بحالة <code>draft</code>.</li>
-            <li>تُرفق المراجع مع موضع الاستشهاد (صفحة، مادة، رقم وثيقة).</li>
-            <li>لا يُنشر إلا بعد مراجعة تُحوّله إلى <code>published</code> و<code>approved</code>، ويمرّ عبر سكربت التحقق.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
 
 <script>
