@@ -419,9 +419,9 @@
       {% elsif page.url == '/timeline/' %}{% assign _gemini = 'water-library' %}
       {% endif %}
     {% endif %}
-    <body class="bg-plaster text-ink min-h-screen flex flex-col{% if page.layout == 'scientist' %} sci-page{% endif %}{% if page.layout == 'post' or page.layout == 'post-feature' %} post-page{% endif %}{% if page.layout == 'post' %} post-edition{% endif %}{% if page.url == '/' %} home-page{% endif %}{% if page.url == '/articles/' %} articles-page{% endif %}"{% if site.staging %} data-gemini="{{ _gemini }}" data-unified-reference{% endif %}>
+    <body class="bg-plaster text-ink min-h-screen flex flex-col{% if page.layout == 'scientist' %} sci-page{% endif %}{% if page.layout == 'post' or page.layout == 'post-feature' %} post-page{% endif %}{% if page.layout == 'post' %} post-edition{% endif %}{% if page.url == '/' %} home-page{% endif %}{% if page.url == '/articles/' %} articles-page{% endif %}{% if page.portal %} portal-page{% endif %}"{% if site.staging %} data-gemini="{{ _gemini }}" data-unified-reference{% endif %}>
         <a class="skip-link" href="#main-content">{% if page.lang == 'en' %}Skip to content{% else %}تخطَّ إلى المحتوى{% endif %}</a>
-        {% unless page.lang == 'en' %}{% include knowledge-explorer.html %}{% endunless %}
+        {% unless page.portal %}{% unless page.lang == 'en' %}{% include knowledge-explorer.html %}{% endunless %}{% endunless %}
         {% if site.staging %}
         <div class="staging-banner" style="position:relative;z-index:60;background:#7c2d12;color:#fff;text-align:center;font-size:12px;padding:6px 12px;font-family:monospace;letter-spacing:.05em">STAGING · نسخة تجريبية للمعاينة فقط — غير منشورة وغير مفهرسة</div>
         {% include staging-palette-switcher.html %}
@@ -429,17 +429,20 @@
         {% include staging-water-effects.html %}
         {% include staging-unified-reference.html %}
         {% endif %}
+        {% unless page.portal %}
         <!-- Header -->
         {% if page.lang == "en" %}{% include header-en.liquid %}{% else %}{% include header.liquid %}{% endif %}
+        {% endunless %}
 
         <!-- Main content -->
-        <main id="main-content" class="flex-grow">
-            <div class="ref-wrap">{{ content }}</div>
+        <main id="main-content" class="flex-grow{% if page.portal %} portal-main{% endif %}">
+            <div class="{% if page.portal %}portal-wrap{% else %}ref-wrap{% endif %}">{{ content }}</div>
         </main>
 
         <!-- Newsletter (rendered only when site.newsletter_action is set) -->
-        {% unless page.lang == "en" or page.no_newsletter %}{% include newsletter.liquid %}{% endunless %}
+        {% unless page.portal or page.lang == "en" or page.no_newsletter %}{% include newsletter.liquid %}{% endunless %}
 
+        {% unless page.portal %}
         <!-- Footer -->
         {% if page.lang == "en" %}{% include footer-en.liquid %}{% else %}{% include footer.liquid %}{% endif %}
 
@@ -452,6 +455,7 @@
                 <path d="M12 19V5M5 12l7-7 7 7"/>
             </svg>
         </button>
+        {% endunless %}
 
         <!-- Facebook SDK for Comments is loaded on demand from the article layout -->
 
