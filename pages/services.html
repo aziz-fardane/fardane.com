@@ -3,7 +3,7 @@ last_modified_at: 2026-11-29
 layout: default
 page_schema: true
 title: الخدمات البحثية والاستشارات العلمية
-description: خدمات بحثية للباحثين والطلبة والمؤسسات — استشارة منهجية، تحرير وتدقيق علمي، خرائط وتوثيق بصري، إعداد ملفات النشر، محاضرات وورشات، ومرافقة المشاريع التراثية.
+description: خدمات بحثية للباحثين والمؤسسات — محاضرات وورشات، مرافقة المشاريع التراثية، ترجمة المخطوطات، والعمل ضمن فرق بحثية.
 permalink: /services/
 keywords: خدمات بحثية, استشارات علمية, تحرير أكاديمي, خرائط تاريخية, تاريخ الماء, التراث
 ---
@@ -25,7 +25,6 @@ keywords: خدمات بحثية, استشارات علمية, تحرير أكا�
     .sv-title{font-family:var(--kufi);font-weight:800;font-size:clamp(1.9rem,4.6vw,3.1rem);line-height:1.35;margin:0;color:var(--ink)}
     .sv-title em{display:block;font-style:normal;color:var(--brass-text)}
     .sv-lede{max-width:58ch;margin:1.1rem 0 0;font-size:clamp(.95rem,1.6vw,1.06rem);color:var(--muted)}
-    .sv-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.9rem}
     .sv-btn{display:inline-flex;align-items:center;gap:.55rem;padding:.8rem 1.5rem;background:var(--brass-text);color:#fbf7ec;text-decoration:none;font-family:var(--kufi);font-size:.82rem;font-weight:700;transition:background .22s ease,color .22s ease,border-color .22s ease}
     .sv-btn:hover{background:var(--water);color:#fbf7ec}
     .sv-btn-ghost{background:transparent;color:var(--brass-text);border:1px solid var(--line-strong)}
@@ -79,16 +78,9 @@ keywords: خدمات بحثية, استشارات علمية, تحرير أكا�
         <p class="sv-code"><b>SV. 01</b> · SERVICES</p>
         <h1 class="sv-title">الخدمات البحثية <em>والاستشارات العلمية</em></h1>
         <p class="sv-lede">
-            أساعد الباحثين والطلبة والمؤسسات على إنجاز أعمالهم العلمية بدقة: من صياغة الإشكالية وبناء المنهج،
+            أساعد الباحثين والمؤسسات على إنجاز أعمالهم العلمية بدقة: من صياغة الإشكالية وبناء المنهج،
             إلى التوثيق والخرائط، وصولاً إلى ملف جاهز للنشر.
         </p>
-        <div class="sv-actions">
-            <a class="sv-btn" href="{{ '/contact/' | relative_url }}" data-cta="quote">اطلب عرضاً <span aria-hidden="true">←</span></a>
-            {% if site.whatsapp %}
-            <a class="sv-btn sv-btn-ghost" href="https://wa.me/{{ site.whatsapp }}?text={{ 'مرحباً، أستفسر عن الخدمات البحثية' | uri_escape }}" target="_blank" rel="noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> واتساب</a>
-            {% endif %}
-            <a class="sv-btn sv-btn-ghost" href="{{ '/articles/' | relative_url }}">أعمالي المنشورة</a>
-        </div>
         <ul class="sv-tags" aria-label="مجالات التخصص">
             <li>التاريخ الوسيط</li>
             <li>تاريخ الماء والبيئة</li>
@@ -103,56 +95,12 @@ keywords: خدمات بحثية, استشارات علمية, تحرير أكا�
     <div class="sv-wrap">
         <div class="sv-head">
             <h2>ما أقدّمه</h2>
-            <p>08 · SERVICES</p>
+            <p>04 · SERVICES</p>
         </div>
 
         <div class="sv-grid">
             <article class="sv-card">
                 <span class="sv-num">01</span>
-                <h3>استشارة منهجية</h3>
-                <p>تحديد الإشكالية، بناء خطة البحث، اختيار المنهج والمصادر، وضبط حدود الموضوع.</p>
-                <ul class="sv-list">
-                    <li>مذكرة منهجية</li>
-                    <li>خطة عمل زمنية</li>
-                    <li>قائمة مصادر أولية</li>
-                </ul>
-            </article>
-
-            <article class="sv-card">
-                <span class="sv-num">02</span>
-                <h3>تحرير وتدقيق علمي</h3>
-                <p>مراجعة لغوية ومنهجية للنصوص الأكاديمية، وتوحيد المصطلحات، وضبط المراجع وفق النمط المطلوب.</p>
-                <ul class="sv-list">
-                    <li>نص مُدقَّق لغوياً</li>
-                    <li>مراجع موحَّدة</li>
-                    <li>ملاحظات مراجعة</li>
-                </ul>
-            </article>
-
-            <article class="sv-card">
-                <span class="sv-num">03</span>
-                <h3>خرائط وتوثيق بصري</h3>
-                <p>خرائط تاريخية وجغرافية، معالجة صور أرشيفية، وإعداد الأشكال والوثائق بما يخدم الحجة العلمية.</p>
-                <ul class="sv-list">
-                    <li>خرائط مطبوعة ورقمية</li>
-                    <li>أشكال ووثائق</li>
-                    <li>ملفات مصدر قابلة للتعديل</li>
-                </ul>
-            </article>
-
-            <article class="sv-card">
-                <span class="sv-num">04</span>
-                <h3>إعداد ملفات النشر</h3>
-                <p>تنسيق المقال وفق متطلبات المجلة: البنية، الملخص، الكلمات المفاتيح، المراجع، ورسالة التغطية.</p>
-                <ul class="sv-list">
-                    <li>ملف جاهز للإرسال</li>
-                    <li>ملخص وكلمات مفاتيح</li>
-                    <li>رسالة تغطية</li>
-                </ul>
-            </article>
-
-            <article class="sv-card">
-                <span class="sv-num">05</span>
                 <h3>محاضرات وورشات</h3>
                 <p>مدخلات وورشات في تاريخ الماء والبيئة والتراث، ومناهج البحث، ونظم المعلومات الجغرافية للباحثين.</p>
                 <ul class="sv-list">
@@ -163,7 +111,7 @@ keywords: خدمات بحثية, استشارات علمية, تحرير أكا�
             </article>
 
             <article class="sv-card">
-                <span class="sv-num">06</span>
+                <span class="sv-num">02</span>
                 <h3>مرافقة المشاريع التراثية</h3>
                 <p>المحتوى العلمي لملفات التعريف والمعارض والمسارات، وتوثيق المواقع والموارد المائية.</p>
                 <ul class="sv-list">
@@ -174,7 +122,7 @@ keywords: خدمات بحثية, استشارات علمية, تحرير أكا�
             </article>
 
             <article class="sv-card">
-                <span class="sv-num">07</span>
+                <span class="sv-num">03</span>
                 <h3>ترجمة المخطوطات من العربية إلى العربية</h3>
                 <p>تحويل نص المخطوط من العربية القديمة إلى عربية معاصرة مقروءة، مع ضبط الأعلام والمصطلحات.</p>
                 <ul class="sv-list">
@@ -185,7 +133,7 @@ keywords: خدمات بحثية, استشارات علمية, تحرير أكا�
             </article>
 
             <article class="sv-card">
-                <span class="sv-num">08</span>
+                <span class="sv-num">04</span>
                 <h3>العمل ضمن فرق لإنجاح مشاريع بحثية</h3>
                 <p>الانضمام إلى فريق بحثي أو قيادة جزء منه: توزيع المهام، مراجعة المخرجات، والتنسيق حتى التسليم.</p>
                 <ul class="sv-list">
