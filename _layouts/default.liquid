@@ -39,19 +39,31 @@
 
         <meta name="referrer" content="strict-origin-when-cross-origin">
         <meta name="theme-color" content="#f4efe4">
-        {% assign _seo_title = page.seo_title | default: page.title %}
-        {% assign _seo_suffix = site.title %}
-        {% if page.lang == 'en' %}{% assign _seo_suffix = 'Aziz Fardane' %}{% endif %}
-        {% capture _full_title %}{% if _seo_title %}{{ _seo_title }} | {% endif %}{{ _seo_suffix }}{% endcapture %}
-        {% assign _full_title = _full_title | strip %}
-        {% if _full_title.size > 65 %}
-          {% if page.seo_title %}
-            {% assign _full_title = page.seo_title %}
-          {% elsif page.title %}
-            {% assign _full_title = page.title | truncate: 60 %}
-          {% else %}
-            {% assign _full_title = _seo_suffix %}
+        {% assign _seo_suffix = site.title | default: 'خزانة الماء في تاريخ المغرب' %}
+        {% if page.lang == 'en' %}{% assign _seo_suffix = 'The Water Archive in Moroccan History' %}{% endif %}
+        {% assign _seo_title = page.seo_title | default: page.title | default: page.name %}
+        {% if page.url == '/' %}
+          {% assign _full_title = 'خزانة الماء في تاريخ المغرب | فردان' %}
+        {% elsif page.url == '/en/' %}
+          {% assign _full_title = 'The Water Archive in Moroccan History | Fardane' %}
+        {% elsif page.seo_title %}
+          {% assign _full_title = page.seo_title %}
+        {% elsif _seo_title %}
+          {% capture _full_title %}{{ _seo_title }} | {{ _seo_suffix }}{% endcapture %}
+          {% assign _full_title = _full_title | strip %}
+          {% if _full_title.size > 70 %}
+            {% if page.layout == 'scientist' %}
+              {% assign _short_title = _seo_title | truncatewords: 5 %}
+            {% else %}
+              {% assign _suffix_len = _seo_suffix.size | plus: 3 %}
+              {% assign _title_budget = 70 | minus: _suffix_len %}
+              {% assign _short_title = _seo_title | truncate: _title_budget %}
+            {% endif %}
+            {% capture _full_title %}{{ _short_title }} | {{ _seo_suffix }}{% endcapture %}
+            {% assign _full_title = _full_title | strip %}
           {% endif %}
+        {% else %}
+          {% assign _full_title = _seo_suffix %}
         {% endif %}
         <title>{{ _full_title }}</title>
         {% assign _seo_desc = page.seo_description | default: page.description | default: site.description %}
@@ -131,7 +143,7 @@
         {% endif %}
         <meta property="og:type" content="{% if page.layout == 'post' or page.layout == 'post-feature' or page.layout == 'news' or page.layout == 'news-article' or page.layout == 'scientist' %}article{% else %}website{% endif %}">
         <meta property="og:url" content="{{ page.url | absolute_url }}">
-        <meta property="og:title" content="{{ page.title | default: site.title }}">
+        <meta property="og:title" content="{{ _full_title | default: page.title | default: site.title }}">
         <meta property="og:description" content="{{ page.seo_description | default: page.description | default: site.description | strip_html | truncate: 200 }}">
         <meta property="og:site_name" content="{{ site.title }}">
         <meta property="og:locale" content="{% if page.lang == 'en' %}en_GB{% else %}ar_MA{% endif %}">
@@ -151,7 +163,7 @@
         <!-- Twitter Card -->
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:url" content="{{ page.url | absolute_url }}">
-        <meta name="twitter:title" content="{{ page.title | default: site.title }}">
+        <meta name="twitter:title" content="{{ _full_title | default: page.title | default: site.title }}">
         <meta name="twitter:description" content="{{ page.seo_description | default: page.description | default: site.description | strip_html | truncate: 200 }}">
         {% if page.image %}
         {% assign _tw_img_key = page.image | remove_first: '/' %}
@@ -177,7 +189,8 @@
               "@id": "{{ site.url }}/#person",
               "name": "عزيز فردان",
               "alternateName": ["Aziz Fardane", "Fardane Aziz", "عزيز فردان"],
-              "jobTitle": "باحث مستقل في تاريخ النظم المائية والعمران",
+              "jobTitle": "باحث في تاريخ الماء والنظم المائية والعمران · مؤسس خزانة الماء في تاريخ المغرب",
+              "worksFor": { "@id": "{{ site.url }}/#organization" },
               "url": "{{ site.url }}",
               "image": "{{ site.url }}{{ site.data.manifest['dist/images/profile.jpg'] | default: '/dist/images/profile.jpg' }}",
               "sameAs": [
@@ -212,17 +225,33 @@
               ]
             },
             {
+              "@type": "Organization",
+              "@id": "{{ site.url }}/#organization",
+              "name": "فردان",
+              "alternateName": ["Fardane", "منصة فردان"],
+              "url": "{{ site.url }}/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "{{ site.url }}{{ site.data.manifest['dist/images/university-logo.png'] | default: '/dist/images/university-logo.png' }}"
+              },
+              "founder": { "@id": "{{ site.url }}/#person" },
+              "sameAs": [
+                "https://www.linkedin.com/in/aziz-fardane/"
+              ]
+            },
+            {
               "@type": "WebSite",
               "@id": "{{ site.url }}/#website",
               "url": "{{ site.url }}/",
-              "name": "تاريخ الماء في المغرب — عزيز فردان",
+              "name": "خزانة الماء في تاريخ المغرب",
               "alternateName": [
-                "Water History in Morocco — Aziz Fardane",
-                "Histoire de l'eau au Maroc — Aziz Fardane"
+                "The Water Archive in Moroccan History",
+                "Histoire de l'eau au Maroc — فردان"
               ],
-              "description": "مرجع أكاديمي متخصص في تاريخ الماء والنظم المائية والعمران والمصادر التاريخية في المغرب الوسيط",
+              "description": "خزانة معرفية تحتضنها منصة فردان، متخصصة في تاريخ الماء والنظم المائية والعمران والمصادر التاريخية في المغرب الوسيط",
               "inLanguage": ["ar", "en", "fr"],
-              "publisher": { "@id": "{{ site.url }}/#person" },
+              "publisher": { "@id": "{{ site.url }}/#organization" },
+              "author": { "@id": "{{ site.url }}/#person" },
               "potentialAction": {
                 "@type": "SearchAction",
                 "target": "{{ '/search/' | absolute_url }}?query={search_term_string}",
@@ -245,6 +274,7 @@
               "name": "Aziz Fardane",
               "alternateName": ["عزيز فردان", "Fardane Aziz"],
               "jobTitle": "Independent researcher in the history of water systems and urbanism in the medieval Maghrib",
+              "worksFor": { "@id": "{{ site.url }}/#organization" },
               "url": "{{ site.url }}/en/",
               "image": "{{ site.url }}{{ site.data.manifest['dist/images/profile.jpg'] | default: '/dist/images/profile.jpg' }}",
               "knowsLanguage": [
@@ -281,6 +311,8 @@
               "name": "{{ page.title | escape }}",
               "description": "{{ page.description | escape }}",
               "inLanguage": "en",
+              "isPartOf": { "@id": "{{ site.url }}/#website" },
+              "publisher": { "@id": "{{ site.url }}/#organization" },
               "about": {
                 "@id": "{{ site.url }}/en/#person"
               }
@@ -305,18 +337,15 @@
           },
           "datePublished": "{{ page.date | date_to_xmlschema }}",
           "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
-          "author": {
-            "@type": "Person",
-            "name": "عزيز فردان",
-            "url": "{{ site.url }}"
-          },
+          "author": { "@id": "{{ site.url }}/#person" },
           "publisher": {
             "@type": "Organization",
-            "name": "عزيز فردان",
+            "@id": "{{ site.url }}/#organization",
+            "name": "فردان",
             "url": "{{ site.url }}",
             "logo": {
               "@type": "ImageObject",
-              "url": "{{ site.url }}{{ site.data.manifest['dist/images/profile.jpg'] | default: '/dist/images/profile.jpg' }}"
+              "url": "{{ site.url }}{{ site.data.manifest['dist/images/university-logo.png'] | default: '/dist/images/university-logo.png' }}"
             }
           },
           "mainEntityOfPage": {

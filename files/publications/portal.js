@@ -1,5 +1,5 @@
 /* =========================================================
-   خزانة فردانة — منطق المزولة
+   خزانة الماء في تاريخ المغرب — منطق المزولة
    ========================================================= */
 (function () {
   'use strict';
@@ -545,7 +545,7 @@
     grid.innerHTML = D.sections.map(function (s) {
       return '<button type="button" class="drawer" data-open-drawer="' + s.id + '" data-section="' + s.id + '">' +
         '<span class="drawer-top"><span class="drawer-no">' + s.num + '</span><span class="drawer-en" lang="en">' + esc(s.title_en) + '</span></span>' +
-        '<span class="drawer-plate"><span class="drawer-title">' + esc(s.title) + '</span><span class="drawer-meta">' + s.num + ' · خزانة فردانة</span></span>' +
+        '<span class="drawer-plate"><span class="drawer-title">' + esc(s.title) + '</span><span class="drawer-meta">' + s.num + ' · خزانة الماء في تاريخ المغرب</span></span>' +
         '<svg class="drawer-motif" aria-hidden="true"><use href="#i-' + s.motif + '"></use></svg>' +
         '<span class="drawer-foot"><span class="cnt"><b>' + COUNTS[s.id] + '</b>' + UNITS[s.id] + '</span><span class="drawer-handle" aria-hidden="true"></span></span>' +
       '</button>';
@@ -646,7 +646,7 @@
     return '<div class="obs-home">' +
       '<section class="obs-hero">' +
         '<p class="eyebrow">بوابة معرفية · المغرب الوسيط</p>' +
-        '<h1>الماءُ لا ينسى،<br><em>ونحن نُوثّق أثره.</em></h1>' +
+        '<h2>الماءُ لا ينسى،<br><em>ونحن نُوثّق أثره.</em></h2>' +
         '<p>مستجدات البحث، وأرشيفٌ يومي موثّق، وخمسة محاور، ومنشورات محكّمة، ومكتبة، ومعجم. مدخل واحد يربط الخبر بالوثيقة، ويحفظ لكل معلومة موضعها ومصدرها.</p>' +
         '<div class="obs-hero-actions"><button type="button" class="btn btn-solid" data-go="water-memory">ادخل ذاكرة الماء</button>' +
           '<button type="button" class="btn btn-line" data-go="water-library">ابحث في المكتبة</button></div>' +
@@ -873,8 +873,8 @@
 
   function openAbout() {
     openSheet(
-      '<p class="sheet-kicker">عن خزانة فردانة</p>' +
-      '<h2 class="sheet-title" id="sheetTitle">خزانة فردانة</h2>' +
+      '<p class="sheet-kicker">عن خزانة الماء في تاريخ المغرب</p>' +
+      '<h2 class="sheet-title" id="sheetTitle">خزانة الماء في تاريخ المغرب</h2>' +
       '<p class="sheet-text">بوابة معرفية واحدة تجمع المستجدات وذاكرة الماء ومحاور البحث والمنشورات ومكتبة الماء والمعجم والمناطق والمصادر. المحتوى مستخرج من ملفات الموقع الفعلية، وكل بطاقة تحمل مصدرها أو رابطها الأصلي.</p>' +
       '<dl class="sheet-facts">' +
         '<div><dt>ذاكرة الماء</dt><dd>لا يُنشر فيها إلا حدث بـ status: published و review.status: approved، وبتاريخ ميلادي صحيح. لا نملأ يوماً فارغاً بواقعة غير مثبتة.</dd></div>' +
