@@ -1,6 +1,6 @@
-# خزانة الماء في تاريخ المغرب / The Water Archive in Moroccan History
-> منصة معرفية تحتضنها فردان، متخصصة في تاريخ الماء والنظم المائية والعمران والمصادر التاريخية في المغرب الوسيط.
-> A knowledge archive hosted by Fardane, dedicated to the history of water, hydraulic systems, urbanism, and historical sources in the medieval Maghrib.
+# الدكتور فردان / Aziz Fardane
+> مرجع أكاديمي متخصص في تاريخ الماء والنظم المائية والعمران والمصادر التاريخية في المغرب الوسيط.
+> A scholarly reference on the history of water, hydraulic systems, urbanism, and historical sources in the medieval Maghrib.
 
 Canonical site: https://fardane.com/
 Primary language: Arabic (ar)
@@ -33,8 +33,7 @@ English section: https://fardane.com/en/
 - English version: https://fardane.com/en/water-clocks-medieval-morocco/
 
 ## Attribution and contact
-Author and publisher: خزانة الماء في تاريخ المغرب — منصة فردان / The Water Archive in Moroccan History — Fardane.
-Founder and editor: الدكتور عزيز فردان / Dr. Aziz Fardane.
+Author and publisher: الدكتور عزيز فردان / Dr. Aziz Fardane.
 ORCID: https://orcid.org/0009-0007-1033-7415
 Contact page: https://fardane.com/contact/
 

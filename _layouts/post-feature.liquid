@@ -124,11 +124,26 @@ layout: default
       "datePublished": "{{ page.date | date_to_xmlschema }}",
       {% if page.last_modified_at %}"dateModified": "{{ page.last_modified_at | date_to_xmlschema }}",{% endif %}
       {% if page.doi %}"doi": "{{ page.doi | escape }}",{% endif %}
-      "author": { "@id": "{{ site.url }}/#person" },
+      "author": {
+        "@type": "Person",
+        "name": "عزيز فردان",
+        "url": "{{ site.url }}/about/",
+        "sameAs": [
+          "https://orcid.org/0009-0007-1033-7415",
+          "https://scholar.google.com/citations?user=yDZ8H28AAAAJ",
+          "https://zenodo.org/records/24394004",
+          "https://zenodo.org/records/24430535",
+          "https://www.linkedin.com/in/aziz-fardane/"
+        ],
+        "identifier": {
+          "@type": "PropertyValue",
+          "propertyID": "ORCID",
+          "value": "0009-0007-1033-7415"
+        }
+      },
       "publisher": {
         "@type": "Organization",
-        "@id": "{{ site.url }}/#organization",
-        "name": "فردان",
+        "name": "عزيز فردان",
         "url": "{{ site.url }}"
       },
       "image": "{{ pf_cover | absolute_url }}",
