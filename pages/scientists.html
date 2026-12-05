@@ -2,10 +2,10 @@
 layout: default
 page_schema: true
 title: "علماء الماء في المغرب والأندلس — أرشيف هندسي"
-description: "أرشيف بصري لأعلام الماء في المغرب والأندلس خلال العصر الوسيط: الإدريسي، ابن العوام، ابن بصال، ابن الحبّاك، ابن خلدون، مع فهرس ومقياس زمني وجداول مواقع ولوحات المجالات."
-keywords: "علماء الماء, تاريخ الماء في المغرب, الإدريسي, ابن العوام, ابن بصال, ابن الحباك, ابن خلدون, الهندسة المائية, Water scientists Morocco, historical hydraulics"
+description: "أرشيف بصري لأعلام الماء في المغرب والأندلس، مع مكتبة نصوص الإنباط ومسالك الاستدلال وحساب توزيع الماء وهوامش التحقق: من الكرجي إلى العطار."
+keywords: "علماء الماء, تاريخ الماء في المغرب, إنباط المياه, مكتبة الماء, الكرجي, الدمنهوري, العطار الدمشقي, حساب الماء, الأواني المستطرقة, الإدريسي, ابن العوام, ابن بصال, ابن الحباك, ابن خلدون, الهندسة المائية, Water scientists Morocco, historical hydraulics, water corpus"
 image: /dist/images/profile.jpg
-last_modified_at: 2026-11-19
+last_modified_at: 2026-12-05
 permalink: /scientists/
 ---
 
@@ -21,6 +21,9 @@ permalink: /scientists/
         background:var(--paper);
         color:var(--graphite);
         font-family:var(--naskh);
+        --water-ink:#1d4c47;
+        --water-soft:#e4ede9;
+        --clay:#a04a2e;
     }
     .eng h1,.eng h2,.eng h3,.eng h4{font-family:var(--kufi);color:var(--ink);line-height:1.4;margin:0}
     .eng-wrap{max-width:1180px;margin:0 auto;padding:0 1.5rem}
@@ -429,6 +432,153 @@ permalink: /scientists/
     @media (prefers-reduced-motion:reduce){
         .hero-drawing .wheel,.hero-drawing [pathLength],.hero-current::before,.hero-current::after,.bed-level,.bed-fill,.mech-level,.mech-hand,.mech-gear,.mech-fig,.mill-wheel,.mill-gear,.mill-stream{animation:none!important}
     }
+
+    /* WATER-KNOWLEDGE:STYLE:START */
+    /* ================= CORPUS ================= */
+    .wcorp-intro{display:grid;grid-template-columns:1.45fr .75fr;gap:2.4rem;align-items:start;margin-bottom:1.8rem}
+    .wcorp-lede{font-size:1.04rem;line-height:2.05;color:var(--graphite);margin:0;max-width:58rem}
+    .wcorp-key{border-inline-start:2px solid var(--brass);padding:.2rem 0 .2rem 1rem;background:linear-gradient(90deg,rgba(166,122,46,.06),transparent)}
+    .wcorp-key-k{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--brass-text);margin-bottom:.35rem}
+    .wcorp-key p{font-size:.86rem;line-height:1.9;color:var(--muted);margin:0}
+    .wcorp-toolbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-block:1px solid var(--line-strong);padding:.7rem 0;margin-bottom:.2rem}
+    .wcorp-filters{display:flex;flex-wrap:wrap;gap:.4rem}
+    .wcorp-chip{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line-strong);background:transparent;color:var(--graphite);font-family:var(--kufi);font-size:.72rem;font-weight:700;padding:.42rem .7rem;cursor:pointer;transition:.18s}
+    .wcorp-chip span{font-family:var(--mono);font-size:9px;color:var(--muted)}
+    .wcorp-chip:hover{border-color:var(--brass);background:rgba(166,122,46,.06)}
+    .wcorp-chip.is-on{background:var(--ink);border-color:var(--ink);color:#f6f1e4}
+    .wcorp-chip.is-on span{color:var(--brass-2)}
+    .wcorp-count{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--muted);margin:0}
+    .wcorp-count b{color:var(--brass-text);font-weight:500}
+    .wcorp-ledger{border-top:1px solid var(--line-strong)}
+    .wcorp-work{display:grid;grid-template-columns:52px minmax(0,1fr) 190px;gap:1.4rem;padding:1.35rem 0;border-bottom:1px solid var(--line);align-items:start}
+    .wcorp-work:hover{background:rgba(166,122,46,.035)}
+    .wcorp-work[hidden]{display:none!important}
+    .wcorp-no{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--brass-text);padding-top:.3rem}
+    .wcorp-body h3{font-size:1.12rem;font-weight:800;line-height:1.5}
+    .wcorp-author{font-family:var(--kufi);font-size:.78rem;color:var(--brass-text);margin:.3rem 0 .55rem}
+    .wcorp-author span{color:var(--muted);font-weight:400}
+    .wcorp-desc{font-size:.92rem;line-height:1.95;color:var(--graphite);margin:0;max-width:52rem}
+    .wcorp-meta{display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;text-align:left}
+    .wcorp-tag{font-family:var(--kufi);font-size:.66rem;font-weight:700;color:var(--water-ink);background:var(--water-soft);padding:.2rem .5rem;border:1px solid rgba(46,111,104,.2)}
+    .wcorp-date{font-family:var(--mono);font-size:10px;color:var(--muted)}
+    .wcorp-date i{font-style:normal;color:var(--clay)}
+    .wcorp-link{font-family:var(--kufi);font-size:.7rem;color:var(--brass-text);border-bottom:1px solid var(--line-strong);padding-bottom:.1rem;transition:.18s}
+    .wcorp-link:hover{color:var(--ink);border-color:var(--brass)}
+    .wcorp-bridge{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}
+    .wcorp-bridge-card{display:block;border:1px solid var(--line-strong);padding:1.05rem 1.2rem;background:var(--paper-2);transition:.2s}
+    .wcorp-bridge-card:hover{border-color:var(--brass);background:rgba(166,122,46,.05)}
+    .wcorp-bridge-k{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--muted);margin-bottom:.35rem}
+    .wcorp-bridge-card b{display:block;font-family:var(--kufi);font-size:1rem;color:var(--ink)}
+    .wcorp-bridge-card span:last-child{display:block;font-size:.84rem;color:var(--muted);margin-top:.22rem}
+
+    /* ================= METHOD ================= */
+    .wmethod-lede{font-size:1.02rem;line-height:2;color:var(--graphite);max-width:58rem;margin:-.4rem 0 1.8rem}
+    .wmethod-shell{border:1px solid var(--line-strong);background:var(--paper)}
+    .wmethod-tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line-strong)}
+    .wmethod-tab{display:flex;flex-direction:column;align-items:flex-start;gap:.12rem;padding:.95rem 1.05rem;background:transparent;border:0;border-inline-end:1px solid var(--line);color:var(--graphite);font-family:var(--kufi);text-align:right;cursor:pointer;transition:.18s}
+    .wmethod-tab:last-child{border-inline-end:0}
+    .wmethod-tab .wmethod-num{font-family:var(--mono);font-size:9px;color:var(--brass-text)}
+    .wmethod-tab > span:nth-child(2){font-size:.95rem;font-weight:800;color:var(--ink)}
+    .wmethod-tab small{font-size:.7rem;color:var(--muted)}
+    .wmethod-tab:hover{background:rgba(166,122,46,.05)}
+    .wmethod-tab.is-on{background:var(--ink);color:#f6f1e4}
+    .wmethod-tab.is-on .wmethod-num{color:var(--brass-2)}
+    .wmethod-tab.is-on > span:nth-child(2){color:#f6f1e4}
+    .wmethod-tab.is-on small{color:#c9bea6}
+    .wmethod-panel{display:none;grid-template-columns:1.35fr .65fr;gap:2.4rem;padding:2rem}
+    .wmethod-panel.is-on{display:grid}
+    .wmethod-kicker{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--brass-text);margin:0 0 .4rem}
+    .wmethod-copy h3{font-size:1.35rem;font-weight:800;margin-bottom:.8rem}
+    .wmethod-copy p{font-size:.96rem;line-height:2;color:var(--graphite);margin:0 0 1rem}
+    .wmethod-list{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+    .wmethod-list li{padding:.62rem 0;border-bottom:1px solid var(--line);font-size:.89rem;line-height:1.8;color:var(--graphite)}
+    .wmethod-list b{color:var(--ink);font-family:var(--kufi);font-size:.78rem;margin-inline-end:.3rem}
+    .wmethod-note{background:var(--paper-2);border:1px solid var(--line);padding:1.05rem 1.15rem;align-self:start}
+    .wmethod-note-k{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--clay);margin-bottom:.35rem}
+    .wmethod-note p{font-size:.84rem;line-height:1.9;color:var(--muted);margin:0}
+    .wmethod-note a{color:var(--brass-text);border-bottom:1px solid var(--line-strong)}
+    .wmethod-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:1.6rem}
+    .wmethod-card{border:1px solid var(--line-strong);background:var(--paper);padding:1.35rem}
+    .wmethod-card h3{font-size:1.08rem;margin:.3rem 0 1rem}
+    .wmethod-tri{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+    .wmethod-tri div{border-top:2px solid var(--brass);padding-top:.55rem}
+    .wmethod-tri b{display:block;font-family:var(--kufi);font-size:.8rem;color:var(--ink);margin-bottom:.25rem}
+    .wmethod-tri span{display:block;font-size:.78rem;line-height:1.8;color:var(--muted)}
+    .wmethod-caution{font-size:.78rem;line-height:1.8;color:var(--clay);border-top:1px dashed var(--line-strong);padding-top:.65rem;margin:1rem 0 0}
+    .wmethod-checks{list-style:none;padding:0;margin:0;display:grid;gap:.55rem}
+    .wmethod-checks li{display:grid;grid-template-columns:64px 1fr;gap:.6rem;border-bottom:1px solid var(--line);padding-bottom:.5rem}
+    .wmethod-checks b{font-family:var(--kufi);font-size:.78rem;color:var(--brass-text)}
+    .wmethod-checks span{font-size:.83rem;line-height:1.8;color:var(--graphite)}
+
+    /* ================= ARITHMETIC ================= */
+    .wcalc-lede{font-size:1.02rem;line-height:2;color:var(--graphite);max-width:58rem;margin:-.4rem 0 1.9rem}
+    .wcalc-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:start}
+    .wcalc-case h3,.wcalc-side h3{font-size:1.18rem;margin:.3rem 0 .8rem}
+    .wcalc-case > p{font-size:.94rem;line-height:1.95;color:var(--graphite);margin:0}
+    .wcalc-flow{list-style:none;counter-reset:wc;padding:0;margin:1.2rem 0;border-top:1px solid var(--line)}
+    .wcalc-flow li{counter-increment:wc;display:grid;grid-template-columns:34px 1fr;gap:.8rem;padding:.68rem 0;border-bottom:1px solid var(--line)}
+    .wcalc-flow li::before{content:counter(wc,decimal-leading-zero);font-family:var(--mono);font-size:10px;color:var(--brass-text);padding-top:.18rem}
+    .wcalc-flow b{display:block;font-family:var(--kufi);font-size:.8rem;color:var(--ink)}
+    .wcalc-flow span{display:block;font-size:.83rem;line-height:1.8;color:var(--muted);margin-top:.12rem}
+    .wcalc-principle{display:grid;grid-template-columns:120px 1fr;gap:1rem;align-items:center;border:1px solid var(--line-strong);background:var(--paper-2);padding:1rem;margin-top:1.1rem}
+    .wcalc-vessels svg{display:block;width:100%;height:auto;color:var(--water)}
+    .wcalc-principle p{font-size:.81rem;line-height:1.85;color:var(--graphite);margin:0}
+    .wcalc-table{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:1rem}
+    .wcalc-table th,.wcalc-table td{border:1px solid var(--line);padding:.52rem .58rem;text-align:right;vertical-align:top}
+    .wcalc-table thead th{background:var(--ink);color:#f6f1e4;font-family:var(--kufi);font-size:.7rem;font-weight:700}
+    .wcalc-table tbody th{font-family:var(--kufi);font-size:.7rem;color:var(--brass-text);background:var(--paper-2);white-space:nowrap}
+    .wcalc-table td{color:var(--graphite);line-height:1.7}
+    .wcalc-note{font-size:.74rem;line-height:1.8;color:var(--muted);margin:.8rem 0 1rem}
+    .wcalc-link{font-family:var(--kufi);font-size:.72rem;color:var(--brass-text)}
+    .wcalc-justice{display:grid;grid-template-columns:1.4fr .6fr;gap:2rem;align-items:center;border-top:1px solid var(--line-strong);margin-top:2.2rem;padding-top:1.6rem}
+    .wcalc-justice h3{font-size:1.15rem;margin:.3rem 0 .6rem}
+    .wcalc-justice p{font-size:.92rem;line-height:1.95;color:var(--graphite);margin:0}
+    .wcalc-justice-links{display:flex;flex-direction:column;gap:.55rem}
+    .wcalc-justice-links a{display:flex;justify-content:space-between;gap:1rem;border:1px solid var(--line-strong);padding:.65rem .8rem;font-family:var(--kufi);font-size:.73rem;color:var(--brass-text);transition:.2s}
+    .wcalc-justice-links a:hover{border-color:var(--brass);background:rgba(166,122,46,.05)}
+
+    /* ================= MARGINALIA ================= */
+    .wcheck-lede{font-size:1.02rem;line-height:2;color:var(--graphite);max-width:58rem;margin:-.4rem 0 1.8rem}
+    .wcheck-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    .wcheck-card{border:1px solid var(--line-strong);background:var(--paper);padding:1.05rem;display:flex;flex-direction:column;gap:.45rem}
+    .wcheck-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+    .wcheck-no{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--muted)}
+    .wcheck-badge{font-family:var(--kufi);font-size:.61rem;font-weight:700;padding:.16rem .42rem;border:1px solid}
+    .wcheck-badge.is-open{color:var(--brass-text);border-color:rgba(166,122,46,.35);background:rgba(166,122,46,.07)}
+    .wcheck-badge.is-term{color:var(--water-ink);border-color:rgba(46,111,104,.3);background:var(--water-soft)}
+    .wcheck-badge.is-source{color:var(--clay);border-color:rgba(160,74,46,.3);background:rgba(160,74,46,.06)}
+    .wcheck-card h3{font-size:.97rem;margin:.1rem 0 .15rem}
+    .wcheck-card p{font-size:.81rem;line-height:1.85;color:var(--graphite);margin:0}
+    .wcheck-decision{font-size:.75rem!important;color:var(--muted)!important;border-top:1px dashed var(--line-strong);padding-top:.5rem;margin-top:auto!important}
+    .wcheck-decision b{color:var(--brass-text)}
+    .wcheck-close{font-size:.86rem;line-height:1.9;color:var(--muted);border-inline-start:2px solid var(--brass);padding:.2rem 0 .2rem 1rem;margin:1.6rem 0 0}
+    .wcheck-refs{border:1px solid var(--line-strong);background:var(--paper);margin-top:1.2rem}
+    .wcheck-refs summary{display:flex;justify-content:space-between;gap:1rem;cursor:pointer;padding:.8rem 1rem;font-family:var(--kufi);font-size:.8rem;font-weight:700;color:var(--ink);list-style:none}
+    .wcheck-refs summary::-webkit-details-marker{display:none}
+    .wcheck-refs summary span{font-family:var(--mono);font-size:9px;color:var(--brass-text)}
+    .wcheck-refs ol{margin:0;padding:.2rem 2rem 1rem 1rem;border-top:1px solid var(--line)}
+    .wcheck-refs li{font-size:.8rem;line-height:1.85;color:var(--graphite);margin:.45rem 0}
+
+    @media(max-width:980px){
+        .wcorp-intro,.wmethod-panel,.wcalc-grid,.wcalc-justice{grid-template-columns:1fr}
+        .wmethod-grid,.wcheck-grid{grid-template-columns:1fr 1fr}
+        .wcorp-work{grid-template-columns:40px 1fr}
+        .wcorp-meta{grid-column:2;flex-direction:row;align-items:center;justify-content:flex-start;flex-wrap:wrap;text-align:right}
+    }
+    @media(max-width:720px){
+        .wmethod-tabs{grid-template-columns:1fr 1fr}
+        .wmethod-tab:nth-child(2){border-inline-end:0}
+        .wmethod-tab:nth-child(-n+2){border-bottom:1px solid var(--line)}
+        .wmethod-grid,.wcheck-grid{grid-template-columns:1fr}
+        .wmethod-tri{grid-template-columns:1fr}
+        .wcorp-bridge{grid-template-columns:1fr}
+        .wcalc-principle{grid-template-columns:1fr}
+        .wcorp-work{grid-template-columns:1fr;gap:.55rem}
+        .wcorp-meta{grid-column:1}
+        .wcorp-no{padding-top:0}
+        .wcalc-table{font-size:.74rem}
+    }
+    /* WATER-KNOWLEDGE:STYLE:END */
 </style>
 
 <div class="eng id-palette-b" dir="rtl">
@@ -532,6 +682,10 @@ permalink: /scientists/
                 <a href="#fields" class="btn-line">
                     <i class="fas fa-drafting-compass"></i>
                     لوحات المجالات
+                </a>
+                <a href="#corpus" class="btn-line">
+                    <i class="fas fa-book-open"></i>
+                    مكتبة الماء
                 </a>
             </div>
         </div>
@@ -857,12 +1011,599 @@ permalink: /scientists/
         </div>
     </section>
 
+    <!-- WATER-KNOWLEDGE:HTML:START -->
+    <!-- ================= WATER CORPUS ================= -->
+    <section id="corpus" class="eng-section alt wcorp">
+        <div class="eng-wrap">
+            <div class="sec-head">
+                <div>
+                    <p class="code"><b>PL. 07</b> · CORPUS</p>
+                    <h2>مكتبة الماء: نصوص الإنباط</h2>
+                </div>
+                <p class="sec-note">عشرة نصوص · من المعجم إلى الحساب<br>ليست قائمة كتب، بل خريطة أسئلة</p>
+            </div>
+
+            <div class="wcorp-intro">
+                <p class="wcorp-lede">
+                    لم تكن معرفة الماء عند المسلمين خبرةً شفوية فقط. كانت أيضاً مكتبةً من النصوص
+                    تتوزّع بين المعجم والفلاحة والهندسة والجغرافيا والحساب. كل نصٍّ منها يجيب عن سؤال
+                    مختلف: كيف نسمّي أجزاء البئر؟ كيف نستدلّ على الماء الخفي؟ كيف نستخرجه؟ وكيف
+                    نقسمه بين الناس؟ القراءة المتتابعة لهذه النصوص تكشف تراكماً لا قطيعة فيه،
+                    وانتقالاً للمعرفة بين المشرق والأندلس والمغرب.
+                </p>
+                <aside class="wcorp-key">
+                    <span class="wcorp-key-k">مفتاح القراءة</span>
+                    <p>
+                        ليست القائمة «أفضل الكتب» ولا «أقدمها» بالضرورة، بل عيّنة من عائلات نصية
+                        مختلفة. وضعنا لكل عمل «سؤالَه» لا «رتبته».
+                    </p>
+                </aside>
+            </div>
+
+            <div class="wcorp-toolbar">
+                <div class="wcorp-filters" role="group" aria-label="تصفية نصوص مكتبة الماء">
+                    <button type="button" class="wcorp-chip is-on" data-filter="all" aria-pressed="true">الكل <span>10</span></button>
+                    <button type="button" class="wcorp-chip" data-filter="engineering" aria-pressed="false">هندسة المياه <span>4</span></button>
+                    <button type="button" class="wcorp-chip" data-filter="agriculture" aria-pressed="false">فلاحة وري <span>3</span></button>
+                    <button type="button" class="wcorp-chip" data-filter="language" aria-pressed="false">لغة وجغرافيا <span>2</span></button>
+                    <button type="button" class="wcorp-chip" data-filter="calculation" aria-pressed="false">حساب وتوزيع <span>1</span></button>
+                </div>
+                <p class="wcorp-count" aria-live="polite"><b>10</b> نصوص ظاهرة</p>
+            </div>
+
+            <div class="wcorp-ledger" id="wcorp-ledger">
+                <article class="wcorp-work" data-field="language">
+                    <div class="wcorp-no" dir="ltr">W.01</div>
+                    <div class="wcorp-body">
+                        <h3>كتاب البئر</h3>
+                        <p class="wcorp-author">محمد بن زياد الأعرابي <span>· المشرق</span></p>
+                        <p class="wcorp-desc">يثبّت أسماء البئر وأجزائها وأدوات الحفر والاستخراج؛ نصٌّ مبكر يجعل الماء موضوعاً معجمياً قبل أن يكون موضوعاً هندسياً.</p>
+                    </div>
+                    <div class="wcorp-meta">
+                        <span class="wcorp-tag">لغة الماء</span>
+                        <span class="wcorp-date">ق3هـ</span>
+                        <a class="wcorp-link" href="{{ '/manuscripts/' | relative_url }}">عارض المخطوطات <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+
+                <article class="wcorp-work" data-field="engineering">
+                    <div class="wcorp-no" dir="ltr">W.02</div>
+                    <div class="wcorp-body">
+                        <h3>علل المياه وكيفية استخراجها وإنباطها في الأرضين المجهولة</h3>
+                        <p class="wcorp-author">ابن وحشية <span>· المشرق</span></p>
+                        <p class="wcorp-desc">يضع «إنباط المياه» علماً مستقلاً: استخراج المياه الكامنة في باطن الأرض وإظهارها، وربط ذلك بعمارة الأرضين وأفلاجها.</p>
+                    </div>
+                    <div class="wcorp-meta">
+                        <span class="wcorp-tag">إنباط</span>
+                        <span class="wcorp-date">ق3–4هـ</span>
+                        <a class="wcorp-link" href="{{ '/manuscripts/' | relative_url }}">عارض المخطوطات <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+
+                <article class="wcorp-work" data-field="engineering">
+                    <div class="wcorp-no" dir="ltr">W.03</div>
+                    <div class="wcorp-body">
+                        <h3>شرح كتاب «في قود المياه»</h3>
+                        <p class="wcorp-author">الكندي <span>· المشرق</span></p>
+                        <p class="wcorp-desc">شرحٌ عربي لكتاب يوناني في قيادة المياه؛ شاهدة على قناة نقل معرفي تصل الهندسة القديمة بالبيئة الإسلامية، وتُقرأ اليوم ضمن تاريخ الترجمة والوسائط.</p>
+                    </div>
+                    <div class="wcorp-meta">
+                        <span class="wcorp-tag">نقل معرفي</span>
+                        <span class="wcorp-date">ق3هـ</span>
+                        <a class="wcorp-link" href="{{ '/manuscripts/' | relative_url }}">عارض المخطوطات <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+
+                <article class="wcorp-work" data-field="agriculture">
+                    <div class="wcorp-no" dir="ltr">W.04</div>
+                    <div class="wcorp-body">
+                        <h3>المقنع في الفلاحة</h3>
+                        <p class="wcorp-author">ابن حجاج الإشبيلي <span>· الأندلس</span></p>
+                        <p class="wcorp-desc">دليل فلاحي جامع يربط معرفة الماء بالزراعة والري في الأندلس، ويحفظ خبرة محلية لا تظهر دائماً في كتب الهندسة النظرية.</p>
+                    </div>
+                    <div class="wcorp-meta">
+                        <span class="wcorp-tag">فلاحة</span>
+                        <span class="wcorp-date">ق5هـ <i title="التاريخ يحتاج تحريراً">؟</i></span>
+                        <a class="wcorp-link" href="{{ '/manuscripts/' | relative_url }}">عارض المخطوطات <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+
+                <article class="wcorp-work" data-field="agriculture">
+                    <div class="wcorp-no" dir="ltr">W.05</div>
+                    <div class="wcorp-body">
+                        <h3>الفلاحة</h3>
+                        <p class="wcorp-author">ابن بصال الطليطلي <span>· الأندلس</span></p>
+                        <p class="wcorp-desc">خبرة أندلسية في الفلاحة والري، تُقرأ اليوم كأرشيف للممارسة اليومية: متى يُسقى؟ وكيف؟ وبأي أداة؟ لا كتنظيرٍ مجرّد.</p>
+                    </div>
+                    <div class="wcorp-meta">
+                        <span class="wcorp-tag">فلاحة</span>
+                        <span class="wcorp-date">ق5هـ</span>
+                        <a class="wcorp-link" href="{{ '/scientists/ibn-bassal/' | relative_url }}">ملف العالم <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+
+                <article class="wcorp-work" data-field="agriculture">
+                    <div class="wcorp-no" dir="ltr">W.06</div>
+                    <div class="wcorp-body">
+                        <h3>الفلاحة النبطية</h3>
+                        <p class="wcorp-author">ابن وحشية <span>· المشرق</span></p>
+                        <p class="wcorp-desc">مدوّنة فلاحية نبطية تتقاطع فيها الزراعة وإنباط الماء والمعرفة المحلية؛ أثرٌ على تخوم النص المكتوب والعمل الميداني.</p>
+                    </div>
+                    <div class="wcorp-meta">
+                        <span class="wcorp-tag">فلاحة</span>
+                        <span class="wcorp-date">ق3هـ</span>
+                        <a class="wcorp-link" href="{{ '/manuscripts/' | relative_url }}">عارض المخطوطات <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+
+                <article class="wcorp-work" data-field="language">
+                    <div class="wcorp-no" dir="ltr">W.07</div>
+                    <div class="wcorp-body">
+                        <h3>الأمكنة والمياه والجبال</h3>
+                        <p class="wcorp-author">الزمخشري <span>· المشرق</span></p>
+                        <p class="wcorp-desc">معجم جغرافي للمياه والجبال والأماكن؛ يثبّت أسماء الموارد ويحدّد مواقعها، فيجعل الماء قابلاً للوصف والبحث لا مجرد خبرةٍ محلية.</p>
+                    </div>
+                    <div class="wcorp-meta">
+                        <span class="wcorp-tag">جغرافيا</span>
+                        <span class="wcorp-date">ق5–6هـ</span>
+                        <a class="wcorp-link" href="{{ '/manuscripts/' | relative_url }}">عارض المخطوطات <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+
+                <article class="wcorp-work" data-field="engineering">
+                    <div class="wcorp-no" dir="ltr">W.08</div>
+                    <div class="wcorp-body">
+                        <h3>إنباط المياه الخفية</h3>
+                        <p class="wcorp-author">أبو بكر الكرجي <span>· المشرق</span></p>
+                        <p class="wcorp-desc">أوسع نص هندسي في إنباط المياه الخفية؛ يجمع المسح والقياس والحفر وفهم تكوّن المياه في بناءٍ واحد. تفاصيل أدواته لها موضعها في ملفه المستقل.</p>
+                    </div>
+                    <div class="wcorp-meta">
+                        <span class="wcorp-tag">هندسة</span>
+                        <span class="wcorp-date">ق4–5هـ</span>
+                        <a class="wcorp-link" href="{{ '/scientists/al-karaji/' | relative_url }}">ملف العالم <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+
+                <article class="wcorp-work" data-field="engineering">
+                    <div class="wcorp-no" dir="ltr">W.09</div>
+                    <div class="wcorp-body">
+                        <h3>عين الحياة في علم استنباط المياه</h3>
+                        <p class="wcorp-author">أحمد الدمنهوري <span>· مصر</span></p>
+                        <p class="wcorp-desc">تلخيصٌ متأخر لأصول الاستنباط، وضعه فقيهٌ ومهندس في سياق عمراني توسّع فيه الماء إلى فوارات وسقايات ومآجل.</p>
+                    </div>
+                    <div class="wcorp-meta">
+                        <span class="wcorp-tag">تلخيص</span>
+                        <span class="wcorp-date">ق12هـ</span>
+                        <a class="wcorp-link" href="{{ '/manuscripts/' | relative_url }}">عارض المخطوطات <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+
+                <article class="wcorp-work" data-field="calculation">
+                    <div class="wcorp-no" dir="ltr">W.10</div>
+                    <div class="wcorp-body">
+                        <h3>علم المياه الجارية في مدينة دمشق</h3>
+                        <p class="wcorp-author">محمد حسين العطار <span>· دمشق</span></p>
+                        <p class="wcorp-desc">نصٌّ حسابي لتوزيع مياه بردى على الحارات والأزقة والبيوت؛ يحوّل الماء إلى حصصٍ وزمنٍ وعدالةٍ يومية، لا إلى وصفٍ بلاغي للنهر.</p>
+                    </div>
+                    <div class="wcorp-meta">
+                        <span class="wcorp-tag">حساب</span>
+                        <span class="wcorp-date">ق13هـ</span>
+                        <a class="wcorp-link" href="{{ '/manuscripts/' | relative_url }}">عارض المخطوطات <span aria-hidden="true">↗</span></a>
+                    </div>
+                </article>
+            </div>
+
+            <div class="wcorp-bridge">
+                <a href="#method" class="wcorp-bridge-card">
+                    <span class="wcorp-bridge-k">من النص إلى الميدان</span>
+                    <b>كيف يُستدلّ على الماء؟</b>
+                    <span>القرينة، والتسمية، والاختبار، والإنباط</span>
+                </a>
+                <a href="#arithmetic" class="wcorp-bridge-card">
+                    <span class="wcorp-bridge-k">من الميدان إلى الحساب</span>
+                    <b>كيف يُقسم الماء؟</b>
+                    <span>النوبة، والفريضة، والقيراط، والأواني المستطرقة</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= METHOD ================= -->
+    <section id="method" class="eng-section wmethod">
+        <div class="eng-wrap">
+            <div class="sec-head">
+                <div>
+                    <p class="code"><b>PL. 08</b> · METHOD</p>
+                    <h2>مسالك الاستدلال: من القرينة إلى النوبة</h2>
+                </div>
+                <p class="sec-note">أربع خطوات · مسار واحد<br>لا وصفة جاهزة، بل تراكم خبرات</p>
+            </div>
+
+            <p class="wmethod-lede">
+                قبل أن يصبح الماء موضوعاً للحساب، كان موضوعاً للرصد والتسمية والاختبار.
+                تجمع النصوص بين قرائن ميدانية ومعجم دقيق ومساحة وحساب. أعدنا ترتيب هذه
+                المعرفة كمسارٍ للقارئ، لا كوصفةٍ للباحث: كل خطوة تكشف ما قبلها وتفتح ما بعدها.
+            </p>
+
+            <div class="wmethod-shell">
+                <div class="wmethod-tabs" role="tablist" aria-label="مسالك الاستدلال">
+                    <button class="wmethod-tab is-on" id="wm-tab-1" role="tab" aria-selected="true" aria-controls="wm-panel-1" tabindex="0" type="button">
+                        <span class="wmethod-num" dir="ltr">01</span>
+                        <span>الرصد</span>
+                        <small>القرائن</small>
+                    </button>
+                    <button class="wmethod-tab" id="wm-tab-2" role="tab" aria-selected="false" aria-controls="wm-panel-2" tabindex="-1" type="button">
+                        <span class="wmethod-num" dir="ltr">02</span>
+                        <span>التسمية</span>
+                        <small>المعجم</small>
+                    </button>
+                    <button class="wmethod-tab" id="wm-tab-3" role="tab" aria-selected="false" aria-controls="wm-panel-3" tabindex="-1" type="button">
+                        <span class="wmethod-num" dir="ltr">03</span>
+                        <span>الاختبار</span>
+                        <small>وزن الأرض</small>
+                    </button>
+                    <button class="wmethod-tab" id="wm-tab-4" role="tab" aria-selected="false" aria-controls="wm-panel-4" tabindex="-1" type="button">
+                        <span class="wmethod-num" dir="ltr">04</span>
+                        <span>الإنباط</span>
+                        <small>القسمة</small>
+                    </button>
+                </div>
+
+                <div class="wmethod-panels">
+                    <div class="wmethod-panel is-on" id="wm-panel-1" role="tabpanel" aria-labelledby="wm-tab-1">
+                        <div class="wmethod-copy">
+                            <p class="wmethod-kicker">الخطوة الأولى · قبل الحفر</p>
+                            <h3>ما تشير إليه الأرض والنبات</h3>
+                            <p>
+                                لم يكن العثور على الماء ضربةَ حظّ. كانت النصوص تجمع علاماتٍ صغيرة:
+                                نباتٌ لا ينمو إلا قريباً من الرطوبة، وتربةٌ رخوة، وحيوانٌ يقصد موضعاً
+                                بعينه. هذه العلامات لا تُثبت الماء، لكنها تُضيّق مجال البحث قبل أن
+                                تُفتح الأرض.
+                            </p>
+                            <ul class="wmethod-list">
+                                <li><b>التربة</b> شمّها ولمسها وملاحظة نفاذيتها؛ بعضها يمسك الماء وبعضها يمرّره.</li>
+                                <li><b>النبات</b> أنواعٌ تكشف جذورها العميقة قرب الماء، وتصير علامةً على موضعٍ محتمل.</li>
+                                <li><b>الحيوان</b> سلوك بعض الحيوانات يقود إلى المواضع الرطبة، فيُقرأ كقرينةٍ لا كدليل.</li>
+                                <li><b>المناسيب</b> انخفاض الأرض واتجاهها يوجّهان احتمال التجمّع والحركة.</li>
+                            </ul>
+                        </div>
+                        <aside class="wmethod-note">
+                            <span class="wmethod-note-k">حدّ علمي</span>
+                            <p>
+                                الفراسة المائية معرفة سياقية تراكمية، لا قياساً تجريبياً بالمعنى الحديث.
+                                قيمتها في تضييق الاحتمال، لا في إثباته. لذلك نعرضها كتقنية استدلال،
+                                لا كعلمٍ مستقل.
+                            </p>
+                        </aside>
+                    </div>
+
+                    <div class="wmethod-panel" id="wm-panel-2" role="tabpanel" aria-labelledby="wm-tab-2">
+                        <div class="wmethod-copy">
+                            <p class="wmethod-kicker">الخطوة الثانية · قبل الأدوات</p>
+                            <h3>القنّاء: حين تصير التسمية عملاً</h3>
+                            <p>
+                                قبل الحفر، يحتاج الميدان إلى لغة. تسمية أجزاء البئر وأدواته وأنواعه
+                                ليست ترفاً معجمياً؛ إنها تقسيمٌ للعمل: ما يُحفر، وما يُرفع، وما يُقاس.
+                                ومن هنا دقة كتب اللغة في وصف البئر، ومن هنا أيضاً صعوبة ترجمة
+                                مصطلحاتها إلى لغة هندسية حديثة.
+                            </p>
+                            <ul class="wmethod-list">
+                                <li><b>القنّاء</b> من «القَنّ»، أي التفقد بالبصر؛ من يقرأ الأرض قبل أن يحفرها.</li>
+                                <li><b>أجزاء البئر</b> أسماءٌ تدلّ على معرفة إنشائية: الطيّ، والجُبّ، والعارضة، ومواضع الماء.</li>
+                                <li><b>صفات الماء</b> قليل/كثير، عذب/ملح، قريب/بعيد: تصنيفٌ يسبق الحكم على الصلاحية.</li>
+                            </ul>
+                        </div>
+                        <aside class="wmethod-note">
+                            <span class="wmethod-note-k">حدّ علمي</span>
+                            <p>
+                                المعجم ليس مقدمة للهندسة، بل جزء منها: لا يمكن تنظيم عملٍ لا تُسمّى
+                                أدواته، ولا تعليمه لمن لا يملك مفرداته.
+                            </p>
+                        </aside>
+                    </div>
+
+                    <div class="wmethod-panel" id="wm-panel-3" role="tabpanel" aria-labelledby="wm-tab-3">
+                        <div class="wmethod-copy">
+                            <p class="wmethod-kicker">الخطوة الثالثة · قبل الإنباط</p>
+                            <h3>وزن الأرض وفحص الماء</h3>
+                            <p>
+                                بين القرينة والإنباط اختبارٌ مكلّف. لذلك رتّبت النصوص العلامات قبل
+                                الشروع، وربطت الحفر بمعرفة الطبقات والميول. عند الكرجي يصبح
+                                «وزن الأرض» ومسحها أداةً لتقدير العمق والاتجاه، لا مجرد استعارة.
+                            </p>
+                            <ul class="wmethod-list">
+                                <li><b>وزن الأرض</b> تقدير الميول والمناسيب قبل فتح النفق أو البئر.</li>
+                                <li><b>فحص الماء</b> اللون والطعم والرائحة قبل الحكم بالصلاحية.</li>
+                                <li><b>الحفر</b> اختبارٌ نهائي، لكنه مكلف؛ لذا يُؤجَّل إلى ما بعد القرائن.</li>
+                            </ul>
+                        </div>
+                        <aside class="wmethod-note">
+                            <span class="wmethod-note-k">إحالة</span>
+                            <p>
+                                لا نعيد هنا تفاصيل أدوات الكرجي ومساحته؛ لها موضعها في
+                                <a href="{{ '/scientists/al-karaji/' | relative_url }}">ملفه المستقل</a>.
+                                ما يهمنا هو موقع الاختبار في تسلسل المعرفة.
+                            </p>
+                        </aside>
+                    </div>
+
+                    <div class="wmethod-panel" id="wm-panel-4" role="tabpanel" aria-labelledby="wm-tab-4">
+                        <div class="wmethod-copy">
+                            <p class="wmethod-kicker">الخطوة الرابعة · بعد الظهور</p>
+                            <h3>من القناة إلى النوبة</h3>
+                            <p>
+                                الإنباط هو إخراج الماء بعد خفائه. لكن اللحظة التي يظهر فيها الماء
+                                هي أيضاً لحظة ظهور سؤال العدالة: من يشرب أولاً؟ وبأي حصة؟ وكيف
+                                يُحاسَب من لا يحضر؟ من القناة إلى النوبة، ينتقل الماء من مسألة
+                                هندسية إلى مسألة تنظيمية.
+                            </p>
+                            <ul class="wmethod-list">
+                                <li><b>القناة</b> نقل الماء من موضع غني إلى موضع عطش، بلا مضخات ولا رافعات.</li>
+                                <li><b>النوبة</b> تحويل الزمن إلى حصة قابلة للتدقيق، تحمي الضعيف من غلبة القوي.</li>
+                                <li><b>الوثيقة</b> الرسم العدلي والنازلة يحفظان الاتفاق ويثبتان الحق.</li>
+                            </ul>
+                        </div>
+                        <aside class="wmethod-note">
+                            <span class="wmethod-note-k">إحالة</span>
+                            <p>
+                                هنا يتقاطع الأرشيف الهندسي بالأرشيف الفقهي؛ انظر مواد المياه في
+                                <a href="{{ '/manuscripts/' | relative_url }}">عارض المخطوطات</a>.
+                            </p>
+                        </aside>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wmethod-grid">
+                <article class="wmethod-card">
+                    <span class="code">FIG. 01 · التصنيف الثلاثي</span>
+                    <h3>ثلاثة أنواع من الماء الجوفي</h3>
+                    <div class="wmethod-tri">
+                        <div>
+                            <b>الماء الساكن</b>
+                            <span>ماء يجري في باطن الأرض، وربطه الكرجي بنشأةٍ من استحالة الهواء؛ وصفٌ يحتاج تحريراً.</span>
+                        </div>
+                        <div>
+                            <b>الماء المتكاثف</b>
+                            <span>ما يتكوّن من تكاثف الهواء في تجاويف الأرض الباردة، ولا يعطي إلا كميات قليلة.</span>
+                        </div>
+                        <div>
+                            <b>ماء الثلوج والأمطار</b>
+                            <span>مادة الأودية والقنى والعيون؛ يقابل اليوم منطقة الإشباع.</span>
+                        </div>
+                    </div>
+                    <p class="wmethod-caution">
+                        هذا التصنيف اجتهادٌ تاريخي، لا مطابقةً للمصطلح الحديث. نثبته لأنه يكشف
+                        منطق النص، ونشير إلى اضطراب وصف «الماء الساكن».
+                    </p>
+                </article>
+
+                <article class="wmethod-card">
+                    <span class="code">FIG. 02 · فحص العذوبة</span>
+                    <h3>كيف يُختبر الماء؟</h3>
+                    <ul class="wmethod-checks">
+                        <li><b>اللون</b><span>الماء العذب صافٍ لا لون له؛ وتغيّر اللون علامةٌ على ما ليس ماءً خالصاً.</span></li>
+                        <li><b>الطعم</b><span>لا طعم له؛ والماء الثقيل أو الكريه غير صالح للشرب.</span></li>
+                        <li><b>الرائحة</b><span>لا رائحة له؛ والفحص يشمل النظر والشمّ والتذوق.</span></li>
+                    </ul>
+                    <p class="wmethod-caution">
+                        هذه معايير حسّية عملية، لا تحليلاً كيميائياً؛ قيمتها في فرز الماء قبل
+                        استعماله، لا في تحديد تركيبته.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ARITHMETIC ================= -->
+    <section id="arithmetic" class="eng-section alt wcalc">
+        <div class="eng-wrap">
+            <div class="sec-head">
+                <div>
+                    <p class="code"><b>PL. 09</b> · ARITHMETIC</p>
+                    <h2>حساب الماء: النوبة والقراريط</h2>
+                </div>
+                <p class="sec-note">من بردى إلى نوبة السقي<br>الماء موردٌ يُقاس ويُقسم</p>
+            </div>
+
+            <p class="wcalc-lede">
+                إذا كان الإنباط يجعل الماء ظاهراً، فإن الحساب يجعله قابلاً للقسمة.
+                في دمشق، تحوّل نهر بردى إلى جدول حصصٍ تصل إلى الحارات والأزقة والبيوت.
+                وفي المغرب، تحوّل الزمن نفسه إلى حصة: نوبةٌ تُدار بالساعة والميقات.
+                الفرق بين التجربتين ليس في التقنية فقط، بل في السؤال: كم يستحق كل بيت؟
+                أم من يسقي أولاً؟
+            </p>
+
+            <div class="wcalc-grid">
+                <article class="wcalc-case">
+                    <span class="code">CASE · DAMASCUS</span>
+                    <h3>بردى: عندما يصبح النهر جدولاً</h3>
+                    <p>
+                        رسالة العطار ليست وصفاً لنهر، بل دليل تشغيل لشبكة. سؤالها العملي:
+                        كيف يصل الماء إلى كل حارة وزقاق وبيت في دمشق وغوطتها، على مدار
+                        الساعات والأيام والفصول، بصورةٍ قابلة للحساب والمراجعة؟
+                    </p>
+                    <ol class="wcalc-flow">
+                        <li><b>المصدر</b><span>بردى وغوطته: ماءٌ وفير، لكنه ليس بلا حد.</span></li>
+                        <li><b>الشبكة</b><span>قنواتٌ تتفرّع إلى الحارات والأزقة والبيوت.</span></li>
+                        <li><b>الحساب</b><span>حصصٌ تُعبَّر عنها بنسبٍ وكسور: الفرائض والقراريط.</span></li>
+                        <li><b>الأدوات</b><span>الحساب للقسمة، والهيئة للميول والانحدار، والميقات للزمن.</span></li>
+                        <li><b>الأثر</b><span>ماءٌ لكل إنسان وحيوان ونبات، على مدار الساعات والفصول.</span></li>
+                    </ol>
+                    <div class="wcalc-principle">
+                        <div class="wcalc-vessels" aria-hidden="true">
+                            <svg viewBox="0 0 120 82" fill="none" stroke="currentColor" stroke-width="1.2">
+                                <path d="M12 14v34a10 10 0 0 0 10 10h14a10 10 0 0 0 10-10V14"/>
+                                <path d="M74 14v34a10 10 0 0 0 10 10h14a10 10 0 0 0 10-10V14"/>
+                                <path d="M12 46h34M74 46h34" opacity=".7"/>
+                                <path d="M12 46v7h34v-7M74 46v7h34v-7" opacity=".45"/>
+                                <path d="M46 46h28" stroke-dasharray="3 3" opacity=".7"/>
+                                <text x="60" y="78" text-anchor="middle" font-size="7" fill="currentColor" stroke="none">تساوي المناسيب</text>
+                            </svg>
+                        </div>
+                        <p>
+                            <b>مبدأ الأواني المستطرقة:</b> تساوي المناسيب وسيلةٌ لتوزيعٍ منتظم.
+                            لا نُعيد بناء أرقام العطار، بل نعرض منطق الوسيلة كما تكشفه الرسالة.
+                        </p>
+                    </div>
+                </article>
+
+                <aside class="wcalc-side">
+                    <span class="code">COMPARE · TWO LOGICS</span>
+                    <h3>نوبتان من قسمة الماء</h3>
+                    <table class="wcalc-table">
+                        <thead>
+                            <tr>
+                                <th scope="col"></th>
+                                <th scope="col">نوبة الزمن</th>
+                                <th scope="col">قسمة الحجم</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row">ما يُقسم</th><td>الزمن</td><td>الحجم أو النسبة</td></tr>
+                            <tr><th scope="row">الوحدة</th><td>ساعة / نوبة</td><td>فريضة / قيراط</td></tr>
+                            <tr><th scope="row">الأداة</th><td>الميقات والساعة المائية</td><td>الحساب والأواني المستطرقة</td></tr>
+                            <tr><th scope="row">الشاهد</th><td>ساعة ابن الحبّاك</td><td>رسالة العطار</td></tr>
+                            <tr><th scope="row">السؤال</th><td>من يسقي أولاً؟</td><td>كم يستحق كل بيت؟</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="wcalc-note">
+                        الجدول مقارنةٌ تحليلية بين منطقين، لا حكمٌ بأفضلية أحدهما؛ لكلٍّ سياقه
+                        ووثائقه.
+                    </p>
+                    <a href="#clock" class="wcalc-link">إلى الساعتين المائيتين <span aria-hidden="true">↓</span></a>
+                </aside>
+            </div>
+
+            <div class="wcalc-justice">
+                <div>
+                    <span class="code">FIG. 03 · JUSTICE</span>
+                    <h3>الحساب ليس بريئاً من الفقه</h3>
+                    <p>
+                        الماء الذي يُقاس هو أيضاً ماءٌ يُتنازع عليه. لذلك لم يكن الحساب تقنياً
+                        فقط: كان فقهياً وإدارياً. النوازل والرسوم العدلية تحفظ الاتفاقات، وتضبط
+                        النوبات، وتمنع أن يصبح الغلبة بديلاً عن الحق. من هنا يصبح الأرشيف المائي
+                        أرشيفاً اجتماعياً أيضاً.
+                    </p>
+                </div>
+                <div class="wcalc-justice-links">
+                    <a href="{{ '/manuscripts/' | relative_url }}">النوازل والرسوم العدلية <span aria-hidden="true">↗</span></a>
+                    <a href="{{ '/timeline/' | relative_url }}">المقياس الزمني <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MARGINALIA ================= -->
+    <section id="marginalia" class="eng-section wcheck">
+        <div class="eng-wrap">
+            <div class="sec-head">
+                <div>
+                    <p class="code"><b>PL. 10</b> · MARGINALIA</p>
+                    <h2>هوامش التحقق: ما نثبته وما نراجعه</h2>
+                </div>
+                <p class="sec-note">ستة هوامش · على المادة لا على القارئ<br>الأمانة تبدأ بالإعلان عن الحدود</p>
+            </div>
+
+            <p class="wcheck-lede">
+                الأرشيف الجيد لا ينقل اليقين فقط؛ يعلن أيضاً مواضع الشك. هذه هوامش على المادة
+                نفسها: تعارضٌ في تاريخ، أو اسمٌ يحتاج تحريراً، أو مصطلحٌ حديث نُسقطه على نصٍّ
+                قديم. إظهارها ليس نقصاً في العمل، بل جزءٌ من أمانته.
+            </p>
+
+            <div class="wcheck-grid">
+                <article class="wcheck-card">
+                    <div class="wcheck-top"><span class="wcheck-no" dir="ltr">N.01</span><span class="wcheck-badge is-open">قيد التحرير</span></div>
+                    <h3>تاريخ الكرجي</h3>
+                    <p>
+                        تتباين التواريخ بين 334–447هـ/945–1055م، ونحو 420هـ/1029م في ملفه،
+                        و419هـ في قائمة مراجع المادة. الفارق ليس هامشياً؛ فهو يغيّر موقع الرجل
+                        بين جيلين.
+                    </p>
+                    <p class="wcheck-decision"><b>ما اعتمدناه:</b> «ق4–5هـ» في بطاقة النص، مع الإحالة إلى ملفه.</p>
+                </article>
+
+                <article class="wcheck-card">
+                    <div class="wcheck-top"><span class="wcheck-no" dir="ltr">N.02</span><span class="wcheck-badge is-open">قيد التحرير</span></div>
+                    <h3>اسم «فنيلون البيزنطي»</h3>
+                    <p>
+                        ورد هذا الاسم في المادة العربية، ونُسب شرح الكتاب إلى الكندي. الاسم
+                        اليوناني ونسبة الشرح يحتاجان مقابلةً مع فهارس المخطوطات.
+                    </p>
+                    <p class="wcheck-decision"><b>ما اعتمدناه:</b> أبقينا الإحالة كما وردت، مع وسم «قيد التحرير».</p>
+                </article>
+
+                <article class="wcheck-card">
+                    <div class="wcheck-top"><span class="wcheck-no" dir="ltr">N.03</span><span class="wcheck-badge is-term">إسقاط اصطلاحي</span></div>
+                    <h3>«الدورة الهيدرولوجية»</h3>
+                    <p>
+                        وصف الكرجي لتكوّن المياه من الثلوج والأمطار ثم تسرّبها في الأرض قريب
+                        من فهم الدورة. لكن تسميته «دورة هيدرولوجية» إسقاطٌ اصطلاحي حديث.
+                    </p>
+                    <p class="wcheck-decision"><b>ما اعتمدناه:</b> نعرض الوصف لا المصطلح، ونحيل إلى ملفه.</p>
+                </article>
+
+                <article class="wcheck-card">
+                    <div class="wcheck-top"><span class="wcheck-no" dir="ltr">N.04</span><span class="wcheck-badge is-source">يحتاج تحقيقاً</span></div>
+                    <h3>«الماء الساكن»</h3>
+                    <p>
+                        وصف «الماء الساكن» في النص مضطرب: يربطه الكرجي أحياناً باستحالة الهواء.
+                        لا نصحّحه من عندنا؛ نثبته مع التنبيه.
+                    </p>
+                    <p class="wcheck-decision"><b>ما اعتمدناه:</b> أُدرج ضمن التصنيف الثلاثي بوصفه اجتهاداً تاريخياً.</p>
+                </article>
+
+                <article class="wcheck-card">
+                    <div class="wcheck-top"><span class="wcheck-no" dir="ltr">N.05</span><span class="wcheck-badge is-open">قيد التحرير</span></div>
+                    <h3>الدمنهوري والأزهر</h3>
+                    <p>
+                        تولّى الدمنهوري مشيخة الأزهر سنة 1181هـ، وتوفي في شوال 1182هـ.
+                        التواريخ تحتاج مقابلةً مع تراجم الأزهر.
+                    </p>
+                    <p class="wcheck-decision"><b>ما اعتمدناه:</b> أُثبتت كما وردت في المادة، دون توسّع.</p>
+                </article>
+
+                <article class="wcheck-card">
+                    <div class="wcheck-top"><span class="wcheck-no" dir="ltr">N.06</span><span class="wcheck-badge is-source">منهج عرض</span></div>
+                    <h3>أرقام بردى</h3>
+                    <p>
+                        رسالة العطار تحتوي أرقاماً وحصصاً دقيقة. لم نُعد بناء أرقامها، لأن ذلك
+                        يحتاج تحقيق المخطوط ونسخه.
+                    </p>
+                    <p class="wcheck-decision"><b>ما اعتمدناه:</b> اكتفينا بمنطق القسمة وأدواتها.</p>
+                </article>
+            </div>
+
+            <p class="wcheck-close">
+                كل هامش هنا قابل للتحويل إلى مهمة تحقيق: نسخةٌ تُقابل، اسمٌ يُحرَّر، أو رقمٌ
+                يُراجع. الأرشيف ليس نصاً مغلقاً؛ هو قائمة أسئلة مفتوحة.
+            </p>
+
+            <details class="wcheck-refs">
+                <summary>مراجع المادة التي أُعيد تركيبها <span>10</span></summary>
+                <ol>
+                    <li>ابن منظور، لسان العرب، دار صادر، بيروت، 1992م.</li>
+                    <li>الأعرابي، كتاب البئر، تحقيق: رمضان عبد التواب، الهيئة المصرية العامة للكتاب، القاهرة، 1970م.</li>
+                    <li>حسين علي محفوظ، «القنوات في التراث»، في كتاب ندوة الري عند العرب، مركز إحياء التراث العلمي العربي، جامعة بغداد، 1989م.</li>
+                    <li>خالد عزب، كيف واجهت الحضارة الإسلامية مشكلة المياه؟، المنظمة الإسلامية للتربية والعلوم والثقافة، 2006م.</li>
+                    <li>الزمخشري، الجبال والأمكنة والمياه، دار الفضيلة للنشر والتوزيع، القاهرة، 1999م.</li>
+                    <li>السخاوي، المقاصد الحسنة في بيان كثير من الأحاديث المشتهرة على الألسنة، دار الكتاب العربي، بيروت، 1985م.</li>
+                    <li>طاش كبري زاده، مفتاح السعادة ومصباح السيادة في موضوعات العلوم، دار الكتب العلمية، بيروت، 1985م.</li>
+                    <li>عبد العظيم أحمد عبد العظيم، إسهامات المسلمين في الكشوف الجغرافية، الإسراء، الإسكندرية، 2008م.</li>
+                    <li>الكرجي، إنباط المياه الخفية، معهد المخطوطات العربية، القاهرة، 1997م.</li>
+                    <li>محمد حسين العطار، علم المياه الجارية في مدينة دمشق، تحقيق: أحمد غسان سبانو، دمشق، 1984م.</li>
+                </ol>
+            </details>
+        </div>
+    </section>
+
+<!-- WATER-KNOWLEDGE:HTML:END -->
     <!-- ================= WATER CLOCKS ================= -->
     <section id="clock" class="eng-section alt">
         <div class="eng-wrap">
             <div class="sec-head">
                 <div>
-                    <p class="code"><b>PL. 07</b> · INSTRUMENTS</p>
+                    <p class="code"><b>PL. 11</b> · INSTRUMENTS</p>
                     <h2>الساعتان المائيتان</h2>
                 </div>
                 <p class="sec-note">لوحتان<br>الواحة والمدينة: مقياسان للزمن</p>
@@ -1282,7 +2023,7 @@ permalink: /scientists/
         <div class="eng-wrap">
             <div class="sec-head">
                 <div>
-                    <p class="code"><b>PL. 08</b> · HYDRAULICS</p>
+                    <p class="code"><b>PL. 12</b> · HYDRAULICS</p>
                     <h2>الأرحاء المائية</h2>
                 </div>
                 <p class="sec-note">مقطع تشغيلي<br>من التيار إلى الطحين</p>
@@ -1442,7 +2183,7 @@ permalink: /scientists/
         <div class="eng-wrap">
             <div class="sec-head">
                 <div>
-                    <p class="code"><b>PL. 09</b> · LEGACY</p>
+                    <p class="code"><b>PL. 13</b> · LEGACY</p>
                     <h2>الأثر</h2>
                 </div>
                 <p class="sec-note">من التراث إلى المعاصرة<br>أربعة امتدادات للمعرفة المائية</p>
@@ -1512,7 +2253,7 @@ permalink: /scientists/
     <section class="eng-section cta">
         <div class="eng-wrap">
             <div class="cta-box">
-                <p class="code"><b>PL. 10</b> · CONTINUE</p>
+                <p class="code"><b>PL. 14</b> · CONTINUE</p>
                 <h2>من اللوحات إلى المقالات</h2>
                 <p>
                     اقرأ الدراسات الكاملة عن الماء والعمران والمخطوطات في المغرب الوسيط.
@@ -1535,5 +2276,62 @@ permalink: /scientists/
             </div>
         </div>
     </section>
+
+    <script>
+    // WATER-KNOWLEDGE:JS:START
+    (function () {
+        var ledger = document.getElementById('wcorp-ledger');
+        if (ledger) {
+            var chips = Array.prototype.slice.call(document.querySelectorAll('.wcorp-chip'));
+            var works = Array.prototype.slice.call(ledger.querySelectorAll('.wcorp-work'));
+            var count = document.querySelector('.wcorp-count b');
+            chips.forEach(function (chip) {
+                chip.addEventListener('click', function () {
+                    var filter = chip.getAttribute('data-filter');
+                    chips.forEach(function (c) {
+                        var on = c === chip;
+                        c.classList.toggle('is-on', on);
+                        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+                    });
+                    var visible = 0;
+                    works.forEach(function (work) {
+                        var show = filter === 'all' || work.getAttribute('data-field') === filter;
+                        work.hidden = !show;
+                        if (show) visible++;
+                    });
+                    if (count) count.textContent = String(visible);
+                });
+            });
+        }
+
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('.wmethod-tab'));
+        var panels = Array.prototype.slice.call(document.querySelectorAll('.wmethod-panel'));
+        if (tabs.length && panels.length === tabs.length) {
+            var select = function (index) {
+                tabs.forEach(function (tab, i) {
+                    var on = i === index;
+                    tab.classList.toggle('is-on', on);
+                    tab.setAttribute('aria-selected', on ? 'true' : 'false');
+                    tab.tabIndex = on ? 0 : -1;
+                });
+                panels.forEach(function (panel, i) {
+                    panel.classList.toggle('is-on', i === index);
+                });
+            };
+            tabs.forEach(function (tab, index) {
+                tab.addEventListener('click', function () { select(index); });
+                tab.addEventListener('keydown', function (event) {
+                    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+                    event.preventDefault();
+                    var dir = event.key === 'ArrowLeft' ? 1 : -1;
+                    var next = (index + dir + tabs.length) % tabs.length;
+                    tabs[next].focus();
+                    select(next);
+                });
+            });
+        }
+    })();
+    // WATER-KNOWLEDGE:JS:END
+    </script>
 
 </div>
