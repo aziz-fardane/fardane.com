@@ -39,7 +39,7 @@
 
         <meta name="referrer" content="strict-origin-when-cross-origin">
         <meta name="theme-color" content="#f4efe4">
-        {% assign _seo_title = page.seo_title | default: page.title %}
+        {% assign _seo_title = page.seo_title | default: page.title | default: page.name %}
         {% assign _seo_suffix = site.title %}
         {% if page.lang == 'en' %}{% assign _seo_suffix = 'Aziz Fardane' %}{% endif %}
         {% capture _full_title %}{% if _seo_title %}{{ _seo_title }} | {% endif %}{{ _seo_suffix }}{% endcapture %}
@@ -47,8 +47,8 @@
         {% if _full_title.size > 65 %}
           {% if page.seo_title %}
             {% assign _full_title = page.seo_title %}
-          {% elsif page.title %}
-            {% assign _full_title = page.title | truncate: 60 %}
+          {% elsif _seo_title %}
+            {% assign _full_title = _seo_title | truncate: 60 %}
           {% else %}
             {% assign _full_title = _seo_suffix %}
           {% endif %}
