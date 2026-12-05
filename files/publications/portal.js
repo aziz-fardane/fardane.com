@@ -1,5 +1,5 @@
 /* =========================================================
-   خزانة فردانة — منطق المزولة
+   خزانة الماء — منطق المزولة
    ========================================================= */
 (function () {
   'use strict';
@@ -545,7 +545,7 @@
     grid.innerHTML = D.sections.map(function (s) {
       return '<button type="button" class="drawer" data-open-drawer="' + s.id + '" data-section="' + s.id + '">' +
         '<span class="drawer-top"><span class="drawer-no">' + s.num + '</span><span class="drawer-en" lang="en">' + esc(s.title_en) + '</span></span>' +
-        '<span class="drawer-plate"><span class="drawer-title">' + esc(s.title) + '</span><span class="drawer-meta">' + s.num + ' · خزانة فردانة</span></span>' +
+        '<span class="drawer-plate"><span class="drawer-title">' + esc(s.title) + '</span><span class="drawer-meta">' + s.num + ' · خزانة الماء</span></span>' +
         '<svg class="drawer-motif" aria-hidden="true"><use href="#i-' + s.motif + '"></use></svg>' +
         '<span class="drawer-foot"><span class="cnt"><b>' + COUNTS[s.id] + '</b>' + UNITS[s.id] + '</span><span class="drawer-handle" aria-hidden="true"></span></span>' +
       '</button>';
@@ -873,8 +873,8 @@
 
   function openAbout() {
     openSheet(
-      '<p class="sheet-kicker">عن خزانة فردانة</p>' +
-      '<h2 class="sheet-title" id="sheetTitle">خزانة فردانة</h2>' +
+      '<p class="sheet-kicker">عن خزانة الماء</p>' +
+      '<h2 class="sheet-title" id="sheetTitle">خزانة الماء</h2>' +
       '<p class="sheet-text">بوابة معرفية واحدة تجمع المستجدات وذاكرة الماء ومحاور البحث والمنشورات ومكتبة الماء والمعجم والمناطق والمصادر. المحتوى مستخرج من ملفات الموقع الفعلية، وكل بطاقة تحمل مصدرها أو رابطها الأصلي.</p>' +
       '<dl class="sheet-facts">' +
         '<div><dt>ذاكرة الماء</dt><dd>لا يُنشر فيها إلا حدث بـ status: published و review.status: approved، وبتاريخ ميلادي صحيح. لا نملأ يوماً فارغاً بواقعة غير مثبتة.</dd></div>' +
