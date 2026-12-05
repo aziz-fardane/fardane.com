@@ -75,7 +75,17 @@
         <meta name="citation_author_institution" content="{% if page.citation_institution %}{{ page.citation_institution | escape }}{% else %}Cadi Ayyad University, Marrakech, Morocco{% endif %}">
         <meta name="citation_publication_date" content="{{ page.date | date: '%Y/%m/%d' }}">
         <meta name="citation_language" content="{{ page.lang | default: 'ar' }}">
+        <meta name="citation_publisher" content="فردان — fardane.com">
         <meta name="citation_fulltext_html_url" content="{{ page.url | absolute_url }}">
+        <meta name="citation_abstract_html_url" content="{{ page.url | absolute_url }}">
+        {% if page.journal %}<meta name="citation_journal_title" content="{{ page.journal | escape }}">{% endif %}
+        {% if page.conference %}<meta name="citation_conference_title" content="{{ page.conference | escape }}">{% endif %}
+        {% if page.issn %}<meta name="citation_issn" content="{{ page.issn | escape }}">{% endif %}
+        {% if page.isbn %}<meta name="citation_isbn" content="{{ page.isbn | escape }}">{% endif %}
+        {% if page.volume %}<meta name="citation_volume" content="{{ page.volume | escape }}">{% endif %}
+        {% if page.issue %}<meta name="citation_issue" content="{{ page.issue | escape }}">{% endif %}
+        {% if page.firstpage %}<meta name="citation_firstpage" content="{{ page.firstpage | escape }}">{% endif %}
+        {% if page.lastpage %}<meta name="citation_lastpage" content="{{ page.lastpage | escape }}">{% endif %}
         {% if page.doi %}<meta name="citation_doi" content="{{ page.doi | escape }}">{% endif %}
         {% if page.pdf %}{% assign _cit_pdf_key = page.pdf | remove_first: '/' %}<meta name="citation_pdf_url" content="{{ site.data.manifest[_cit_pdf_key] | default: page.pdf | absolute_url }}">{% endif %}
         <meta name="citation_author_orcid" content="https://orcid.org/0009-0007-1033-7415">
