@@ -1,0 +1,30 @@
+---
+layout: null
+permalink: /news-sitemap.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+{%- assign now_ts = site.time | date: "%s" | plus: 0 -%}
+{%- assign window_seconds = 172800 -%}
+{%- assign emitted = 0 -%}
+{%- for item in site.news reversed -%}
+  {%- assign item_ts = item.date | date: "%s" | plus: 0 -%}
+  {%- assign age = now_ts | minus: item_ts -%}
+  {%- if age >= 0 and age <= window_seconds and emitted < 1000 %}
+  <url>
+    <loc>{{ item.url | absolute_url | xml_escape }}</loc>
+    <news:news>
+      <news:publication>
+        <news:name>{{ site.title | xml_escape }}</news:name>
+        <news:language>{{ site.lang | default: 'ar' }}</news:language>
+      </news:publication>
+      <news:publication_date>{{ item.date | date_to_xmlschema }}</news:publication_date>
+      <news:title>{{ item.title | xml_escape }}</news:title>
+    </news:news>
+  </url>
+  {%- assign emitted = emitted | plus: 1 -%}
+  {%- endif -%}
+{%- endfor %}
+</urlset>

@@ -13,6 +13,13 @@ highlighter: none
 
 permalink: /articles/:title/
 
+# Atom feeds: main articles + a dedicated feed for the news collection
+# (jekyll-feed outputs the news feed at /feed/news.xml)
+feed:
+  posts_limit: 20
+  collections:
+    - news
+
 collections:
   news:
     output: true
