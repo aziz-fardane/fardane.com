@@ -72,6 +72,7 @@ Allow: /
 Disallow: /editorial/
 
 Sitemap: https://fardane.com/sitemap.xml
+Sitemap: https://fardane.com/news-sitemap.xml
 Sitemap: https://fardane.com/sitemap-pages.xml
 Sitemap: https://fardane.com/sitemap-articles.xml
 Sitemap: https://fardane.com/sitemap-images.xml
