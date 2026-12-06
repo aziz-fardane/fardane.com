@@ -11,13 +11,13 @@ redirect_from:
   - "/research/"
   - "/water-library/"
   - "/water-memory/"
-last_modified_at: 2026-12-05
+last_modified_at: 2026-12-06
 ---
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ '/files/publications/portal.css' | relative_url }}?v=20261205">
+<link rel="stylesheet" href="{{ '/files/publications/portal.css' | relative_url }}?v=20261206">
 
 <div class="legacy-anchors" aria-hidden="true">
     <span id="top"></span>
@@ -48,6 +48,7 @@ last_modified_at: 2026-12-05
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
     <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5M6.5 10v9h11v-9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </defs>
 </svg>
 
@@ -67,10 +68,20 @@ last_modified_at: 2026-12-05
       <a href="#/clepsydra/water-library">المكتبة</a>
     </nav>
     <div class="clep-tools">
+      <a class="icon-btn" href="{{ '/' | relative_url }}" aria-label="الصفحة الرئيسية للموقع" title="الصفحة الرئيسية"><svg width="17" height="17" aria-hidden="true"><use href="#i-home"></use></svg></a>
       <button type="button" class="icon-btn" data-act="palette" aria-label="بحث شامل"><svg width="17" height="17" aria-hidden="true"><use href="#i-search"></use></svg></button>
       <button type="button" class="icon-btn" data-act="about" aria-label="عن الخزانة">؟</button>
     </div>
   </header>
+
+  <nav class="clep-quickexit" aria-label="خروج سريع إلى الموقع">
+    <span class="clep-quickexit-label">خروج سريع</span>
+    <a href="{{ '/' | relative_url }}">الرئيسية</a>
+    <a href="{{ '/articles/' | relative_url }}">المقالات</a>
+    <a href="{{ '/scientists/' | relative_url }}">العلماء</a>
+    <a href="{{ '/publications/' | relative_url }}">المنشورات</a>
+    <a href="{{ '/contact/' | relative_url }}">اتصل بنا</a>
+  </nav>
 
   <div class="clep-stage" id="stage">
     <div class="clep-instrument-col">
@@ -88,11 +99,52 @@ last_modified_at: 2026-12-05
           <span><b>6</b> أحداث موثّقة</span><span class="sep"></span>
           <span><b>16</b> مصدراً</span><span class="sep"></span>
           <span><b>4</b> منشورات</span><span class="sep"></span>
-          <span>آخر تحديث: 3 دجنبر 2026</span>
+          <span>آخر تحديث: 6 دجنبر 2026</span>
         </div>
       </div>
 
       <article class="basin" id="clepBasin" aria-live="polite"></article>
+
+      <nav class="clep-jump" aria-labelledby="clepJumpTitle">
+        <div class="clep-jump-head">
+          <span class="clep-jump-kicker">خارج الخزانة</span>
+          <h2 id="clepJumpTitle">انتقل إلى صفحات الموقع</h2>
+        </div>
+        <div class="clep-jump-groups">
+          <div class="clep-jump-group">
+            <span class="clep-jump-label">الموقع الرئيسي</span>
+            <div class="clep-jump-links">
+              <a href="{{ '/' | relative_url }}">الرئيسية</a>
+              <a href="{{ '/articles/' | relative_url }}">أبحاث ومقالات</a>
+              <a href="{{ '/archive/' | relative_url }}">الأرشيف الرقمي</a>
+              <a href="{{ '/scientists/' | relative_url }}">شخصيات تاريخية</a>
+              <a href="{{ '/publications/' | relative_url }}">المستجدات والمنشورات</a>
+              <a href="{{ '/about/' | relative_url }}">السيرة الذاتية</a>
+              <a href="{{ '/services/' | relative_url }}">الخدمات</a>
+              <a href="{{ '/contact/' | relative_url }}">اتصل بنا</a>
+            </div>
+          </div>
+          <div class="clep-jump-group">
+            <span class="clep-jump-label">داخل خزانة الماء</span>
+            <div class="clep-jump-links">
+              <a href="#/clepsydra/latest-news">المستجدات</a>
+              <a href="#/clepsydra/water-memory">ذاكرة الماء</a>
+              <a href="#/clepsydra/research-topics">محاور البحث</a>
+              <a href="#/clepsydra/publications">المنشورات والأبحاث</a>
+              <a href="#/clepsydra/water-library">مكتبة الماء</a>
+              <a href="#/clepsydra/water-taxonomy">المعجم والمناطق والمصادر</a>
+            </div>
+          </div>
+          <div class="clep-jump-group">
+            <span class="clep-jump-label">روابط خارجية</span>
+            <div class="clep-jump-links">
+              <a href="https://orcid.org/0009-0007-1033-7415" target="_blank" rel="noopener noreferrer">ORCID<svg width="12" height="12" aria-hidden="true"><use href="#i-external"></use></svg></a>
+              <a href="https://scholar.google.com/citations?user=yDZ8H28AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar<svg width="12" height="12" aria-hidden="true"><use href="#i-external"></use></svg></a>
+              <a href="https://www.linkedin.com/in/aziz-fardane/" target="_blank" rel="noopener noreferrer">LinkedIn<svg width="12" height="12" aria-hidden="true"><use href="#i-external"></use></svg></a>
+            </div>
+          </div>
+        </div>
+      </nav>
 
       <footer class="clep-foot">
         <p>خزانة الماء — أرشيف حيّ موثّق. لا سجلّ بلا مصدر.</p>
