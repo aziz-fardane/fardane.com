@@ -1,0 +1,91 @@
+{% comment %}
+  الأرشيف الرقمي — طبقة تطوير مستقلة (بنية الواجهة)
+  تُدرج بعد قسم الفهرس في pages/archive.html. لا تنشئ صفحة جديدة.
+{% endcomment %}
+<section class="arc-lab" id="archiveLab" aria-labelledby="arcLabTitle">
+  <div class="arc-inner">
+    <div class="arc-head">
+      <div>
+        <p class="arc-eyebrow" id="arcLabEyebrow">مختبر الأرشيف</p>
+        <h2 class="arc-title" id="arcLabTitle">ثلاثة مداخل بصرية إلى البيانات نفسها</h2>
+        <p class="arc-lead" id="arcLabLead">
+          شبكة علاقات، ومسارات قراءة متدرّجة، وبطاقة يومية — كلها مبنية من ملفات
+          البيانات المنشورة، وتُعالج داخل متصفحك دون إرسال أي شيء إلى خادم.
+        </p>
+      </div>
+      <div class="arc-tabs" role="tablist" aria-label="أدوات مختبر الأرشيف">
+        <button class="arc-tab" id="arcTabGraph" role="tab" aria-selected="true" aria-controls="arcPanelGraph" data-tab="graph">شبكة المعرفة</button>
+        <button class="arc-tab" id="arcTabPaths" role="tab" aria-selected="false" aria-controls="arcPanelPaths" data-tab="paths" tabindex="-1">مسارات القراءة</button>
+        <button class="arc-tab" id="arcTabDaily" role="tab" aria-selected="false" aria-controls="arcPanelDaily" data-tab="daily" tabindex="-1">بطاقة اليوم</button>
+      </div>
+    </div>
+
+    <div class="arc-panel" id="arcPanelGraph" role="tabpanel" aria-labelledby="arcTabGraph" tabindex="0">
+      <div class="arc-graph-grid">
+        <div>
+          <div class="arc-graph-scroll">
+            <svg id="arcGraph" viewBox="0 0 760 540" role="group" aria-label="شبكة علاقات بين المجالات والمناطق والمصادر"></svg>
+          </div>
+          <ul class="arc-legend" aria-label="مفتاح الشبكة">
+            <li><i style="background:var(--al-brass)"></i>مجال معرفي</li>
+            <li><i style="background:var(--al-water)"></i>منطقة</li>
+            <li><i style="background:var(--al-clay)"></i>مصدر</li>
+          </ul>
+        </div>
+        <aside class="arc-info" id="arcGraphInfo" aria-live="polite">
+          <span class="arc-info-kind">شبكة المعرفة</span>
+          <h3>العلاقات مستخرجة من التصنيف نفسه</h3>
+          <p>
+            يربط كل مجال بالمناطق والمصادر التي تشترك في مصطلحاته. مرّر المؤشر أو
+            استخدم لوحة المفاتيح على أي عقدة لعرض علاقاتها، ثم اضغط لتصفية الفهرس.
+          </p>
+        </aside>
+      </div>
+    </div>
+
+    <div class="arc-panel" id="arcPanelPaths" role="tabpanel" aria-labelledby="arcTabPaths" tabindex="0" hidden>
+      <div class="arc-paths">
+        <div class="arc-path-pick" id="arcPathPick" role="group" aria-label="اختر مسار قراءة"></div>
+        <div class="arc-journey">
+          <div class="arc-progress" role="progressbar" aria-label="تقدم المسار" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="arcPathProgress">
+            <span id="arcPathBar" style="width:0%"></span>
+          </div>
+          <div class="arc-step" id="arcPathStep" aria-live="polite"></div>
+          <div class="arc-nav">
+            <button type="button" class="arc-btn" id="arcPathPrev">الخطوة السابقة</button>
+            <p class="arc-nav-status" id="arcPathStatus"></p>
+            <button type="button" class="arc-btn arc-btn--solid" id="arcPathNext">الخطوة التالية</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arc-panel" id="arcPanelDaily" role="tabpanel" aria-labelledby="arcTabDaily" tabindex="0" hidden>
+      <div class="arc-daily" id="arcDaily"></div>
+      <p class="arc-note">
+        الاختيار يتغيّر يومياً بحساب محلي ثابت من تاريخ جهازك، ولا يُسجَّل ولا يُرسل.
+        زر التنزيل يرسم البطاقة داخل المتصفح (Canvas) دون أي خدمة خارجية.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="arc-regions" id="arcRegions" aria-labelledby="arcRegionsTitle">
+  <div class="arc-inner">
+    <p class="arc-eyebrow" id="arcRegionsEyebrow">لوحة المناطق</p>
+    <h2 class="arc-title" id="arcRegionsTitle">تمثيل تخطيطي، لا خريطة جغرافية</h2>
+    <p class="arc-lead" id="arcRegionsLead">
+      بطاقات المناطق مرتّبة حسب كثافة ارتباطها بالمصطلحات والمصادر المنشورة.
+      حجم الشريط يعكس عدد الروابط، وليس المساحة أو الأهمية التاريخية.
+    </p>
+    <div class="arc-region-grid" id="arcRegionGrid" role="group" aria-label="مناطق الأرشيف"></div>
+    <div class="arc-region-preview" id="arcRegionPreview" aria-live="polite">
+      <h3>اختر منطقة</h3>
+      <p>اختر بطاقة لعرض ملخّصها وروابطها، ثم استخدم زر التصفية لفتحها في الفهرس.</p>
+    </div>
+    <p class="arc-note" id="arcRegionsNote">
+      المصدر: <code>_data/water_regions.yml</code> و<code>_data/water_taxonomy.yml</code>.
+      لا تُضاف أي منطقة أو معلومة غير موجودة في الملفات.
+    </p>
+  </div>
+</section>

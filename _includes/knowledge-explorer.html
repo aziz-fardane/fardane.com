@@ -243,6 +243,19 @@
   .ke-hit button:hover,.ke-hit a:hover{color:var(--color-brass-text,#8f6524)}
   .ke-hit small{font-size:10px;color:var(--color-muted,#6f6a5c)}
   .ke-hit small a{color:var(--color-water,#2e6f68)}
+  .ke-hit-tail{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin-inline-start:auto}
+  .ke-hit-score{
+    flex:0 0 auto;padding:2px 7px;border:1px solid var(--color-line,#ded7c5);
+    border-radius:999px;background:var(--color-paper,#faf8f2);
+    font-size:10px;color:var(--color-brass-text,#8f6524);white-space:nowrap;
+  }
+  .ke-marked{
+    margin:0;padding:10px 12px;border:1px solid var(--color-line,#ded7c5);
+    border-radius:9px;background:var(--color-plaster,#f4f1e9);
+    font-size:12px;line-height:1.9;white-space:pre-wrap;word-break:break-word;
+    max-height:220px;overflow:auto;
+  }
+  .ke-marked mark{padding:0 2px;border-radius:3px;background:#e8d9a8;color:#14201c}
   .ke-score{display:flex;flex-wrap:wrap;gap:6px}
   .ke-score span{
     padding:4px 8px;border:1px solid var(--color-line,#ded7c5);border-radius:999px;
@@ -449,6 +462,37 @@
       .replace(/[^\u0600-\u06FFa-z0-9\s]/g,' ')
       .replace(/\s+/g,' ').trim();
   }
+  function normMap(v){
+    var s = String(v == null ? '' : v);
+    var out = '', map = [];
+    for(var i = 0; i < s.length; i++){
+      var lower = s.charAt(i).toLowerCase();
+      for(var k = 0; k < lower.length; k++){
+        var c = lower.charAt(k);
+        if(/[\u064B-\u065F\u0670]/.test(c)){ continue; }
+        c = c.replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+          .replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+        if(/[^\u0600-\u06FFa-z0-9\s]/.test(c)){ c = ' '; }
+        for(var j = 0; j < c.length; j++){
+          var ch = c.charAt(j);
+          if(/\s/.test(ch)){
+            if(out && out.charAt(out.length - 1) !== ' '){
+              out += ' ';
+              map.push(i);
+            }
+          } else {
+            out += ch;
+            map.push(i);
+          }
+        }
+      }
+    }
+    while(out.charAt(out.length - 1) === ' '){
+      out = out.slice(0, -1);
+      map.pop();
+    }
+    return {out:out, map:map};
+  }
   function esc(v){
     return String(v == null ? '' : v).replace(/[&<>"']/g,function(c){
       return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
@@ -541,13 +585,35 @@
     if(note){ html += '<p class="ke-analysis-note">' + esc(note) + '</p>'; }
     return html + body + '</section>';
   }
+  function relevanceLabel(n){
+    var label = state.lang === 'en' ? 'relevance' : state.lang === 'fr' ? 'pertinence' : 'درجة الصلة';
+    return label + ' ' + n;
+  }
+  function markedText(ranges, text){
+    if(!ranges.length){ return ''; }
+    var sorted = ranges.slice().sort(function(a,b){ return a[0] - b[0] || a[1] - b[1]; });
+    var merged = [];
+    sorted.forEach(function(r){
+      var last = merged[merged.length - 1];
+      if(last && r[0] <= last[1]){ last[1] = Math.max(last[1], r[1]); }
+      else { merged.push([r[0], r[1]]); }
+    });
+    var html = '', pos = 0;
+    merged.forEach(function(r){
+      if(r[0] > pos){ html += esc(text.slice(pos, r[0])); }
+      html += '<mark>' + esc(text.slice(r[0], r[1])) + '</mark>';
+      pos = r[1];
+    });
+    html += esc(text.slice(pos));
+    return html;
+  }
   function hitList(hits){
     if(!hits.length){ return analysisEmpty(); }
     return '<div class="ke-hits">' + hits.slice(0,12).map(function(h){
       var surfaces = Object.keys(h.surfaces || {});
       var why = surfaces.slice(0,3).join(' · ');
       if(h.count > 1){ why += ' × ' + h.count; }
-      return '<div class="ke-hit"><button type="button" data-jump-type="'+esc(h.kind)+'" data-jump-id="'+esc(h.id)+'">'+esc(label(h.item,state.lang))+'</button><small>'+esc(why)+'</small></div>';
+      return '<div class="ke-hit"><button type="button" data-jump-type="'+esc(h.kind)+'" data-jump-id="'+esc(h.id)+'">'+esc(label(h.item,state.lang))+'</button><span class="ke-hit-tail"><small>'+esc(why)+'</small><span class="ke-hit-score">'+esc(relevanceLabel(h.score))+'</span></span></div>';
     }).join('') + '</div>';
   }
   function domainName(d){
@@ -578,7 +644,7 @@
         var linkText = state.lang === 'en' ? 'Open source' : state.lang === 'fr' ? 'Ouvrir la source' : 'فتح المصدر';
         link = ' <a href="'+esc(row.item.url)+'">'+esc(linkText)+'</a>';
       }
-      return '<div class="ke-hit"><button type="button" data-jump-type="'+esc(kind)+'" data-jump-id="'+esc(row.item.id)+'">'+esc(label(row.item,state.lang))+'</button><small>'+esc(why)+link+'</small></div>';
+      return '<div class="ke-hit"><button type="button" data-jump-type="'+esc(kind)+'" data-jump-id="'+esc(row.item.id)+'">'+esc(label(row.item,state.lang))+'</button><span class="ke-hit-tail"><small>'+esc(why)+link+'</small><span class="ke-hit-score">'+esc(relevanceLabel(row.score))+'</span></span></div>';
     }).join('') + '</div>';
   }
   function pathList(rows){
@@ -591,7 +657,8 @@
 
   function analyzeText(){
     state.text = textInput ? textInput.value : '';
-    var hay = norm(state.text);
+    var nm = normMap(state.text);
+    var hay = nm.out;
     if(!hay){
       analysisBox.innerHTML = '';
       analyzeStatus.textContent = state.lang === 'en' ? 'Paste text to see matches.' : state.lang === 'fr' ? 'Collez un texte pour voir les correspondances.' : 'الصق نصاً لعرض التطابقات.';
@@ -620,9 +687,13 @@
       analyzeStatus.textContent = state.lang === 'en' ? 'No match.' : state.lang === 'fr' ? 'Aucune correspondance.' : 'لا توجد تطابقات.';
       return;
     }
-    var terms = found.filter(function(h){ return h.kind === 'term'; });
+    var terms = found.filter(function(h){ return h.kind === 'term'; }).sort(function(a,b){ return b.score - a.score; });
     var directRegions = found.filter(function(h){ return h.kind === 'region'; });
     var directSources = found.filter(function(h){ return h.kind === 'source'; });
+    var markRanges = taken.map(function(r){
+      var a = nm.map[r[0]], b = nm.map[r[1] - 1];
+      return (typeof a === 'number' && typeof b === 'number') ? [a, b + 1] : null;
+    }).filter(Boolean);
     var signal = {}, domainCounts = {}, regionDirect = {}, sourceDirect = {};
     terms.forEach(function(h){
       signal[h.id] = h.score;
@@ -646,13 +717,18 @@
       var ids = [].concat(p.terms || [], p.regions || [], p.sources || []);
       return {item:p,overlap:ids.filter(function(id){ return signal[id]; })};
     }).filter(function(x){ return x.overlap.length; }).slice(0,3);
-    var note = state.lang === 'en' ? 'Suggestions are derived from published taxonomy overlaps and need human verification.' : state.lang === 'fr' ? 'Les suggestions découlent des chevauchements de la taxonomie publiée et nécessitent une vérification humaine.' : 'الاقتراحات مستنتجة من تطابق المصطلحات المنشورة، وتحتاج تحققاً بشرياً.';
+    var note = state.lang === 'en' ? 'Suggestions are derived from published taxonomy overlaps and need human verification. Relevance is an automatic approximation based on term weight and repetition.' : state.lang === 'fr' ? 'Les suggestions découlent des chevauchements de la taxonomie publiée et nécessitent une vérification humaine. La pertinence est une approximation automatique fondée sur le poids et la répétition des termes.' : 'الاقتراحات مستنتجة من تطابق المصطلحات المنشورة، وتحتاج تحققاً بشرياً. درجة الصلة مقياس آلي تقريبي يقوم على وزن المصطلح وتكراره.';
     var html = '<div class="ke-score">';
     html += '<span>' + terms.length + ' ' + (state.lang === 'en' ? 'terms' : state.lang === 'fr' ? 'termes' : 'مصطلحاً') + '</span>';
     html += '<span>' + Object.keys(domainCounts).length + ' ' + (state.lang === 'en' ? 'domains' : state.lang === 'fr' ? 'domaines' : 'مجالاً') + '</span>';
     html += '<span>' + regionRows.length + ' ' + (state.lang === 'en' ? 'regions' : state.lang === 'fr' ? 'régions' : 'منطقة') + '</span>';
     html += '<span>' + sourceRows.length + ' ' + (state.lang === 'en' ? 'sources' : state.lang === 'fr' ? 'sources' : 'مصدراً') + '</span>';
     html += '</div>';
+    html += analysisBlock(
+      state.lang === 'en' ? 'Matched passages in the text' : state.lang === 'fr' ? 'Passages correspondants dans le texte' : 'المواضع المطابقة في النص',
+      '<div class="ke-marked">' + markedText(markRanges, state.text) + '</div>',
+      state.lang === 'en' ? 'Highlighting shows automatic matches with published terms, regions and sources.' : state.lang === 'fr' ? 'Le surlignage indique les correspondances automatiques avec les termes, régions et sources publiés.' : 'التظليل يبيّن مواضع التطابق الآلي مع المصطلحات والمناطق والمصادر المنشورة.'
+    );
     html += analysisBlock(state.lang === 'en' ? 'Matched terms' : state.lang === 'fr' ? 'Termes reconnus' : 'المصطلحات المكتشفة', hitList(terms), note);
     html += analysisBlock(state.lang === 'en' ? 'Closest domains' : state.lang === 'fr' ? 'Domaines les plus proches' : 'المجالات الأقرب', domainScoreList(domainCounts));
     html += analysisBlock(state.lang === 'en' ? 'Suggested regions' : state.lang === 'fr' ? 'Régions suggérées' : 'مناطق مقترحة للقراءة', suggestionList(regionRows,'region'));

@@ -1,0 +1,868 @@
+{% comment %}
+  الأرشيف الرقمي — طبقة تطوير مستقلة (السلوك: الشبكة والمناطق والمسارات)
+  تقرأ ke-data المنشور مسبقاً في الصفحة، وتعيد استخدامه دون أي طلب خارجي.
+{% endcomment %}
+<script>
+(function(){
+  'use strict';
+  var root = document.getElementById('archiveLab');
+  if(!root){ return; }
+  var dataNode = document.getElementById('ke-data');
+  var D = {domains:[],terms:[],regions:[],sources:[],pages:[]};
+  try{ if(dataNode){ D = JSON.parse(dataNode.textContent) || D; } }catch(e){}
+
+  var state = {lang:'ar', tab:'graph', path:0, step:0, active:null, daily:null};
+  var I18N = {
+    ar:{
+      labEyebrow:'مختبر الأرشيف', labTitle:'ثلاثة مداخل بصرية إلى البيانات نفسها',
+      labLead:'شبكة علاقات، ومسارات قراءة متدرّجة، وبطاقة يومية — كلها مبنية من ملفات البيانات المنشورة، وتُعالج داخل متصفحك دون إرسال أي شيء إلى خادم.',
+      tabGraph:'شبكة المعرفة', tabPaths:'مسارات القراءة', tabDaily:'بطاقة اليوم',
+      legDomain:'مجال معرفي', legRegion:'منطقة', legSource:'مصدر',
+      gDefaultKind:'شبكة المعرفة', gDefaultTitle:'العلاقات مستخرجة من التصنيف نفسه',
+      gDefaultBody:'يربط كل مجال بالمناطق والمصادر التي تشترك في مصطلحاته. مرّر المؤشر أو استخدم لوحة المفاتيح على أي عقدة لعرض علاقاتها، ثم اضغط لتصفية الفهرس.',
+      filterIndex:'صفِّ الفهرس', details:'التفاصيل', openSource:'افتح المصدر', openIndex:'اعرض في الفهرس',
+      connections:'الروابط', termCount:'مصطلحاً', regionCount:'منطقة', sourceCount:'مصدراً', pageCount:'صفحة',
+      regionEyebrow:'لوحة المناطق', regionTitle:'تمثيل تخطيطي، لا خريطة جغرافية',
+      regionLead:'بطاقات المناطق مرتّبة حسب كثافة ارتباطها بالمصطلحات والمصادر المنشورة. حجم الشريط يعكس عدد الروابط، وليس المساحة أو الأهمية التاريخية.',
+      chooseRegion:'اختر منطقة', regionHint:'اختر بطاقة لعرض ملخّصها وروابطها، ثم استخدم زر التصفية لفتحها في الفهرس.',
+      pathPrev:'الخطوة السابقة', pathNext:'الخطوة التالية', step:'الخطوة', of:'من', readRelated:'اقرأ العمل المرتبط',
+      pathHint:'مسار مقترح من بيانات الموقع، خطوة بخطوة.',
+      termOfDay:'مصطلح اليوم', sourceOfDay:'مصدر اليوم', copyLink:'انسخ الرابط', copied:'نُسخ الرابط', downloadCard:'حمّل البطاقة',
+      connNone:'لا روابط مباشرة في البيانات.', aliases:'مرادفات', summary:'ملخّص', domainOf:'المجال'
+    },
+    en:{
+      labEyebrow:'Archive Lab', labTitle:'Three visual entries into the same data',
+      labLead:'A relation network, stepped reading paths and a daily card — all built from the published data files and processed in your browser. Nothing is sent to a server.',
+      tabGraph:'Knowledge graph', tabPaths:'Reading paths', tabDaily:'Card of the day',
+      legDomain:'Domain', legRegion:'Region', legSource:'Source',
+      gDefaultKind:'Knowledge graph', gDefaultTitle:'Relations derived from the taxonomy itself',
+      gDefaultBody:'Each domain is linked to the regions and sources that share its terms. Hover or use the keyboard on any node to inspect its relations, then click to filter the index.',
+      filterIndex:'Filter the index', details:'Details', openSource:'Open source', openIndex:'Show in index',
+      connections:'Connections', termCount:'terms', regionCount:'regions', sourceCount:'sources', pageCount:'pages',
+      regionEyebrow:'Region board', regionTitle:'A schematic view, not a geographic map',
+      regionLead:'Regions are ordered by how densely they link to published terms and sources. Bar length reflects the number of links, not area or historical importance.',
+      chooseRegion:'Choose a region', regionHint:'Pick a card to preview its summary and links, then use the filter button to open it in the index.',
+      pathPrev:'Previous step', pathNext:'Next step', step:'Step', of:'of', readRelated:'Read the related work',
+      pathHint:'A reading path suggested by the site data, step by step.',
+      termOfDay:'Term of the day', sourceOfDay:'Source of the day', copyLink:'Copy link', copied:'Link copied', downloadCard:'Download card',
+      connNone:'No direct links in the data.', aliases:'Aliases', summary:'Summary', domainOf:'Domain'
+    },
+    fr:{
+      labEyebrow:'Atelier de l’archive', labTitle:'Trois entrées visuelles dans les mêmes données',
+      labLead:'Un réseau de relations, des parcours de lecture progressifs et une carte du jour — construits à partir des fichiers publiés et traités dans votre navigateur. Rien n’est envoyé à un serveur.',
+      tabGraph:'Graphe de connaissances', tabPaths:'Parcours de lecture', tabDaily:'Carte du jour',
+      legDomain:'Domaine', legRegion:'Région', legSource:'Source',
+      gDefaultKind:'Graphe de connaissances', gDefaultTitle:'Des relations issues de la taxonomie elle-même',
+      gDefaultBody:'Chaque domaine est relié aux régions et sources qui partagent ses termes. Survolez ou utilisez le clavier sur un nœud, puis cliquez pour filtrer l’index.',
+      filterIndex:'Filtrer l’index', details:'Détails', openSource:'Ouvrir la source', openIndex:'Voir dans l’index',
+      connections:'Liens', termCount:'termes', regionCount:'régions', sourceCount:'sources', pageCount:'pages',
+      regionEyebrow:'Tableau des régions', regionTitle:'Une vue schématique, non une carte géographique',
+      regionLead:'Les régions sont classées selon la densité de leurs liens avec les termes et sources publiés. La longueur des barres reflète le nombre de liens, non la surface ou l’importance historique.',
+      chooseRegion:'Choisir une région', regionHint:'Choisissez une carte pour afficher son résumé et ses liens, puis utilisez le bouton de filtre pour l’ouvrir dans l’index.',
+      pathPrev:'Étape précédente', pathNext:'Étape suivante', step:'Étape', of:'sur', readRelated:'Lire le travail lié',
+      pathHint:'Un parcours suggéré par les données du site, étape par étape.',
+      termOfDay:'Terme du jour', sourceOfDay:'Source du jour', copyLink:'Copier le lien', copied:'Lien copié', downloadCard:'Télécharger la carte',
+      connNone:'Aucun lien direct dans les données.', aliases:'Variantes', summary:'Résumé', domainOf:'Domaine'
+    }
+  };
+  function t(key){ var d = I18N[state.lang] || I18N.ar; return d[key] || I18N.ar[key] || key; }
+  function esc(v){ return String(v == null ? '' : v).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function pick(o){ if(state.lang === 'en'){ return o.en || o.ar || o.id; } if(state.lang === 'fr'){ return o.fr || o.ar || o.id; } return o.ar || o.id; }
+  function labelOf(type, o){
+    if(type === 'source'){ return o.ar || o.title || o.id; }
+    if(type === 'page'){ return o.ar || o.id; }
+    return pick(o);
+  }
+  function kindLabel(type){
+    if(type === 'domain'){ return t('legDomain'); }
+    if(type === 'region'){ return t('legRegion'); }
+    if(type === 'source'){ return t('legSource'); }
+    return type;
+  }
+
+  var byKey = {}, termsById = {}, domainsById = {};
+  D.terms.forEach(function(x){ termsById[x.id] = x; });
+  D.domains.forEach(function(x){ domainsById[x.id] = x; });
+
+  function termName(id){
+    var x = termsById[id];
+    return x ? pick(x) : String(id);
+  }
+  function focusItem(type, id){
+    var idStr = String(id);
+    var q = document.getElementById('archiveQuery');
+    var obj = type === 'term' ? termsById[idStr] : (D[type + 's'] || []).filter(function(x){ return String(x.id) === idStr; })[0];
+    var val = obj ? (type === 'source' ? (obj.ar || obj.title || obj.id) : (obj.ar || obj.id)) : idStr;
+    if(q){
+      q.value = val;
+      q.dispatchEvent(new Event('input', {bubbles:true}));
+    }
+    window.setTimeout(function(){
+      var anchor = type + '-' + idStr.replace(/[^A-Za-z0-9_-]/g, '-');
+      var card = document.getElementById(anchor);
+      var box = document.getElementById('archiveResults');
+      if(!card && box){ card = box.querySelector('article'); }
+      if(card){
+        card.scrollIntoView({behavior:'smooth', block:'center'});
+        var btn = card.querySelector('[data-detail-type]');
+        if(btn){ btn.click(); }
+      }
+    }, 70);
+  }
+
+  /* ---------------- graph ---------------- */
+  var graphNodes = [], graphEdges = [], graphAdj = {};
+  function addNode(type, obj){
+    var key = (type === 'domain' ? 'd' : type === 'region' ? 'r' : 's') + ':' + obj.id;
+    var node = {key:key, type:type, id:obj.id, obj:obj, label:labelOf(type, obj)};
+    graphNodes.push(node); byKey[key] = node; graphAdj[key] = {};
+    return node;
+  }
+  function addEdge(a, b, weight, kind){
+    if(a === b || graphAdj[a][b]){ return; }
+    graphEdges.push({a:a, b:b, w:weight || 1, kind:kind || 'tax'});
+    graphAdj[a][b] = true; graphAdj[b][a] = true;
+  }
+  D.domains.forEach(function(d){ addNode('domain', d); });
+  D.regions.forEach(function(r){ addNode('region', r); });
+  D.sources.forEach(function(s){ addNode('source', s); });
+
+  function taxDomainCounts(tax){
+    var m = {};
+    (tax || []).forEach(function(tid){
+      var term = termsById[tid];
+      if(term && term.domain){ m[term.domain] = (m[term.domain] || 0) + 1; }
+    });
+    return m;
+  }
+  graphNodes.forEach(function(n){
+    if(n.type === 'domain'){ return; }
+    n.w = taxDomainCounts(n.obj.taxonomy);
+    Object.keys(n.w).forEach(function(did){
+      if(domainsById[did]){ addEdge(n.key, 'd:' + did, n.w[did], 'tax'); }
+    });
+  });
+  var bridgeCandidates = [];
+  D.regions.forEach(function(r){
+    D.sources.forEach(function(s){
+      var shared = (r.taxonomy || []).filter(function(id){ return (s.taxonomy || []).indexOf(id) !== -1; });
+      if(shared.length >= 2){ bridgeCandidates.push({a:'r:' + r.id, b:'s:' + s.id, w:shared.length}); }
+    });
+  });
+  bridgeCandidates.sort(function(a, b){ return b.w - a.w; }).slice(0, 14).forEach(function(c){ addEdge(c.a, c.b, c.w, 'bridge'); });
+  var W = 800, H = 560, CX = 400, CY = 280;
+  function wrapLabel(s, max){
+    s = String(s || '');
+    var words = s.split(/\s+/), out = [], cur = '';
+    words.forEach(function(w){
+      var next = cur ? cur + ' ' + w : w;
+      if(next.length > max && cur){ out.push(cur); cur = w; } else { cur = next; }
+    });
+    if(cur){ out.push(cur); }
+    if(out.length > 2){ out = [out[0], out.slice(1).join(' ')]; }
+    return out.slice(0, 2);
+  }
+  function renderGraph(){
+    var svg = document.getElementById('arcGraph');
+    if(!svg){ return; }
+    graphNodes.forEach(function(n){ n.label = labelOf(n.type, n.obj); });
+    var doms = graphNodes.filter(function(n){ return n.type === 'domain'; });
+    var groups = {};
+    doms.forEach(function(d, i){
+      var a = -Math.PI / 2 + i * 2 * Math.PI / doms.length;
+      d.x = CX + Math.cos(a) * 128; d.y = CY + Math.sin(a) * 128; d.angle = a;
+      groups[d.key] = [];
+    });
+    graphNodes.forEach(function(n){
+      if(n.type === 'domain'){ return; }
+      var best = doms[0] ? doms[0].key : null, bw = 0;
+      Object.keys(n.w || {}).forEach(function(did){
+        var k = 'd:' + did;
+        if(n.w[did] > bw && groups[k]){ bw = n.w[did]; best = k; }
+      });
+      n.base = best; n.bw = bw;
+      if(best){ groups[best].push(n); }
+    });
+    Object.keys(groups).forEach(function(dk){
+      var g = groups[dk].sort(function(a, b){ return (b.bw || 0) - (a.bw || 0) || a.label.localeCompare(b.label); });
+      var base = byKey[dk].angle;
+      var stepA = g.length > 1 ? Math.min(0.28, 0.9 / (g.length - 1)) : 0;
+      var start = base - stepA * (g.length - 1) / 2;
+      g.forEach(function(n, i){
+        var a = start + stepA * i;
+        var rad = 214 + (i % 2) * 26;
+        n.x = CX + Math.cos(a) * rad;
+        n.y = CY + Math.sin(a) * rad;
+      });
+    });
+    var loose = 0;
+    graphNodes.forEach(function(n){
+      if(typeof n.x !== 'number' || typeof n.y !== 'number'){
+        loose += 1;
+        n.x = 90 + (loose % 8) * 82;
+        n.y = 500;
+      }
+    });
+
+    var svgHtml = '';
+    graphEdges.forEach(function(e){
+      var A = byKey[e.a], B = byKey[e.b];
+      if(!A || !B){ return; }
+      svgHtml += '<line class="arc-edge' + (e.kind === 'bridge' ? ' arc-edge--bridge' : '') + '" data-a="' + esc(e.a) + '" data-b="' + esc(e.b) + '" x1="' + A.x.toFixed(1) + '" y1="' + A.y.toFixed(1) + '" x2="' + B.x.toFixed(1) + '" y2="' + B.y.toFixed(1) + '"></line>';
+    });
+    graphNodes.forEach(function(n){
+      var r = n.type === 'domain' ? 22 : n.type === 'region' ? 10 + Math.min(6, (n.obj.taxonomy || []).length / 3) : 9;
+      var fill = n.type === 'domain' ? 'var(--al-brass)' : n.type === 'region' ? 'var(--al-water)' : 'var(--al-clay)';
+      var stroke = n.type === 'domain' ? 'var(--al-gold)' : 'var(--al-surface)';
+      var cls = 'arc-node' + (n.type === 'domain' ? ' is-domain' : '');
+      var lines = wrapLabel(n.label, n.type === 'domain' ? 16 : 18);
+      var ty = n.y + r + 15;
+      var tspan = '';
+      lines.forEach(function(line, i){
+        tspan += '<tspan x="' + n.x.toFixed(1) + '" y="' + (ty + i * 13).toFixed(1) + '">' + esc(line) + '</tspan>';
+      });
+      svgHtml += '<g class="' + cls + '" data-key="' + esc(n.key) + '" data-type="' + n.type + '" data-id="' + esc(n.id) + '" role="button" tabindex="0" aria-label="' + esc(kindLabel(n.type) + ': ' + n.label) + '">' +
+        '<circle cx="' + n.x.toFixed(1) + '" cy="' + n.y.toFixed(1) + '" r="' + r.toFixed(1) + '" style="fill:' + fill + ';stroke:' + stroke + ';stroke-width:2"></circle>' +
+        '<text>' + tspan + '</text></g>';
+    });
+    svg.innerHTML = svgHtml;
+  }
+  function clearActive(){
+    state.active = null;
+    var svg = document.getElementById('arcGraph');
+    if(!svg){ return; }
+    svg.querySelectorAll('.arc-edge.is-on,.arc-edge.is-off').forEach(function(e){ e.classList.remove('is-on', 'is-off'); });
+    svg.querySelectorAll('.arc-node.is-dim').forEach(function(n){ n.classList.remove('is-dim'); });
+    showDefaultInfo();
+  }
+  function activate(key){
+    var n = byKey[key];
+    if(!n){ return; }
+    state.active = key;
+    var svg = document.getElementById('arcGraph');
+    if(svg){
+      svg.querySelectorAll('.arc-edge').forEach(function(e){
+        var on = e.getAttribute('data-a') === key || e.getAttribute('data-b') === key;
+        e.classList.toggle('is-on', on); e.classList.toggle('is-off', !on);
+      });
+      svg.querySelectorAll('.arc-node').forEach(function(el){
+        var k = el.getAttribute('data-key');
+        el.classList.toggle('is-dim', k !== key && !graphAdj[key][k]);
+      });
+    }
+    showNodeInfo(n);
+  }
+  function neighborRows(n){
+    return Object.keys(graphAdj[n.key] || {}).map(function(k){ return byKey[k]; }).filter(Boolean);
+  }
+  function metaFor(n){
+    if(n.type === 'domain'){
+      return (n.obj.terms || []).length + ' ' + t('termCount');
+    }
+    if(n.type === 'region'){
+      var srcs = D.sources.filter(function(s){ return (s.taxonomy || []).some(function(id){ return (n.obj.taxonomy || []).indexOf(id) !== -1; }); }).length;
+      return (n.obj.taxonomy || []).length + ' ' + t('termCount') + ' · ' + srcs + ' ' + t('sourceCount');
+    }
+    var dom = (n.obj.taxonomy || []).map(function(id){ return termsById[id]; }).filter(Boolean)[0];
+    return (n.obj.type || '') + (dom && dom.domain ? ' · ' + pick(domainsById[dom.domain] || {}) : '');
+  }
+  function showNodeInfo(n){
+    var box = document.getElementById('arcGraphInfo');
+    if(!box){ return; }
+    var nb = neighborRows(n);
+    var nbHtml = nb.length
+      ? '<div class="arc-info-actions">' + nb.slice(0, 12).map(function(x){ return '<button type="button" class="arc-chip" data-al-jump="' + esc(x.type) + ':' + esc(x.id) + '">' + esc(x.label) + '</button>'; }).join('') + '</div>'
+      : '<p>' + esc(t('connNone')) + '</p>';
+    var summaryText = n.type === 'region' || n.type === 'source' ? (n.obj.summary || '') : '';
+    var acts = '<div class="arc-info-actions">' +
+      '<button type="button" class="arc-btn arc-btn--solid" data-al-act="filter" data-al-type="' + n.type + '" data-al-id="' + esc(n.id) + '">' + esc(t('filterIndex')) + '</button>' +
+      (n.type !== 'domain' ? '<button type="button" class="arc-btn" data-al-act="details" data-al-type="' + n.type + '" data-al-id="' + esc(n.id) + '">' + esc(t('details')) + '</button>' : '') +
+      (n.type === 'source' && n.obj.url ? '<a class="arc-btn" href="' + esc(n.obj.url) + '">' + esc(t('openSource')) + '</a>' : '') +
+      '</div>';
+    box.innerHTML = '<span class="arc-info-kind">' + esc(kindLabel(n.type)) + '</span>' +
+      '<h3>' + esc(n.label) + '</h3>' +
+      '<p>' + esc(metaFor(n)) + '</p>' +
+      (summaryText ? '<p>' + esc(summaryText) + '</p>' : '') +
+      '<p style="font-weight:700;color:var(--al-brass)">' + esc(t('connections')) + ' · ' + nb.length + '</p>' + nbHtml + acts;
+  }
+  function showDefaultInfo(){
+    var box = document.getElementById('arcGraphInfo');
+    if(!box){ return; }
+    box.innerHTML = '<span class="arc-info-kind">' + esc(t('gDefaultKind')) + '</span>' +
+      '<h3>' + esc(t('gDefaultTitle')) + '</h3><p>' + esc(t('gDefaultBody')) + '</p>';
+  }
+  function bindGraph(){
+    var svg = document.getElementById('arcGraph');
+    if(!svg){ return; }
+    function nodeOf(target){
+      var g = target && target.closest ? target.closest('.arc-node') : null;
+      return g ? g.getAttribute('data-key') : null;
+    }
+    svg.addEventListener('pointerover', function(e){ var k = nodeOf(e.target); if(k){ activate(k); } });
+    svg.addEventListener('focusin', function(e){ var k = nodeOf(e.target); if(k){ activate(k); } });
+    svg.addEventListener('pointerleave', function(){ if(state.active && !svg.contains(document.activeElement)){ clearActive(); } });
+    svg.addEventListener('focusout', function(){ window.setTimeout(function(){ if(!svg.contains(document.activeElement)){ clearActive(); } }, 0); });
+    svg.addEventListener('click', function(e){ var k = nodeOf(e.target); if(k){ activate(k); filterNode(byKey[k]); } });
+    svg.addEventListener('keydown', function(e){
+      if(e.key !== 'Enter' && e.key !== ' '){ return; }
+      var k = nodeOf(e.target);
+      if(k){ e.preventDefault(); activate(k); filterNode(byKey[k]); }
+    });
+    var info = document.getElementById('arcGraphInfo');
+    if(info){
+      info.addEventListener('click', function(e){
+        var jump = e.target.closest('[data-al-jump]');
+        if(jump){ var p = jump.getAttribute('data-al-jump').split(':'); focusItem(p[0], p.slice(1).join(':')); return; }
+        var b = e.target.closest('[data-al-act]');
+        if(!b){ return; }
+        var type = b.getAttribute('data-al-type'), id = b.getAttribute('data-al-id');
+        if(b.getAttribute('data-al-act') === 'filter'){ filterNode(byKey[(type === 'domain' ? 'd' : type === 'region' ? 'r' : 's') + ':' + id]); }
+        else { focusItem(type, id); }
+      });
+    }
+  }
+  function filterNode(n){
+    if(!n){ return; }
+    if(n.type === 'domain'){
+      var b = document.querySelector('#archiveDomains [data-domain="' + n.id.replace(/"/g, '') + '"]');
+      if(b){ b.click(); }
+      var res = document.getElementById('archiveResults');
+      if(res){ res.scrollIntoView({behavior:'smooth', block:'start'}); }
+      return;
+    }
+    focusItem(n.type, n.id);
+  }
+
+  /* ---------------- regions ---------------- */
+  function sharedSources(r){
+    return D.sources.filter(function(s){ return (s.taxonomy || []).some(function(id){ return (r.taxonomy || []).indexOf(id) !== -1; }); });
+  }
+  function renderRegions(){
+    var grid = document.getElementById('arcRegionGrid');
+    if(!grid){ return; }
+    var rows = D.regions.map(function(r){
+      var srcs = sharedSources(r), pages = (r.related || []).length;
+      return {r:r, terms:(r.taxonomy || []).length, srcs:srcs.length, pages:pages, score:(r.taxonomy || []).length + srcs.length + pages, srcList:srcs};
+    }).sort(function(a, b){ return b.score - a.score; });
+    var max = rows.reduce(function(m, x){ return Math.max(m, x.score); }, 1);
+    grid.innerHTML = rows.map(function(x){
+      var label = pick(x.r);
+      return '<button type="button" class="arc-region-tile" data-region="' + esc(x.r.id) + '" aria-label="' + esc(label + ' — ' + x.terms + ' ' + t('termCount') + ', ' + x.srcs + ' ' + t('sourceCount')) + '">' +
+        '<b>' + esc(label) + '</b>' +
+        '<span>' + x.terms + ' ' + t('termCount') + ' · ' + x.srcs + ' ' + t('sourceCount') + (x.pages ? ' · ' + x.pages + ' ' + t('pageCount') : '') + '</span>' +
+        '<span class="arc-bar" aria-hidden="true">' +
+          '<i style="flex:' + Math.max(1, x.terms) + '"></i>' +
+          '<i style="flex:' + Math.max(1, x.srcs) + '"></i>' +
+          '<i style="flex:' + Math.max(1, x.pages) + '"></i>' +
+        '</span></button>';
+    }).join('');
+    if(rows.length){ showRegionPreview(rows[0]); }
+    void max;
+  }
+  function showRegionPreview(x){
+    var box = document.getElementById('arcRegionPreview');
+    if(!box){ return; }
+    var r = x.r, terms = (r.taxonomy || []).slice(0, 7);
+    var chip = terms.map(function(id){ return '<button type="button" class="arc-chip" data-al-jump="term:' + esc(id) + '">' + esc(termName(id)) + '</button>'; }).join(' ');
+    box.innerHTML = '<h3>' + esc(pick(r)) + '</h3>' +
+      '<p>' + esc(r.summary || '') + '</p>' +
+      '<p style="margin-top:.5rem;font-weight:700;color:var(--al-brass)">' + x.terms + ' ' + t('termCount') + ' · ' + x.srcs + ' ' + t('sourceCount') + '</p>' +
+      '<div class="arc-info-actions" style="margin-bottom:.2rem">' + chip + '</div>' +
+      '<div class="arc-info-actions"><button type="button" class="arc-btn arc-btn--solid" data-al-act="region-filter" data-al-id="' + esc(r.id) + '">' + esc(t('filterIndex')) + '</button>' +
+      (r.related && r.related[0] ? '<a class="arc-btn" href="' + esc(r.related[0].url) + '">' + esc(t('readRelated')) + '</a>' : '') + '</div>';
+  }
+  function bindRegions(){
+    var grid = document.getElementById('arcRegionGrid');
+    if(!grid){ return; }
+    function rowFor(el){
+      var b = el.closest ? el.closest('[data-region]') : null;
+      if(!b){ return null; }
+      var r = D.regions.filter(function(x){ return String(x.id) === b.getAttribute('data-region'); })[0];
+      if(!r){ return null; }
+      return {r:r, terms:(r.taxonomy || []).length, srcs:sharedSources(r).length, pages:(r.related || []).length, score:0};
+    }
+    grid.addEventListener('pointerover', function(e){ var x = rowFor(e.target); if(x){ showRegionPreview(x); } });
+    grid.addEventListener('focusin', function(e){ var x = rowFor(e.target); if(x){ showRegionPreview(x); } });
+    grid.addEventListener('click', function(e){ var x = rowFor(e.target); if(x){ showRegionPreview(x); focusItem('region', x.r.id); } });
+    var box = document.getElementById('arcRegionPreview');
+    if(box){
+      box.addEventListener('click', function(e){
+        var b = e.target.closest('[data-al-act="region-filter"]');
+        if(b){ focusItem('region', b.getAttribute('data-al-id')); return; }
+        var j = e.target.closest('[data-al-jump]');
+        if(j){ var p = j.getAttribute('data-al-jump').split(':'); focusItem(p[0], p.slice(1).join(':')); }
+      });
+    }
+  }
+
+  /* ---------------- paths ---------------- */
+  var PATHS = [
+    {id:'khettara', ar:'من الخطارة إلى تقسيم الماء', en:'From khettara to water division', fr:'De la khettara au partage',
+     note_ar:'من حوض زيز ووادي غريس إلى نوبات السقي.', note_en:'From the Ziz and Rheris basins to irrigation turns.', note_fr:'Des bassins du Ziz et du Rheris aux tours d’irrigation.',
+     terms:['khettara','irrigation-turns','water-division'], regions:['sijilmassa-tafilalt'], sources:[], url:'/articles/سجلماسة-والخطارة/'},
+    {id:'deed', ar:'السقي والوثيقة', en:'Irrigation and the document', fr:'L’irrigation et le document',
+     note_ar:'سجلات النوبات ووثائق الأوقاف، كما في بطاقات المصادر.', note_en:'Turn registers and waqf documents, as listed in the source cards.', note_fr:'Registres des tours et actes de habous, tels qu’ils figurent dans les fiches sources.',
+     terms:['water-communities','canal-maintenance'], regions:[], sources:['irrigation-turn-registers','water-waqf-documents'], url:'/manuscripts/'},
+    {id:'city', ar:'الماء والمدينة', en:'Water and the city', fr:'L’eau et la ville',
+     note_ar:'السواقي والحرف المائية في العمران.', note_en:'Irrigation channels and water crafts in urban settings.', note_fr:'Canaux d’irrigation et métiers de l’eau en milieu urbain.',
+     terms:['suqaya','water-mills','water-customs'], regions:['marrakech','fez'], sources:[], url:'/publications/#research-topics'},
+    {id:'drought', ar:'الجفاف في الذاكرة التاريخية', en:'Drought in historical memory', fr:'La sécheresse dans la mémoire historique',
+     note_ar:'من مادة الجفاف إلى دراسة 2019–2025.', note_en:'From the drought entry to the 2019–2025 study.', note_fr:'De la notice «sécheresse» à l’étude 2019–2025.',
+     terms:['drought'], regions:[], sources:[], url:'/articles/الجفاف-الكبير-بالمغرب-2019-2025/'}
+  ];
+  function pathField(p, field){ return p[field + '_' + state.lang] || p[field + '_ar'] || ''; }
+  function pathSteps(p){
+    var out = [];
+    (p.terms || []).forEach(function(id){ if(termsById[id]){ out.push({type:'term', id:id, obj:termsById[id]}); } });
+    (p.regions || []).forEach(function(id){ var r = D.regions.filter(function(x){ return x.id === id; })[0]; if(r){ out.push({type:'region', id:id, obj:r}); } });
+    (p.sources || []).forEach(function(id){ var s = D.sources.filter(function(x){ return x.id === id; })[0]; if(s){ out.push({type:'source', id:id, obj:s}); } });
+    return out;
+  }
+  function renderPaths(){
+    var pickBox = document.getElementById('arcPathPick');
+    if(!pickBox){ return; }
+    var active = PATHS[state.path] || PATHS[0];
+    pickBox.innerHTML = PATHS.map(function(p, i){
+      return '<button type="button" class="arc-chip" data-path="' + i + '" aria-pressed="' + (i === state.path) + '">' + esc(p[state.lang] || p.ar) + '</button>';
+    }).join('');
+    var steps = pathSteps(active);
+    if(state.step >= steps.length){ state.step = 0; }
+    var stepBox = document.getElementById('arcPathStep');
+    var bar = document.getElementById('arcPathBar');
+    var prog = document.getElementById('arcPathProgress');
+    var status = document.getElementById('arcPathStatus');
+    var total = steps.length;
+    var cur = steps[state.step];
+    var pct = total ? Math.round((state.step + 1) / total * 100) : 0;
+    if(bar){ bar.style.width = pct + '%'; }
+    if(prog){ prog.setAttribute('aria-valuenow', String(pct)); prog.setAttribute('aria-valuetext', pct + '%'); }
+    if(status){ status.textContent = total ? t('step') + ' ' + (state.step + 1) + ' ' + t('of') + ' ' + total : ''; }
+    if(stepBox){
+      if(!cur){
+        stepBox.innerHTML = '<small>' + esc(pick(active)) + '</small><h3>' + esc(pathField(active, 'note')) + '</h3><p>' + esc(t('pathHint')) + '</p>';
+      } else {
+        var detail = cur.type === 'region' || cur.type === 'source' ? (cur.obj.summary || '') : (cur.obj.domain ? t('domainOf') + ': ' + pick(domainsById[cur.obj.domain] || {}) : '');
+        var extra = cur.type === 'term' && (cur.obj.aa || []).length ? '<p>' + esc(t('aliases')) + ': ' + esc((cur.obj.aa || []).slice(0, 5).join(' · ')) + '</p>' : '';
+        stepBox.innerHTML = '<small>' + esc(t('step') + ' ' + (state.step + 1) + ' · ' + kindLabel(cur.type)) + '</small>' +
+          '<h3>' + esc(labelOf(cur.type, cur.obj)) + '</h3>' +
+          (detail ? '<p>' + esc(detail) + '</p>' : '') + extra +
+          '<div class="arc-info-actions"><button type="button" class="arc-btn" data-al-path-open="' + cur.type + ':' + esc(cur.id) + '">' + esc(t('openIndex')) + '</button></div>';
+      }
+      if(total){
+        stepBox.innerHTML += '<p style="margin-top:.7rem;font-size:.82rem">' + esc(pathField(active, 'note')) +
+          (active.url ? ' · <a href="' + esc(active.url) + '">' + esc(t('readRelated')) + '</a>' : '') + '</p>';
+      }
+    }
+    var prev = document.getElementById('arcPathPrev');
+    var next = document.getElementById('arcPathNext');
+    if(prev){ prev.disabled = state.step <= 0; }
+    if(next){ next.disabled = state.step >= Math.max(0, total - 1); }
+    if(prev){ prev.textContent = t('pathPrev'); }
+    if(next){ next.textContent = t('pathNext'); }
+  }
+  function bindPaths(){
+    var pickBox = document.getElementById('arcPathPick');
+    if(pickBox){
+      pickBox.addEventListener('click', function(e){
+        var b = e.target.closest('[data-path]');
+        if(!b){ return; }
+        state.path = parseInt(b.getAttribute('data-path'), 10) || 0;
+        state.step = 0;
+        renderPaths();
+      });
+    }
+    var prev = document.getElementById('arcPathPrev');
+    var next = document.getElementById('arcPathNext');
+    if(prev){ prev.addEventListener('click', function(){ if(state.step > 0){ state.step--; renderPaths(); } }); }
+    if(next){ next.addEventListener('click', function(){ state.step++; renderPaths(); }); }
+    var stepBox = document.getElementById('arcPathStep');
+    if(stepBox){
+      stepBox.addEventListener('click', function(e){
+        var b = e.target.closest('[data-al-path-open]');
+        if(!b){ return; }
+        var p = b.getAttribute('data-al-path-open').split(':');
+        focusItem(p[0], p.slice(1).join(':'));
+      });
+    }
+  }
+
+  /* ---------------- tabs & language ---------------- */
+  function selectTab(name, focusTab){
+    state.tab = name;
+    var tabs = root.querySelectorAll('.arc-tab');
+    tabs.forEach(function(b){
+      var on = b.getAttribute('data-tab') === name;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+      if(on && focusTab){ b.focus(); }
+    });
+    root.querySelectorAll('.arc-panel').forEach(function(p){
+      p.hidden = p.id !== 'arcPanel' + name.charAt(0).toUpperCase() + name.slice(1);
+    });
+    if(name === 'graph'){ renderGraph(); clearActive(); bindGraphOnce(); }
+    if(name === 'paths'){ renderPaths(); }
+    if(name === 'daily'){ if(window.__arcRenderDaily){ window.__arcRenderDaily(); } }
+  }
+  var graphBound = false;
+  function bindGraphOnce(){ if(!graphBound){ bindGraph(); graphBound = true; } }
+  function bindTabs(){
+    var tabs = root.querySelectorAll('.arc-tab');
+    tabs.forEach(function(b){
+      b.addEventListener('click', function(){ selectTab(b.getAttribute('data-tab')); });
+      b.addEventListener('keydown', function(e){
+        var list = Array.prototype.slice.call(tabs);
+        var i = list.indexOf(b), n = list.length;
+        if(e.key === 'ArrowRight'){ e.preventDefault(); list[(i + 1) % n].focus(); list[(i + 1) % n].click(); }
+        else if(e.key === 'ArrowLeft'){ e.preventDefault(); list[(i - 1 + n) % n].focus(); list[(i - 1 + n) % n].click(); }
+        else if(e.key === 'Home'){ e.preventDefault(); list[0].focus(); list[0].click(); }
+        else if(e.key === 'End'){ e.preventDefault(); list[n - 1].focus(); list[n - 1].click(); }
+      });
+    });
+  }
+  function applyStatic(){
+    var map = {
+      arcLabEyebrow:'labEyebrow', arcLabTitle:'labTitle', arcLabLead:'labLead',
+      arcTabGraph:'tabGraph', arcTabPaths:'tabPaths', arcTabDaily:'tabDaily',
+      arcRegionsEyebrow:'regionEyebrow', arcRegionsTitle:'regionTitle', arcRegionsLead:'regionLead'
+    };
+    Object.keys(map).forEach(function(id){ var el = document.getElementById(id); if(el){ el.textContent = t(map[id]); } });
+    var legend = root.querySelector('.arc-legend');
+    if(legend){
+      legend.innerHTML = '<li><i style="background:var(--al-brass)"></i>' + esc(t('legDomain')) + '</li>' +
+        '<li><i style="background:var(--al-water)"></i>' + esc(t('legRegion')) + '</li>' +
+        '<li><i style="background:var(--al-source,var(--al-clay))"></i>' + esc(t('legSource')) + '</li>';
+    }
+    if(!state.active){ showDefaultInfo(); }
+  }
+  function setLang(lang){
+    if(lang !== 'ar' && lang !== 'en' && lang !== 'fr'){ return; }
+    state.lang = lang;
+    applyStatic();
+    renderGraph(); bindGraphOnce();
+    if(state.active){ activate(state.active); }
+    renderRegions(); bindRegions();
+    renderPaths();
+    if(window.__arcRenderDaily){ window.__arcRenderDaily(); }
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.arc-lang') : null;
+    if(!b){ return; }
+    var lang = b.getAttribute('data-lang');
+    if(lang && lang !== state.lang){ setLang(lang); }
+  });
+
+  /* ---------------- daily card ---------------- */
+  function hashStr(s){
+    var h = 2166136261;
+    for(var i = 0; i < s.length; i++){
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function dayKey(){
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function metaOf(type, item){
+    if(type === 'term'){
+      var dom = item.domain ? domainsById[item.domain] : null;
+      var aliases = (item.aa || []).slice(0, 3).join(' · ');
+      return [dom ? pick(dom) : '', aliases].filter(Boolean).join(' · ');
+    }
+    return [item.type || '', item.summary || ''].filter(Boolean).join(' · ');
+  }
+  function renderDaily(){
+    var box = document.getElementById('arcDaily');
+    if(!box){ return; }
+    var day = dayKey();
+    var term = D.terms.length ? D.terms[hashStr(day + '|term') % D.terms.length] : null;
+    var source = D.sources.length ? D.sources[hashStr(day + '|source') % D.sources.length] : null;
+    state.daily = {term:term, source:source};
+    var html = '';
+    if(term){
+      html += '<article class="arc-card">' +
+        '<div class="arc-card-top"><span class="arc-badge">' + esc(t('termOfDay')) + '</span>' +
+        (term.domain ? '<span class="arc-badge arc-badge--brass">' + esc(pick(domainsById[term.domain] || {})) + '</span>' : '') + '</div>' +
+        '<h3>' + esc(pick(term)) + '</h3>' +
+        '<p>' + esc(metaOf('term', term)) + '</p>' +
+        '<div class="arc-info-actions">' +
+          '<button type="button" class="arc-btn arc-btn--solid" data-al-daily="index" data-daily-type="term" data-daily-id="' + esc(term.id) + '">' + esc(t('openIndex')) + '</button>' +
+          '<button type="button" class="arc-btn" data-al-daily="copy" data-daily-type="term" data-daily-id="' + esc(term.id) + '">' + esc(t('copyLink')) + '</button>' +
+          '<button type="button" class="arc-btn" data-al-daily="download" data-daily-type="term" data-daily-id="' + esc(term.id) + '">' + esc(t('downloadCard')) + '</button>' +
+        '</div></article>';
+    }
+    if(source){
+      html += '<article class="arc-card">' +
+        '<div class="arc-card-top"><span class="arc-badge">' + esc(t('sourceOfDay')) + '</span>' +
+        (source.type ? '<span class="arc-badge arc-badge--brass">' + esc(source.type) + '</span>' : '') + '</div>' +
+        '<h3>' + esc(source.ar || source.title || source.id) + '</h3>' +
+        '<p>' + esc(source.summary || '') + '</p>' +
+        '<div class="arc-info-actions">' +
+          '<button type="button" class="arc-btn arc-btn--solid" data-al-daily="index" data-daily-type="source" data-daily-id="' + esc(source.id) + '">' + esc(t('openIndex')) + '</button>' +
+          '<button type="button" class="arc-btn" data-al-daily="copy" data-daily-type="source" data-daily-id="' + esc(source.id) + '">' + esc(t('copyLink')) + '</button>' +
+          '<button type="button" class="arc-btn" data-al-daily="download" data-daily-type="source" data-daily-id="' + esc(source.id) + '">' + esc(t('downloadCard')) + '</button>' +
+          (source.url ? '<a class="arc-btn" href="' + esc(source.url) + '">' + esc(t('openSource')) + '</a>' : '') +
+        '</div></article>';
+    }
+    box.innerHTML = html || '<p class="arc-note">' + esc(t('connNone')) + '</p>';
+  }
+  window.__arcRenderDaily = renderDaily;
+
+  function deepLink(type, id){
+    return window.location.origin + window.location.pathname + '#' + type + '-' + String(id).replace(/[^A-Za-z0-9_-]/g, '-');
+  }
+  function copyText(s, btn){
+    function done(){
+      if(!btn){ return; }
+      var old = btn.textContent;
+      btn.textContent = t('copied');
+      window.setTimeout(function(){ btn.textContent = old; }, 1800);
+    }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = s; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){}
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(s).then(done, fallback);
+    } else { fallback(); }
+  }
+  function itemFor(type, id){
+    if(type === 'term'){ return termsById[id]; }
+    if(type === 'source'){ return D.sources.filter(function(x){ return String(x.id) === String(id); })[0]; }
+    if(type === 'region'){ return D.regions.filter(function(x){ return String(x.id) === String(id); })[0]; }
+    return null;
+  }
+  function canvasLines(ctx, text, maxWidth){
+    var words = String(text || '').split(/\s+/), lines = [], cur = '';
+    words.forEach(function(w){
+      var next = cur ? cur + ' ' + w : w;
+      if(ctx.measureText(next).width > maxWidth && cur){ lines.push(cur); cur = w; }
+      else { cur = next; }
+    });
+    if(cur){ lines.push(cur); }
+    return lines;
+  }
+  function drawCard(type, item, done){
+    var W = 1080, H = 1350;
+    var c = document.createElement('canvas'); c.width = W; c.height = H;
+    var x = c.getContext('2d');
+    if(!x){ return; }
+    x.fillStyle = '#f4efe4'; x.fillRect(0, 0, W, H);
+    x.fillStyle = '#12281f'; x.fillRect(0, 0, W, 300);
+    x.fillStyle = '#c9a35f'; x.fillRect(0, 298, W, 7);
+    x.direction = 'rtl'; x.textAlign = 'right'; x.textBaseline = 'alphabetic';
+    x.fillStyle = '#c9a35f';
+    x.font = '700 34px "Reem Kufi","Noto Kufi Arabic",sans-serif';
+    x.fillText('الأرشيف الرقمي', W - 80, 110);
+    x.fillStyle = '#f3f0e7';
+    x.font = '400 26px "Noto Naskh Arabic",serif';
+    x.fillText('تاريخ الماء والنظم المائية في المغرب الوسيط', W - 80, 165);
+    x.strokeStyle = '#c9a35f'; x.lineWidth = 2;
+    x.beginPath(); x.moveTo(W - 80, 205); x.lineTo(W - 400, 205); x.stroke();
+    x.fillStyle = '#e2c98f';
+    x.font = '700 26px "Noto Naskh Arabic",serif';
+    x.fillText(type === 'term' ? 'مصطلح اليوم' : 'مصدر اليوم', W - 80, 262);
+
+    var title = item.name;
+    var fontSize = 60;
+    x.fillStyle = '#1e2923';
+    x.font = '700 ' + fontSize + 'px "Noto Naskh Arabic",serif';
+    var lines = canvasLines(x, title, W - 170);
+    while(lines.length > 3 && fontSize > 38){
+      fontSize -= 4;
+      x.font = '700 ' + fontSize + 'px "Noto Naskh Arabic",serif';
+      lines = canvasLines(x, title, W - 170);
+    }
+    var y = 440;
+    lines.forEach(function(line){ x.fillText(line, W - 80, y); y += fontSize + 22; });
+
+    x.strokeStyle = '#d9cdb5'; x.lineWidth = 2;
+    x.beginPath(); x.moveTo(W - 80, y - 6); x.lineTo(W - 200, y - 6); x.stroke();
+    y += 52;
+    x.fillStyle = '#625c4d';
+    x.font = '400 30px "Noto Naskh Arabic",serif';
+    var meta = item.meta || '';
+    canvasLines(x, meta, W - 170).slice(0, 6).forEach(function(line){ x.fillText(line, W - 80, y); y += 44; });
+
+    if(item.body){
+      y += 18;
+      x.fillStyle = '#1e2923';
+      x.font = '400 30px "Noto Naskh Arabic",serif';
+      canvasLines(x, item.body, W - 170).slice(0, 9).forEach(function(line){ x.fillText(line, W - 80, y); y += 44; });
+    }
+
+    x.fillStyle = '#12281f'; x.fillRect(0, H - 150, W, 150);
+    x.fillStyle = '#c9a35f'; x.fillRect(0, H - 150, W, 6);
+    x.fillStyle = '#f3f0e7'; x.textAlign = 'left';
+    x.font = '700 28px "Reem Kufi","Noto Kufi Arabic",sans-serif';
+    x.fillText('د. عزيز فردان', 80, H - 78);
+    x.textAlign = 'right';
+    x.fillStyle = '#e2c98f';
+    x.font = '400 28px "Noto Naskh Arabic",serif';
+    x.fillText('fardane.com/archive', W - 80, H - 78);
+
+    var fileName = 'fardane-archive-' + type + '-' + String(item.id).replace(/[^A-Za-z0-9_-]/g, '-') + '.png';
+    function save(url, revoke){
+      var a = document.createElement('a');
+      a.href = url; a.download = fileName;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      if(revoke){ window.setTimeout(function(){ URL.revokeObjectURL(url); }, 4000); }
+      if(done){ done(); }
+    }
+    if(c.toBlob){
+      c.toBlob(function(blob){ if(blob){ save(URL.createObjectURL(blob), true); } }, 'image/png');
+    } else {
+      save(c.toDataURL('image/png'), false);
+    }
+  }
+  function downloadDaily(type, id, btn){
+    var item = itemFor(type, id);
+    if(!item){ return; }
+    var payload = {
+      id:id,
+      name: type === 'term' ? pick(item) : (item.ar || item.title || item.id),
+      meta: metaOf(type, item),
+      body: type === 'source' ? (item.summary || '') : ''
+    };
+    var old = btn ? btn.textContent : '';
+    if(btn){ btn.disabled = true; btn.textContent = '…'; }
+    function run(){
+      drawCard(type, payload, function(){
+        if(btn){ btn.disabled = false; btn.textContent = old; }
+      });
+    }
+    if(document.fonts && document.fonts.ready){
+      document.fonts.ready.then(run, run);
+    } else { run(); }
+  }
+  function bindDaily(){
+    var box = document.getElementById('arcDaily');
+    if(!box){ return; }
+    box.addEventListener('click', function(e){
+      var b = e.target.closest('[data-al-daily]');
+      if(!b){ return; }
+      var act = b.getAttribute('data-al-daily');
+      var type = b.getAttribute('data-daily-type');
+      var id = b.getAttribute('data-daily-id');
+      if(act === 'index'){ focusItem(type, id); }
+      else if(act === 'copy'){ copyText(deepLink(type, id), b); }
+      else if(act === 'download'){ downloadDaily(type, id, b); }
+    });
+  }
+
+  /* ---------------- search highlighting ---------------- */
+  function initHighlight(){
+    var box = document.getElementById('archiveResults');
+    var input = document.getElementById('archiveQuery');
+    if(!box || !input){ return; }
+    var observer = null;
+    function normChar(ch){
+      var code = ch.charCodeAt(0);
+      if((code >= 0x064B && code <= 0x065F) || code === 0x0670 || code === 0x0640){ return ''; }
+      var map = {'أ':'ا','إ':'ا','آ':'ا','ٱ':'ا','ى':'ي','ة':'ه','ؤ':'و','ئ':'ي'};
+      return map[ch] || ch.toLowerCase();
+    }
+    function normMap(s){
+      var out = '', map = [];
+      for(var i = 0; i < s.length; i++){
+        var n = normChar(s.charAt(i));
+        for(var k = 0; k < n.length; k++){ out += n.charAt(k); map.push(i); }
+      }
+      map.push(s.length);
+      return {out:out, map:map};
+    }
+    function rangesIn(text, tokens){
+      var nm = normMap(text), ranges = [];
+      tokens.forEach(function(tok){
+        var nt = normMap(tok).out;
+        if(!nt){ return; }
+        var at = nm.out.indexOf(nt);
+        while(at !== -1){
+          var end = at + nt.length;
+          ranges.push([nm.map[at], nm.map[end - 1] + 1]);
+          at = nm.out.indexOf(nt, end);
+        }
+      });
+      ranges.sort(function(a, b){ return a[0] - b[0] || a[1] - b[1]; });
+      var merged = [];
+      ranges.forEach(function(r){
+        var last = merged[merged.length - 1];
+        if(last && r[0] <= last[1]){ last[1] = Math.max(last[1], r[1]); }
+        else { merged.push([r[0], r[1]]); }
+      });
+      return merged;
+    }
+    function clearMarks(){
+      box.querySelectorAll('mark.arc-mark').forEach(function(m){
+        var p = m.parentNode;
+        if(!p){ return; }
+        p.replaceChild(document.createTextNode(m.textContent), m);
+        p.normalize();
+      });
+    }
+    function highlight(){
+      if(observer){ observer.disconnect(); }
+      clearMarks();
+      var tokens = input.value.trim().split(/\s+/).filter(function(w){ return w.length >= 2; });
+      if(tokens.length){
+        box.querySelectorAll('article h3, article p').forEach(function(el){
+          if(el.closest('mark,button,a,script,style')){ return; }
+          var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+            acceptNode:function(node){
+              if(!node.nodeValue || !node.nodeValue.trim()){ return NodeFilter.FILTER_REJECT; }
+              if(node.parentElement && node.parentElement.closest('mark,button,a,script,style')){ return NodeFilter.FILTER_REJECT; }
+              return NodeFilter.FILTER_ACCEPT;
+            }
+          });
+          var nodes = [], n;
+          while((n = walker.nextNode())){ nodes.push(n); }
+          nodes.forEach(function(node){
+            var ranges = rangesIn(node.nodeValue, tokens);
+            if(!ranges.length){ return; }
+            var val = node.nodeValue, pos = 0, frag = document.createDocumentFragment();
+            ranges.forEach(function(r){
+              if(r[0] > pos){ frag.appendChild(document.createTextNode(val.slice(pos, r[0]))); }
+              var mark = document.createElement('mark');
+              mark.className = 'arc-mark';
+              mark.textContent = val.slice(r[0], r[1]);
+              frag.appendChild(mark);
+              pos = r[1];
+            });
+            if(pos < val.length){ frag.appendChild(document.createTextNode(val.slice(pos))); }
+            if(node.parentNode){ node.parentNode.replaceChild(frag, node); }
+          });
+        });
+      }
+      if(observer){ observer.observe(box, {childList:true, subtree:true}); }
+    }
+    var pending = null;
+    observer = new MutationObserver(function(){
+      if(pending){ window.clearTimeout(pending); }
+      pending = window.setTimeout(highlight, 40);
+    });
+    observer.observe(box, {childList:true, subtree:true});
+    input.addEventListener('input', function(){ highlight(); });
+    input.addEventListener('search', function(){ highlight(); });
+    highlight();
+  }
+
+  /* ---------------- init ---------------- */
+  applyStatic();
+  renderGraph();
+  bindGraphOnce();
+  bindTabs();
+  renderPaths();
+  bindPaths();
+  renderRegions();
+  bindRegions();
+  renderDaily();
+  bindDaily();
+  initHighlight();
+})();
+</script>
