@@ -7,6 +7,8 @@ layout: default
 
 {% assign pf_thumb_key = page.thumbnail | remove_first: '/' %}
 {% assign pf_cover = site.data.manifest[pf_thumb_key] | default: page.thumbnail %}
+{% assign pf_cover_webp_key = pf_thumb_key | replace: '.jpg', '.webp' | replace: '.jpeg', '.webp' | replace: '.png', '.webp' %}
+{% assign pf_cover_webp = site.data.manifest[pf_cover_webp_key] %}
 {% assign pf_author_img = site.data.manifest['dist/images/author.jpg'] | default: '/dist/images/author.jpg' %}
 {% assign pf_category = page.categories | first | default: page.category %}
 {% assign pf_category_label = pf_category | replace: '-', ' ' %}
@@ -58,6 +60,7 @@ layout: default
 {
   "@context": "https://schema.org",
   "@type": "ScholarlyArticle",
+  "@id": "{{ page.url | absolute_url }}#article",
   "headline": "{{ page.title | escape }}",
   "description": "{{ page.description | default: site.description | strip_html | truncate: 200 | escape }}",
   "datePublished": "{{ page.date | date_to_xmlschema }}",
@@ -87,7 +90,9 @@ layout: default
   },
   {% if pf_cover %}"image": "{{ pf_cover | absolute_url }}",{% endif %}
   "url": "{{ page.url | absolute_url }}",
-  "inLanguage": "ar",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "{{ page.url | absolute_url }}" },
+  "isPartOf": { "@id": "{{ site.url }}/#website" },
+  "inLanguage": "{{ page.lang | default: 'ar' }}",
   "genre": "{{ pf_category_label }}",
   "keywords": "{{ page.tags | join: ', ' | replace: '-', ' ' | escape }}",
   "isAccessibleForFree": true
@@ -132,7 +137,10 @@ layout: default
     {% if pf_cover and page.hide_cover != true %}
     <div class="ed-cover">
         <div class="ed-container">
-            <img class="ed-cover-img" src="{{ pf_cover }}" alt="{{ page.title | escape }}" loading="eager" fetchpriority="high">
+            {% if pf_cover_webp %}<picture>
+                <source srcset="{{ pf_cover_webp }}" type="image/webp">
+                <img class="ed-cover-img" src="{{ pf_cover }}" alt="{{ page.title | escape }}" loading="eager" fetchpriority="high" decoding="async">
+            </picture>{% else %}<img class="ed-cover-img" src="{{ pf_cover }}" alt="{{ page.title | escape }}" loading="eager" fetchpriority="high" decoding="async">{% endif %}
         </div>
     </div>
     {% endif %}

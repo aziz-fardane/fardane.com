@@ -22,6 +22,8 @@ layout: default
 
 {% assign _sci_key = page.image | remove_first: '/' %}
 {% assign _sci_url = site.data.manifest[_sci_key] | default: page.image | default: '/dist/images/scientists/default.jpg' %}
+{% assign _sci_webp_key = _sci_key | replace: '.jpg', '.webp' | replace: '.jpeg', '.webp' | replace: '.png', '.webp' %}
+{% assign _sci_webp = site.data.manifest[_sci_webp_key] %}
 
 <script type="application/ld+json">
 {
@@ -397,7 +399,10 @@ layout: default
 
                 <figure class="sci-portrait">
                     <div class="sci-portrait-frame">
-                        <img src="{{ _sci_url }}" alt="{{ page.name }}" fetchpriority="high">
+                        {% if _sci_webp %}<picture>
+                            <source srcset="{{ _sci_webp }}" type="image/webp">
+                            <img src="{{ _sci_url }}" alt="{{ page.name }}" fetchpriority="high" decoding="async">
+                        </picture>{% else %}<img src="{{ _sci_url }}" alt="{{ page.name }}" fetchpriority="high" decoding="async">{% endif %}
                     </div>
                     <figcaption>
                         <span dir="ltr">PLATE · PORTRAIT</span>
@@ -487,7 +492,7 @@ layout: default
                             {% assign _rs_key = scientist.image | remove_first: '/' %}
                             <a href="{{ scientist.url }}">
                                 <span class="sci-rel-thumb">
-                                    <img src="{{ site.data.manifest[_rs_key] | default: scientist.image | default: '/dist/images/scientists/default.jpg' }}" alt="{{ scientist.name }}" loading="lazy">
+                                    <img src="{{ site.data.manifest[_rs_key] | default: scientist.image | default: '/dist/images/scientists/default.jpg' }}" alt="{{ scientist.name }}" loading="lazy" decoding="async">
                                 </span>
                                 <span>
                                     <b>{{ scientist.name }}</b>

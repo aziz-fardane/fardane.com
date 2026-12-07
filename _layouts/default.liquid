@@ -234,7 +234,7 @@
               "name": "عزيز فردان",
               "alternateName": ["Aziz Fardane", "Fardane Aziz", "عزيز فردان"],
               "jobTitle": "باحث مستقل في تاريخ النظم المائية والعمران",
-              "url": "{{ site.url }}",
+              "url": "{{ site.url }}/about/",
               "image": "{{ site.url }}{{ site.data.manifest['dist/images/profile.jpg'] | default: '/dist/images/profile.jpg' }}",
               "sameAs": [
                 "https://orcid.org/0009-0007-1033-7415",
@@ -288,6 +288,77 @@
           ]
         }
         </script>
+
+        <!-- Page-level structured data: WebPage / ProfilePage + BreadcrumbList -->
+        {% if page.layout == 'default' and page.url != '/' %}
+        {% assign _page_type = 'WebPage' %}
+        {% if page.url == '/about/' %}{% assign _page_type = 'ProfilePage' %}{% endif %}
+        {% assign _crumb_home_name = 'الرئيسية' %}
+        {% assign _crumb_home_url = site.url | append: '/' %}
+        {% if _lang == 'en' %}{% assign _crumb_home_name = 'Home' %}{% assign _crumb_home_url = site.url | append: '/en/' %}{% endif %}
+        {% if _lang == 'fr' %}{% assign _crumb_home_name = 'Accueil' %}{% assign _crumb_home_url = site.url | append: '/fr/' %}{% endif %}
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {% unless _lang == 'en' %}
+            {
+              "@type": "{{ _page_type }}",
+              "@id": "{{ page.url | absolute_url }}#webpage",
+              "url": "{{ page.url | absolute_url }}",
+              "name": "{{ page.seo_title | default: page.title | escape }}",
+              "description": "{{ page.seo_description | default: page.description | default: site.description | strip_html | truncate: 200 | escape }}",
+              "isPartOf": { "@id": "{{ site.url }}/#website" },
+              "about": { "@id": "{{ site.url }}/#person" },
+              {% if page.url == '/about/' %}"mainEntity": { "@id": "{{ site.url }}/#person" },{% endif %}
+              "inLanguage": "{{ _lang }}",
+              "breadcrumb": { "@id": "{{ page.url | absolute_url }}#breadcrumb" }
+            },
+            {% endunless %}
+            {
+              "@type": "BreadcrumbList",
+              "@id": "{{ page.url | absolute_url }}#breadcrumb",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "{{ _crumb_home_name }}",
+                  "item": "{{ _crumb_home_url }}"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "{{ page.title | escape }}",
+                  "item": "{{ page.url | absolute_url }}"
+                }
+              ]
+            }
+          ]
+        }
+        </script>
+        {% endif %}
+
+        {% if page.schema_type == 'ScholarlyArticle' %}
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "ScholarlyArticle",
+          "@id": "{{ page.url | absolute_url }}#article",
+          "headline": "{{ page.title | escape }}",
+          "description": "{{ page.seo_description | default: page.description | default: site.description | strip_html | truncate: 200 | escape }}",
+          {% if page.date %}"datePublished": "{{ page.date | date_to_xmlschema }}",{% endif %}
+          {% if page.last_modified_at %}"dateModified": "{{ page.last_modified_at | date_to_xmlschema }}",{% endif %}
+          "author": { "@id": "{{ site.url }}/#person" },
+          "publisher": { "@id": "{{ site.url }}/#person" },
+          {% if page.image %}"image": "{{ page.image | absolute_url }}",{% endif %}
+          "url": "{{ page.url | absolute_url }}",
+          "mainEntityOfPage": { "@id": "{{ page.url | absolute_url }}#webpage" },
+          "isPartOf": { "@id": "{{ site.url }}/#website" },
+          "inLanguage": "{{ _lang }}",
+          "isAccessibleForFree": true
+        }
+        </script>
+        {% endif %}
 
         <!-- English section structured data -->
         {% if page.lang == "en" %}
