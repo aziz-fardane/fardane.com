@@ -54,4 +54,11 @@ Encore
         to: Encore.isProduction() ? 'pdf/[path][name].[contenthash:8].[ext]' : 'pdf/[path][name].[ext]',
     })
 
+    // Keep unhashed PDFs too, so old/indexed URLs (e.g. /dist/pdf/report.pdf)
+    // and direct links from external sites keep resolving.
+    .copyFiles({
+        from: './_assets/pdf',
+        to: 'pdf/[path][name].[ext]',
+    })
+
 module.exports = Encore.getWebpackConfig()
