@@ -1,5 +1,5 @@
-<!DOCTYPE html>
-<html lang="{{ page.lang | default: 'ar' }}" dir="{% if page.lang == 'en' %}ltr{% else %}rtl{% endif %}" class="scroll-smooth">
+{% assign _lang = page.lang | default: 'ar' %}<!DOCTYPE html>
+<html lang="{{ _lang }}" dir="{% if _lang == 'en' or _lang == 'fr' %}ltr{% else %}rtl{% endif %}" class="scroll-smooth">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -42,7 +42,7 @@
         {% assign _seo_title = page.seo_title | default: page.title | default: page.name %}
         {% if page.layout == 'scientist' %}{% assign _seo_title = page.seo_title | default: page.name | default: page.title %}{% endif %}
         {% assign _seo_suffix = site.title %}
-        {% if page.lang == 'en' %}{% assign _seo_suffix = 'Aziz Fardane' %}{% endif %}
+        {% if _lang == 'en' or _lang == 'fr' %}{% assign _seo_suffix = 'Aziz Fardane' %}{% endif %}
         {% capture _full_title %}{% if _seo_title %}{{ _seo_title }} | {% endif %}{{ _seo_suffix }}{% endcapture %}
         {% assign _full_title = _full_title | strip %}
         {% if _full_title.size > 65 %}
@@ -134,10 +134,38 @@
         <link rel="alternate" type="application/xml" title="News sitemap" href="{{ '/news-sitemap.xml' | absolute_url }}">
 
         <!-- Language alternates -->
-        {% if page.alt_url %}
-        <link rel="alternate" hreflang="{% if page.lang == 'en' %}ar{% else %}en{% endif %}" href="{{ page.alt_url | absolute_url }}">
-        <link rel="alternate" hreflang="{% if page.lang == 'en' %}en{% else %}ar{% endif %}" href="{{ page.url | absolute_url }}">
-        <link rel="alternate" hreflang="x-default" href="{% if page.lang == 'en' %}{{ page.alt_url | absolute_url }}{% else %}{{ page.url | absolute_url }}{% endif %}">
+        {% comment %}
+          Each language tag is emitted only when its URL exists and differs from
+          the others. `alt_url` is the Arabic/English pairing; `alt_url_fr` adds
+          the French version on Arabic/English pages, and `alt_url_en` lets a
+          French page point back to English. The Arabic URL is x-default.
+        {% endcomment %}
+        {% assign _alt_ar = nil %}
+        {% assign _alt_en = nil %}
+        {% assign _alt_fr = nil %}
+        {% if _lang == 'en' %}
+          {% assign _alt_ar = page.alt_url %}
+          {% assign _alt_fr = page.alt_url_fr %}
+        {% elsif _lang == 'fr' %}
+          {% assign _alt_ar = page.alt_url %}
+          {% assign _alt_en = page.alt_url_en %}
+        {% else %}
+          {% assign _alt_en = page.alt_url %}
+          {% assign _alt_fr = page.alt_url_fr %}
+        {% endif %}
+        {% if _alt_ar == page.url %}{% assign _alt_ar = nil %}{% endif %}
+        {% if _alt_en == page.url %}{% assign _alt_en = nil %}{% endif %}
+        {% if _alt_fr == page.url %}{% assign _alt_fr = nil %}{% endif %}
+        {% if _alt_en and _alt_en == _alt_ar %}{% assign _alt_en = nil %}{% endif %}
+        {% if _alt_fr and _alt_fr == _alt_ar %}{% assign _alt_fr = nil %}{% endif %}
+        {% if _alt_fr and _alt_fr == _alt_en %}{% assign _alt_fr = nil %}{% endif %}
+        {% if _lang == 'en' %}{% assign _alt_en = page.url %}{% elsif _lang == 'fr' %}{% assign _alt_fr = page.url %}{% else %}{% assign _alt_ar = page.url %}{% endif %}
+        {% if page.alt_url or page.alt_url_fr or page.alt_url_en %}
+        {% if _alt_ar %}<link rel="alternate" hreflang="ar" href="{{ _alt_ar | absolute_url }}">{% endif %}
+        {% if _alt_en %}<link rel="alternate" hreflang="en" href="{{ _alt_en | absolute_url }}">{% endif %}
+        {% if _alt_fr %}<link rel="alternate" hreflang="fr" href="{{ _alt_fr | absolute_url }}">{% endif %}
+        {% assign _alt_default = _alt_ar | default: _alt_en | default: _alt_fr %}
+        <link rel="alternate" hreflang="x-default" href="{{ _alt_default | absolute_url }}">
         {% endif %}
 
         <!-- Open Graph / Facebook -->
@@ -149,7 +177,13 @@
         <meta property="og:title" content="{{ _seo_title | default: site.title }}">
         <meta property="og:description" content="{{ page.seo_description | default: page.description | default: site.description | strip_html | truncate: 200 }}">
         <meta property="og:site_name" content="{{ site.title }}">
-        <meta property="og:locale" content="{% if page.lang == 'en' %}en_GB{% else %}ar_MA{% endif %}">
+        {% assign _og_locale = 'ar_MA' %}
+        {% if _lang == 'en' %}{% assign _og_locale = 'en_GB' %}{% endif %}
+        {% if _lang == 'fr' %}{% assign _og_locale = 'fr_FR' %}{% endif %}
+        <meta property="og:locale" content="{{ _og_locale }}">
+        {% if _alt_en and _lang != 'en' %}<meta property="og:locale:alternate" content="en_GB">{% endif %}
+        {% if _alt_fr and _lang != 'fr' %}<meta property="og:locale:alternate" content="fr_FR">{% endif %}
+        {% if _alt_ar and _lang != 'ar' %}<meta property="og:locale:alternate" content="ar_MA">{% endif %}
         {% if page.image %}
         {% assign _og_img_key = page.image | remove_first: '/' %}
         <meta property="og:image" content="{{ site.data.manifest[_og_img_key] | default: page.image | absolute_url }}">
@@ -442,8 +476,8 @@
       {% endif %}
     {% endif %}
     <body class="bg-plaster text-ink min-h-screen flex flex-col{% if page.layout == 'scientist' %} sci-page{% endif %}{% if page.layout == 'post' or page.layout == 'post-feature' %} post-page{% endif %}{% if page.layout == 'post' %} post-edition{% endif %}{% if page.url == '/' %} home-page{% endif %}{% if page.url == '/articles/' %} articles-page{% endif %}{% if page.portal %} portal-page{% endif %}"{% if site.staging %} data-gemini="{{ _gemini }}" data-unified-reference{% endif %}>
-        <a class="skip-link" href="#main-content">{% if page.lang == 'en' %}Skip to content{% else %}تخطَّ إلى المحتوى{% endif %}</a>
-        {% unless page.portal %}{% unless page.lang == 'en' %}{% include knowledge-explorer.html %}{% endunless %}{% endunless %}
+        <a class="skip-link" href="#main-content">{% if _lang == 'en' %}Skip to content{% elsif _lang == 'fr' %}Aller au contenu{% else %}تخطَّ إلى المحتوى{% endif %}</a>
+        {% unless page.portal %}{% unless _lang == 'en' or _lang == 'fr' %}{% include knowledge-explorer.html %}{% endunless %}{% endunless %}
         {% if site.staging %}
         <div class="staging-banner" style="position:relative;z-index:60;background:#7c2d12;color:#fff;text-align:center;font-size:12px;padding:6px 12px;font-family:monospace;letter-spacing:.05em">STAGING · نسخة تجريبية للمعاينة فقط — غير منشورة وغير مفهرسة</div>
         {% include staging-palette-switcher.html %}
@@ -453,7 +487,8 @@
         {% endif %}
         {% unless page.portal %}
         <!-- Header -->
-        {% if page.lang == "en" %}{% include header-en.liquid %}{% else %}{% include header.liquid %}{% endif %}
+        {% comment %} French pages reuse the LTR English shell until a dedicated French header exists. {% endcomment %}
+        {% if _lang == "en" or _lang == "fr" %}{% include header-en.liquid %}{% else %}{% include header.liquid %}{% endif %}
         {% endunless %}
 
         <!-- Main content -->
@@ -462,16 +497,16 @@
         </main>
 
         <!-- Newsletter (rendered only when site.newsletter_action is set) -->
-        {% unless page.portal or page.lang == "en" or page.no_newsletter %}{% include newsletter.liquid %}{% endunless %}
+        {% unless page.portal or _lang == "en" or _lang == "fr" or page.no_newsletter %}{% include newsletter.liquid %}{% endunless %}
 
         {% unless page.portal %}
         <!-- Footer -->
-        {% if page.lang == "en" %}{% include footer-en.liquid %}{% else %}{% include footer.liquid %}{% endif %}
+        {% if _lang == "en" or _lang == "fr" %}{% include footer-en.liquid %}{% else %}{% include footer.liquid %}{% endif %}
 
         <!-- Back to top button -->
         <button id="back-to-top"
-                aria-label="{% if page.lang == 'en' %}Back to top{% else %}العودة إلى أعلى الصفحة{% endif %}"
-                title="{% if page.lang == 'en' %}Back to top{% else %}العودة إلى أعلى الصفحة{% endif %}"
+                aria-label="{% if _lang == 'en' %}Back to top{% elsif _lang == 'fr' %}Retour en haut{% else %}العودة إلى أعلى الصفحة{% endif %}"
+                title="{% if _lang == 'en' %}Back to top{% elsif _lang == 'fr' %}Retour en haut{% else %}العودة إلى أعلى الصفحة{% endif %}"
                 class="fixed bottom-8 left-8 bg-brass-text text-plaster w-12 h-12 flex items-center justify-center opacity-0 transition-all duration-300 hover:bg-water-ink hover:-translate-y-1">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 19V5M5 12l7-7 7 7"/>
