@@ -1,0 +1,288 @@
+<!--
+  تعديل الأرشيف (٢): سكربت لوحة «المنشآت والتقنيات المائية».
+  يعمل داخل #arcStructures فقط، ويُحمّل three.js من cdnjs (كبقية خطوط الموقع
+  وأيقوناته) عند الحاجة فقط. إن تعذّر three.js أو WebGL يظهر بديل نصي ولا تتعطّل
+  بقية الصفحة أو الفهرس.
+-->
+<script>
+(function(){
+  var root = document.getElementById('arcStructures');
+  if(!root) return;
+
+  var reduce = false;
+  try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch(e){}
+
+  /* ---------- ١) المصطلحات وروابط التقارب (بلا three.js) ---------- */
+  var terms = Array.prototype.slice.call(root.querySelectorAll('.term'));
+  var byId = {};
+  terms.forEach(function(t){
+    var id = t.getAttribute('data-id');
+    if(id) byId[id] = t;
+  });
+
+  terms.forEach(function(t){
+    var target = byId[t.getAttribute('data-rel')];
+    if(!target) return;
+    if(t.querySelector('.rel')) return;
+    var box = document.createElement('div');
+    box.className = 'rel';
+    var label = document.createElement('span');
+    label.textContent = 'يرتبط بـ';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    var heading = target.querySelector('h4') || target.querySelector('h3');
+    btn.textContent = heading ? heading.textContent : '';
+    btn.addEventListener('click', function(){
+      target.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'});
+      try { target.focus({preventScroll:true}); } catch(e){ target.focus(); }
+    });
+    box.appendChild(label);
+    box.appendChild(btn);
+    t.appendChild(box);
+  });
+
+  function light(t, on){
+    var ids = [t.getAttribute('data-rel')];
+    terms.forEach(function(o){
+      if(o.getAttribute('data-rel') === t.getAttribute('data-id')) ids.push(o.getAttribute('data-id'));
+    });
+    ids.forEach(function(id){ if(byId[id]) byId[id].classList.toggle('lit', on); });
+  }
+  terms.forEach(function(t){
+    t.addEventListener('pointerenter', function(){ light(t, true); });
+    t.addEventListener('pointerleave', function(){ light(t, false); });
+    t.addEventListener('focusin', function(){ light(t, true); });
+    t.addEventListener('focusout', function(){ light(t, false); });
+  });
+
+  /* ---------- ٢) امتلاء «الساقية» مع التمرير ---------- */
+  (function(){
+    var path = document.getElementById('arcsPath');
+    if(!path) return;
+    var stations = Array.prototype.slice.call(root.querySelectorAll('.station'));
+    var ticking = false;
+    function update(){
+      var r = path.getBoundingClientRect(), vh = window.innerHeight || 0;
+      var p = r.height ? Math.min(1, Math.max(0, (vh * 0.6 - r.top) / r.height)) : 0;
+      path.style.setProperty('--p', (p * 100) + '%');
+      stations.forEach(function(s){
+        s.classList.toggle('on', s.getBoundingClientRect().top < vh * 0.6);
+      });
+      ticking = false;
+    }
+    function req(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', req, {passive:true});
+    window.addEventListener('resize', req);
+    update();
+  })();
+
+  /* ---------- ٣) المجسمات (three.js) ---------- */
+  function no3d(host, canvas){
+    if(canvas) canvas.hidden = true;
+    if(!host || host.querySelector('.arcs-fallback')) return;
+    var note = document.createElement('p');
+    note.className = 'arcs-fallback';
+    note.setAttribute('role', 'status');
+    note.textContent = 'تعذّر عرض المجسم التخطيطي في هذا المتصفح.';
+    if(canvas && canvas.parentNode) canvas.parentNode.insertBefore(note, canvas.nextSibling);
+    else host.appendChild(note);
+  }
+
+  function init3D(){
+    if(!window.THREE){
+      Array.prototype.forEach.call(root.querySelectorAll('.mini'), function(b){ no3d(b, b.querySelector('canvas')); });
+      var st0 = document.getElementById('arcsStage');
+      if(st0) no3d(st0, document.getElementById('arcsC3d'));
+      return;
+    }
+
+    function mat(c, o){
+      return new THREE.MeshLambertMaterial(o ? {color:c, transparent:true, opacity:o, depthWrite:false} : {color:c});
+    }
+    var B = {};
+
+    B.well = function(){
+      var g = new THREE.Group(), dark = mat(0x5b4228), wood = mat(0x8a6a3d), gold = mat(0xb8892b), stone = mat(0xa89a80);
+      var ground = new THREE.Mesh(new THREE.BoxGeometry(5, 2.2, 2.2), mat(0xd8c9a3, .42)); ground.position.y = -1.1; g.add(ground);
+      var shaft = new THREE.Mesh(new THREE.CylinderGeometry(.35, .35, 2, 20), mat(0x5b4228, .6)); shaft.position.y = -1; g.add(shaft);
+      var water = new THREE.Mesh(new THREE.CylinderGeometry(.33, .33, .7, 20), mat(0x1f6f78)); water.position.y = -1.65; g.add(water);
+      var ring = new THREE.Mesh(new THREE.TorusGeometry(.45, .1, 10, 24), stone); ring.rotation.x = Math.PI / 2; ring.position.y = .02; g.add(ring);
+      [-.7, .7].forEach(function(x){ var p = new THREE.Mesh(new THREE.BoxGeometry(.1, 1.5, .1), wood); p.position.set(x, .75, 0); g.add(p); });
+      var axle = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, 1.6, 10), gold); axle.rotation.z = Math.PI / 2; axle.position.y = 1.5; g.add(axle);
+      var drum = new THREE.Mesh(new THREE.CylinderGeometry(.14, .14, .5, 12), dark); drum.rotation.z = Math.PI / 2; drum.position.y = 1.5; g.add(drum);
+      var bucket = new THREE.Mesh(new THREE.CylinderGeometry(.17, .13, .22, 12), wood); g.add(bucket);
+      var rope = new THREE.Mesh(new THREE.BoxGeometry(.02, 1, .02), dark); g.add(rope);
+      g.position.y = -.1;
+      return {g:g, cam:[0,1.2,7.4], look:[0,-.2,0], yaw:-.3, tick:function(t){
+        var by = .3 - (Math.sin(t / 1200) * .5 + .5) * 1.8;
+        bucket.position.set(0, by, 0);
+        rope.scale.y = 1.5 - (by + .1); rope.position.set(0, (1.5 + by + .1) / 2, 0);
+        drum.rotation.x = by * 2;
+      }};
+    };
+
+    B.khettara = function(){
+      var g = new THREE.Group();
+      function gy(x){ return 1.7 - .27 * (x + 3.2); }
+      function ty(x){ return .45 - .075 * (x + 3); }
+      var sh = new THREE.Shape();
+      sh.moveTo(-3.2, -1.2); sh.lineTo(3.2, -1.2); sh.lineTo(3.2, gy(3.2)); sh.lineTo(-3.2, gy(-3.2)); sh.closePath();
+      var geo = new THREE.ExtrudeGeometry(sh, {depth:1.4, bevelEnabled:false}); geo.translate(0, 0, -.7);
+      g.add(new THREE.Mesh(geo, mat(0xd8c9a3, .42)));
+      var x0 = -3, x1 = 3, y0 = ty(x0), y1 = ty(x1);
+      var len = Math.sqrt(36 + (y1 - y0) * (y1 - y0)), ang = Math.atan2(y1 - y0, x1 - x0);
+      function tube(r, m){
+        var t = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 16), m);
+        t.position.set((x0 + x1) / 2, (y0 + y1) / 2, 0); t.rotation.z = ang - Math.PI / 2; return t;
+      }
+      g.add(tube(.17, mat(0x5b4228, .35)));
+      g.add(tube(.11, mat(0x1f6f78)));
+      function shaft(x, bottom, r, color){
+        var h = gy(x) - bottom;
+        var s = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 12), mat(color, .7)); s.position.set(x, bottom + h / 2, 0); g.add(s);
+        var ring = new THREE.Mesh(new THREE.TorusGeometry(r + .06, .05, 8, 16), mat(0x8a6a3d)); ring.rotation.x = Math.PI / 2; ring.position.set(x, gy(x), 0); g.add(ring);
+      }
+      [-1.8, -.6, .6, 1.8].forEach(function(x){ shaft(x, ty(x), .1, 0x5b4228); });
+      shaft(-3, ty(-3) - .6, .2, 0x5b4228);
+      var well = new THREE.Mesh(new THREE.CylinderGeometry(.17, .17, .7, 16), mat(0x1f6f78)); well.position.set(-3, ty(-3) - .25, 0); g.add(well);
+      function palm(x, z){
+        var y = gy(x), tr = new THREE.Mesh(new THREE.CylinderGeometry(.04, .06, .7, 8), mat(0x8a6a3d)); tr.position.set(x, y + .35, z); g.add(tr);
+        var cr = new THREE.Mesh(new THREE.ConeGeometry(.3, .35, 8), mat(0x4f7a3a)); cr.position.set(x, y + .85, z); g.add(cr);
+      }
+      palm(2.3, .25); palm(2.7, -.25); palm(2.9, .3);
+      var ps = [];
+      for(var i = 0; i < 8; i++){ var p = new THREE.Mesh(new THREE.SphereGeometry(.07, 8, 8), mat(0x9fd6dc)); ps.push(p); g.add(p); }
+      g.position.y = -.4;
+      return {g:g, cam:[0,.9,8.4], look:[0,.1,0], yaw:-.35, tick:function(t){
+        ps.forEach(function(p, i){ var u = (t * .00025 + i / 8) % 1, x = x0 + u * (x1 - x0); p.position.set(x, ty(x), 0); });
+      }};
+    };
+
+    B.dam = function(){
+      var g = new THREE.Group(), stone = mat(0xa89a80);
+      var ground = new THREE.Mesh(new THREE.BoxGeometry(6.4, .4, 2.4), mat(0xc9b88e)); ground.position.y = -.2; g.add(ground);
+      var rg = new THREE.BoxGeometry(3, 1, 2); rg.translate(0, .5, 0);
+      var lake = new THREE.Mesh(rg, mat(0x1f6f78, .72)); lake.position.set(-1.4, 0, 0); g.add(lake);
+      var sh = new THREE.Shape(); sh.moveTo(0, 0); sh.lineTo(1, 0); sh.lineTo(.75, 1.5); sh.lineTo(.25, 1.5); sh.closePath();
+      var dg = new THREE.ExtrudeGeometry(sh, {depth:2.2, bevelEnabled:false}); dg.translate(-.5, 0, -1.1);
+      var wall = new THREE.Mesh(dg, stone); wall.position.x = .6; g.add(wall);
+      var run = new THREE.Mesh(new THREE.BoxGeometry(2.1, .05, .5), mat(0x1f6f78, .8)); run.position.set(2.2, .03, 0); g.add(run);
+      var ps = [];
+      for(var i = 0; i < 6; i++){ var p = new THREE.Mesh(new THREE.SphereGeometry(.07, 8, 8), mat(0x9fd6dc)); ps.push(p); g.add(p); }
+      return {g:g, cam:[0,1.6,8.2], look:[0,.5,0], yaw:-.45, tick:function(t){
+        lake.scale.y = 1.05 + Math.sin(t / 1800) * .15;
+        ps.forEach(function(p, i){ var u = (t * .0003 + i / 6) % 1; p.position.set(1.15 + u * 2.05, .12, 0); });
+      }};
+    };
+
+    Array.prototype.forEach.call(root.querySelectorAll('.mini'), function(box){
+      var cv = box.querySelector('canvas');
+      var build = B[box.getAttribute('data-m')];
+      if(!cv || !build){ no3d(box, cv); return; }
+      var spec = build(), renderer;
+      try { renderer = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:true}); }
+      catch(e){ no3d(box, cv); return; }
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      var scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, .1, 50);
+      cam.position.set(spec.cam[0], spec.cam[1], spec.cam[2]); cam.lookAt(spec.look[0], spec.look[1], spec.look[2]);
+      scene.add(new THREE.AmbientLight(0xffffff, .75));
+      var sun = new THREE.DirectionalLight(0xfff2d6, .8); sun.position.set(3, 4, 5); scene.add(sun);
+      scene.add(spec.g);
+      var yaw = spec.yaw, off = 0, last = 0, drag = null, visible = true, running = false;
+      function draw(){ spec.g.rotation.y = yaw; renderer.render(scene, cam); }
+      function size(){
+        var w = box.clientWidth || 1, h = Math.round(w * .62);
+        renderer.setSize(w, h, false); cv.style.height = h + 'px';
+        cam.aspect = w / h; cam.updateProjectionMatrix(); draw();
+      }
+      function loop(ts){
+        if(!visible){ running = false; return; }
+        last = ts; spec.tick(ts);
+        if(!drag) yaw = spec.yaw + off + Math.sin(ts / 2800) * .35;
+        draw(); requestAnimationFrame(loop);
+      }
+      function start(){ if(!reduce && !running){ running = true; requestAnimationFrame(loop); } }
+      cv.addEventListener('pointerdown', function(e){ drag = {x:e.clientX, y:yaw}; cv.setPointerCapture(e.pointerId); });
+      cv.addEventListener('pointermove', function(e){ if(drag){ yaw = drag.y + (e.clientX - drag.x) * .01; if(reduce) draw(); } });
+      function endDrag(){ if(drag){ off = yaw - spec.yaw - Math.sin(last / 2800) * .35; drag = null; } }
+      cv.addEventListener('pointerup', endDrag); cv.addEventListener('pointercancel', endDrag);
+      window.addEventListener('resize', size);
+      spec.tick(0); size();
+      if('IntersectionObserver' in window){
+        new IntersectionObserver(function(es){ visible = es[0].isIntersecting; if(visible) start(); }).observe(box);
+      } else { start(); }
+    });
+
+    /* الناعورة في الترويسة */
+    var stage = document.getElementById('arcsStage'), cvh = document.getElementById('arcsC3d');
+    if(!stage || !cvh) return;
+    var renderer;
+    try { renderer = new THREE.WebGLRenderer({canvas:cvh, antialias:true, alpha:true}); }
+    catch(e){ no3d(stage, cvh); return; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    var scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, .1, 50);
+    cam.position.set(0, .4, 6.2); cam.lookAt(0, .1, 0);
+    scene.add(new THREE.AmbientLight(0xffffff, .75));
+    var sun = new THREE.DirectionalLight(0xfff2d6, .8); sun.position.set(3, 4, 5); scene.add(sun);
+    var wood = new THREE.MeshLambertMaterial({color:0x8a6a3d}),
+        dark = new THREE.MeshLambertMaterial({color:0x5b4228}),
+        wmat = new THREE.MeshLambertMaterial({color:0x1f6f78, transparent:true, opacity:.8});
+    var rootG = new THREE.Group(), wheel = new THREE.Group(); wheel.position.y = .4;
+    [-.28, .28].forEach(function(z){
+      var rim = new THREE.Mesh(new THREE.TorusGeometry(1.25, .06, 8, 48), wood); rim.position.z = z; wheel.add(rim);
+      for(var i = 0; i < 4; i++){
+        var sp = new THREE.Mesh(new THREE.BoxGeometry(2.5, .07, .07), wood);
+        sp.rotation.z = i * Math.PI / 4; sp.position.z = z; wheel.add(sp);
+      }
+    });
+    for(var k = 0; k < 12; k++){
+      var a = k / 12 * Math.PI * 2, b = new THREE.Mesh(new THREE.BoxGeometry(.22, .26, .56), dark);
+      b.position.set(Math.cos(a) * 1.25, Math.sin(a) * 1.25, 0); b.rotation.z = a; wheel.add(b);
+    }
+    var ax = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, 1.1, 12), dark); ax.rotation.x = Math.PI / 2; wheel.add(ax);
+    rootG.add(wheel);
+    [-.55, .55].forEach(function(z){
+      var p = new THREE.Mesh(new THREE.BoxGeometry(.12, 2.2, .12), dark); p.position.set(0, -.4, z); rootG.add(p);
+      var f = new THREE.Mesh(new THREE.BoxGeometry(1.4, .1, .14), dark); f.position.set(0, -1.45, z); rootG.add(f);
+    });
+    var water = new THREE.Mesh(new THREE.BoxGeometry(3.4, .1, 1.3), wmat); water.position.y = -.82; rootG.add(water);
+    scene.add(rootG);
+    var yaw = -.5, off = 0, last = 0, prev = 0, drag = null, visible = true, running = false;
+    function draw(){ rootG.rotation.y = yaw; renderer.render(scene, cam); }
+    function size(){
+      var w = stage.clientWidth || 1, h = Math.max(220, Math.round(w * .72));
+      renderer.setSize(w, h, false); cvh.style.height = h + 'px';
+      cam.aspect = w / h; cam.updateProjectionMatrix(); draw();
+    }
+    function loop(ts){
+      if(!visible){ running = false; return; }
+      var dt = prev ? Math.min((ts - prev) / 1000, .05) : .016;
+      prev = ts; last = ts;
+      wheel.rotation.z -= dt * .36;
+      if(!drag) yaw = -.5 + off + Math.sin(ts / 2500) * .45;
+      draw(); requestAnimationFrame(loop);
+    }
+    function start(){ if(!reduce && !running){ running = true; prev = 0; requestAnimationFrame(loop); } }
+    cvh.addEventListener('pointerdown', function(e){ drag = {x:e.clientX, y:yaw}; cvh.setPointerCapture(e.pointerId); });
+    cvh.addEventListener('pointermove', function(e){ if(drag){ yaw = drag.y + (e.clientX - drag.x) * .01; if(reduce) draw(); } });
+    function endDrag(){ if(drag){ off = yaw - (-.5 + Math.sin(last / 2500) * .45); drag = null; } }
+    cvh.addEventListener('pointerup', endDrag); cvh.addEventListener('pointercancel', endDrag);
+    window.addEventListener('resize', size);
+    size();
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){ visible = es[0].isIntersecting; if(visible) start(); }, {rootMargin:'120px'}).observe(stage);
+    } else { start(); }
+  }
+
+  if(window.THREE){
+    init3D();
+  } else {
+    var s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+    s.async = true;
+    s.onload = init3D;
+    s.onerror = init3D;
+    document.head.appendChild(s);
+  }
+})();
+</script>

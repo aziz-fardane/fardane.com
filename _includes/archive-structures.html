@@ -1,0 +1,249 @@
+<!--
+  تعديل الأرشيف (١): لوحة «المنشآت والتقنيات المائية».
+  تُدرج داخل pages/archive.html بعد الترويسة، قبل مختبر الأرشيف.
+  المصطلحات (١٣) تطابق معرّفات _data/water_taxonomy.yml، والتوصيفات مكتوبة
+  يدوياً من تعديل صاحب الموقع، ولا تُضاف معلومات تاريخية غير مؤكدة.
+  كل الأنماط محصورة داخل #arcStructures حتى لا تمس بقية الصفحة.
+-->
+<style data-archive-structures>
+  #arcStructures{
+    --as-sand:#f3ede0; --as-paper:#fbf8f0; --as-ink:#2a2118; --as-ink2:#5b4f40;
+    --as-water:#1f6f78; --as-deep:#0f4c57; --as-ochre:#b8892b; --as-dry:#d8cdb6; --as-tint:#dfeae5;
+    --as-link:#0f4c57; --as-focus:#245f8f;
+    --as-head:"Aref Ruqaa","Amiri","Traditional Arabic",serif;
+    --as-body:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif;
+    background:var(--as-sand); color:var(--as-ink); font-family:var(--as-body);
+    font-size:1.05rem; line-height:1.9;
+    padding-top:env(safe-area-inset-top,0); padding-bottom:env(safe-area-inset-bottom,0);
+  }
+  #arcStructures *,#arcStructures *::before,#arcStructures *::after{box-sizing:border-box}
+
+  #arcStructures .hero{max-width:60rem;margin:0 auto;padding:3.5rem 1rem 1.5rem;
+    display:grid;grid-template-columns:1.1fr 1fr;column-gap:2rem;align-items:center}
+  #arcStructures .hero h2{grid-column:1;font-family:var(--as-head);font-weight:700;
+    font-size:clamp(1.9rem,5.5vw,3.1rem);line-height:1.55;margin:0 0 1rem;max-width:17em}
+  #arcStructures .hero p{grid-column:1;margin:0;color:var(--as-ink2);max-width:34em}
+  #arcStructures .stage{grid-column:2;grid-row:1/3}
+  #arcStructures .stage canvas{display:block;width:100%;height:auto;cursor:grab;touch-action:pan-y}
+  #arcStructures .stage canvas:active{cursor:grabbing}
+  #arcStructures .stage small{display:block;color:var(--as-ink2);font-size:.8rem;line-height:1.5;margin-top:.25rem}
+
+  #arcStructures .path{position:relative;max-width:46rem;margin:0 auto;padding:0 1rem}
+  #arcStructures .path::before{content:"";position:absolute;top:0;bottom:0;
+    inset-inline-start:calc(1rem + 26px);width:4px;border-radius:2px;
+    background:linear-gradient(to bottom,var(--as-water) var(--p,0%),var(--as-dry) var(--p,0%))}
+  #arcStructures .station{display:grid;grid-template-columns:56px 1fr;column-gap:.5rem;padding:1.75rem 0}
+  #arcStructures .mark{position:relative;z-index:1;width:30px;height:30px;margin:.3rem auto 0;
+    border-radius:50%;background:var(--as-sand);border:3px solid var(--as-dry);color:var(--as-ink2);
+    display:grid;place-items:center;font-family:var(--as-head);font-size:.95rem;line-height:1}
+  #arcStructures .station.on .mark{background:var(--as-water);border-color:var(--as-water);color:#fff}
+  #arcStructures .station h3{font-family:var(--as-head);font-size:1.6rem;margin:0;line-height:1.6}
+  #arcStructures .station .hint{margin:0;color:var(--as-ink2);font-size:.95rem}
+  #arcStructures .terms{display:grid;gap:.8rem;margin-top:1rem}
+
+  #arcStructures .term{background:var(--as-paper);border:1.5px solid var(--as-ink);
+    border-radius:3px 16px 3px 16px;padding:.85rem 1.1rem 1rem}
+  #arcStructures .term h4{font-family:var(--as-head);font-size:1.3rem;margin:0;line-height:1.7}
+  #arcStructures .term p{margin:.1rem 0 .6rem}
+  #arcStructures .rel{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-size:.9rem;color:var(--as-ink2)}
+  #arcStructures .rel button{font:inherit;color:var(--as-link);background:transparent;
+    border:1px solid var(--as-water);border-radius:999px;padding:.05rem .8rem;cursor:pointer}
+  #arcStructures .rel button:hover{background:var(--as-tint)}
+  #arcStructures .term.lit{background:var(--as-tint);border-color:var(--as-water)}
+  #arcStructures .term:focus-visible,#arcStructures .rel button:focus-visible,#arcStructures .cta:focus-visible{
+    outline:3px solid var(--as-focus);outline-offset:3px}
+
+  #arcStructures .end{max-width:46rem;margin:0 auto;padding:2.5rem 1rem 4rem}
+  #arcStructures .end p{margin:0 0 1rem;color:var(--as-ink2)}
+  #arcStructures .cta{display:inline-block;background:var(--as-deep);color:#fff;text-decoration:none;
+    font-family:var(--as-head);font-size:1.2rem;padding:.6rem 1.8rem;border-radius:3px 16px 3px 16px}
+  #arcStructures .cta:hover{background:var(--as-water)}
+
+  #arcStructures .mini{margin:1rem 0 0}
+  #arcStructures .mini canvas{display:block;width:100%;height:auto;cursor:grab;touch-action:pan-y}
+  #arcStructures .mini canvas:active{cursor:grabbing}
+  #arcStructures .mini small{display:block;color:var(--as-ink2);font-size:.85rem;line-height:1.5;margin-top:.25rem}
+  #arcStructures .arcs-fallback{margin:.6rem 0 0;padding:.55rem .8rem;border:1px dashed var(--as-dry);
+    border-radius:3px 12px 3px 12px;color:var(--as-ink2);font-size:.9rem;line-height:1.6}
+
+  #arcStructures .head{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  #arcStructures .plate{width:92px;flex:none}
+  #arcStructures .station figure{margin:1rem 0 0}
+  #arcStructures .station figure img{display:block;width:100%;height:auto;
+    border:1.5px solid var(--as-ink);border-radius:3px 16px 3px 16px}
+  #arcStructures .station figcaption{font-size:.85rem;color:var(--as-ink2);margin-top:.35rem}
+
+  @media (prefers-reduced-motion:no-preference){
+    #arcStructures .term,#arcStructures .mark{transition:background-color .25s,border-color .25s}
+    #arcStructures .ln{stroke-dasharray:60;stroke-dashoffset:60;animation:as-draw 2.5s ease .3s forwards}
+    #arcStructures .beam{transform-origin:60px 20px;animation:as-sway 3.5s ease-in-out infinite alternate}
+    #arcStructures .flow path{animation:as-flow 1.1s linear infinite}
+    #arcStructures .gate{animation:as-gate 3.5s ease-in-out infinite alternate}
+    @keyframes as-draw{to{stroke-dashoffset:0}}
+    @keyframes as-sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+    @keyframes as-flow{to{stroke-dashoffset:-12}}
+    @keyframes as-gate{from{transform:translateY(0)}to{transform:translateY(-24px)}}
+  }
+
+  @media (max-width:760px){
+    #arcStructures .hero{grid-template-columns:1fr}
+    #arcStructures .stage{grid-column:1;grid-row:auto;order:3;margin-top:1.5rem}
+  }
+  @media (max-width:480px){
+    #arcStructures .station{grid-template-columns:44px 1fr;column-gap:.25rem}
+    #arcStructures .path::before{inset-inline-start:calc(1rem + 20px)}
+    #arcStructures .term{padding:.8rem .9rem .9rem}
+  }
+
+  html[data-night="on"] #arcStructures{
+    --as-sand:#0e211b; --as-paper:#12281f; --as-ink:#f3f0e7; --as-ink2:#a9b6ac;
+    --as-water:#4f938b; --as-deep:#0b1c17; --as-ochre:#c9a35f; --as-dry:#2f4a3f; --as-tint:#1d3b31;
+    --as-link:#9fd6dc; --as-focus:#8fc7ff;
+  }
+  @media (prefers-color-scheme:dark){
+    html:not([data-night="off"]) #arcStructures{
+      --as-sand:#0e211b; --as-paper:#12281f; --as-ink:#f3f0e7; --as-ink2:#a9b6ac;
+      --as-water:#4f938b; --as-deep:#0b1c17; --as-ochre:#c9a35f; --as-dry:#2f4a3f; --as-tint:#1d3b31;
+      --as-link:#9fd6dc; --as-focus:#8fc7ff;
+    }
+  }
+</style>
+
+<section class="arcs" id="arcStructures" dir="rtl" aria-labelledby="arcStructuresTitle">
+  <div class="hero">
+    <div class="stage" id="arcsStage">
+      <canvas id="arcsC3d" role="img" aria-label="مجسم ثلاثي الأبعاد تخطيطي لناعورة"></canvas>
+      <small>مجسم تخطيطي لناعورة، للتوضيح لا لإعادة بناء تاريخية. اسحب لتدويره.</small>
+    </div>
+    <h2 id="arcStructuresTitle">كيف يصل الماء من باطن الأرض إلى الحقل؟</h2>
+    <p>ثلاثة عشر مصطلحاً في أربع محطات، من خروج الماء إلى تخزينه واستعماله. مرّ بالمؤشر أو بالتركيز على أي مصطلح لتضيء المصطلحات المرتبطة به.</p>
+  </div>
+
+  <div class="path" id="arcsPath">
+
+    <section class="station" aria-labelledby="arcsS1">
+      <div class="mark" aria-hidden="true">١</div>
+      <div>
+        <div class="head">
+          <h3 id="arcsS1">من أين يخرج الماء؟</h3>
+          <svg class="plate" viewBox="0 0 120 80" aria-hidden="true"><path d="M14 30h92v46H14z" fill="#e3d6b5" stroke="#2a2118" stroke-width="2"/><path d="M48 30v36h24V30" fill="#fbf8f0" stroke="#2a2118" stroke-width="2"/><path d="M48 58h24v8H48z" fill="#1f6f78"/><rect class="gate" x="56" y="40" width="8" height="8" rx="1" fill="#b8892b"/></svg>
+        </div>
+        <div class="mini" data-m="well">
+          <canvas role="img" aria-label="مجسم ثلاثي الأبعاد لبئر"></canvas>
+          <small>بئر بدلو وبكرة، مجسم تخطيطي للتوضيح لا إعادة بناء تاريخية. اسحب لتدويره.</small>
+        </div>
+        <div class="terms">
+          <article class="term" tabindex="0" data-id="ayun" data-rel="yanabi">
+            <h4>العيون</h4>
+            <p>منابع طبيعية يخرج منها الماء إلى سطح الأرض ويُنتفع به.</p>
+          </article>
+          <article class="term" tabindex="0" data-id="yanabi" data-rel="ayun">
+            <h4>الينابيع</h4>
+            <p>مياه تتفجر من الأرض أو من الصخر وتجري على سطحها.</p>
+          </article>
+          <article class="term" tabindex="0" data-id="abar" data-rel="khettara">
+            <h4>الآبار</h4>
+            <p>حفر عميقة يُبلغ بها الماء الجوفي ويُستخرج منها.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="station" aria-labelledby="arcsS2">
+      <div class="mark" aria-hidden="true">٢</div>
+      <div>
+        <div class="head">
+          <h3 id="arcsS2">كيف يُستخرج من باطن الأرض؟</h3>
+          <svg class="plate" viewBox="0 0 120 80" aria-hidden="true"><path d="M114 20L6 44V76H114z" fill="#e3d6b5" stroke="#2a2118" stroke-width="2"/><path d="M90 26V50M60 32V47M30 38V45" stroke="#2a2118" stroke-width="2" stroke-linecap="round"/><g class="flow" fill="none" stroke="#1f6f78" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 9"><path d="M114 50L6 44"/></g></svg>
+        </div>
+        <div class="mini" data-m="khettara">
+          <canvas role="img" aria-label="مجسم ثلاثي الأبعاد لمقطع خطارة"></canvas>
+          <small>مقطع تخطيطي لخطارة: بئر الأم، فآبار التهوية، فالنفق الذي يخرج الماء إلى الواحة (الانحدار مبالغ فيه). للتوضيح لا إعادة بناء تاريخية. اسحب لتدويره.</small>
+        </div>
+        <figure>
+          <img src="/dist/images/research/water-system.jpg" width="612" height="408" alt="نظام مائي تقليدي" loading="lazy" onerror="this.closest('figure').remove()">
+          <figcaption>نظام الخطارات في واحات الجنوب الشرقي</figcaption>
+        </figure>
+        <div class="terms">
+          <article class="term" tabindex="0" data-id="khettara" data-rel="foggara">
+            <h4>الخطارة</h4>
+            <p>قناة جوفية تجمع الماء من باطن الأرض وتجرّه بالانحدار إلى الواحة.</p>
+          </article>
+          <!-- للمراجعة: نطاق استعمال «الفقارات» بالمغرب مقابل «الخطارة» -->
+          <article class="term" tabindex="0" data-id="foggara" data-rel="khettara">
+            <h4>الفقارات</h4>
+            <p>التسمية المحلية للقنوات الجوفية في واحات الجنوب، قريبة من الخطارات في فكرتها.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="station" aria-labelledby="arcsS3">
+      <div class="mark" aria-hidden="true">٣</div>
+      <div>
+        <div class="head">
+          <h3 id="arcsS3">كيف يُرفع ويُنقل؟</h3>
+          <svg class="plate" viewBox="0 0 120 80" aria-hidden="true"><g fill="none" stroke="#d8cdb6" stroke-width="7" stroke-linecap="round"><path d="M114 40H80"/><path d="M80 40c-20 0-20-24-40-24H6"/><path d="M80 40H6"/><path d="M80 40c-20 0-20 24-40 24H6"/></g><g class="flow" fill="none" stroke="#1f6f78" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 9"><path d="M114 40H80"/><path d="M80 40c-20 0-20-24-40-24H6"/><path d="M80 40H6"/><path d="M80 40c-20 0-20 24-40 24H6"/></g></svg>
+        </div>
+        <p class="hint">المجسم الدوّار في أعلى الصفحة ناعورة تخطيطية للتوضيح، لا إعادة بناء تاريخية.</p>
+        <div class="terms">
+          <article class="term" tabindex="0" data-id="nawair" data-rel="saqiya">
+            <h4>النواعير</h4>
+            <p>جمع ناعورة: عجلة مائية تدور بقوة التيار فترفع الماء.</p>
+          </article>
+          <article class="term" tabindex="0" data-id="saqiya" data-rel="qunat">
+            <h4>السواقي</h4>
+            <p>قنوات مفتوحة تحمل الماء من مصدره إلى الأرض.</p>
+          </article>
+          <article class="term" tabindex="0" data-id="qunat" data-rel="saqiya">
+            <h4>قنوات الري</h4>
+            <p>شبكة قنوات تفرّع الماء وتوصله إلى الحقول.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="station" aria-labelledby="arcsS4">
+      <div class="mark" aria-hidden="true">٤</div>
+      <div>
+        <div class="head">
+          <h3 id="arcsS4">كيف يُخزَّن ويُستعمل؟</h3>
+          <svg class="plate" viewBox="0 0 120 80" aria-hidden="true"><path d="M114 40H6" fill="none" stroke="#d8cdb6" stroke-width="7" stroke-linecap="round"/><path d="M114 40H66" fill="none" stroke="#1f6f78" stroke-width="3" stroke-linecap="round"/><rect class="gate" x="57" y="22" width="7" height="36" rx="2" fill="#b8892b"/></svg>
+        </div>
+        <div class="mini" data-m="dam">
+          <canvas role="img" aria-label="مجسم ثلاثي الأبعاد لسد"></canvas>
+          <small>سد تخطيطي: بحيرة خلفه ومجرى أمامه، للتوضيح لا إعادة بناء تاريخية. اسحب لتدويره.</small>
+        </div>
+        <div class="terms">
+          <article class="term" tabindex="0" data-id="sudud" data-rel="qunat">
+            <h4>السدود</h4>
+            <p>حواجز تحبس ماء الوادي وتنظّم جريانه.</p>
+          </article>
+          <article class="term" tabindex="0" data-id="saharij" data-rel="mawajil">
+            <h4>الصهاريج</h4>
+            <p>خزانات كبيرة تحفظ الماء للحاجة.</p>
+          </article>
+          <!-- للمراجعة: معنى «المواجل» و«المطفيات» وتسميتهما بين المناطق والعصور -->
+          <article class="term" tabindex="0" data-id="mawajil" data-rel="saharij">
+            <h4>المواجل</h4>
+            <p>خزانات لجمع مياه الأمطار والسيول وحفظها لأوقات الحاجة.</p>
+          </article>
+          <article class="term" tabindex="0" data-id="matafi" data-rel="saharij">
+            <h4>المطفيات</h4>
+            <p>مخازن مائية تحت أرضية لحفظ الماء، عُرفت بهذه التسمية في بعض الحواضر المغربية.</p>
+          </article>
+          <article class="term" tabindex="0" data-id="tawahin" data-rel="saqiya">
+            <h4>الطواحين المائية</h4>
+            <p>طواحين تدور بقوة جريان الماء لطحن الحبوب.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="end">
+    <p>للمصطلحات وثائق وخرائط تنتظرك في الأرشيف.</p>
+    <a class="cta" href="/atlas/">ادخل أطلس الماء</a>
+  </div>
+</section>

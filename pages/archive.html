@@ -1,10 +1,10 @@
 ---
-last_modified_at: 2026-12-01
+last_modified_at: 2026-12-07
 layout: default
 page_schema: true
 title: الأرشيف الرقمي
-description: فهرس تفاعلي للتصنيف المعرفي والمصادر والمناطق وصفحات الموقع المنشورة
-seo_description: "فهرس تفاعلي يربط تصنيفات المعرفة المائية بالمصادر التاريخية والمناطق الجغرافية وصفحات الموقع المنشورة، لتصفّح أرشيف الماء في المغرب الوسيط."
+description: فهرس تفاعلي للتصنيف المعرفي والمصادر والمناطق وصفحات الموقع المنشورة، مع مسار بصري للمنشآت والتقنيات المائية
+seo_description: "مدخل تفاعلي إلى الأرشيف الرقمي: مسار بصري للمنشآت والتقنيات المائية، وفهرس يربط تصنيفات المعرفة المائية بالمصادر التاريخية والمناطق الجغرافية وصفحات الموقع، لتصفّح أرشيف الماء في المغرب الوسيط."
 permalink: /archive/
 ---
 
@@ -25,6 +25,8 @@ permalink: /archive/
     </div>
   </div>
 </header>
+
+{% include archive-structures.html %}
 
 {% include archive-lab-styles.html %}
 {% include archive-lab-body.html %}
@@ -359,3 +361,4 @@ permalink: /archive/
 </script>
 
 {% include archive-lab-script.html %}
+{% include archive-structures-script.html %}
