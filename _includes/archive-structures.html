@@ -74,10 +74,6 @@
     #arcStructures .term-main{grid-template-columns:minmax(0,1fr)}
     #arcStructures .term-visual{order:-1;width:190px;max-width:100%}
   }
-  html[data-night="on"] #arcStructures .term-visual{border-color:rgba(243,240,231,.22)}
-  @media (prefers-color-scheme:dark){
-    html:not([data-night="off"]) #arcStructures .term-visual{border-color:rgba(243,240,231,.22)}
-  }
   #arcStructures .end{max-width:46rem;margin:0 auto;padding:2.5rem 1rem 4rem}
   #arcStructures .end p{margin:0 0 1rem;color:var(--as-ink2)}
   #arcStructures .cta{display:inline-block;background:var(--as-deep);color:#fff;text-decoration:none;
@@ -120,18 +116,6 @@
     #arcStructures .term{padding:.8rem .9rem .9rem}
   }
 
-  html[data-night="on"] #arcStructures{
-    --as-sand:#0e211b; --as-paper:#12281f; --as-ink:#f3f0e7; --as-ink2:#a9b6ac;
-    --as-water:#4f938b; --as-deep:#0b1c17; --as-ochre:#c9a35f; --as-dry:#2f4a3f; --as-tint:#1d3b31;
-    --as-link:#9fd6dc; --as-focus:#8fc7ff;
-  }
-  @media (prefers-color-scheme:dark){
-    html:not([data-night="off"]) #arcStructures{
-      --as-sand:#0e211b; --as-paper:#12281f; --as-ink:#f3f0e7; --as-ink2:#a9b6ac;
-      --as-water:#4f938b; --as-deep:#0b1c17; --as-ochre:#c9a35f; --as-dry:#2f4a3f; --as-tint:#1d3b31;
-      --as-link:#9fd6dc; --as-focus:#8fc7ff;
-    }
-  }
 </style>
 
 <section class="arcs" id="arcStructures" dir="rtl" aria-labelledby="arcStructuresTitle">

@@ -16,18 +16,6 @@
 --id-graphite:#3A4A40;--id-muted:#5E6256;--id-night:#0B1C17;--id-brass:#B9A788;
 --id-brass-2:#C49A5C;--id-brass-text:#5E452F;--id-water:#2E6F68;--id-line:#DBCCB6;--id-line-strong:#CDBFA8;{% endcapture %}
 
-{% capture _m_night %}color-scheme:dark;
---color-plaster:#0B1C17;--color-paper:#12281F;--color-paper-2:#1D3B31;--color-ink:#F6EFE2;
---color-graphite:#D7DED4;--color-muted:#A6B0A4;--color-brass:#B9A788;--color-brass-2:#C49A5C;
---color-brass-text:#E3D6C2;--color-clay:#C98A63;--color-water:#4F938B;
---color-night:#0B1C17;--color-line:#2F4A3F;--color-line-strong:#436052;--color-white:#12281F;
---paper:#0B1C17;--paper-2:#12281F;--ink:#F6EFE2;--graphite:#D7DED4;--muted:#A6B0A4;
---brass:#B9A788;--brass-text:#E3D6C2;--brass-2:#C49A5C;--water:#4F938B;--night:#0B1C17;
---line:#2F4A3F;--line-strong:#436052;
---id-plaster:#0B1C17;--id-paper:#12281F;--id-paper-2:#1D3B31;--id-ink:#F6EFE2;
---id-graphite:#D7DED4;--id-muted:#A6B0A4;--id-night:#0B1C17;--id-brass:#B9A788;
---id-brass-2:#C49A5C;--id-brass-text:#E3D6C2;--id-water:#4F938B;--id-line:#2F4A3F;--id-line-strong:#436052;{% endcapture %}
-
 {% capture _m_hard_light %}
 __ROOTSEL__ body.post-edition,__ROOTSEL__ body.articles-page{background:#F6EFE2!important;color:#1C2A22!important}
 __ROOTSEL__ header>div.absolute{background:#FFF9ED!important;border-bottom-color:#DBCCB6!important;box-shadow:none!important}
@@ -39,50 +27,22 @@ __ROOTSEL__ .design-a,__ROOTSEL__ .design-b,__ROOTSEL__ .design-a[data-theme],__
 __ROOTSEL__ .atlas,__ROOTSEL__ .tl,__ROOTSEL__ .rd-ui,__ROOTSEL__ .wl-ui{background:#F6EFE2!important;color:#1C2A22!important}
 {% endcapture %}
 
-{% capture _m_hard_night %}
-__ROOTSEL__ body.post-edition,__ROOTSEL__ body.articles-page{background:#0B1C17!important;color:#F6EFE2!important}
-__ROOTSEL__ header>div.absolute{background:#12281F!important;border-bottom-color:#2F4A3F!important;box-shadow:none!important}
-__ROOTSEL__ header .bg-white{background:#12281F!important}
-__ROOTSEL__ .ar-root{background:#0B1C17!important;color:#F6EFE2!important;background-image:linear-gradient(270deg,rgba(246,239,226,.05) 1px,transparent 0),linear-gradient(rgba(246,239,226,.05) 1px,transparent 0)!important}
-__ROOTSEL__ .ar-root,__ROOTSEL__ .id-palette-a,__ROOTSEL__ .id-palette-b,__ROOTSEL__ .id-palette-c,__ROOTSEL__ .id-palette-d,__ROOTSEL__ .id-palette-e{--paper:#0B1C17!important;--paper-2:#12281F!important;--ink:#F6EFE2!important;--graphite:#D7DED4!important;--muted:#A6B0A4!important;--brass:#B9A788!important;--brass-text:#E3D6C2!important;--brass-2:#C49A5C!important;--water:#4F938B!important;--night:#0B1C17!important;--line:#2F4A3F!important;--line-strong:#436052!important}
-__ROOTSEL__ .ar-thumb.is-plain{background:repeating-linear-gradient(135deg,#1D3B31 0 2px,#12281F 2px 9px)!important}
-__ROOTSEL__ .design-a,__ROOTSEL__ .design-b,__ROOTSEL__ .design-a[data-theme],__ROOTSEL__ .design-b[data-theme]{--paper:#0B1C17!important;--surface:#12281F!important;--ink:#F6EFE2!important;--ink-soft:#D7DED4!important;--muted:#A6B0A4!important;--line:#2F4A3F!important;--line-soft:#1D3B31!important;--accent:#B9A788!important;--accent-soft:#1D3B31!important;--accent-ink:#E3D6C2!important;background:#0B1C17!important;color:#F6EFE2!important}
-__ROOTSEL__ .atlas,__ROOTSEL__ .tl,__ROOTSEL__ .rd-ui,__ROOTSEL__ .wl-ui{background:#0B1C17!important;color:#F6EFE2!important}
-{% endcapture %}
-
-{% assign _m_hl_off = _m_hard_light | replace: '__ROOTSEL__', 'html[data-night="off"]' %}
-{% assign _m_hl_auto = _m_hard_light | replace: '__ROOTSEL__', 'html:not([data-night])' %}
-{% assign _m_hn_on = _m_hard_night | replace: '__ROOTSEL__', 'html[data-night="on"]' %}
-{% assign _m_hn_auto = _m_hard_night | replace: '__ROOTSEL__', 'html:not([data-night="off"])' %}
 {% assign _m_hl_print = _m_hard_light | replace: '__ROOTSEL__', 'html' %}
 
 <style data-pstyle="marrakech">
 @media screen {
-  html[data-night="off"]{ {{ _m_light }} }
-  {{ _m_hl_off }}
-  html[data-night="on"]{ {{ _m_night }} }
-  {{ _m_hn_on }}
+  html{ {{ _m_light }} }
+  {{ _m_hl_print }}
   .ar-list.sw-accordion{--sw-wood:#B9A788;--sw-wood-dark:#A85F3A;--sw-wood-text:#5E452F}
   .staging-banner{background:#6E4526!important}
-  html[data-night="on"] .ar-list.sw-accordion{--sw-wood:#B9A788;--sw-wood-text:#C49A5C}
-  html[data-night="on"] .ar-list.sw-accordion .ar-item.sw-active .sw-toggle{background:#12281F;color:#C49A5C;border-color:#C49A5C}
-}
-@media screen and (prefers-color-scheme:light){
-  html:not([data-night]){ {{ _m_light }} }
-  {{ _m_hl_auto }}
-}
-@media screen and (prefers-color-scheme:dark){
-  html:not([data-night="off"]){ {{ _m_night }} }
-  {{ _m_hn_auto }}
-  .ar-list.sw-accordion{--sw-wood:#B9A788;--sw-wood-text:#C49A5C}
 }
 @media print{
-  html[data-night],html:not([data-night="off"]){ {{ _m_light }} }
+  html{ {{ _m_light }} }
   {{ _m_hl_print }}
   .staging-banner{display:none!important}
   .ar-list.sw-accordion .ar-item{border-top:2px solid #B9A788}
 }
-/* مراكش: زليج نقطي وظل نخيل، ثم ساحة مقمرة ليلاً */
+/* مراكش: زليج نقطي وظل نخيل */
 @media screen {
   .ar-list.sw-accordion .ar-thumb::before{
     content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
@@ -94,9 +54,5 @@ __ROOTSEL__ .atlas,__ROOTSEL__ .tl,__ROOTSEL__ .rd-ui,__ROOTSEL__ .wl-ui{backgro
   }
   .staging-banner{box-shadow:inset 0 -2px 0 rgba(94,69,47,.55)}
   body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:transparent}
-  html[data-night="on"] body::after{background:radial-gradient(70% 50% at 85% 0%,rgba(230,214,194,.10),transparent 72%)}
-}
-@media screen and (prefers-color-scheme:dark){
-  html:not([data-night]) body::after{background:radial-gradient(70% 50% at 85% 0%,rgba(230,214,194,.10),transparent 72%)}
 }
 </style>

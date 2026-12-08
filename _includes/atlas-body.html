@@ -297,7 +297,6 @@ window.ATLAS_DATA = {
   var sc=document.getElementById('atlas-stats');
   if(sc){sc.innerHTML='<span><b>'+Object.keys(terms).length+'</b> مصطلح</span><span><b>'+regions.length+'</b> منطقة</span><span><b>'+sources.length+'</b> مصدر</span>';}
 
-  document.addEventListener('fardane-night-change',function(){build();render();});
   build();renderChips();render();select('c');
 })();
 </script>

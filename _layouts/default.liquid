@@ -3,6 +3,21 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="color-scheme" content="light">
+        <script>
+          /* The site is light-only. Clear any legacy night-mode state left in
+             this browser by the removed toggle, before the first paint. */
+          (function () {
+            try {
+              localStorage.removeItem('fardane-night');
+              sessionStorage.removeItem('fardane-night');
+            } catch (e) {}
+            try {
+              document.cookie = 'fardane-night=; Max-Age=0; path=/';
+            } catch (e) {}
+            document.documentElement.removeAttribute('data-night');
+          })();
+        </script>
         {% unless site.staging %}
         <!-- Google tag (gtag.js) -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-QJ3JS479R0"></script>
@@ -467,7 +482,6 @@
 
         <!-- Styles -->
         {% include id-palettes.liquid %}
-        {% include night-mode.html %}
         <link rel="stylesheet" href="{{ site.data.manifest['dist/main.css'] }}"/>
         {% if site.staging %}{% include staging-wood.html %}{% endif %}
         {% if site.staging %}{% include staging-qasbah.html %}{% endif %}

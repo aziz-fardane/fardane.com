@@ -47,6 +47,10 @@
    The hex values below are the same ones @theme exposes to Tailwind
    (bg-plaster, text-ink, ring-cobalt …); keep the two lists in step. */
 :root {
+    /* Light-only site: keep form controls and UA surfaces light even when the
+       operating system prefers a dark appearance. */
+    color-scheme: light;
+
     /* Ground and ink — plaster #f4f1e9 sits at 14.9:1 against ink #14201c. */
     --id-plaster: #f4f1e9;
     --id-paper: #faf8f2;
@@ -386,7 +390,6 @@
 
 /* The open mobile menu is a full sheet; the fixed reading controls must not
    float above it. */
-body.menu-open .nm-toggle,
 body.menu-open .ke-root,
 body.menu-open .rd-tools,
 body.menu-open #back-to-top,
@@ -410,7 +413,7 @@ body.menu-open .wl-gauge {
     position: relative;
     overflow: hidden;
     /* Keep the last footer line clear of the fixed reading dock (explorer
-       launcher, night toggle, reader tools and back-to-top). */
+       launcher, reader tools and back-to-top). */
     padding: clamp(2.4rem, 5vw, 3.4rem) 0 clamp(7rem, 11vw, 8rem);
     border-top: 1px solid var(--id-brass);
     background: var(--id-night);

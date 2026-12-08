@@ -19,26 +19,6 @@
       --wf-ripple:rgba(166,217,208,.10);
       --wf-glow:rgba(46,111,104,.13);
     }
-    html[data-night="on"] .fardane-water-field{
-      --wf-core:rgba(243,240,231,.24);
-      --wf-edge:rgba(79,147,139,.20);
-      --wf-warm:rgba(226,201,143,.18);
-      --wf-line:rgba(79,147,139,.24);
-      --wf-line-hi:rgba(166,217,208,.32);
-      --wf-ripple:rgba(166,217,208,.14);
-      --wf-glow:rgba(79,147,139,.18);
-    }
-    @media (prefers-color-scheme:dark){
-      html:not([data-night="off"]) .fardane-water-field{
-        --wf-core:rgba(243,240,231,.24);
-        --wf-edge:rgba(79,147,139,.20);
-        --wf-warm:rgba(226,201,143,.18);
-        --wf-line:rgba(79,147,139,.24);
-        --wf-line-hi:rgba(166,217,208,.32);
-        --wf-ripple:rgba(166,217,208,.14);
-        --wf-glow:rgba(79,147,139,.18);
-      }
-    }
     /* Static masked frames; only the inner tiles move, so the fade never jumps. */
     .wf-rain-a,.wf-rain-b{
       position:absolute;inset:-26% -8%;display:block;overflow:hidden;

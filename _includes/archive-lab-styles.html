@@ -1,6 +1,6 @@
 {% comment %}
   الأرشيف الرقمي — طبقة تطوير مستقلة (أنماط)
-  لا تطلب أي مورد خارجي، وتعمل مع الوضع الليلي القائم (data-night).
+  لا تطلب أي مورد خارجي.
 {% endcomment %}
 <style data-archive-lab>
   .arc-lab, .arc-regions{
@@ -22,42 +22,6 @@
     color:var(--al-ink);
     font-family:var(--font-reading,"Noto Naskh Arabic",serif);
   }
-  html[data-night="on"] .arc-lab,
-  html[data-night="on"] .arc-regions{
-    --al-bg:#0b1c17;
-    --al-surface:#12281f;
-    --al-surface-2:#172f27;
-    --al-ink:#f3f0e7;
-    --al-muted:#b3bdb0;
-    --al-line:#2f4a3f;
-    --al-line-strong:#436052;
-    --al-brass:#e2c98f;
-    --al-gold:#c9a35f;
-    --al-water:#8fd0c7;
-    --al-water-soft:#1d3b31;
-    --al-clay:#e8a485;
-    --al-focus:#9ac7ef;
-    --al-shadow:none;
-  }
-  @media (prefers-color-scheme: dark){
-    html:not([data-night="off"]) .arc-lab,
-    html:not([data-night="off"]) .arc-regions{
-      --al-bg:#0b1c17;
-      --al-surface:#12281f;
-      --al-surface-2:#172f27;
-      --al-ink:#f3f0e7;
-      --al-muted:#b3bdb0;
-      --al-line:#2f4a3f;
-      --al-line-strong:#436052;
-      --al-brass:#e2c98f;
-      --al-gold:#c9a35f;
-      --al-water:#8fd0c7;
-      --al-water-soft:#1d3b31;
-      --al-clay:#e8a485;
-      --al-focus:#9ac7ef;
-      --al-shadow:none;
-    }
-  }
   .arc-lab{background:var(--al-bg);padding:3.5rem 0;border-top:1px solid var(--al-line)}
   .arc-regions{background:var(--al-surface-2);padding:3rem 0;border-top:1px solid var(--al-line)}
   .arc-inner{max-width:72rem;margin-inline:auto;padding-inline:1.5rem}
@@ -68,7 +32,6 @@
   .arc-tabs{display:flex;flex-wrap:wrap;gap:.4rem;padding:.35rem;background:var(--al-surface);border:1px solid var(--al-line);border-radius:999px;width:fit-content;max-width:100%}
   .arc-tab{appearance:none;border:0;background:transparent;color:var(--al-muted);font:inherit;font-size:.9rem;font-weight:600;padding:.55rem 1rem;border-radius:999px;cursor:pointer;transition:background .2s ease,color .2s ease}
   .arc-tab[aria-selected="true"]{background:var(--al-brass);color:var(--al-surface)}
-  html[data-night="on"] .arc-tab[aria-selected="true"]{color:#12281f}
   .arc-tab:hover{background:var(--al-surface-2);color:var(--al-ink)}
   .arc-tab:focus-visible,.arc-btn:focus-visible,.arc-node:focus-visible,.arc-chip:focus-visible,.arc-region-tile:focus-visible{outline:3px solid var(--al-focus);outline-offset:3px}
   .arc-panel[hidden]{display:none}
@@ -98,7 +61,6 @@
   .arc-btn:active{transform:translateY(1px)}
   .arc-btn--solid{background:var(--al-brass);border-color:var(--al-brass);color:#fff}
   .arc-btn--solid:hover{background:var(--al-brass);color:#fff;filter:brightness(1.08)}
-  html[data-night="on"] .arc-btn--solid{color:#12281f}
   .arc-paths{display:grid;gap:1rem}
   .arc-path-pick{display:flex;flex-wrap:wrap;gap:.45rem}
   .arc-chip{appearance:none;border:1px solid var(--al-line);background:var(--al-surface);color:var(--al-muted);font:inherit;font-size:.82rem;font-weight:600;padding:.4rem .75rem;border-radius:999px;cursor:pointer;transition:all .18s ease}

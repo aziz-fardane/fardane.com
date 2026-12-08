@@ -11,36 +11,11 @@
   .sp-btn::before{width:10px;height:10px;border-radius:2px}
   .sp-btn:hover{border-color:#D8C7A6;background:#343A30;color:#F9F1E1}
   .sp-btn[aria-pressed="true"]{background:#B9A788;border-color:#D8C7A6;color:#1E241C;font-weight:600}
-  html[data-night="on"] .sp-root{background:#0b1c17;border-color:#436052;color:#f3f0e7}
-  html[data-night="on"] .sp-label{color:#e2c98f}
-  html[data-night="on"] .sp-btn{background:#12281f;border-color:#436052;color:#f3f0e7}
-  html[data-night="on"] .sp-btn:hover{border-color:#c9a35f;background:#1d3b31;color:#f3f0e7}
-  html[data-night="on"] .sp-btn[aria-pressed="true"]{background:#c9a35f;border-color:#e2c98f;color:#0b1c17}
-  @media (prefers-color-scheme:dark){
-    html:not([data-night="off"]) .sp-root{background:#0b1c17;border-color:#436052;color:#f3f0e7}
-    html:not([data-night="off"]) .sp-label{color:#e2c98f}
-    html:not([data-night="off"]) .sp-btn{background:#12281f;border-color:#436052;color:#f3f0e7}
-    html:not([data-night="off"]) .sp-btn:hover{border-color:#c9a35f;background:#1d3b31;color:#f3f0e7}
-    html:not([data-night="off"]) .sp-btn[aria-pressed="true"]{background:#c9a35f;border-color:#e2c98f;color:#0b1c17}
-  }
   @media (max-width:520px){
     .sp-label{display:none}
     .sp-btn{min-height:26px;padding:3px 6px;font-size:11px}
     .sp-btn::before{width:8px;height:8px;margin-inline-end:3px}
   }
-
-  /* 2. "ليل الماء" toggle — steadier target, night-aware, larger on touch */
-  .nm-toggle{width:36px;height:36px;border-color:#B9A788;border-radius:8px;background:#1E241C;color:#E2C98F;box-shadow:0 8px 24px rgba(0,0,0,.22)}
-  .nm-toggle:hover{border-color:#E2C98F;color:#F0DCae}
-  html[data-night="on"] .nm-toggle{background:#0b1c17;border-color:#436052;color:#e2c98f}
-  @media (prefers-color-scheme:dark){
-    html:not([data-night="off"]) .nm-toggle{background:#0b1c17;border-color:#436052;color:#e2c98f}
-  }
-  @media (max-width:520px){.nm-toggle{width:40px;height:40px}}
-  /* Hidden in this staging preview at the author's request; the live identity
-     and the prefers-color-scheme behaviour are untouched. */
-  .nm-toggle{display:none!important}
-
   /* 3. EN marker — one quiet chip in both the list and the article body */
   .ar-lang a[hreflang="en"],a[hreflang="en"].font-mono{
     display:inline-flex;align-items:center;gap:.35em;box-sizing:border-box;
@@ -51,12 +26,6 @@
   }
   .ar-lang a[hreflang="en"]:hover,a[hreflang="en"].font-mono:hover{background:#f4e9d5;border-color:#8f6524;color:#6f4520}
   .ar-lang a[hreflang="en"]:focus-visible,a[hreflang="en"].font-mono:focus-visible{outline:2px solid #2e6f68;outline-offset:2px}
-  html[data-night="on"] .ar-lang a[hreflang="en"],html[data-night="on"] a[hreflang="en"].font-mono{background:#12281f;border-color:#c9a35f;color:#e2c98f}
-  html[data-night="on"] .ar-lang a[hreflang="en"]:hover,html[data-night="on"] a[hreflang="en"].font-mono:hover{background:#1d3b31;border-color:#e2c98f;color:#f0dcae}
-  @media (prefers-color-scheme:dark){
-    html:not([data-night="off"]) .ar-lang a[hreflang="en"],html:not([data-night="off"]) a[hreflang="en"].font-mono{background:#12281f;border-color:#c9a35f;color:#e2c98f}
-    html:not([data-night="off"]) .ar-lang a[hreflang="en"]:hover,html:not([data-night="off"]) a[hreflang="en"].font-mono:hover{background:#1d3b31;border-color:#e2c98f;color:#f0dcae}
-  }
 
   /* 4. Navigation — visible current page, keyboard focus without text edits */
   .site-nav-link:focus-visible,.site-mobile-link:focus-visible{outline:2px solid #2e6f68;outline-offset:4px}
