@@ -111,6 +111,9 @@
     pubFilter: 'all',
     libKind: 'all',
     libQuery: '',
+    newsData: null,
+    newsType: 'all',
+    newsShown: 0,
     searchIndex: null,
     searchLoading: false,
     searchError: false,
@@ -374,50 +377,91 @@
   }
 
   /* ---------------- المستجدات ---------------- */
+  function newsRow(n) {
+    return '<li class="news-row" data-news-type="' + esc(n.type) + '">' +
+      '<div class="news-row-meta"><time>' + esc(n.date) + '</time><span class="news-tag">' + esc(n.type) + '</span></div>' +
+      '<h3>' + esc(n.title) + '</h3>' +
+      '<p>' + esc(n.summary) + '</p>' +
+      (n.url ? '<a class="news-link" href="' + esc(safeUrl(n.url)) + '">قراءة الخبر كاملاً ←</a>' : '') +
+    '</li>';
+  }
+
   function bodyNews(d) {
     var news = d.news || [];
     if (!news.length) return '<p class="lib-empty">لا مستجدات منشورة.</p>';
 
-    var items = news.map(function (n, i) {
-      var extra = i >= 6;
-      return '<article class="news-item" data-news="' + esc(n.id) + '"' + (extra ? ' data-extra hidden' : '') + '>' +
-        '<div class="news-meta"><span class="tag">' + esc(n.type) + '</span><time>' + esc(n.date) + '</time></div>' +
-        '<h3>' + esc(n.title) + '</h3>' +
-        '<p>' + esc(n.summary) + '</p>' +
-        (n.url ? '<a class="news-link" href="' + esc(safeUrl(n.url)) + '">قراءة الخبر كاملاً ←</a>' : '') +
-      '</article>';
-    }).join('');
+    state.newsData = news;
+    state.newsType = 'all';
+    state.newsShown = 0;
 
-    return '<div class="news-list">' + items + '</div>' +
-      '<div class="more-row"><button type="button" class="btn btn-line" data-news-more hidden>المزيد من المستجدات</button></div>' +
-      '<div class="news-foot"><span>آخر تحديث للبيانات: 5 دجنبر 2026</span><span>' + news.length + ' مستجد في هذه العيّنة</span></div>';
+    var types = [];
+    news.forEach(function (n) {
+      if (n.type && types.indexOf(n.type) === -1) types.push(n.type);
+    });
+
+    var filters = '';
+    if (types.length > 1) {
+      filters = '<div class="chips news-filters" data-news-filters role="group" aria-label="تصفية المستجدات حسب النوع">' +
+        '<button type="button" class="chip is-on" data-news-type="all" aria-pressed="true">الكل <b>' + news.length + '</b></button>' +
+        types.map(function (type) {
+          var count = news.filter(function (n) { return n.type === type; }).length;
+          return '<button type="button" class="chip" data-news-type="' + esc(type) + '" aria-pressed="false">' + esc(type) + ' <b>' + count + '</b></button>';
+        }).join('') +
+      '</div>';
+    }
+
+    return filters +
+      '<ol class="news-timeline" data-news-timeline aria-label="خط زمني للمستجدات" aria-live="polite"></ol>' +
+      '<div class="more-row"><button type="button" class="btn btn-line" data-news-more hidden>عرض المزيد</button></div>' +
+      '<div class="news-foot"><span>آخر تحديث للبيانات: 5 دجنبر 2026</span><span><b data-news-shown>0</b> من <b data-news-total>' + news.length + '</b> مستجداً</span></div>';
   }
 
   function setupNews() {
-    var extras = $$('[data-extra]', panel);
+    var timeline = $('[data-news-timeline]', panel);
     var more = $('[data-news-more]', panel);
-    if (!extras.length || !more) return;
+    var filters = $('[data-news-filters]', panel);
+    if (!timeline || !more || !state.newsData) return;
 
-    more.hidden = false;
-    var io = null;
-    var revealed = false;
+    var BATCH = 5;
 
-    function reveal() {
-      if (revealed) return;
-      revealed = true;
-      extras.forEach(function (el) { el.hidden = false; });
-      more.hidden = true;
-      if (io) io.disconnect();
+    function filtered() {
+      return (state.newsData || []).filter(function (n) {
+        return state.newsType === 'all' || n.type === state.newsType;
+      });
     }
 
-    more.addEventListener('click', reveal);
-
-    if ('IntersectionObserver' in window) {
-      io = new IntersectionObserver(function (entries) {
-        if (entries.some(function (en) { return en.isIntersecting; })) reveal();
-      }, { rootMargin: '200px' });
-      io.observe(more);
+    function draw(reset) {
+      if (reset) {
+        timeline.innerHTML = '';
+        state.newsShown = 0;
+      }
+      var list = filtered();
+      var next = list.slice(state.newsShown, state.newsShown + BATCH);
+      next.forEach(function (n) { timeline.insertAdjacentHTML('beforeend', newsRow(n)); });
+      state.newsShown += next.length;
+      more.hidden = state.newsShown >= list.length;
+      var shownEl = $('[data-news-shown]', panel);
+      var totalEl = $('[data-news-total]', panel);
+      if (shownEl) shownEl.textContent = String(state.newsShown);
+      if (totalEl) totalEl.textContent = String(list.length);
     }
+
+    if (filters) {
+      filters.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-news-type]');
+        if (!btn) return;
+        state.newsType = btn.getAttribute('data-news-type') || 'all';
+        $$('[data-news-type]', filters).forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle('is-on', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        draw(true);
+      });
+    }
+
+    more.addEventListener('click', function () { draw(false); });
+    draw(true);
   }
 
   /* ---------------- ذاكرة الماء ---------------- */
