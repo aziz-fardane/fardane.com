@@ -41,24 +41,22 @@
   var I18N = {
     ar:{
       eyebrow:'الفهرس',
-      title:'ثلاثة أشكال لثلاثة أنواع',
-      lead:'المناطق على خريطة تخطيطية، والمصادر على رفّ مخطوطات، والصفحات في سجلّ مرقّم. اختر أي عنصر لتظهر تفاصيله في اللوحة الثابتة أسفل الصفحة، دون أن تنتقل من مكانك.',
+      title:'خريطة للمناطق ورفّ للمصادر',
+      lead:'المناطق على خريطة تخطيطية، والمصادر على رفّ مخطوطات. اختر أي عنصر لتظهر تفاصيله في اللوحة الثابتة أسفل الصفحة، دون أن تنتقل من مكانك.',
       regionsTitle:'المناطق · خريطة أحواض',
       regionsLead:'مواقع تقريبية وخطوط تخطيطية تربط المناطق، لا تمثّل مسارات مياه حقيقية.',
       sourcesTitle:'المصادر · رفّ مخطوطات',
       sourcesLead:'كل مصدر كعب كتاب عمودي؛ اختر الكعب ليظهر وصفه ورابطه في اللوحة أسفل الصفحة.',
-      pagesTitle:'الصفحات · سجلّ الموقع',
-      pagesLead:'صفوف مرقّمة تصل العنوان بنوعه بخط منقّط، كفهرس الكتب القديمة.',
-      typeAll:'الكل', typeRegion:'المناطق', typeSource:'المصادر', typePage:'الصفحات',
+      typeAll:'الكل', typeRegion:'المناطق', typeSource:'المصادر',
       domainAll:'كل المجالات',
       searchLabel:'ابحث داخل الفهرس',
-      searchPlaceholder:'مصطلح، منطقة، مصدر، أو عنوان صفحة',
+      searchPlaceholder:'مصطلح، منطقة، أو مصدر',
       stats:'عرض {n} عنصراً',
       statsQuery:' لـ «{q}»',
       statsDomain:' · المجال: {d}',
-      region:'منطقة', source:'مصدر', page:'صفحة', term:'مصطلح', domain:'مجال',
+      region:'منطقة', source:'مصدر', term:'مصطلح', domain:'مجال',
       choose:'اختر عنصراً',
-      chooseHint:'اضغط على منطقة أو مصدر أو صفحة لتظهر تفاصيله هنا دون مغادرة مكانك.',
+      chooseHint:'اضغط على منطقة أو مصدر لتظهر تفاصيله هنا دون مغادرة مكانك.',
       details:'تفاصيل',
       close:'إغلاق التفاصيل',
       terms:'مصطلحات مرتبطة',
@@ -69,41 +67,36 @@
       openExplorer:'عرض في المستكشف التفاعلي',
       noRegions:'لا توجد مناطق مطابقة.',
       noSources:'لا توجد مصادر مطابقة.',
-      noPages:'لا توجد صفحات مطابقة.',
       sea:'المحيط الأطلسي',
       mapAria:'خريطة تخطيطية للمناطق',
       themeDark:'الوضع الداكن',
       themeLight:'الوضع الفاتح',
       sourceAria:'مصدر',
       regionAria:'منطقة',
-      pageAria:'صفحة',
       aliases:'مرادفات',
       domainOf:'المجال',
       regionNoLink:'لا يوجد رابط مباشر لهذه المنطقة؛ الصفحات المرتبطة أدناه.',
       countRegions:'عدد المناطق: {n}',
-      countSources:'عدد المصادر: {n}',
-      countPages:'عدد الصفحات: {n}'
+      countSources:'عدد المصادر: {n}'
     },
     en:{
       eyebrow:'Index',
-      title:'Three forms for three kinds',
-      lead:'Regions on a schematic map, sources on a manuscript shelf, and pages in a numbered register. Select any item to see its details in the fixed panel at the bottom of the page, without losing your place.',
+      title:'A map of regions and a shelf of sources',
+      lead:'Regions on a schematic map and sources on a manuscript shelf. Select any item to see its details in the fixed panel at the bottom of the page, without losing your place.',
       regionsTitle:'Regions · basin map',
       regionsLead:'Approximate positions and schematic lines linking regions; they do not represent real watercourses.',
       sourcesTitle:'Sources · manuscript shelf',
       sourcesLead:'Each source is a vertical book spine; select a spine to see its description and link in the panel below.',
-      pagesTitle:'Pages · site register',
-      pagesLead:'Numbered rows joining each title to its kind with a dotted leader, like an old book index.',
-      typeAll:'All', typeRegion:'Regions', typeSource:'Sources', typePage:'Pages',
+      typeAll:'All', typeRegion:'Regions', typeSource:'Sources',
       domainAll:'All domains',
       searchLabel:'Search the index',
-      searchPlaceholder:'A term, region, source, or page title',
+      searchPlaceholder:'A term, region, or source',
       stats:'Showing {n} items',
       statsQuery:' for “{q}”',
       statsDomain:' · Domain: {d}',
-      region:'Region', source:'Source', page:'Page', term:'Term', domain:'Domain',
+      region:'Region', source:'Source', term:'Term', domain:'Domain',
       choose:'Choose an item',
-      chooseHint:'Select a region, source, or page to see its details here without leaving your place.',
+      chooseHint:'Select a region or source to see its details here without leaving your place.',
       details:'Details',
       close:'Close details',
       terms:'Related terms',
@@ -114,41 +107,36 @@
       openExplorer:'Show in the interactive explorer',
       noRegions:'No matching regions.',
       noSources:'No matching sources.',
-      noPages:'No matching pages.',
       sea:'Atlantic',
       mapAria:'Schematic map of regions',
       themeDark:'Dark mode',
       themeLight:'Light mode',
       sourceAria:'Source',
       regionAria:'Region',
-      pageAria:'Page',
       aliases:'Aliases',
       domainOf:'Domain',
       regionNoLink:'No direct link for this region; related pages are listed below.',
       countRegions:'Regions: {n}',
-      countSources:'Sources: {n}',
-      countPages:'Pages: {n}'
+      countSources:'Sources: {n}'
     },
     fr:{
       eyebrow:'Index',
-      title:'Trois formes pour trois types',
-      lead:'Les régions sur une carte schématique, les sources sur une étagère de manuscrits et les pages dans un registre numéroté. Sélectionnez un élément pour afficher ses détails dans le panneau fixe en bas de page, sans perdre votre place.',
+      title:'Une carte des régions et une étagère de sources',
+      lead:'Les régions sur une carte schématique et les sources sur une étagère de manuscrits. Sélectionnez un élément pour afficher ses détails dans le panneau fixe en bas de page, sans perdre votre place.',
       regionsTitle:'Régions · carte des bassins',
       regionsLead:'Des positions approximatives et des lignes schématiques reliant les régions ; elles ne représentent pas des cours d’eau réels.',
       sourcesTitle:'Sources · étagère de manuscrits',
       sourcesLead:'Chaque source est un dos de livre vertical ; sélectionnez un dos pour afficher sa description et son lien dans le panneau ci-dessous.',
-      pagesTitle:'Pages · registre du site',
-      pagesLead:'Des lignes numérotées reliant chaque titre à son type par un pointillé, comme un ancien index de livre.',
-      typeAll:'Tout', typeRegion:'Régions', typeSource:'Sources', typePage:'Pages',
+      typeAll:'Tout', typeRegion:'Régions', typeSource:'Sources',
       domainAll:'Tous les domaines',
       searchLabel:'Rechercher dans l’index',
-      searchPlaceholder:'Un terme, une région, une source ou un titre de page',
+      searchPlaceholder:'Un terme, une région ou une source',
       stats:'{n} éléments affichés',
       statsQuery:' pour « {q} »',
       statsDomain:' · Domaine : {d}',
-      region:'Région', source:'Source', page:'Page', term:'Terme', domain:'Domaine',
+      region:'Région', source:'Source', term:'Terme', domain:'Domaine',
       choose:'Choisir un élément',
-      chooseHint:'Sélectionnez une région, une source ou une page pour afficher ses détails ici sans quitter votre place.',
+      chooseHint:'Sélectionnez une région ou une source pour afficher ses détails ici sans quitter votre place.',
       details:'Détails',
       close:'Fermer les détails',
       terms:'Termes associés',
@@ -159,20 +147,17 @@
       openExplorer:'Afficher dans l’explorateur interactif',
       noRegions:'Aucune région correspondante.',
       noSources:'Aucune source correspondante.',
-      noPages:'Aucune page correspondante.',
       sea:'Atlantique',
       mapAria:'Carte schématique des régions',
       themeDark:'Mode sombre',
       themeLight:'Mode clair',
       sourceAria:'Source',
       regionAria:'Région',
-      pageAria:'Page',
       aliases:'Variantes',
       domainOf:'Domaine',
       regionNoLink:'Aucun lien direct pour cette région ; les pages associées sont listées ci-dessous.',
       countRegions:'Régions : {n}',
-      countSources:'Sources : {n}',
-      countPages:'Pages : {n}'
+      countSources:'Sources : {n}'
     }
   };
 
@@ -209,14 +194,12 @@
   var byType = {
     region:(D.regions || []).map(function(x){ return {_type:'region', id:x.id, data:x}; }),
     source:(D.sources || []).map(function(x){ return {_type:'source', id:x.id, data:x}; }),
-    page:(D.pages || []).map(function(x){ return {_type:'page', id:x.url, data:x}; }),
     term:(D.terms || []).map(function(x){ return {_type:'term', id:x.id, data:x}; }),
     domain:(D.domains || []).map(function(x){ return {_type:'domain', id:x.id, data:x}; })
   };
 
   function label(item){
     var d = item.data;
-    if(item._type === 'page'){ return d.ar || d.en || d.id; }
     if(item._type === 'source'){ return d.ar || d.en || d.fr || d.title || d.id; }
     return pick(d);
   }
@@ -240,7 +223,6 @@
     var d = item.data;
     if(item._type === 'region'){ return [d.ar,d.en,d.fr,d.summary,d.id,taxNames(d.taxonomy)].join(' '); }
     if(item._type === 'source'){ return [d.ar,d.en,d.fr,d.type,d.summary,d.id,taxNames(d.taxonomy)].join(' '); }
-    if(item._type === 'page'){ return [d.ar,d.en,d.fr,d.kind,d.summary,d.url].join(' '); }
     if(item._type === 'term'){ return [d.ar,d.en,d.fr,d.id,d.domain_ar,d.domain_en,d.domain_fr].concat(d.aa || [], d.al || []).join(' '); }
     return [d.ar,d.en,d.fr,d.id].join(' ');
   }
@@ -248,7 +230,6 @@
     if(!id){ return true; }
     if(item._type === 'term'){ return item.data.domain === id; }
     if(item._type === 'domain'){ return item.data.id === id; }
-    if(item._type === 'page'){ return false; }
     var termIds = domainTermIds[id] || [];
     return (item.data.taxonomy || []).some(function(tid){ return termIds.indexOf(tid) !== -1; });
   }
@@ -262,15 +243,7 @@
   }
   function findItem(type, id){
     var list = byType[type] || [];
-    var exact = list.filter(function(x){ return String(x.id) === String(id); })[0];
-    if(exact){ return exact; }
-    if(type === 'page'){
-      var target = 'page-' + String(id == null ? '' : id);
-      return list.filter(function(x){
-        return anchorId('page', x.id) === target || anchorId('page', x.id) === String(id);
-      })[0];
-    }
-    return null;
+    return list.filter(function(x){ return String(x.id) === String(id); })[0] || null;
   }
 
   var typesEl = document.getElementById('archiveTypes');
@@ -281,16 +254,12 @@
   var nodesEl = document.getElementById('arcfNodes');
   var riversEl = document.getElementById('arcfRivers');
   var shelfEl = document.getElementById('arcfShelf');
-  var ledgerEl = document.getElementById('arcfLedger');
   var mapEmpty = document.getElementById('arcfMapEmpty');
   var shelfEmpty = document.getElementById('arcfShelfEmpty');
-  var ledgerEmpty = document.getElementById('arcfLedgerEmpty');
   var regionsBlock = document.getElementById('arcfRegionsBlock');
   var sourcesBlock = document.getElementById('arcfSourcesBlock');
-  var pagesBlock = document.getElementById('arcfPagesBlock');
   var regionsCount = document.getElementById('arcfRegionsCount');
   var sourcesCount = document.getElementById('arcfSourcesCount');
-  var pagesCount = document.getElementById('arcfPagesCount');
   var panel = document.getElementById('archiveDetail');
   var panelKind = document.getElementById('archiveDetailKind');
   var panelTitle = document.getElementById('archiveDetailTitle');
@@ -313,7 +282,6 @@
       typesEl.appendChild(makeChip(t('typeAll'), 'data-type', 'all', state.type === 'all'));
       typesEl.appendChild(makeChip(t('typeRegion'), 'data-type', 'region', state.type === 'region'));
       typesEl.appendChild(makeChip(t('typeSource'), 'data-type', 'source', state.type === 'source'));
-      typesEl.appendChild(makeChip(t('typePage'), 'data-type', 'page', state.type === 'page'));
     }
     if(domainsEl){
       domainsEl.innerHTML = '';
@@ -381,31 +349,10 @@
     }
   }
 
-  function renderLedger(){
-    if(!ledgerEl){ return; }
-    var rows = currentRows('page');
-    ledgerEl.innerHTML = rows.map(function(item, i){
-      var num = i + 1 < 10 ? '0' + (i + 1) : String(i + 1);
-      var name = label(item);
-      var aria = t('pageAria') + ': ' + name;
-      return '<li><button type="button" class="arcf-row" id="' + esc(anchorId('page', item.id)) + '" data-detail-type="page" data-detail-id="' + esc(item.id) + '" aria-label="' + esc(aria) + '">' +
-        '<span class="arcf-row-num" aria-hidden="true">' + num + '</span>' +
-        '<span class="arcf-row-title">' + esc(name) + '</span>' +
-        '<span class="arcf-row-dots" aria-hidden="true"></span>' +
-        '<span class="arcf-row-kind">' + esc(t('page')) + '</span>' +
-      '</button></li>';
-    }).join('');
-    if(ledgerEmpty){ ledgerEmpty.hidden = rows.length > 0; }
-    if(pagesCount){
-      pagesCount.textContent = String(rows.length);
-      pagesCount.setAttribute('aria-label', t('countPages').replace('{n}', rows.length));
-    }
-  }
-
   function renderStatsLine(){
     if(!statsLine){ return; }
     var total = 0;
-    ['region','source','page'].forEach(function(type){
+    ['region','source'].forEach(function(type){
       if(state.type === 'all' || state.type === type){ total += currentRows(type).length; }
     });
     var text = t('stats').replace('{n}', total);
@@ -417,12 +364,10 @@
   function render(){
     if(regionsBlock){ regionsBlock.hidden = !(state.type === 'all' || state.type === 'region'); }
     if(sourcesBlock){ sourcesBlock.hidden = !(state.type === 'all' || state.type === 'source'); }
-    if(pagesBlock){ pagesBlock.hidden = !(state.type === 'all' || state.type === 'page'); }
     applyStatic();
     renderFilters();
     renderMap();
     renderShelf();
-    renderLedger();
     renderStatsLine();
     if(state.selected){
       var selectedItem = findItem(state.selected.type, state.selected.id);
@@ -435,8 +380,7 @@
     var map = {
       arcfEyebrow:'eyebrow', arcfTitle:'title', arcfLead:'lead',
       arcfRegionsTitle:'regionsTitle', arcfRegionsLead:'regionsLead',
-      arcfSourcesTitle:'sourcesTitle', arcfSourcesLead:'sourcesLead',
-      arcfPagesTitle:'pagesTitle', arcfPagesLead:'pagesLead'
+      arcfSourcesTitle:'sourcesTitle', arcfSourcesLead:'sourcesLead'
     };
     Object.keys(map).forEach(function(id){
       var el = document.getElementById(id);
@@ -501,10 +445,6 @@
       var sourceTerms = (d.taxonomy || []).map(function(id){ return tagButton('term', id, termName(id)); }).join('');
       if(sourceTerms){ html += '<h4>' + esc(t('terms')) + '</h4><ul class="arcf-detail-tags">' + sourceTerms + '</ul>'; }
       html += actions(d.url || '', item);
-    } else if(item._type === 'page'){
-      if(d.summary){ html += '<p class="arcf-detail-summary">' + esc(d.summary) + '</p>'; }
-      if(d.url){ html += '<p class="arcf-detail-url">' + esc(d.url) + '</p>'; }
-      html += actions(d.url || '', item);
     } else if(item._type === 'term'){
       html += '<p class="arcf-detail-summary">' + esc(label(item)) + '</p>';
       if(d.domain){
@@ -537,7 +477,7 @@
   }
 
   function syncActive(){
-    root.querySelectorAll('.arcf-node.on,.arcf-spine.on,.arcf-row.on').forEach(function(el){ el.classList.remove('on'); });
+    root.querySelectorAll('.arcf-node.on,.arcf-spine.on').forEach(function(el){ el.classList.remove('on'); });
     if(!state.selected){ return; }
     var el = document.getElementById(anchorId(state.selected.type, state.selected.id));
     if(el){ el.classList.add('on'); }
@@ -564,7 +504,7 @@
     try{ hash = decodeURIComponent(window.location.hash || '').replace(/^#/, ''); }
     catch(e){ hash = String(window.location.hash || '').replace(/^#/, ''); }
     if(!hash){ return false; }
-    var m = hash.match(/^(domain|term|region|source|page)-(.+)$/);
+    var m = hash.match(/^(domain|term|region|source)-(.+)$/);
     if(!m){ return false; }
     return select(m[1], m[2]);
   }
@@ -576,7 +516,7 @@
     try{ hash = decodeURIComponent(window.location.hash || '').replace(/^#/, ''); }
     catch(e){ hash = String(window.location.hash || '').replace(/^#/, ''); }
     if(!hash){ resetDetail(); return; }
-    var m = hash.match(/^(domain|term|region|source|page)-(.+)$/);
+    var m = hash.match(/^(domain|term|region|source)-(.+)$/);
     if(m){ select(m[1], m[2]); }
   }
   window.addEventListener('hashchange', onHashChange);

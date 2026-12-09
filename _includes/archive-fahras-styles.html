@@ -152,24 +152,6 @@
   #archiveFahras .arcf-spine.on{transform:translateY(-13px);filter:brightness(1.07);box-shadow:inset 3px 0 0 rgba(255,255,255,.28),inset -3px 0 0 rgba(0,0,0,.2),0 10px 16px -14px rgba(0,0,0,.55)}
   #archiveFahras .arcf-spine:focus-visible{outline:3px solid var(--arcf-focus);outline-offset:3px}
 
-  /* سجلّ الصفحات */
-  #archiveFahras .arcf-ledger{list-style:none;margin:.7rem 0 0;padding:0}
-  #archiveFahras .arcf-ledger li{margin:0;padding:0}
-  #archiveFahras .arcf-row{
-    appearance:none;display:flex;align-items:baseline;gap:10px;width:100%;
-    padding:.56rem .4rem;border:0;border-bottom:1px solid var(--arcf-line);
-    background:transparent;color:var(--arcf-ink);font:inherit;font-size:.95rem;text-align:start;cursor:pointer;
-    transition:background .15s ease;
-  }
-  #archiveFahras .arcf-row:hover,
-  #archiveFahras .arcf-row:focus-visible,
-  #archiveFahras .arcf-row.on{background:var(--arcf-hover)}
-  #archiveFahras .arcf-row:focus-visible{outline:2px solid var(--arcf-focus);outline-offset:-2px}
-  #archiveFahras .arcf-row-num{flex:0 0 auto;width:2.1em;color:var(--arcf-ochre-text);font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:500}
-  #archiveFahras .arcf-row-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
-  #archiveFahras .arcf-row-dots{flex:1 1 auto;min-width:1.5rem;height:.55em;border-bottom:2px dotted var(--arcf-line-strong)}
-  #archiveFahras .arcf-row-kind{flex:0 0 auto;color:var(--arcf-mut);font-size:.76rem}
-
   /* لوحة التفاصيل الثابتة */
   #archiveFahras .arcf-detail{
     position:sticky;bottom:max(10px,env(safe-area-inset-bottom));z-index:25;
@@ -221,8 +203,6 @@
     #archiveFahras .arcf-block{padding:.85rem .75rem 1rem}
     #archiveFahras .arcf-spine{width:46px;font-size:.84rem}
     #archiveFahras .arcf-detail{padding:.8rem .85rem .9rem;max-height:46vh}
-    #archiveFahras .arcf-row{font-size:.88rem;gap:7px}
-    #archiveFahras .arcf-row-num{width:1.8em}
   }
   @media (prefers-reduced-motion:reduce){
     #archiveFahras *{scroll-behavior:auto!important;transition:none!important}
