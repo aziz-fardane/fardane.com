@@ -1,5 +1,5 @@
 <!--
-  فهرس الأرشيف — ثلاثة أشكال بحسب النوع، ولوحة تفاصيل ثابتة أسفل الصفحة.
+  فهرس الأرشيف — خريطة للمناطق ورفّ للمصادر، ولوحة تفاصيل ثابتة أسفل الصفحة.
   كل البيانات تُقرأ من ke-data المنشور مسبقاً في الصفحة.
 -->
 <section id="archiveFahras" aria-labelledby="arcfTitle">
@@ -20,7 +20,7 @@
       <div class="arcf-search">
         <label for="archiveQuery" id="arcfSearchLabel">ابحث داخل الفهرس</label>
         <input type="search" id="archiveQuery" autocomplete="off" class="arcf-input"
-               placeholder="مصطلح، منطقة، مصدر، أو عنوان صفحة">
+               placeholder="مصطلح، منطقة، أو مصدر">
       </div>
 
       <div class="arcf-filters">
@@ -60,12 +60,44 @@
         </div>
         <div class="arcf-map">
           <svg id="arcfMap" viewBox="0 0 800 400" role="group" aria-label="خريطة تخطيطية للمناطق">
-            <rect class="arcf-sea" width="180" height="400" rx="6"></rect>
-            <text class="arcf-sea-label" id="arcfSeaLabel" x="90" y="200">المحيط الأطلسي</text>
+            <defs>
+              <pattern id="arcfGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M40 0H0V40" fill="none" stroke="var(--arcf-line)" stroke-width=".7" opacity=".5"></path>
+              </pattern>
+              <linearGradient id="arcfSeaGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="var(--arcf-water)" stop-opacity=".2"></stop>
+                <stop offset="1" stop-color="var(--arcf-water)" stop-opacity=".04"></stop>
+              </linearGradient>
+              <radialGradient id="arcfBasinGrad">
+                <stop offset=".35" stop-color="var(--arcf-water)" stop-opacity=".11"></stop>
+                <stop offset="1" stop-color="var(--arcf-water)" stop-opacity="0"></stop>
+              </radialGradient>
+            </defs>
+            <rect class="arcf-graticule" width="800" height="400" fill="url(#arcfGrid)"></rect>
+            <path class="arcf-sea" d="M0 0H182C170 62 190 120 176 182S192 300 178 400H0Z"></path>
+            <path class="arcf-coast" d="M182 0C170 62 190 120 176 182S192 300 178 400" aria-hidden="true"></path>
+            <g class="arcf-waves" aria-hidden="true">
+              <path d="M26 96q9-6 18 0t18 0"></path>
+              <path d="M38 132q9-6 18 0t18 0"></path>
+              <path d="M24 262q9-6 18 0t18 0"></path>
+              <path d="M42 306q9-6 18 0t18 0"></path>
+            </g>
+            <text class="arcf-sea-label" id="arcfSeaLabel" x="86" y="200">المحيط الأطلسي</text>
+            <g class="arcf-compass" transform="translate(88 340)" aria-hidden="true">
+              <circle r="16"></circle>
+              <path d="M0 8V-9M0 -9l-4.5 7M0 -9l4.5 7"></path>
+              <text y="-23">ش</text>
+            </g>
+            <g class="arcf-basins" aria-hidden="true">
+              <ellipse cx="448" cy="108" rx="92" ry="72" fill="url(#arcfBasinGrad)"></ellipse>
+              <ellipse cx="402" cy="252" rx="122" ry="92" fill="url(#arcfBasinGrad)"></ellipse>
+              <ellipse cx="574" cy="300" rx="164" ry="82" fill="url(#arcfBasinGrad)"></ellipse>
+            </g>
             <g id="arcfRivers" aria-hidden="true"></g>
             <g id="arcfNodes"></g>
           </svg>
         </div>
+        <p class="arcf-map-note" id="arcfMapNote">الدائرة: منطقة، والرقم داخلها: عدد المصادر المرتبطة بها.</p>
         <p class="arcf-empty" id="arcfMapEmpty" hidden>لا توجد مناطق مطابقة.</p>
       </section>
 
@@ -79,7 +111,9 @@
           </div>
           <span class="arcf-count" id="arcfSourcesCount" aria-label="عدد المصادر">0</span>
         </div>
-        <div class="arcf-shelf" id="arcfShelf" role="group" aria-label="رف المصادر"></div>
+        <div class="arcf-shelf-frame">
+          <div class="arcf-shelf" id="arcfShelf" role="group" aria-label="رف المصادر"></div>
+        </div>
         <p class="arcf-empty" id="arcfShelfEmpty" hidden>لا توجد مصادر مطابقة.</p>
       </section>
 
@@ -90,7 +124,7 @@
         </div>
         <h3 id="archiveDetailTitle">اختر عنصراً</h3>
         <div id="archiveDetailBody" class="arcf-detail-body">
-          <p class="arcf-detail-empty">اضغط على منطقة أو مصدر أو صفحة لتظهر تفاصيله هنا دون مغادرة مكانك.</p>
+          <p class="arcf-detail-empty">اضغط على منطقة أو مصدر لتظهر تفاصيله هنا دون مغادرة مكانك.</p>
         </div>
       </aside>
     </div>

@@ -69,6 +69,7 @@
       noSources:'لا توجد مصادر مطابقة.',
       sea:'المحيط الأطلسي',
       mapAria:'خريطة تخطيطية للمناطق',
+      mapNote:'الدائرة: منطقة، والرقم داخلها: عدد المصادر المرتبطة بها.',
       themeDark:'الوضع الداكن',
       themeLight:'الوضع الفاتح',
       sourceAria:'مصدر',
@@ -76,6 +77,7 @@
       aliases:'مرادفات',
       domainOf:'المجال',
       regionNoLink:'لا يوجد رابط مباشر لهذه المنطقة؛ الصفحات المرتبطة أدناه.',
+      regionSourcesCount:'{n} مصادر مرتبطة',
       countRegions:'عدد المناطق: {n}',
       countSources:'عدد المصادر: {n}'
     },
@@ -109,6 +111,7 @@
       noSources:'No matching sources.',
       sea:'Atlantic',
       mapAria:'Schematic map of regions',
+      mapNote:'The circle is a region; the number inside counts its linked sources.',
       themeDark:'Dark mode',
       themeLight:'Light mode',
       sourceAria:'Source',
@@ -116,6 +119,7 @@
       aliases:'Aliases',
       domainOf:'Domain',
       regionNoLink:'No direct link for this region; related pages are listed below.',
+      regionSourcesCount:'{n} linked sources',
       countRegions:'Regions: {n}',
       countSources:'Sources: {n}'
     },
@@ -149,6 +153,7 @@
       noSources:'Aucune source correspondante.',
       sea:'Atlantique',
       mapAria:'Carte schématique des régions',
+      mapNote:'Le cercle est une région ; le nombre indique ses sources associées.',
       themeDark:'Mode sombre',
       themeLight:'Mode clair',
       sourceAria:'Source',
@@ -156,6 +161,7 @@
       aliases:'Variantes',
       domainOf:'Domaine',
       regionNoLink:'Aucun lien direct pour cette région ; les pages associées sont listées ci-dessous.',
+      regionSourcesCount:'{n} sources associées',
       countRegions:'Régions : {n}',
       countSources:'Sources : {n}'
     }
@@ -295,6 +301,17 @@
     });
   }
 
+  function linkedSources(regionItem){
+    var terms = regionItem.data.taxonomy || [];
+    if(!terms.length){ return []; }
+    return (byType.source || []).filter(function(source){
+      return (source.data.taxonomy || []).some(function(termId){ return terms.indexOf(termId) !== -1; });
+    });
+  }
+  function linkedSourcesCount(regionItem){
+    return linkedSources(regionItem).length;
+  }
+
   function renderMap(){
     if(!nodesEl || !riversEl){ return; }
     var rows = currentRows('region');
@@ -302,19 +319,34 @@
     rows.forEach(function(item){ visible[item.id] = true; });
     riversEl.innerHTML = REGION_LINKS.filter(function(pair){
       return visible[pair[0]] && visible[pair[1]] && REGION_POS[pair[0]] && REGION_POS[pair[1]];
-    }).map(function(pair){
+    }).map(function(pair, idx){
       var a = REGION_POS[pair[0]], b = REGION_POS[pair[1]];
-      return '<path class="arcf-river" d="M' + a[0] + ' ' + a[1] + ' L' + b[0] + ' ' + b[1] + '"/>';
+      var dx = b[0] - a[0], dy = b[1] - a[1];
+      var len = Math.sqrt(dx * dx + dy * dy) || 1;
+      var offset = (idx % 2 ? 1 : -1) * (12 + (idx % 3) * 4);
+      var cx = (a[0] + b[0]) / 2 + (-dy / len) * offset;
+      var cy = (a[1] + b[1]) / 2 + (dx / len) * offset;
+      var d = 'M' + a[0] + ' ' + a[1] + ' Q' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + b[0] + ' ' + b[1];
+      return '<path class="arcf-river arcf-river-under" d="' + d + '"></path>' +
+             '<path class="arcf-river arcf-river-over" d="' + d + '"></path>';
     }).join('');
     nodesEl.innerHTML = rows.map(function(item, i){
       var p = REGION_POS[item.id];
       if(!p){ p = [120 + (i % 5) * 120, 80 + Math.floor(i / 5) * 90]; }
       var name = label(item);
+      var count = linkedSourcesCount(item);
+      var r = 13 + Math.min(4, count);
       var aria = t('regionAria') + ': ' + name + (summary(item) ? ' — ' + summary(item) : '');
+      if(count){ aria += ' — ' + t('regionSourcesCount').replace('{n}', count); }
+      var mark = count
+        ? '<text class="arcf-node-count" x="' + p[0] + '" y="' + (p[1] + 3.4) + '" aria-hidden="true">' + count + '</text>'
+        : '<circle class="arcf-node-dot" cx="' + p[0] + '" cy="' + p[1] + '" r="2.6"></circle>';
       return '<g class="arcf-node" id="' + esc(anchorId('region', item.id)) + '" data-detail-type="region" data-detail-id="' + esc(item.id) + '" tabindex="0" role="button" aria-label="' + esc(aria) + '">' +
-        '<title>' + esc(name) + '</title>' +
-        '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="14"></circle>' +
-        '<text x="' + p[0] + '" y="' + (p[1] + 34) + '">' + esc(name) + '</text>' +
+        '<title>' + esc(name + (summary(item) ? ' — ' + summary(item) : '') + (count ? ' — ' + t('regionSourcesCount').replace('{n}', count) : '')) + '</title>' +
+        '<circle class="arcf-node-halo" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (r + 8) + '"></circle>' +
+        '<circle class="arcf-node-core" cx="' + p[0] + '" cy="' + p[1] + '" r="' + r + '"></circle>' +
+        mark +
+        '<text x="' + p[0] + '" y="' + (p[1] + r + 21) + '">' + esc(name) + '</text>' +
       '</g>';
     }).join('');
     if(mapEmpty){ mapEmpty.hidden = rows.length > 0; }
@@ -336,9 +368,10 @@
       }
       var name = label(item);
       var h = 168 + ((original * 37) % 5) * 14 + Math.min(34, Math.max(0, name.length - 18));
+      var w = 50 + (original % 3) * 4;
       var color = SPINE_COLORS[original % SPINE_COLORS.length];
       var aria = t('sourceAria') + ': ' + name + (item.data.type ? ' — ' + item.data.type : '');
-      return '<button type="button" class="arcf-spine" id="' + esc(anchorId('source', item.id)) + '" data-detail-type="source" data-detail-id="' + esc(item.id) + '" style="--spine-bg:' + color + ';--spine-h:' + h + 'px" aria-label="' + esc(aria) + '">' +
+      return '<button type="button" class="arcf-spine" id="' + esc(anchorId('source', item.id)) + '" data-detail-type="source" data-detail-id="' + esc(item.id) + '" style="--spine-bg:' + color + ';--spine-h:' + h + 'px;--spine-w:' + w + 'px" aria-label="' + esc(aria) + '">' +
         '<span class="arcf-spine-title">' + esc(name) + '</span>' +
       '</button>';
     }).join('');
@@ -380,7 +413,8 @@
     var map = {
       arcfEyebrow:'eyebrow', arcfTitle:'title', arcfLead:'lead',
       arcfRegionsTitle:'regionsTitle', arcfRegionsLead:'regionsLead',
-      arcfSourcesTitle:'sourcesTitle', arcfSourcesLead:'sourcesLead'
+      arcfSourcesTitle:'sourcesTitle', arcfSourcesLead:'sourcesLead',
+      arcfMapNote:'mapNote'
     };
     Object.keys(map).forEach(function(id){
       var el = document.getElementById(id);
@@ -432,6 +466,8 @@
       if(d.summary){ html += '<p class="arcf-detail-summary">' + esc(d.summary) + '</p>'; }
       var regionTerms = (d.taxonomy || []).map(function(id){ return tagButton('term', id, termName(id)); }).join('');
       if(regionTerms){ html += '<h4>' + esc(t('terms')) + '</h4><ul class="arcf-detail-tags">' + regionTerms + '</ul>'; }
+      var regionSources = linkedSources(item).map(function(s){ return tagButton('source', s.id, label(s)); }).join('');
+      if(regionSources){ html += '<h4>' + esc(t('relatedSources')) + '</h4><ul class="arcf-detail-tags">' + regionSources + '</ul>'; }
       var related = (d.related || []).filter(function(r){ return r && r.url; });
       if(related.length){
         html += '<h4>' + esc(t('relatedPages')) + '</h4><ul class="arcf-detail-links">' + related.map(function(r){
