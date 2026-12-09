@@ -14,27 +14,22 @@ redirect_from:
 last_modified_at: 2026-12-06
 ---
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ '/files/publications/portal.css' | relative_url }}?v=20261206">
+<link rel="stylesheet" href="{{ '/files/publications/portal.css' | relative_url }}?v=20261209">
 
 <div class="legacy-anchors" aria-hidden="true">
-    <span id="top"></span>
-    <span id="latest-news"></span>
-    <span id="water-memory"></span>
-    <span id="research-topics"></span>
-    <span id="publications"></span>
-    <span id="water-library"></span>
-    <span id="water-taxonomy"></span>
-    <span id="water-terms"></span>
-    <span id="water-regions"></span>
-    <span id="water-sources"></span>
-    <span id="methodology"></span>
-    <span id="axis-khattara"></span>
+  <span id="top"></span>
+  <span id="latest-news"></span>
+  <span id="water-memory"></span>
+  <span id="research-topics"></span>
+  <span id="publications"></span>
+  <span id="water-library"></span>
+  <span id="water-taxonomy"></span>
+  <span id="water-terms"></span>
+  <span id="water-regions"></span>
+  <span id="water-sources"></span>
+  <span id="methodology"></span>
+  <span id="axis-khattara"></span>
 </div>
-
-<a class="skip" href="#stage">تجاوز إلى المحتوى</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
@@ -52,30 +47,31 @@ last_modified_at: 2026-12-06
   </defs>
 </svg>
 
-<section class="mode mode-clep is-on" data-mode-panel="clepsydra">
-  <header class="clep-top">
-    <a class="brand" href="#/clepsydra/water-memory" aria-label="خزانة الماء — الصفحة الأولى">
+<div class="hall">
+
+  <header class="bar">
+    <a class="brand" href="#/clepsydra/water-memory" title="الصفحة الأولى">
       <span class="mark"><svg aria-hidden="true"><use href="#mark"></use></svg></span>
       <span>
         <span class="brand-word">خزانة الماء</span>
         <span class="brand-sub">تاريخ الماء والمجتمع بالمغرب</span>
       </span>
     </a>
-    <nav class="clep-nav" aria-label="روابط عامة">
-      <a href="#/clepsydra/latest-news">المستجدات</a>
-      <a href="#/clepsydra/water-memory">ذاكرة الماء</a>
-      <a href="#/clepsydra/research-topics">المحاور</a>
-      <a href="#/clepsydra/water-library">المكتبة</a>
+    <nav class="bar-nav" aria-label="روابط عامة">
+      <a href="#/clepsydra/latest-news" data-station="latest-news">المستجدات</a>
+      <a href="#/clepsydra/water-memory" data-station="water-memory">ذاكرة الماء</a>
+      <a href="#/clepsydra/research-topics" data-station="research-topics">المحاور</a>
+      <a href="#/clepsydra/water-library" data-station="water-library">المكتبة</a>
     </nav>
-    <div class="clep-tools">
+    <div class="bar-tools">
       <a class="icon-btn" href="{{ '/' | relative_url }}" aria-label="الصفحة الرئيسية للموقع" title="الصفحة الرئيسية"><svg width="17" height="17" aria-hidden="true"><use href="#i-home"></use></svg></a>
-      <button type="button" class="icon-btn" data-act="palette" aria-label="بحث شامل"><svg width="17" height="17" aria-hidden="true"><use href="#i-search"></use></svg></button>
-      <button type="button" class="icon-btn" data-act="about" aria-label="عن الخزانة">؟</button>
+      <button type="button" class="icon-btn" data-open-search aria-label="بحث شامل" title="بحث شامل (Ctrl/⌘ + K)"><svg width="17" height="17" aria-hidden="true"><use href="#i-search"></use></svg></button>
+      <button type="button" class="icon-btn" data-open-about aria-label="عن الخزانة" title="عن الخزانة">؟</button>
     </div>
   </header>
 
-  <nav class="clep-quickexit" aria-label="خروج سريع إلى الموقع">
-    <span class="clep-quickexit-label">خروج سريع</span>
+  <nav class="quickexit" aria-label="خروج سريع إلى الموقع">
+    <span class="quickexit-label">خروج سريع</span>
     <a href="{{ '/' | relative_url }}">الرئيسية</a>
     <a href="{{ '/articles/' | relative_url }}">المقالات</a>
     <a href="{{ '/scientists/' | relative_url }}">العلماء</a>
@@ -83,102 +79,152 @@ last_modified_at: 2026-12-06
     <a href="{{ '/contact/' | relative_url }}">اتصل بنا</a>
   </nav>
 
-  <div class="clep-stage" id="stage">
-    <div class="clep-instrument-col">
-      <div class="clep-dial" id="clepDial" aria-label="مزولة المحطات الست"></div>
-      <p class="clep-hint">ستّ محطّات · دائرة واحدة · اختر لتدخل</p>
-      <ol class="clep-seals" id="clepSeals" aria-label="محطات المزولة"></ol>
+  <section class="hero">
+    <p class="eyebrow">بوابة معرفية · أرشيف حيّ</p>
+    <h1>الأبحاث والمنشورات <em>والمستجدات</em></h1>
+    <p class="lede">ستُّ محطّات على مجرى واحد: الخبر العابر، والأرشيف الموثّق، والمحاور، والمنشورات، والمكتبة، والمعجم. اتبع الماء من المنبع إلى المصب، أو انتقل مباشرةً إلى ما تبحث عنه.</p>
+    <ul class="facts">
+      <li><b>6</b> محطات</li>
+      <li><b>16</b> مصدراً</li>
+      <li><b>4</b> منشورات</li>
+      <li>آخر تحديث: 6 دجنبر 2026</li>
+    </ul>
+  </section>
+
+  <section class="river" id="stage" aria-labelledby="riverTitle">
+    <h2 class="sr-only" id="riverTitle">محطات المجرى الست</h2>
+    <svg class="river-art" viewBox="0 0 800 230" aria-hidden="true" focusable="false">
+      <path class="river-bank" d="M770 70 C680 20 640 150 560 105 S430 30 360 105 S210 170 150 100 S60 60 30 110"/>
+      <path class="river-line" d="M770 70 C680 20 640 150 560 105 S430 30 360 105 S210 170 150 100 S60 60 30 110"/>
+      <path class="river-flow" d="M770 70 C680 20 640 150 560 105 S430 30 360 105 S210 170 150 100 S60 60 30 110"/>
+    </svg>
+
+    <div class="stations" role="group" aria-label="المحطات الست على مجرى النهر">
+      <button type="button" class="stn" style="--x:92.5%;--y:27.826%" data-station="latest-news" aria-label="01 المستجدات — أخبار وتحديثات">
+        <span class="stn-dot" aria-hidden="true">01</span>
+        <span class="stn-text"><b>المستجدات</b><small>أخبار وتحديثات</small></span>
+      </button>
+      <button type="button" class="stn" style="--x:75%;--y:43.478%" data-station="water-memory" aria-label="02 ذاكرة الماء — أرشيف موثّق">
+        <span class="stn-dot" aria-hidden="true">02</span>
+        <span class="stn-text"><b>ذاكرة الماء</b><small>أرشيف موثّق</small></span>
+      </button>
+      <button type="button" class="stn" style="--x:58.75%;--y:30.435%" data-station="research-topics" aria-label="03 محاور البحث والمنهج — الإطار النظري">
+        <span class="stn-dot" aria-hidden="true">03</span>
+        <span class="stn-text"><b>المحاور</b><small>الإطار النظري</small></span>
+      </button>
+      <button type="button" class="stn" style="--x:45%;--y:45.652%" data-station="publications" aria-label="04 المنشورات والأبحاث — أبحاث منشورة">
+        <span class="stn-dot" aria-hidden="true">04</span>
+        <span class="stn-text"><b>المنشورات</b><small>أبحاث منشورة</small></span>
+      </button>
+      <button type="button" class="stn" style="--x:28.75%;--y:65.217%" data-station="water-library" aria-label="05 مكتبة الماء — ببليوغرافيا">
+        <span class="stn-dot" aria-hidden="true">05</span>
+        <span class="stn-text"><b>المكتبة</b><small>ببليوغرافيا</small></span>
+      </button>
+      <button type="button" class="stn" style="--x:13.75%;--y:41.304%" data-station="water-taxonomy" aria-label="06 المعجم والمناطق والمصادر — المعجم والوثائق">
+        <span class="stn-dot" aria-hidden="true">06</span>
+        <span class="stn-text"><b>المعجم</b><small>مناطق ومصادر</small></span>
+      </button>
     </div>
 
-    <div class="clep-content-col">
-      <div class="clep-intro">
-        <p class="eyebrow">بوابة معرفية · أرشيف حيّ</p>
-        <h1>الأبحاث والمنشورات <em>والمستجدات</em></h1>
-        <p>ستُّ محطّات على مجرى واحد: الخبر العابر، والأرشيف الموثّق، والمحاور، والمنشورات، والمكتبة، والمعجم. اختر محطةً من المزولة، أو انتقل مباشرةً إلى ما تبحث عنه.</p>
-        <div class="clep-meta">
-          <span><b>6</b> أحداث موثّقة</span><span class="sep"></span>
-          <span><b>16</b> مصدراً</span><span class="sep"></span>
-          <span><b>4</b> منشورات</span><span class="sep"></span>
-          <span>آخر تحديث: 6 دجنبر 2026</span>
+    <p class="river-cap"><span>المنبع · ما يتجدّد</span><span>المصب · جهاز المرجع</span></p>
+  </section>
+
+  <article class="panel" id="stationPanel" aria-live="polite" aria-busy="false">
+    <div class="panel-overview">
+      <p class="panel-kicker">مجرى واحد · ست محطات</p>
+      <h2 id="panelTitle">اختر محطة من المجرى</h2>
+      <p>من المنبع إلى المصب: المستجدات، فذاكرة الماء، فمحاور البحث، فالمنشورات، فمكتبة الماء، ثم المعجم والمناطق والمصادر. تُحمَّل بيانات كل محطة عند فتحها وحدها.</p>
+      <p class="panel-hint">اختر عقدة من مخطط النهر أعلاه، أو استخدم البحث الشامل (Ctrl/⌘ + K)، أو ابدأ من المحطة التالية.</p>
+    </div>
+  </article>
+
+  <details class="jump">
+    <summary><span>انتقل إلى صفحات الموقع</span><span class="plus" aria-hidden="true">+</span></summary>
+    <div class="jump-groups">
+      <div>
+        <span class="jump-label">الموقع الرئيسي</span>
+        <div class="jump-links">
+          <a href="{{ '/' | relative_url }}">الرئيسية</a>
+          <a href="{{ '/articles/' | relative_url }}">أبحاث ومقالات</a>
+          <a href="{{ '/archive/' | relative_url }}">الأرشيف الرقمي</a>
+          <a href="{{ '/scientists/' | relative_url }}">شخصيات تاريخية</a>
+          <a href="{{ '/publications/' | relative_url }}">المستجدات والمنشورات</a>
+          <a href="{{ '/about/' | relative_url }}">السيرة الذاتية</a>
+          <a href="{{ '/services/' | relative_url }}">الخدمات</a>
+          <a href="{{ '/contact/' | relative_url }}">اتصل بنا</a>
         </div>
       </div>
-
-      <article class="basin" id="clepBasin" aria-live="polite"></article>
-
-      <nav class="clep-jump" aria-labelledby="clepJumpTitle">
-        <div class="clep-jump-head">
-          <span class="clep-jump-kicker">خارج الخزانة</span>
-          <h2 id="clepJumpTitle">انتقل إلى صفحات الموقع</h2>
+      <div>
+        <span class="jump-label">داخل خزانة الماء</span>
+        <div class="jump-links">
+          <a href="#/clepsydra/latest-news">المستجدات</a>
+          <a href="#/clepsydra/water-memory">ذاكرة الماء</a>
+          <a href="#/clepsydra/research-topics">محاور البحث</a>
+          <a href="#/clepsydra/publications">المنشورات والأبحاث</a>
+          <a href="#/clepsydra/water-library">مكتبة الماء</a>
+          <a href="#/clepsydra/water-taxonomy">المعجم والمناطق والمصادر</a>
         </div>
-        <div class="clep-jump-groups">
-          <div class="clep-jump-group">
-            <span class="clep-jump-label">الموقع الرئيسي</span>
-            <div class="clep-jump-links">
-              <a href="{{ '/' | relative_url }}">الرئيسية</a>
-              <a href="{{ '/articles/' | relative_url }}">أبحاث ومقالات</a>
-              <a href="{{ '/archive/' | relative_url }}">الأرشيف الرقمي</a>
-              <a href="{{ '/scientists/' | relative_url }}">شخصيات تاريخية</a>
-              <a href="{{ '/publications/' | relative_url }}">المستجدات والمنشورات</a>
-              <a href="{{ '/about/' | relative_url }}">السيرة الذاتية</a>
-              <a href="{{ '/services/' | relative_url }}">الخدمات</a>
-              <a href="{{ '/contact/' | relative_url }}">اتصل بنا</a>
-            </div>
-          </div>
-          <div class="clep-jump-group">
-            <span class="clep-jump-label">داخل خزانة الماء</span>
-            <div class="clep-jump-links">
-              <a href="#/clepsydra/latest-news">المستجدات</a>
-              <a href="#/clepsydra/water-memory">ذاكرة الماء</a>
-              <a href="#/clepsydra/research-topics">محاور البحث</a>
-              <a href="#/clepsydra/publications">المنشورات والأبحاث</a>
-              <a href="#/clepsydra/water-library">مكتبة الماء</a>
-              <a href="#/clepsydra/water-taxonomy">المعجم والمناطق والمصادر</a>
-            </div>
-          </div>
-          <div class="clep-jump-group">
-            <span class="clep-jump-label">روابط خارجية</span>
-            <div class="clep-jump-links">
-              <a href="https://orcid.org/0009-0007-1033-7415" target="_blank" rel="noopener noreferrer">ORCID<svg width="12" height="12" aria-hidden="true"><use href="#i-external"></use></svg></a>
-              <a href="https://scholar.google.com/citations?user=yDZ8H28AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar<svg width="12" height="12" aria-hidden="true"><use href="#i-external"></use></svg></a>
-              <a href="https://www.linkedin.com/in/aziz-fardane/" target="_blank" rel="noopener noreferrer">LinkedIn<svg width="12" height="12" aria-hidden="true"><use href="#i-external"></use></svg></a>
-            </div>
-          </div>
+      </div>
+      <div>
+        <span class="jump-label">روابط خارجية</span>
+        <div class="jump-links">
+          <a href="https://orcid.org/0009-0007-1033-7415" target="_blank" rel="noopener noreferrer">ORCID<svg width="12" height="12" aria-hidden="true"><use href="#i-external"></use></svg></a>
+          <a href="https://scholar.google.com/citations?user=yDZ8H28AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar<svg width="12" height="12" aria-hidden="true"><use href="#i-external"></use></svg></a>
+          <a href="https://www.linkedin.com/in/aziz-fardane/" target="_blank" rel="noopener noreferrer">LinkedIn<svg width="12" height="12" aria-hidden="true"><use href="#i-external"></use></svg></a>
         </div>
-      </nav>
-
-      <footer class="clep-foot">
-        <p>خزانة الماء — أرشيف حيّ موثّق. لا سجلّ بلا مصدر.</p>
-        <button type="button" class="station-next" data-act="next-section">
-          المحطة التالية <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"></use></svg>
-        </button>
-      </footer>
+      </div>
     </div>
-  </div>
-</section>
+  </details>
 
-<div class="sheet" id="sheet" hidden>
-  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-    <button type="button" class="sheet-close" data-act="close-sheet" aria-label="إغلاق"><svg width="16" height="16" aria-hidden="true"><use href="#i-close"></use></svg></button>
-    <div class="sheet-body" id="sheetBody"></div>
-  </div>
+  <footer class="foot">
+    <p>خزانة الماء — أرشيف حيّ موثّق. لا سجلّ بلا مصدر.</p>
+    <button type="button" class="btn-next" data-next>
+      المحطة التالية <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"></use></svg>
+    </button>
+  </footer>
+
 </div>
 
-<div class="palette" id="palette" hidden>
-  <div class="palette-card" role="dialog" aria-modal="true" aria-label="البحث الشامل">
-    <div class="palette-input">
-      <svg width="18" height="18" aria-hidden="true" style="color:var(--muted)"><use href="#i-search"></use></svg>
-      <input id="paletteInput" type="search" placeholder="ابحث في الأحداث والمصادر والمنشورات والمصطلحات…" autocomplete="off" aria-label="عبارة البحث">
-      <span class="kbd">Esc</span>
-    </div>
-    <div class="palette-list" id="paletteList" role="listbox" aria-label="نتائج البحث"></div>
-    <div class="palette-foot"><span>↑ ↓ للتنقل · Enter للفتح</span><span>55 مدخلاً في الفهرس</span></div>
+<dialog class="dlg" id="searchDialog" aria-labelledby="searchTitle">
+  <div class="dlg-head">
+    <h2 id="searchTitle">البحث الشامل</h2>
+    <button type="button" class="dlg-x" data-close-dialog aria-label="إغلاق البحث"><svg width="16" height="16" aria-hidden="true"><use href="#i-close"></use></svg></button>
   </div>
-</div>
+  <div class="search-input">
+    <svg aria-hidden="true"><use href="#i-search"></use></svg>
+    <label class="sr-only" for="searchInput">ابحث في الأحداث والمصادر والمنشورات والمصطلحات</label>
+    <input id="searchInput" type="search" placeholder="ابحث في الأحداث والمصادر والمنشورات والمصطلحات…" autocomplete="off" aria-controls="searchResults">
+    <span class="search-kbd" aria-hidden="true">Esc</span>
+  </div>
+  <div class="results" id="searchResults" role="listbox" aria-label="نتائج البحث"></div>
+  <div class="search-foot"><span>↑ ↓ للتنقل · Enter للفتح</span><span data-search-count>56 مدخلاً في الفهرس</span></div>
+</dialog>
+
+<dialog class="dlg" id="aboutDialog" aria-labelledby="aboutTitle">
+  <div class="dlg-head">
+    <h2 id="aboutTitle">عن الخزانة</h2>
+    <button type="button" class="dlg-x" data-close-dialog aria-label="إغلاق"><svg width="16" height="16" aria-hidden="true"><use href="#i-close"></use></svg></button>
+  </div>
+  <div class="dlg-body">
+    <h3>خزانة الماء</h3>
+    <p>بوابة معرفية تجمع المستجدات وذاكرة الماء ومحاور البحث والمنشورات ومكتبة الماء والمعجم والمناطق والمصادر. تُعرض المحطات على مجرى واحد من المنبع إلى المصب، وتُحمَّل بيانات كل محطة عند فتحها وحدها.</p>
+    <dl>
+      <div><dt>الإعداد العلمي</dt><dd>عزيز فردان — باحث مستقل في تاريخ النظم المائية والعمران</dd></div>
+      <div><dt>آخر تحديث للبيانات</dt><dd>5 دجنبر 2026</dd></div>
+      <div><dt>المنهج</dt><dd>لا سجلّ بلا مصدر: لكل حدث أو مصدر مرجعه، وتُضبط التواريخ بدقة اليوم أو السنة حسب الوثيقة.</dd></div>
+    </dl>
+    <div class="dlg-actions">
+      <a class="btn btn-line" href="{{ '/about/' | relative_url }}">السيرة الذاتية</a>
+      <a class="btn btn-line" href="{{ '/contact/' | relative_url }}">اتصل بنا</a>
+      <a class="btn btn-ghost" href="https://orcid.org/0009-0007-1033-7415" target="_blank" rel="noopener noreferrer">ORCID ↗</a>
+    </div>
+  </div>
+</dialog>
 
 <noscript>
   <div class="portal-noscript" dir="rtl">
     <h1>خزانة الماء</h1>
-    <p>بوابة معرفية تجمع المستجدات وذاكرة الماء ومحاور البحث والمنشورات ومكتبة الماء والمعجم والمناطق والمصادر. يلزم تشغيل JavaScript لعرض المزولة التفاعلية.</p>
+    <p>بوابة معرفية تجمع المستجدات وذاكرة الماء ومحاور البحث والمنشورات ومكتبة الماء والمعجم والمناطق والمصادر. يلزم تشغيل JavaScript لعرض مخطط النهر التفاعلي ولوحة المحطات.</p>
     <ul>
       <li><a href="#/clepsydra/latest-news">المستجدات</a></li>
       <li><a href="#/clepsydra/water-memory">ذاكرة الماء</a></li>
@@ -190,5 +236,4 @@ last_modified_at: 2026-12-06
   </div>
 </noscript>
 
-<script src="{{ '/files/publications/data.js' | relative_url }}?v=20261204"></script>
-<script src="{{ '/files/publications/portal.js' | relative_url }}?v=20261204"></script>
+<script src="{{ '/files/publications/portal.js' | relative_url }}?v=20261208"></script>
