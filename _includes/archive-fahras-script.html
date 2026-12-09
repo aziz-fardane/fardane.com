@@ -569,6 +569,18 @@
     return select(m[1], m[2]);
   }
 
+  /* keep the panel in sync when the hash changes outside the component
+     (back/forward, an edited URL, or an external link) */
+  function onHashChange(){
+    var hash = '';
+    try{ hash = decodeURIComponent(window.location.hash || '').replace(/^#/, ''); }
+    catch(e){ hash = String(window.location.hash || '').replace(/^#/, ''); }
+    if(!hash){ resetDetail(); return; }
+    var m = hash.match(/^(domain|term|region|source|page)-(.+)$/);
+    if(m){ select(m[1], m[2]); }
+  }
+  window.addEventListener('hashchange', onHashChange);
+
   function updateThemeButton(){
     if(!themeBtn){ return; }
     var dark = root.getAttribute('data-theme') === 'dark';
