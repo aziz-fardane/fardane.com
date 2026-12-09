@@ -90,6 +90,7 @@
 
   #archiveFahras .arcf-status{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin:1.15rem 0 .2rem}
   #archiveFahras .arcf-status p{margin:0;color:var(--arcf-mut);font-size:.84rem}
+  #archiveFahras .arcf-status .arcf-keys{margin-inline-start:auto;font-size:.76rem;opacity:.82}
   #archiveFahras .arcf-status strong{color:var(--arcf-ochre-text);font-weight:700}
 
   #archiveFahras .arcf-results{display:block}
@@ -206,6 +207,21 @@
     box-shadow:inset 1px 0 0 rgba(255,255,255,.24),inset -1px 0 0 rgba(0,0,0,.22),0 14px 18px -14px rgba(0,0,0,.65);
   }
   #archiveFahras .arcf-spine:focus-visible{outline:3px solid var(--arcf-focus);outline-offset:3px}
+  #archiveFahras .arcf-bookend{position:relative;flex:0 0 auto;align-self:flex-end;width:30px;height:120px;margin-inline-start:2px}
+  #archiveFahras .arcf-bookend::before{
+    content:"";position:absolute;inset-inline-start:0;bottom:0;width:9px;height:100%;border-radius:3px 3px 0 0;
+    background:linear-gradient(90deg,rgba(255,255,255,.18),rgba(255,255,255,0) 60%),var(--arcf-shelf);
+    box-shadow:inset -1px 0 0 rgba(0,0,0,.28),0 5px 9px -7px rgba(0,0,0,.6);
+  }
+  #archiveFahras .arcf-bookend::after{
+    content:"";position:absolute;inset-inline-start:0;bottom:0;width:100%;height:13px;border-radius:0 4px 3px 3px;
+    background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(0,0,0,.16)),var(--arcf-shelf);
+    box-shadow:0 5px 8px -6px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.05);
+  }
+  #archiveFahras .arcf-bookend span{
+    position:absolute;inset-inline-start:2px;top:20px;width:5px;height:28px;border-radius:2px;
+    background:linear-gradient(180deg,#e8c684,#a97a2f);box-shadow:0 0 0 1px rgba(0,0,0,.22);
+  }
 
   /* لوحة التفاصيل الثابتة */
   #archiveFahras .arcf-detail{
