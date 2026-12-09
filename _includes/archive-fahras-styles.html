@@ -1,0 +1,230 @@
+<!--
+  فهرس الأرشيف — ثلاثة أشكال بحسب النوع (خريطة/رفّ/سجلّ)
+  أنماط محصورة داخل #archiveFahras حتى لا تمس بقية الصفحة.
+-->
+<style data-archive-fahras>
+  #archiveFahras{
+    --arcf-bg:#f4efe4;
+    --arcf-panel:#fbf8f1;
+    --arcf-panel-2:#efe7d6;
+    --arcf-ink:#2b2118;
+    --arcf-mut:#6b5d4d;
+    --arcf-wine:#7a2e3b;
+    --arcf-ochre:#c0702f;
+    --arcf-ochre-text:#8a5a1e;
+    --arcf-water:#2f7f8f;
+    --arcf-line:#d9cdb6;
+    --arcf-line-strong:#c2ae8a;
+    --arcf-focus:#245f8f;
+    --arcf-shelf:#4a3a2c;
+    --arcf-hover:rgba(122,46,59,.08);
+    --arcf-on-accent:#fff;
+    --arcf-shadow:0 1px 2px rgba(34,28,16,.05);
+    background:var(--arcf-bg);
+    color:var(--arcf-ink);
+    font-family:var(--font-reading,"Noto Naskh Arabic",serif);
+    padding:3.4rem 0 3.8rem;
+    border-top:1px solid var(--arcf-line);
+  }
+  #archiveFahras[data-theme="dark"]{
+    --arcf-bg:#17130f;
+    --arcf-panel:#211b15;
+    --arcf-panel-2:#2a231b;
+    --arcf-ink:#efe6d6;
+    --arcf-mut:#b3a690;
+    --arcf-wine:#d98a98;
+    --arcf-ochre:#e0954f;
+    --arcf-ochre-text:#e0954f;
+    --arcf-water:#58b4c4;
+    --arcf-line:#3b3228;
+    --arcf-line-strong:#5a4a38;
+    --arcf-focus:#7fb6df;
+    --arcf-shelf:#3b2e22;
+    --arcf-hover:rgba(217,138,152,.14);
+    --arcf-on-accent:#231a08;
+    --arcf-shadow:0 1px 2px rgba(0,0,0,.36);
+  }
+  #archiveFahras *,
+  #archiveFahras *::before,
+  #archiveFahras *::after{box-sizing:border-box}
+  #archiveFahras [hidden]{display:none!important}
+  #archiveFahras .arcf-inner{max-width:1120px;margin:0 auto;padding:0 1.25rem}
+  #archiveFahras :focus-visible{outline:3px solid var(--arcf-focus);outline-offset:3px}
+
+  #archiveFahras .arcf-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1.2rem;flex-wrap:wrap}
+  #archiveFahras .arcf-eyebrow{margin:0 0 .45rem;color:var(--arcf-ochre-text);font-family:var(--font-heading,"Reem Kufi",sans-serif);font-size:.76rem;font-weight:700;letter-spacing:.08em}
+  #archiveFahras .arcf-title{margin:0;color:var(--arcf-ink);font-family:var(--font-heading,"Reem Kufi",sans-serif);font-size:clamp(1.55rem,1.2rem + 1.2vw,2.2rem);line-height:1.35}
+  #archiveFahras .arcf-lead{margin:.55rem 0 0;max-width:52rem;color:var(--arcf-mut);font-size:1rem;line-height:1.85}
+  #archiveFahras .arcf-theme{
+    appearance:none;flex:0 0 auto;display:inline-flex;align-items:center;gap:.45rem;
+    min-height:40px;padding:.45rem .85rem;border:1px solid var(--arcf-line);border-radius:999px;
+    background:var(--arcf-panel);color:var(--arcf-ink);font:inherit;font-size:.82rem;font-weight:600;
+    cursor:pointer;transition:background .15s ease,border-color .15s ease;
+  }
+  #archiveFahras .arcf-theme::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--arcf-ochre);box-shadow:0 0 0 3px var(--arcf-hover)}
+  #archiveFahras .arcf-theme:hover{border-color:var(--arcf-ochre)}
+  #archiveFahras .arcf-theme[aria-pressed="true"]{background:var(--arcf-panel-2);border-color:var(--arcf-ochre)}
+
+  #archiveFahras .arcf-toolbar{
+    margin-top:1.15rem;padding:1rem;border:1px solid var(--arcf-line);border-radius:14px;
+    background:var(--arcf-panel);box-shadow:var(--arcf-shadow);
+  }
+  #archiveFahras .arcf-search label{display:block;margin:0 0 .45rem;color:var(--arcf-mut);font-size:.8rem;font-weight:600}
+  #archiveFahras .arcf-input{
+    width:100%;min-height:46px;padding:.6rem .9rem;border:1px solid var(--arcf-line);border-radius:10px;
+    background:var(--arcf-bg);color:var(--arcf-ink);font:inherit;font-size:1rem;
+  }
+  #archiveFahras .arcf-input::placeholder{color:var(--arcf-mut);opacity:.8}
+  #archiveFahras .arcf-input:focus{border-color:var(--arcf-ochre);outline:2px solid var(--arcf-ochre);outline-offset:1px}
+  #archiveFahras .arcf-filters{display:grid;grid-template-columns:1fr;gap:.9rem;margin-top:.95rem}
+  #archiveFahras fieldset{min-width:0;margin:0;padding:0;border:0}
+  #archiveFahras legend{margin:0 0 .4rem;padding:0;color:var(--arcf-mut);font-size:.74rem;font-weight:700;letter-spacing:.03em}
+  #archiveFahras .arcf-chips{display:flex;flex-wrap:wrap;gap:.4rem}
+  #archiveFahras .arcf-chip{
+    appearance:none;border:1px solid var(--arcf-line);background:var(--arcf-panel);
+    color:var(--arcf-ink);border-radius:999px;padding:.34rem .72rem;font:inherit;font-size:.76rem;
+    line-height:1.5;cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease;
+  }
+  #archiveFahras .arcf-chip:hover{border-color:var(--arcf-ochre)}
+  #archiveFahras .arcf-chip[aria-pressed="true"]{background:var(--arcf-wine);border-color:var(--arcf-wine);color:var(--arcf-on-accent);font-weight:700}
+
+  #archiveFahras .arcf-status{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin:1.15rem 0 .2rem}
+  #archiveFahras .arcf-status p{margin:0;color:var(--arcf-mut);font-size:.84rem}
+  #archiveFahras .arcf-status strong{color:var(--arcf-ochre-text);font-weight:700}
+
+  #archiveFahras .arcf-results{display:block}
+  #archiveFahras .arcf-block{
+    margin-top:1rem;padding:1.05rem 1.05rem 1.2rem;border:1px solid var(--arcf-line);
+    border-radius:14px;background:var(--arcf-panel);box-shadow:var(--arcf-shadow);
+  }
+  #archiveFahras .arcf-block-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+  #archiveFahras .arcf-block-title{margin:0;color:var(--arcf-ink);font-family:var(--font-heading,"Reem Kufi",sans-serif);font-size:1.2rem;line-height:1.4}
+  #archiveFahras .arcf-block-lead{margin:.25rem 0 0;max-width:50rem;color:var(--arcf-mut);font-size:.86rem;line-height:1.7}
+  #archiveFahras .arcf-count{
+    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:2.1rem;
+    padding:.16rem .55rem;border:1px solid var(--arcf-line-strong);border-radius:999px;
+    color:var(--arcf-ochre-text);background:var(--arcf-bg);font-family:var(--font-heading,"Reem Kufi",sans-serif);
+    font-size:.76rem;font-weight:700;
+  }
+  #archiveFahras .arcf-empty{
+    margin:.85rem 0 0;padding:1.4rem 1rem;border:1px dashed var(--arcf-line-strong);border-radius:10px;
+    color:var(--arcf-mut);text-align:center;font-size:.9rem;
+  }
+
+  /* خريطة المناطق */
+  #archiveFahras .arcf-map{
+    margin-top:.8rem;overflow-x:auto;overflow-y:hidden;border:1px solid var(--arcf-line);border-radius:12px;
+    background:var(--arcf-bg);-webkit-overflow-scrolling:touch;
+  }
+  #archiveFahras .arcf-map svg{display:block;width:100%;min-width:680px;max-width:920px;height:auto;margin-inline:auto}
+  #archiveFahras .arcf-sea{fill:var(--arcf-water);opacity:.1}
+  #archiveFahras .arcf-sea-label{fill:var(--arcf-mut);font-family:var(--font-reading,"Noto Naskh Arabic",serif);font-size:13px;text-anchor:middle}
+  #archiveFahras .arcf-river{fill:none;stroke:var(--arcf-water);stroke-width:4;stroke-linecap:round;opacity:.34}
+  #archiveFahras .arcf-node{cursor:pointer;outline:none}
+  #archiveFahras .arcf-node circle{fill:var(--arcf-panel-2);stroke:var(--arcf-ochre);stroke-width:2.6;transition:fill .15s ease,stroke-width .15s ease}
+  #archiveFahras .arcf-node text{
+    fill:var(--arcf-ink);font-family:var(--font-heading,"Reem Kufi",sans-serif);font-size:14px;
+    text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:var(--arcf-panel);stroke-width:3px;stroke-linejoin:round;
+  }
+  #archiveFahras .arcf-node:hover circle,
+  #archiveFahras .arcf-node:focus-visible circle,
+  #archiveFahras .arcf-node.on circle{fill:var(--arcf-ochre);stroke-width:3.6}
+  #archiveFahras .arcf-node:focus-visible{outline:none}
+  #archiveFahras .arcf-node:focus-visible circle{stroke:var(--arcf-focus)}
+
+  /* رفّ المصادر */
+  #archiveFahras .arcf-shelf{
+    display:flex;align-items:flex-end;gap:6px;min-height:224px;margin-top:.8rem;padding:26px 10px 0;
+    border-bottom:8px solid var(--arcf-shelf);border-radius:0 0 8px 8px;
+    overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;-webkit-overflow-scrolling:touch;
+  }
+  #archiveFahras .arcf-spine{
+    appearance:none;flex:0 0 auto;width:52px;height:var(--spine-h,180px);padding:12px 6px;
+    border:0;border-radius:5px 5px 0 0;background:var(--spine-bg,#7a2e3b);color:#fff;
+    writing-mode:vertical-rl;text-orientation:mixed;overflow:hidden;cursor:pointer;
+    font-family:var(--font-heading,"Reem Kufi",sans-serif);font-size:.92rem;line-height:1.25;text-align:center;
+    box-shadow:inset 3px 0 0 rgba(255,255,255,.22),inset -3px 0 0 rgba(0,0,0,.18);
+    transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;
+  }
+  #archiveFahras .arcf-spine-title{display:block}
+  #archiveFahras .arcf-spine:hover,
+  #archiveFahras .arcf-spine:focus-visible,
+  #archiveFahras .arcf-spine.on{transform:translateY(-13px);filter:brightness(1.07);box-shadow:inset 3px 0 0 rgba(255,255,255,.28),inset -3px 0 0 rgba(0,0,0,.2),0 10px 16px -14px rgba(0,0,0,.55)}
+  #archiveFahras .arcf-spine:focus-visible{outline:3px solid var(--arcf-focus);outline-offset:3px}
+
+  /* سجلّ الصفحات */
+  #archiveFahras .arcf-ledger{list-style:none;margin:.7rem 0 0;padding:0}
+  #archiveFahras .arcf-ledger li{margin:0;padding:0}
+  #archiveFahras .arcf-row{
+    appearance:none;display:flex;align-items:baseline;gap:10px;width:100%;
+    padding:.56rem .4rem;border:0;border-bottom:1px solid var(--arcf-line);
+    background:transparent;color:var(--arcf-ink);font:inherit;font-size:.95rem;text-align:start;cursor:pointer;
+    transition:background .15s ease;
+  }
+  #archiveFahras .arcf-row:hover,
+  #archiveFahras .arcf-row:focus-visible,
+  #archiveFahras .arcf-row.on{background:var(--arcf-hover)}
+  #archiveFahras .arcf-row:focus-visible{outline:2px solid var(--arcf-focus);outline-offset:-2px}
+  #archiveFahras .arcf-row-num{flex:0 0 auto;width:2.1em;color:var(--arcf-ochre-text);font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:500}
+  #archiveFahras .arcf-row-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+  #archiveFahras .arcf-row-dots{flex:1 1 auto;min-width:1.5rem;height:.55em;border-bottom:2px dotted var(--arcf-line-strong)}
+  #archiveFahras .arcf-row-kind{flex:0 0 auto;color:var(--arcf-mut);font-size:.76rem}
+
+  /* لوحة التفاصيل الثابتة */
+  #archiveFahras .arcf-detail{
+    position:sticky;bottom:max(10px,env(safe-area-inset-bottom));z-index:25;
+    margin-top:1rem;padding:.9rem 1.1rem 1rem;border:1px solid var(--arcf-line);
+    border-inline-start:4px solid var(--arcf-ochre);border-radius:12px;
+    background:var(--arcf-panel);box-shadow:0 14px 34px -26px rgba(0,0,0,.55);
+    max-height:min(42vh,340px);overflow:auto;scrollbar-width:thin;
+  }
+  #archiveFahras .arcf-detail-head{display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+  #archiveFahras .arcf-detail-kind{margin:0;color:var(--arcf-ochre-text);font-family:var(--font-heading,"Reem Kufi",sans-serif);font-size:.72rem;font-weight:700;letter-spacing:.06em}
+  #archiveFahras .arcf-detail h3{margin:.12rem 0 .3rem;color:var(--arcf-ink);font-family:var(--font-heading,"Reem Kufi",sans-serif);font-size:1.12rem;line-height:1.45}
+  #archiveFahras .arcf-detail-close{
+    appearance:none;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+    min-width:40px;min-height:40px;border:1px solid var(--arcf-line);border-radius:8px;
+    background:transparent;color:var(--arcf-mut);font:inherit;font-size:1.15rem;line-height:1;cursor:pointer;
+  }
+  #archiveFahras .arcf-detail-close:hover{border-color:var(--arcf-ochre);color:var(--arcf-ink)}
+  #archiveFahras .arcf-detail-summary{margin:.1rem 0 .35rem;color:var(--arcf-mut);font-size:.92rem;line-height:1.75}
+  #archiveFahras .arcf-detail-meta{margin:.15rem 0;color:var(--arcf-mut);font-size:.82rem;line-height:1.7}
+  #archiveFahras .arcf-detail-url{margin:.2rem 0;color:var(--arcf-mut);font-family:"IBM Plex Mono",monospace;font-size:.76rem;direction:ltr;text-align:start;overflow-wrap:anywhere}
+  #archiveFahras .arcf-detail h4{margin:.65rem 0 .25rem;color:var(--arcf-ink);font-family:var(--font-heading,"Reem Kufi",sans-serif);font-size:.84rem}
+  #archiveFahras .arcf-detail-tags{display:flex;flex-wrap:wrap;gap:.3rem;margin:0;padding:0;list-style:none}
+  #archiveFahras .arcf-tag{
+    appearance:none;border:1px solid var(--arcf-line);border-radius:999px;background:var(--arcf-bg);
+    color:var(--arcf-ink);padding:.18rem .55rem;font:inherit;font-size:.74rem;cursor:pointer;
+  }
+  #archiveFahras .arcf-tag:hover{border-color:var(--arcf-ochre)}
+  #archiveFahras .arcf-detail-links{margin:0;padding:0;list-style:none}
+  #archiveFahras .arcf-detail-links li{margin:.12rem 0}
+  #archiveFahras .arcf-detail-links a{color:var(--arcf-wine);text-decoration:underline;text-underline-offset:3px;font-size:.84rem}
+  #archiveFahras .arcf-detail-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.8rem}
+  #archiveFahras .arcf-detail-open{
+    display:inline-flex;align-items:center;gap:.35rem;padding:.44rem .9rem;border-radius:8px;
+    background:var(--arcf-wine);color:var(--arcf-on-accent);text-decoration:none;font-size:.84rem;font-weight:700;
+  }
+  #archiveFahras .arcf-detail-open:hover{filter:brightness(1.08)}
+  #archiveFahras .arcf-detail-secondary{
+    appearance:none;padding:.4rem .8rem;border:1px solid var(--arcf-line);border-radius:8px;
+    background:transparent;color:var(--arcf-ink);font:inherit;font-size:.78rem;cursor:pointer;
+  }
+  #archiveFahras .arcf-detail-secondary:hover{border-color:var(--arcf-ochre)}
+  #archiveFahras .arcf-detail-empty{margin:0;color:var(--arcf-mut);font-size:.88rem;line-height:1.7}
+
+  @media (min-width:760px){
+    #archiveFahras .arcf-filters{grid-template-columns:1fr 1.35fr auto}
+  }
+  @media (max-width:520px){
+    #archiveFahras{padding-top:2.4rem}
+    #archiveFahras .arcf-block{padding:.85rem .75rem 1rem}
+    #archiveFahras .arcf-spine{width:46px;font-size:.84rem}
+    #archiveFahras .arcf-detail{padding:.8rem .85rem .9rem;max-height:46vh}
+    #archiveFahras .arcf-row{font-size:.88rem;gap:7px}
+    #archiveFahras .arcf-row-num{width:1.8em}
+  }
+  @media (prefers-reduced-motion:reduce){
+    #archiveFahras *{scroll-behavior:auto!important;transition:none!important}
+  }
+</style>

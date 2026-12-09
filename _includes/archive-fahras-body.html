@@ -1,0 +1,112 @@
+<!--
+  فهرس الأرشيف — ثلاثة أشكال بحسب النوع، ولوحة تفاصيل ثابتة أسفل الصفحة.
+  كل البيانات تُقرأ من ke-data المنشور مسبقاً في الصفحة.
+-->
+<section id="archiveFahras" aria-labelledby="arcfTitle">
+  <div class="arcf-inner">
+    <div class="arcf-head">
+      <div>
+        <p class="arcf-eyebrow" id="arcfEyebrow">الفهرس</p>
+        <h2 class="arcf-title" id="arcfTitle">ثلاثة أشكال لثلاثة أنواع</h2>
+        <p class="arcf-lead" id="arcfLead">
+          المناطق على خريطة تخطيطية، والمصادر على رفّ مخطوطات، والصفحات في سجلّ مرقّم.
+          اختر أي عنصر لتظهر تفاصيله في اللوحة الثابتة أسفل الصفحة، دون أن تنتقل من مكانك.
+        </p>
+      </div>
+      <button type="button" class="arcf-theme" id="arcfTheme" aria-pressed="false">الوضع الداكن</button>
+    </div>
+
+    <div class="arcf-toolbar">
+      <div class="arcf-search">
+        <label for="archiveQuery" id="arcfSearchLabel">ابحث داخل الفهرس</label>
+        <input type="search" id="archiveQuery" autocomplete="off" class="arcf-input"
+               placeholder="مصطلح، منطقة، مصدر، أو عنوان صفحة">
+      </div>
+
+      <div class="arcf-filters">
+        <fieldset>
+          <legend id="arcfTypesLegend">النوع</legend>
+          <div id="archiveTypes" class="arcf-chips"></div>
+        </fieldset>
+        <fieldset>
+          <legend id="arcfDomainsLegend">المجال</legend>
+          <div id="archiveDomains" class="arcf-chips"></div>
+        </fieldset>
+        <fieldset>
+          <legend id="arcfLangLegend">لغة العرض</legend>
+          <div class="arcf-chips">
+            <button type="button" class="arcf-chip arc-lang" data-lang="ar" aria-pressed="true">العربية</button>
+            <button type="button" class="arcf-chip arc-lang" data-lang="en" aria-pressed="false">EN</button>
+            <button type="button" class="arcf-chip arc-lang" data-lang="fr" aria-pressed="false">FR</button>
+          </div>
+        </fieldset>
+      </div>
+    </div>
+
+    <div class="arcf-status">
+      <p id="archiveStatsLine" role="status" aria-live="polite"></p>
+    </div>
+
+    <div id="archiveResults" class="arcf-results">
+      <section class="arcf-block" id="arcfRegionsBlock" aria-labelledby="arcfRegionsTitle">
+        <div class="arcf-block-head">
+          <div>
+            <h3 class="arcf-block-title" id="arcfRegionsTitle">المناطق · خريطة أحواض</h3>
+            <p class="arcf-block-lead" id="arcfRegionsLead">
+              مواقع تقريبية وخطوط تخطيطية تربط المناطق، لا تمثّل مسارات مياه حقيقية.
+            </p>
+          </div>
+          <span class="arcf-count" id="arcfRegionsCount" aria-label="عدد المناطق">0</span>
+        </div>
+        <div class="arcf-map">
+          <svg id="arcfMap" viewBox="0 0 800 400" role="group" aria-label="خريطة تخطيطية للمناطق">
+            <rect class="arcf-sea" width="180" height="400" rx="6"></rect>
+            <text class="arcf-sea-label" id="arcfSeaLabel" x="90" y="200">المحيط الأطلسي</text>
+            <g id="arcfRivers" aria-hidden="true"></g>
+            <g id="arcfNodes"></g>
+          </svg>
+        </div>
+        <p class="arcf-empty" id="arcfMapEmpty" hidden>لا توجد مناطق مطابقة.</p>
+      </section>
+
+      <section class="arcf-block" id="arcfSourcesBlock" aria-labelledby="arcfSourcesTitle">
+        <div class="arcf-block-head">
+          <div>
+            <h3 class="arcf-block-title" id="arcfSourcesTitle">المصادر · رفّ مخطوطات</h3>
+            <p class="arcf-block-lead" id="arcfSourcesLead">
+              كل مصدر كعب كتاب عمودي؛ اختر الكعب ليظهر وصفه ورابطه في اللوحة أسفل الصفحة.
+            </p>
+          </div>
+          <span class="arcf-count" id="arcfSourcesCount" aria-label="عدد المصادر">0</span>
+        </div>
+        <div class="arcf-shelf" id="arcfShelf" role="group" aria-label="رف المصادر"></div>
+        <p class="arcf-empty" id="arcfShelfEmpty" hidden>لا توجد مصادر مطابقة.</p>
+      </section>
+
+      <section class="arcf-block" id="arcfPagesBlock" aria-labelledby="arcfPagesTitle">
+        <div class="arcf-block-head">
+          <div>
+            <h3 class="arcf-block-title" id="arcfPagesTitle">الصفحات · سجلّ الموقع</h3>
+            <p class="arcf-block-lead" id="arcfPagesLead">
+              صفوف مرقّمة تصل العنوان بنوعه بخط منقّط، كفهرس الكتب القديمة.
+            </p>
+          </div>
+          <span class="arcf-count" id="arcfPagesCount" aria-label="عدد الصفحات">0</span>
+        </div>
+        <ol class="arcf-ledger" id="arcfLedger"></ol>
+        <p class="arcf-empty" id="arcfLedgerEmpty" hidden>لا توجد صفحات مطابقة.</p>
+      </section>
+
+      <aside class="arcf-detail" id="archiveDetail" aria-live="polite" aria-labelledby="archiveDetailTitle">
+        <div class="arcf-detail-head">
+          <p class="arcf-detail-kind" id="archiveDetailKind">الفهرس</p>
+          <button type="button" class="arcf-detail-close" id="archiveDetailClose" aria-label="إغلاق التفاصيل" hidden>×</button>
+        </div>
+        <h3 id="archiveDetailTitle">اختر عنصراً</h3>
+        <div id="archiveDetailBody" class="arcf-detail-body">
+          <p class="arcf-detail-empty">اضغط على منطقة أو مصدر أو صفحة لتظهر تفاصيله هنا دون مغادرة مكانك.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

@@ -105,7 +105,10 @@
       if(card){
         card.scrollIntoView({behavior:'smooth', block:'center'});
         var btn = card.querySelector('[data-detail-type]');
+        if(!btn && card.hasAttribute && card.hasAttribute('data-detail-type')){ btn = card; }
         if(btn){ btn.click(); }
+      } else if(window.__arcFahrasFocus){
+        window.__arcFahrasFocus(type, idStr);
       }
     }, 70);
   }

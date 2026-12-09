@@ -1,0 +1,697 @@
+<!--
+  فهرس الأرشيف — سلوك الخريطة والرفّ والسجلّ ولوحة التفاصيل.
+  يقرأ ke-data المنشور مسبقاً، ولا يطلب أي ملف خارجي.
+-->
+<script data-archive-fahras>
+(function(){
+  'use strict';
+  var root = document.getElementById('archiveFahras');
+  if(!root){ return; }
+
+  var dataNode = document.getElementById('ke-data');
+  var D = {domains:[],terms:[],regions:[],sources:[],pages:[]};
+  try{ if(dataNode){ D = JSON.parse(dataNode.textContent) || D; } }catch(e){}
+
+  var REGION_POS = {
+    fez:[420,70],
+    'middle-atlas':[470,140],
+    tadla:[390,200],
+    marrakech:[315,250],
+    'high-atlas':[445,255],
+    sus:[255,330],
+    draa:[525,330],
+    'sijilmassa-tafilalt':[610,245],
+    oases:[665,330]
+  };
+  var REGION_LINKS = [
+    ['fez','middle-atlas'],
+    ['middle-atlas','tadla'],
+    ['tadla','high-atlas'],
+    ['high-atlas','marrakech'],
+    ['marrakech','sus'],
+    ['high-atlas','draa'],
+    ['draa','sijilmassa-tafilalt'],
+    ['draa','oases']
+  ];
+  var SPINE_COLORS = ['#7a2e3b','#9a4f1f','#25666f','#4a3a2c','#8a3b2e','#5b4a2a','#3f5d52','#6e3b57'];
+  var THEME_KEY = 'fardane-archive-theme';
+
+  var state = {q:'', type:'all', domain:'', lang:'ar', selected:null};
+
+  var I18N = {
+    ar:{
+      eyebrow:'الفهرس',
+      title:'ثلاثة أشكال لثلاثة أنواع',
+      lead:'المناطق على خريطة تخطيطية، والمصادر على رفّ مخطوطات، والصفحات في سجلّ مرقّم. اختر أي عنصر لتظهر تفاصيله في اللوحة الثابتة أسفل الصفحة، دون أن تنتقل من مكانك.',
+      regionsTitle:'المناطق · خريطة أحواض',
+      regionsLead:'مواقع تقريبية وخطوط تخطيطية تربط المناطق، لا تمثّل مسارات مياه حقيقية.',
+      sourcesTitle:'المصادر · رفّ مخطوطات',
+      sourcesLead:'كل مصدر كعب كتاب عمودي؛ اختر الكعب ليظهر وصفه ورابطه في اللوحة أسفل الصفحة.',
+      pagesTitle:'الصفحات · سجلّ الموقع',
+      pagesLead:'صفوف مرقّمة تصل العنوان بنوعه بخط منقّط، كفهرس الكتب القديمة.',
+      typeAll:'الكل', typeRegion:'المناطق', typeSource:'المصادر', typePage:'الصفحات',
+      domainAll:'كل المجالات',
+      searchLabel:'ابحث داخل الفهرس',
+      searchPlaceholder:'مصطلح، منطقة، مصدر، أو عنوان صفحة',
+      stats:'عرض {n} عنصراً',
+      statsQuery:' لـ «{q}»',
+      statsDomain:' · المجال: {d}',
+      region:'منطقة', source:'مصدر', page:'صفحة', term:'مصطلح', domain:'مجال',
+      choose:'اختر عنصراً',
+      chooseHint:'اضغط على منطقة أو مصدر أو صفحة لتظهر تفاصيله هنا دون مغادرة مكانك.',
+      details:'تفاصيل',
+      close:'إغلاق التفاصيل',
+      terms:'مصطلحات مرتبطة',
+      relatedPages:'صفحات مرتبطة',
+      relatedRegions:'مناطق مرتبطة',
+      relatedSources:'مصادر مرتبطة',
+      sourceTypeLabel:'نوع المصدر',
+      openExplorer:'عرض في المستكشف التفاعلي',
+      noRegions:'لا توجد مناطق مطابقة.',
+      noSources:'لا توجد مصادر مطابقة.',
+      noPages:'لا توجد صفحات مطابقة.',
+      sea:'المحيط الأطلسي',
+      mapAria:'خريطة تخطيطية للمناطق',
+      themeDark:'الوضع الداكن',
+      themeLight:'الوضع الفاتح',
+      sourceAria:'مصدر',
+      regionAria:'منطقة',
+      pageAria:'صفحة',
+      aliases:'مرادفات',
+      domainOf:'المجال',
+      regionNoLink:'لا يوجد رابط مباشر لهذه المنطقة؛ الصفحات المرتبطة أدناه.',
+      countRegions:'عدد المناطق: {n}',
+      countSources:'عدد المصادر: {n}',
+      countPages:'عدد الصفحات: {n}'
+    },
+    en:{
+      eyebrow:'Index',
+      title:'Three forms for three kinds',
+      lead:'Regions on a schematic map, sources on a manuscript shelf, and pages in a numbered register. Select any item to see its details in the fixed panel at the bottom of the page, without losing your place.',
+      regionsTitle:'Regions · basin map',
+      regionsLead:'Approximate positions and schematic lines linking regions; they do not represent real watercourses.',
+      sourcesTitle:'Sources · manuscript shelf',
+      sourcesLead:'Each source is a vertical book spine; select a spine to see its description and link in the panel below.',
+      pagesTitle:'Pages · site register',
+      pagesLead:'Numbered rows joining each title to its kind with a dotted leader, like an old book index.',
+      typeAll:'All', typeRegion:'Regions', typeSource:'Sources', typePage:'Pages',
+      domainAll:'All domains',
+      searchLabel:'Search the index',
+      searchPlaceholder:'A term, region, source, or page title',
+      stats:'Showing {n} items',
+      statsQuery:' for “{q}”',
+      statsDomain:' · Domain: {d}',
+      region:'Region', source:'Source', page:'Page', term:'Term', domain:'Domain',
+      choose:'Choose an item',
+      chooseHint:'Select a region, source, or page to see its details here without leaving your place.',
+      details:'Details',
+      close:'Close details',
+      terms:'Related terms',
+      relatedPages:'Related pages',
+      relatedRegions:'Related regions',
+      relatedSources:'Related sources',
+      sourceTypeLabel:'Source type',
+      openExplorer:'Show in the interactive explorer',
+      noRegions:'No matching regions.',
+      noSources:'No matching sources.',
+      noPages:'No matching pages.',
+      sea:'Atlantic',
+      mapAria:'Schematic map of regions',
+      themeDark:'Dark mode',
+      themeLight:'Light mode',
+      sourceAria:'Source',
+      regionAria:'Region',
+      pageAria:'Page',
+      aliases:'Aliases',
+      domainOf:'Domain',
+      regionNoLink:'No direct link for this region; related pages are listed below.',
+      countRegions:'Regions: {n}',
+      countSources:'Sources: {n}',
+      countPages:'Pages: {n}'
+    },
+    fr:{
+      eyebrow:'Index',
+      title:'Trois formes pour trois types',
+      lead:'Les régions sur une carte schématique, les sources sur une étagère de manuscrits et les pages dans un registre numéroté. Sélectionnez un élément pour afficher ses détails dans le panneau fixe en bas de page, sans perdre votre place.',
+      regionsTitle:'Régions · carte des bassins',
+      regionsLead:'Des positions approximatives et des lignes schématiques reliant les régions ; elles ne représentent pas des cours d’eau réels.',
+      sourcesTitle:'Sources · étagère de manuscrits',
+      sourcesLead:'Chaque source est un dos de livre vertical ; sélectionnez un dos pour afficher sa description et son lien dans le panneau ci-dessous.',
+      pagesTitle:'Pages · registre du site',
+      pagesLead:'Des lignes numérotées reliant chaque titre à son type par un pointillé, comme un ancien index de livre.',
+      typeAll:'Tout', typeRegion:'Régions', typeSource:'Sources', typePage:'Pages',
+      domainAll:'Tous les domaines',
+      searchLabel:'Rechercher dans l’index',
+      searchPlaceholder:'Un terme, une région, une source ou un titre de page',
+      stats:'{n} éléments affichés',
+      statsQuery:' pour « {q} »',
+      statsDomain:' · Domaine : {d}',
+      region:'Région', source:'Source', page:'Page', term:'Terme', domain:'Domaine',
+      choose:'Choisir un élément',
+      chooseHint:'Sélectionnez une région, une source ou une page pour afficher ses détails ici sans quitter votre place.',
+      details:'Détails',
+      close:'Fermer les détails',
+      terms:'Termes associés',
+      relatedPages:'Pages associées',
+      relatedRegions:'Régions associées',
+      relatedSources:'Sources associées',
+      sourceTypeLabel:'Type de source',
+      openExplorer:'Afficher dans l’explorateur interactif',
+      noRegions:'Aucune région correspondante.',
+      noSources:'Aucune source correspondante.',
+      noPages:'Aucune page correspondante.',
+      sea:'Atlantique',
+      mapAria:'Carte schématique des régions',
+      themeDark:'Mode sombre',
+      themeLight:'Mode clair',
+      sourceAria:'Source',
+      regionAria:'Région',
+      pageAria:'Page',
+      aliases:'Variantes',
+      domainOf:'Domaine',
+      regionNoLink:'Aucun lien direct pour cette région ; les pages associées sont listées ci-dessous.',
+      countRegions:'Régions : {n}',
+      countSources:'Sources : {n}',
+      countPages:'Pages : {n}'
+    }
+  };
+
+  function t(key){
+    var dict = I18N[state.lang] || I18N.ar;
+    return dict[key] || I18N.ar[key] || key;
+  }
+  function esc(v){
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function norm(v){
+    return String(v == null ? '' : v).toLowerCase()
+      .replace(/[\u064B-\u065F\u0670]/g, '')
+      .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+      .replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ـ/g, '')
+      .replace(/[٠-٩]/g, function(d){ return '0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)]; })
+      .trim();
+  }
+  function pick(o){
+    if(state.lang === 'en'){ return o.en || o.ar || o.id; }
+    if(state.lang === 'fr'){ return o.fr || o.ar || o.id; }
+    return o.ar || o.en || o.id;
+  }
+  function anchorId(type, id){
+    return type + '-' + String(id == null ? '' : id).replace(/[^A-Za-z0-9_-]/g, '-');
+  }
+
+  var termsById = {}, domainsById = {}, domainTermIds = {};
+  (D.terms || []).forEach(function(x){ termsById[x.id] = x; });
+  (D.domains || []).forEach(function(x){ domainsById[x.id] = x; domainTermIds[x.id] = x.terms || []; });
+
+  var byType = {
+    region:(D.regions || []).map(function(x){ return {_type:'region', id:x.id, data:x}; }),
+    source:(D.sources || []).map(function(x){ return {_type:'source', id:x.id, data:x}; }),
+    page:(D.pages || []).map(function(x){ return {_type:'page', id:x.url, data:x}; }),
+    term:(D.terms || []).map(function(x){ return {_type:'term', id:x.id, data:x}; }),
+    domain:(D.domains || []).map(function(x){ return {_type:'domain', id:x.id, data:x}; })
+  };
+
+  function label(item){
+    var d = item.data;
+    if(item._type === 'page'){ return d.ar || d.en || d.id; }
+    if(item._type === 'source'){ return d.ar || d.en || d.fr || d.title || d.id; }
+    return pick(d);
+  }
+  function summary(item){
+    var d = item.data;
+    if(item._type === 'term' || item._type === 'domain'){ return ''; }
+    return d.summary || '';
+  }
+  function domainName(id){
+    var d = domainsById[id];
+    return d ? pick(d) : String(id || '');
+  }
+  function termName(id){
+    var d = termsById[id];
+    return d ? pick(d) : String(id || '');
+  }
+  function taxNames(ids){
+    return (ids || []).map(termName).join(' ');
+  }
+  function hay(item){
+    var d = item.data;
+    if(item._type === 'region'){ return [d.ar,d.en,d.fr,d.summary,d.id,taxNames(d.taxonomy)].join(' '); }
+    if(item._type === 'source'){ return [d.ar,d.en,d.fr,d.type,d.summary,d.id,taxNames(d.taxonomy)].join(' '); }
+    if(item._type === 'page'){ return [d.ar,d.en,d.fr,d.kind,d.summary,d.url].join(' '); }
+    if(item._type === 'term'){ return [d.ar,d.en,d.fr,d.id,d.domain_ar,d.domain_en,d.domain_fr].concat(d.aa || [], d.al || []).join(' '); }
+    return [d.ar,d.en,d.fr,d.id].join(' ');
+  }
+  function matchesDomain(item, id){
+    if(!id){ return true; }
+    if(item._type === 'term'){ return item.data.domain === id; }
+    if(item._type === 'domain'){ return item.data.id === id; }
+    if(item._type === 'page'){ return false; }
+    var termIds = domainTermIds[id] || [];
+    return (item.data.taxonomy || []).some(function(tid){ return termIds.indexOf(tid) !== -1; });
+  }
+  function currentRows(type){
+    var q = norm(state.q);
+    return (byType[type] || []).filter(function(item){
+      if(state.type !== 'all' && state.type !== type){ return false; }
+      if(!matchesDomain(item, state.domain)){ return false; }
+      return !q || norm(hay(item)).indexOf(q) !== -1;
+    });
+  }
+  function findItem(type, id){
+    var list = byType[type] || [];
+    var exact = list.filter(function(x){ return String(x.id) === String(id); })[0];
+    if(exact){ return exact; }
+    if(type === 'page'){
+      var target = 'page-' + String(id == null ? '' : id);
+      return list.filter(function(x){
+        return anchorId('page', x.id) === target || anchorId('page', x.id) === String(id);
+      })[0];
+    }
+    return null;
+  }
+
+  var typesEl = document.getElementById('archiveTypes');
+  var domainsEl = document.getElementById('archiveDomains');
+  var queryEl = document.getElementById('archiveQuery');
+  var statsLine = document.getElementById('archiveStatsLine');
+  var resultsEl = document.getElementById('archiveResults');
+  var nodesEl = document.getElementById('arcfNodes');
+  var riversEl = document.getElementById('arcfRivers');
+  var shelfEl = document.getElementById('arcfShelf');
+  var ledgerEl = document.getElementById('arcfLedger');
+  var mapEmpty = document.getElementById('arcfMapEmpty');
+  var shelfEmpty = document.getElementById('arcfShelfEmpty');
+  var ledgerEmpty = document.getElementById('arcfLedgerEmpty');
+  var regionsBlock = document.getElementById('arcfRegionsBlock');
+  var sourcesBlock = document.getElementById('arcfSourcesBlock');
+  var pagesBlock = document.getElementById('arcfPagesBlock');
+  var regionsCount = document.getElementById('arcfRegionsCount');
+  var sourcesCount = document.getElementById('arcfSourcesCount');
+  var pagesCount = document.getElementById('arcfPagesCount');
+  var panel = document.getElementById('archiveDetail');
+  var panelKind = document.getElementById('archiveDetailKind');
+  var panelTitle = document.getElementById('archiveDetailTitle');
+  var panelBody = document.getElementById('archiveDetailBody');
+  var panelClose = document.getElementById('archiveDetailClose');
+  var themeBtn = document.getElementById('arcfTheme');
+
+  function makeChip(text, attr, value, pressed){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'arcf-chip';
+    b.textContent = text;
+    if(attr){ b.setAttribute(attr, value); }
+    b.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+    return b;
+  }
+  function renderFilters(){
+    if(typesEl){
+      typesEl.innerHTML = '';
+      typesEl.appendChild(makeChip(t('typeAll'), 'data-type', 'all', state.type === 'all'));
+      typesEl.appendChild(makeChip(t('typeRegion'), 'data-type', 'region', state.type === 'region'));
+      typesEl.appendChild(makeChip(t('typeSource'), 'data-type', 'source', state.type === 'source'));
+      typesEl.appendChild(makeChip(t('typePage'), 'data-type', 'page', state.type === 'page'));
+    }
+    if(domainsEl){
+      domainsEl.innerHTML = '';
+      domainsEl.appendChild(makeChip(t('domainAll'), 'data-domain', '', !state.domain));
+      (D.domains || []).forEach(function(d){
+        domainsEl.appendChild(makeChip(pick(d), 'data-domain', d.id, state.domain === d.id));
+      });
+    }
+    root.querySelectorAll('.arc-lang').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === state.lang ? 'true' : 'false');
+    });
+  }
+
+  function renderMap(){
+    if(!nodesEl || !riversEl){ return; }
+    var rows = currentRows('region');
+    var visible = {};
+    rows.forEach(function(item){ visible[item.id] = true; });
+    riversEl.innerHTML = REGION_LINKS.filter(function(pair){
+      return visible[pair[0]] && visible[pair[1]] && REGION_POS[pair[0]] && REGION_POS[pair[1]];
+    }).map(function(pair){
+      var a = REGION_POS[pair[0]], b = REGION_POS[pair[1]];
+      return '<path class="arcf-river" d="M' + a[0] + ' ' + a[1] + ' L' + b[0] + ' ' + b[1] + '"/>';
+    }).join('');
+    nodesEl.innerHTML = rows.map(function(item, i){
+      var p = REGION_POS[item.id];
+      if(!p){ p = [120 + (i % 5) * 120, 80 + Math.floor(i / 5) * 90]; }
+      var name = label(item);
+      var aria = t('regionAria') + ': ' + name + (summary(item) ? ' — ' + summary(item) : '');
+      return '<g class="arcf-node" id="' + esc(anchorId('region', item.id)) + '" data-detail-type="region" data-detail-id="' + esc(item.id) + '" tabindex="0" role="button" aria-label="' + esc(aria) + '">' +
+        '<title>' + esc(name) + '</title>' +
+        '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="14"></circle>' +
+        '<text x="' + p[0] + '" y="' + (p[1] + 34) + '">' + esc(name) + '</text>' +
+      '</g>';
+    }).join('');
+    if(mapEmpty){ mapEmpty.hidden = rows.length > 0; }
+    if(regionsCount){
+      regionsCount.textContent = String(rows.length);
+      regionsCount.setAttribute('aria-label', t('countRegions').replace('{n}', rows.length));
+    }
+    var svg = document.getElementById('arcfMap');
+    if(svg){ svg.setAttribute('aria-label', t('mapAria') + ' — ' + rows.length); }
+  }
+
+  function renderShelf(){
+    if(!shelfEl){ return; }
+    var rows = currentRows('source');
+    shelfEl.innerHTML = rows.map(function(item){
+      var original = 0;
+      for(var i = 0; i < (byType.source || []).length; i++){
+        if(byType.source[i].id === item.id){ original = i; break; }
+      }
+      var name = label(item);
+      var h = 168 + ((original * 37) % 5) * 14 + Math.min(34, Math.max(0, name.length - 18));
+      var color = SPINE_COLORS[original % SPINE_COLORS.length];
+      var aria = t('sourceAria') + ': ' + name + (item.data.type ? ' — ' + item.data.type : '');
+      return '<button type="button" class="arcf-spine" id="' + esc(anchorId('source', item.id)) + '" data-detail-type="source" data-detail-id="' + esc(item.id) + '" style="--spine-bg:' + color + ';--spine-h:' + h + 'px" aria-label="' + esc(aria) + '">' +
+        '<span class="arcf-spine-title">' + esc(name) + '</span>' +
+      '</button>';
+    }).join('');
+    if(shelfEmpty){ shelfEmpty.hidden = rows.length > 0; }
+    if(sourcesCount){
+      sourcesCount.textContent = String(rows.length);
+      sourcesCount.setAttribute('aria-label', t('countSources').replace('{n}', rows.length));
+    }
+  }
+
+  function renderLedger(){
+    if(!ledgerEl){ return; }
+    var rows = currentRows('page');
+    ledgerEl.innerHTML = rows.map(function(item, i){
+      var num = i + 1 < 10 ? '0' + (i + 1) : String(i + 1);
+      var name = label(item);
+      var aria = t('pageAria') + ': ' + name;
+      return '<li><button type="button" class="arcf-row" id="' + esc(anchorId('page', item.id)) + '" data-detail-type="page" data-detail-id="' + esc(item.id) + '" aria-label="' + esc(aria) + '">' +
+        '<span class="arcf-row-num" aria-hidden="true">' + num + '</span>' +
+        '<span class="arcf-row-title">' + esc(name) + '</span>' +
+        '<span class="arcf-row-dots" aria-hidden="true"></span>' +
+        '<span class="arcf-row-kind">' + esc(t('page')) + '</span>' +
+      '</button></li>';
+    }).join('');
+    if(ledgerEmpty){ ledgerEmpty.hidden = rows.length > 0; }
+    if(pagesCount){
+      pagesCount.textContent = String(rows.length);
+      pagesCount.setAttribute('aria-label', t('countPages').replace('{n}', rows.length));
+    }
+  }
+
+  function renderStatsLine(){
+    if(!statsLine){ return; }
+    var total = 0;
+    ['region','source','page'].forEach(function(type){
+      if(state.type === 'all' || state.type === type){ total += currentRows(type).length; }
+    });
+    var text = t('stats').replace('{n}', total);
+    if(state.q){ text += t('statsQuery').replace('{q}', state.q); }
+    if(state.domain){ text += t('statsDomain').replace('{d}', domainName(state.domain)); }
+    statsLine.textContent = text;
+  }
+
+  function render(){
+    if(regionsBlock){ regionsBlock.hidden = !(state.type === 'all' || state.type === 'region'); }
+    if(sourcesBlock){ sourcesBlock.hidden = !(state.type === 'all' || state.type === 'source'); }
+    if(pagesBlock){ pagesBlock.hidden = !(state.type === 'all' || state.type === 'page'); }
+    applyStatic();
+    renderFilters();
+    renderMap();
+    renderShelf();
+    renderLedger();
+    renderStatsLine();
+    if(state.selected){
+      var selectedItem = findItem(state.selected.type, state.selected.id);
+      if(selectedItem){ renderDetail(selectedItem); }
+    }
+    syncActive();
+  }
+
+  function applyStatic(){
+    var map = {
+      arcfEyebrow:'eyebrow', arcfTitle:'title', arcfLead:'lead',
+      arcfRegionsTitle:'regionsTitle', arcfRegionsLead:'regionsLead',
+      arcfSourcesTitle:'sourcesTitle', arcfSourcesLead:'sourcesLead',
+      arcfPagesTitle:'pagesTitle', arcfPagesLead:'pagesLead'
+    };
+    Object.keys(map).forEach(function(id){
+      var el = document.getElementById(id);
+      if(el){ el.textContent = t(map[id]); }
+    });
+    var search = document.getElementById('arcfSearchLabel');
+    if(search){ search.textContent = t('searchLabel'); }
+    var typesLegend = document.getElementById('arcfTypesLegend');
+    if(typesLegend){ typesLegend.textContent = state.lang === 'ar' ? 'النوع' : (state.lang === 'fr' ? 'Type' : 'Kind'); }
+    var domainsLegend = document.getElementById('arcfDomainsLegend');
+    if(domainsLegend){ domainsLegend.textContent = state.lang === 'ar' ? 'المجال' : (state.lang === 'fr' ? 'Domaine' : 'Domain'); }
+    var langLegend = document.getElementById('arcfLangLegend');
+    if(langLegend){ langLegend.textContent = state.lang === 'ar' ? 'لغة العرض' : (state.lang === 'fr' ? 'Langue d’affichage' : 'Display language'); }
+    if(queryEl){ queryEl.placeholder = t('searchPlaceholder'); }
+    var sea = document.getElementById('arcfSeaLabel');
+    if(sea){ sea.textContent = t('sea'); }
+    if(panelClose){ panelClose.setAttribute('aria-label', t('close')); }
+    if(!state.selected){ renderPlaceholder(); }
+    updateThemeButton();
+  }
+
+  function tagButton(type, id, name){
+    if(!name){ return ''; }
+    return '<li><button type="button" class="arcf-tag" data-detail-type="' + esc(type) + '" data-detail-id="' + esc(id) + '">' + esc(name) + '</button></li>';
+  }
+  function actions(url, item){
+    var html = '<div class="arcf-detail-actions">';
+    if(url){
+      html += '<a class="arcf-detail-open" href="' + esc(url) + '">' + esc(t('details')) + ' <span aria-hidden="true">←</span></a>';
+    } else if(item._type === 'region'){
+      html += '<p class="arcf-detail-meta">' + esc(t('regionNoLink')) + '</p>';
+    }
+    if(item._type === 'region' || item._type === 'source' || item._type === 'term' || item._type === 'domain'){
+      html += '<button type="button" class="arcf-detail-secondary" data-explorer-type="' + esc(item._type) + '" data-explorer-id="' + esc(item.id) + '">' + esc(t('openExplorer')) + '</button>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function renderDetail(item){
+    state.selected = {type:item._type, id:String(item.id)};
+    if(!panel || !panelKind || !panelTitle || !panelBody){ return; }
+    var d = item.data;
+    panelKind.textContent = t(item._type);
+    panelTitle.textContent = label(item);
+    if(panelClose){ panelClose.hidden = false; }
+    var html = '';
+    if(item._type === 'region'){
+      if(d.summary){ html += '<p class="arcf-detail-summary">' + esc(d.summary) + '</p>'; }
+      var regionTerms = (d.taxonomy || []).map(function(id){ return tagButton('term', id, termName(id)); }).join('');
+      if(regionTerms){ html += '<h4>' + esc(t('terms')) + '</h4><ul class="arcf-detail-tags">' + regionTerms + '</ul>'; }
+      var related = (d.related || []).filter(function(r){ return r && r.url; });
+      if(related.length){
+        html += '<h4>' + esc(t('relatedPages')) + '</h4><ul class="arcf-detail-links">' + related.map(function(r){
+          return '<li><a href="' + esc(r.url) + '">' + esc(r.title || r.url) + '</a></li>';
+        }).join('') + '</ul>';
+      }
+      html += actions(related.length ? related[0].url : '', item);
+    } else if(item._type === 'source'){
+      if(d.type){ html += '<p class="arcf-detail-meta">' + esc(t('sourceTypeLabel')) + ': ' + esc(d.type) + '</p>'; }
+      if(d.summary){ html += '<p class="arcf-detail-summary">' + esc(d.summary) + '</p>'; }
+      var sourceTerms = (d.taxonomy || []).map(function(id){ return tagButton('term', id, termName(id)); }).join('');
+      if(sourceTerms){ html += '<h4>' + esc(t('terms')) + '</h4><ul class="arcf-detail-tags">' + sourceTerms + '</ul>'; }
+      html += actions(d.url || '', item);
+    } else if(item._type === 'page'){
+      if(d.summary){ html += '<p class="arcf-detail-summary">' + esc(d.summary) + '</p>'; }
+      if(d.url){ html += '<p class="arcf-detail-url">' + esc(d.url) + '</p>'; }
+      html += actions(d.url || '', item);
+    } else if(item._type === 'term'){
+      html += '<p class="arcf-detail-summary">' + esc(label(item)) + '</p>';
+      if(d.domain){
+        html += '<p class="arcf-detail-meta">' + esc(t('domainOf')) + ': <button type="button" class="arcf-tag" data-detail-type="domain" data-detail-id="' + esc(d.domain) + '">' + esc(domainName(d.domain)) + '</button></p>';
+      }
+      var aliases = (d.aa || []).concat(d.al || []);
+      if(aliases.length){ html += '<p class="arcf-detail-meta">' + esc(t('aliases')) + ': ' + esc(aliases.join(' · ')) + '</p>'; }
+      var termRegions = byType.region.filter(function(r){ return (r.data.taxonomy || []).indexOf(d.id) !== -1; })
+        .map(function(r){ return tagButton('region', r.id, label(r)); }).join('');
+      if(termRegions){ html += '<h4>' + esc(t('relatedRegions')) + '</h4><ul class="arcf-detail-tags">' + termRegions + '</ul>'; }
+      var termSources = byType.source.filter(function(s){ return (s.data.taxonomy || []).indexOf(d.id) !== -1; })
+        .map(function(s){ return tagButton('source', s.id, label(s)); }).join('');
+      if(termSources){ html += '<h4>' + esc(t('relatedSources')) + '</h4><ul class="arcf-detail-tags">' + termSources + '</ul>'; }
+      html += actions('', item);
+    } else if(item._type === 'domain'){
+      html += '<p class="arcf-detail-summary">' + esc(label(item)) + '</p>';
+      var domainTerms = (d.terms || []).map(function(id){ return tagButton('term', id, termName(id)); }).join('');
+      if(domainTerms){ html += '<h4>' + esc(t('terms')) + '</h4><ul class="arcf-detail-tags">' + domainTerms + '</ul>'; }
+      html += actions('', item);
+    }
+    panelBody.innerHTML = html;
+  }
+
+  function renderPlaceholder(){
+    if(!panel || !panelKind || !panelTitle || !panelBody){ return; }
+    panelKind.textContent = t('eyebrow');
+    panelTitle.textContent = t('choose');
+    if(panelClose){ panelClose.hidden = true; }
+    panelBody.innerHTML = '<p class="arcf-detail-empty">' + esc(t('chooseHint')) + '</p>';
+  }
+
+  function syncActive(){
+    root.querySelectorAll('.arcf-node.on,.arcf-spine.on,.arcf-row.on').forEach(function(el){ el.classList.remove('on'); });
+    if(!state.selected){ return; }
+    var el = document.getElementById(anchorId(state.selected.type, state.selected.id));
+    if(el){ el.classList.add('on'); }
+  }
+
+  function select(type, id){
+    var item = findItem(type, id);
+    if(!item){ return false; }
+    renderDetail(item);
+    syncActive();
+    try{ window.history.replaceState(null, '', '#' + anchorId(type, item.id)); }catch(e){}
+    return true;
+  }
+
+  function resetDetail(){
+    state.selected = null;
+    renderPlaceholder();
+    syncActive();
+    try{ window.history.replaceState(null, '', window.location.pathname + window.location.search); }catch(e){}
+  }
+
+  function readHash(){
+    var hash = '';
+    try{ hash = decodeURIComponent(window.location.hash || '').replace(/^#/, ''); }
+    catch(e){ hash = String(window.location.hash || '').replace(/^#/, ''); }
+    if(!hash){ return false; }
+    var m = hash.match(/^(domain|term|region|source|page)-(.+)$/);
+    if(!m){ return false; }
+    return select(m[1], m[2]);
+  }
+
+  function updateThemeButton(){
+    if(!themeBtn){ return; }
+    var dark = root.getAttribute('data-theme') === 'dark';
+    themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    themeBtn.textContent = dark ? t('themeLight') : t('themeDark');
+  }
+  function applyTheme(theme){
+    root.setAttribute('data-theme', theme === 'dark' ? 'dark' : 'light');
+    updateThemeButton();
+  }
+  function initTheme(){
+    var saved = null;
+    try{ saved = localStorage.getItem(THEME_KEY); }catch(e){}
+    applyTheme(saved === 'dark' ? 'dark' : 'light');
+  }
+
+  function renderStats(){
+    var box = document.getElementById('archiveStats');
+    if(!box){ return; }
+    var counts = [
+      [(D.domains || []).length, 'مجالاً'],
+      [(D.terms || []).length, 'مصطلحاً'],
+      [(D.regions || []).length, 'منطقة'],
+      [(D.sources || []).length, 'مصدراً'],
+      [(D.pages || []).length, 'صفحة']
+    ];
+    box.innerHTML = counts.map(function(c){
+      return '<div class="bg-white border border-stone-200 rounded-lg p-4"><b class="block text-xl text-amber-800">' + c[0] + '</b><span class="text-xs text-stone-500">' + c[1] + '</span></div>';
+    }).join('');
+  }
+
+  function openInExplorer(type, id){
+    var explorer = document.getElementById('knowledge-explorer');
+    if(!explorer){ return; }
+    explorer.open = true;
+    var item = findItem(type, id);
+    var input = explorer.querySelector('#ke-q');
+    if(input && item){
+      input.value = label(item);
+      input.dispatchEvent(new Event('input', {bubbles:true}));
+    }
+    explorer.scrollIntoView({block:'center'});
+  }
+  function openAnalyzer(){
+    var explorer = document.getElementById('knowledge-explorer');
+    if(!explorer){ return; }
+    explorer.open = true;
+    var view = explorer.querySelector('[data-view="analyze"]');
+    if(view){ view.click(); }
+    explorer.scrollIntoView({block:'center'});
+  }
+
+  /* events */
+  if(queryEl){
+    queryEl.addEventListener('input', function(){ state.q = queryEl.value.trim(); render(); });
+  }
+  if(typesEl){
+    typesEl.addEventListener('click', function(e){
+      var b = e.target.closest('[data-type]');
+      if(!b){ return; }
+      state.type = b.getAttribute('data-type') || 'all';
+      render();
+    });
+  }
+  if(domainsEl){
+    domainsEl.addEventListener('click', function(e){
+      var b = e.target.closest('[data-domain]');
+      if(!b){ return; }
+      state.domain = b.getAttribute('data-domain') || '';
+      render();
+    });
+  }
+  root.addEventListener('click', function(e){
+    var lang = e.target.closest('.arc-lang');
+    if(lang){
+      var l = lang.getAttribute('data-lang');
+      if(l && l !== state.lang){ state.lang = l; render(); }
+      return;
+    }
+    var exp = e.target.closest('[data-explorer-type]');
+    if(exp){
+      openInExplorer(exp.getAttribute('data-explorer-type'), exp.getAttribute('data-explorer-id'));
+      return;
+    }
+    var detail = e.target.closest('[data-detail-type]');
+    if(detail){ select(detail.getAttribute('data-detail-type'), detail.getAttribute('data-detail-id')); }
+  });
+  if(nodesEl){
+    nodesEl.addEventListener('keydown', function(e){
+      if(e.key !== 'Enter' && e.key !== ' '){ return; }
+      var g = e.target.closest('.arcf-node');
+      if(!g){ return; }
+      e.preventDefault();
+      select('region', g.getAttribute('data-detail-id'));
+    });
+  }
+  if(panelClose){ panelClose.addEventListener('click', resetDetail); }
+  if(themeBtn){
+    themeBtn.addEventListener('click', function(){
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try{ localStorage.setItem(THEME_KEY, next); }catch(e){}
+    });
+  }
+  var openBtn = document.getElementById('openExplorer');
+  if(openBtn){ openBtn.addEventListener('click', openAnalyzer); }
+
+  /* integration with the archive lab */
+  window.__arcFahrasFocus = function(type, id){
+    if(type === 'term' || type === 'domain'){
+      if(queryEl){ queryEl.value = ''; }
+      state.q = '';
+      state.type = 'all';
+      state.domain = '';
+      render();
+    }
+    select(type, id);
+    if(panel){ panel.scrollIntoView({behavior:'smooth', block:'nearest'}); }
+  };
+
+  renderStats();
+  initTheme();
+  render();
+  readHash();
+})();
+</script>
