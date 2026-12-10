@@ -8,6 +8,11 @@ image: /dist/images/scientists/al-idrisi.jpg
 category: geography
 region: maghreb
 order: 4
+year: 560
+field: "جغرافيا"
+cities:
+  - "سبتة"
+  - "صقلية"
 tags:
   - الجغرافيا المائية
   - الخرائط الهيدروغرافية

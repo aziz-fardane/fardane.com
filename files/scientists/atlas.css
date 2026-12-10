@@ -1,0 +1,849 @@
+/* ==========================================================================
+   WATER ATLAS — interactive plate for pages/scientists.html
+   Scoped to #water-atlas. Palette mirrors the plate identity:
+   paper #f4efe4 · ink #2b2118 · brass #a67a2e · water #2e6f68.
+   ========================================================================== */
+
+#water-atlas {
+    --atlas-paper: #f4efe4;
+    --atlas-paper-2: #faf6ec;
+    --atlas-ink: #2b2118;
+    --atlas-graphite: #4a3728;
+    --atlas-muted: #6b5d4d;
+    --atlas-brass: #a67a2e;
+    --atlas-brass-2: #c9a35f;
+    --atlas-brass-text: #7b5316;
+    --atlas-water: #2e6f68;
+    --atlas-water-2: #2f7f8f;
+    --atlas-line: #d9cdb6;
+    --atlas-line-strong: #c9bda3;
+    --atlas-night: #0b1c17;
+    --atlas-night-2: #0f2620;
+    --atlas-cream: #e7dfcc;
+    background: var(--atlas-paper);
+    color: var(--atlas-graphite);
+}
+
+#water-atlas h2,
+#water-atlas h3,
+#water-atlas h4 {
+    font-family: "Reem Kufi", "Noto Kufi Arabic", system-ui, sans-serif;
+    color: var(--atlas-ink);
+    line-height: 1.4;
+    margin: 0;
+}
+
+#water-atlas .code {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    letter-spacing: .14em;
+    color: var(--atlas-muted);
+}
+
+#water-atlas .code b {
+    color: var(--atlas-brass-text);
+    font-weight: 500;
+}
+
+.watlas-shell {
+    display: grid;
+    gap: 1.25rem;
+}
+
+/* ---------- instrument: bowl + ruler ---------- */
+.watlas-instrument {
+    display: grid;
+    grid-template-columns: minmax(0, 210px) minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 2rem);
+    align-items: center;
+    border: 1px solid var(--atlas-line-strong);
+    background:
+        linear-gradient(180deg, rgba(166, 122, 46, .045), transparent 55%),
+        var(--atlas-paper-2);
+    padding: clamp(1rem, 2.2vw, 1.5rem);
+}
+
+.watlas-bowl {
+    margin: 0;
+    display: grid;
+    justify-items: center;
+    gap: .35rem;
+}
+
+.watlas-bowl svg {
+    width: 100%;
+    max-width: 190px;
+    height: auto;
+    display: block;
+    overflow: visible;
+}
+
+.watlas-bowl figcaption {
+    display: flex;
+    align-items: baseline;
+    gap: .55rem;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 9px;
+    letter-spacing: .12em;
+    color: var(--atlas-muted);
+    text-align: center;
+}
+
+.watlas-bowl figcaption b {
+    color: var(--atlas-brass-text);
+    font-weight: 500;
+}
+
+.watlas-bowl .wb-outline {
+    fill: none;
+    stroke: var(--atlas-brass);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.watlas-bowl .wb-soft {
+    fill: none;
+    stroke: var(--atlas-brass);
+    stroke-width: .7;
+    opacity: .5;
+}
+
+.watlas-bowl .wb-water {
+    fill: var(--atlas-water);
+    opacity: .82;
+    transition: y .45s ease, height .45s ease;
+}
+
+.watlas-bowl .wb-surface {
+    stroke: #7fc4bd;
+    stroke-width: 1.4;
+    transition: y .45s ease;
+}
+
+.watlas-bowl .wb-tick {
+    stroke: var(--atlas-brass);
+    stroke-width: .8;
+    opacity: .65;
+}
+
+.watlas-bowl .wb-num {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 7px;
+    fill: var(--atlas-muted);
+}
+
+/* ---------- ruler ---------- */
+.watlas-ruler-wrap {
+    display: grid;
+    gap: .55rem;
+    min-width: 0;
+}
+
+.watlas-ruler-label {
+    font-family: "Reem Kufi", "Noto Kufi Arabic", system-ui, sans-serif;
+    font-size: .78rem;
+    font-weight: 700;
+    color: var(--atlas-ink);
+}
+
+.watlas-range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 34px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+    direction: ltr;
+}
+
+.watlas-range::-webkit-slider-runnable-track {
+    height: 10px;
+    border: 1px solid var(--atlas-line-strong);
+    background:
+        repeating-linear-gradient(90deg, var(--atlas-line-strong) 0 1px, transparent 1px 10%),
+        linear-gradient(180deg, #efe6d4, #e4d8c0);
+}
+
+.watlas-range::-moz-range-track {
+    height: 10px;
+    border: 1px solid var(--atlas-line-strong);
+    background:
+        repeating-linear-gradient(90deg, var(--atlas-line-strong) 0 1px, transparent 1px 10%),
+        linear-gradient(180deg, #efe6d4, #e4d8c0);
+}
+
+.watlas-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 15px;
+    height: 26px;
+    margin-top: -9px;
+    border: 1px solid var(--atlas-brass-text);
+    border-radius: 1px;
+    background: linear-gradient(180deg, var(--atlas-brass-2), var(--atlas-brass));
+    box-shadow: 0 1px 0 rgba(0, 0, 0, .18);
+}
+
+.watlas-range::-moz-range-thumb {
+    width: 15px;
+    height: 26px;
+    border: 1px solid var(--atlas-brass-text);
+    border-radius: 1px;
+    background: linear-gradient(180deg, var(--atlas-brass-2), var(--atlas-brass));
+}
+
+.watlas-range:focus-visible {
+    outline: 2px solid var(--atlas-water);
+    outline-offset: 4px;
+}
+
+.watlas-ticks {
+    display: flex;
+    justify-content: space-between;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 9px;
+    color: var(--atlas-muted);
+    padding: 0 1px;
+}
+
+.watlas-ticks span {
+    flex: 0 0 auto;
+    width: 1.4em;
+    text-align: center;
+}
+
+.watlas-ruler-out {
+    margin: 0;
+    font-family: "Noto Naskh Arabic", serif;
+    font-size: .86rem;
+    color: var(--atlas-graphite);
+}
+
+.watlas-ruler-out b {
+    color: var(--atlas-brass-text);
+    font-family: "Reem Kufi", "Noto Kufi Arabic", system-ui, sans-serif;
+}
+
+.watlas-ruler-note {
+    margin: 0;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 9.5px;
+    letter-spacing: .05em;
+    color: var(--atlas-muted);
+}
+
+/* ---------- filters ---------- */
+.watlas-controls {
+    display: grid;
+    gap: .8rem;
+    border: 1px solid var(--atlas-line);
+    background: var(--atlas-paper-2);
+    padding: 1rem 1.1rem;
+}
+
+.watlas-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem;
+}
+
+.watlas-filter-k {
+    font-family: "Reem Kufi", "Noto Kufi Arabic", system-ui, sans-serif;
+    font-size: .72rem;
+    font-weight: 700;
+    color: var(--atlas-muted);
+    margin-inline-end: .35rem;
+}
+
+.watlas-chip {
+    appearance: none;
+    border: 1px solid var(--atlas-line-strong);
+    background: transparent;
+    color: var(--atlas-graphite);
+    font-family: "Noto Naskh Arabic", serif;
+    font-size: .82rem;
+    line-height: 1;
+    padding: .45rem .7rem;
+    cursor: pointer;
+    transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+
+.watlas-chip:hover {
+    border-color: var(--atlas-brass);
+    background: rgba(166, 122, 46, .08);
+}
+
+.watlas-chip[aria-pressed="true"] {
+    background: var(--atlas-water);
+    border-color: var(--atlas-water);
+    color: #f6f1e6;
+}
+
+.watlas-chip:focus-visible {
+    outline: 2px solid var(--atlas-water);
+    outline-offset: 2px;
+}
+
+.watlas-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .8rem;
+    justify-content: space-between;
+    border-top: 1px solid var(--atlas-line);
+    padding-top: .85rem;
+    margin-top: .15rem;
+}
+
+.watlas-open {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    border: 1px solid var(--atlas-night);
+    background: var(--atlas-night);
+    color: var(--atlas-brass-2);
+    font-family: "Reem Kufi", "Noto Kufi Arabic", system-ui, sans-serif;
+    font-size: .82rem;
+    font-weight: 700;
+    padding: .7rem 1.1rem;
+    cursor: pointer;
+    transition: background .18s ease, color .18s ease;
+}
+
+.watlas-open:hover {
+    background: var(--atlas-water);
+    border-color: var(--atlas-water);
+    color: #fff;
+}
+
+.watlas-open:focus-visible {
+    outline: 2px solid var(--atlas-water);
+    outline-offset: 3px;
+}
+
+.watlas-count {
+    margin: 0;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: .04em;
+    color: var(--atlas-muted);
+}
+
+/* ---------- inline detail ---------- */
+.watlas-detail-inline {
+    border: 1px solid var(--atlas-line-strong);
+    border-inline-start: 3px solid var(--atlas-brass);
+    background: var(--atlas-paper-2);
+    padding: .9rem 1.1rem;
+    display: grid;
+    gap: .35rem;
+}
+
+.watlas-detail-inline[hidden] {
+    display: none;
+}
+
+.watlas-di-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .5rem;
+}
+
+.watlas-di-head b {
+    font-family: "Reem Kufi", "Noto Kufi Arabic", system-ui, sans-serif;
+    font-size: 1rem;
+    color: var(--atlas-ink);
+}
+
+.watlas-di-head span {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 9.5px;
+    letter-spacing: .05em;
+    color: var(--atlas-brass-text);
+}
+
+.watlas-di-line {
+    margin: 0;
+    font-size: .86rem;
+    line-height: 1.9;
+    color: var(--atlas-graphite);
+}
+
+.watlas-di-line i {
+    font-style: normal;
+    color: var(--atlas-muted);
+}
+
+.watlas-di-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .55rem;
+    margin-top: .35rem;
+}
+
+.watlas-di-actions a,
+.watlas-di-actions button {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    border: 1px solid var(--atlas-line-strong);
+    background: transparent;
+    color: var(--atlas-brass-text);
+    font-family: "Reem Kufi", "Noto Kufi Arabic", system-ui, sans-serif;
+    font-size: .74rem;
+    font-weight: 700;
+    padding: .42rem .7rem;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.watlas-di-actions a:hover,
+.watlas-di-actions button:hover {
+    border-color: var(--atlas-brass);
+    background: rgba(166, 122, 46, .08);
+}
+
+/* ---------- list ---------- */
+.watlas-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--atlas-line-strong);
+    border-top: 0;
+    background: var(--atlas-paper-2);
+}
+
+.watlas-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: stretch;
+    border-top: 1px solid var(--atlas-line);
+}
+
+.watlas-row:first-child {
+    border-top: 0;
+}
+
+.watlas-item {
+    appearance: none;
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .75rem;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    text-align: start;
+    padding: .7rem .9rem;
+    cursor: pointer;
+    transition: background .16s ease;
+}
+
+.watlas-item:hover {
+    background: rgba(46, 111, 104, .07);
+}
+
+.watlas-item[aria-pressed="true"] {
+    background: rgba(46, 111, 104, .12);
+    box-shadow: inset 3px 0 0 var(--atlas-water);
+}
+
+.watlas-item:focus-visible {
+    outline: 2px solid var(--atlas-water);
+    outline-offset: -2px;
+}
+
+.watlas-item-no {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: .72rem;
+    color: var(--atlas-brass-text);
+}
+
+.watlas-item-main {
+    display: grid;
+    gap: .1rem;
+    min-width: 0;
+}
+
+.watlas-item-main b {
+    font-family: "Reem Kufi", "Noto Kufi Arabic", system-ui, sans-serif;
+    font-size: .9rem;
+    font-weight: 700;
+    color: var(--atlas-ink);
+    line-height: 1.5;
+}
+
+.watlas-item-sub {
+    font-size: .78rem;
+    line-height: 1.7;
+    color: var(--atlas-muted);
+}
+
+.watlas-item-meta {
+    display: grid;
+    justify-items: end;
+    gap: .15rem;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 9px;
+    letter-spacing: .03em;
+    color: var(--atlas-muted);
+    white-space: nowrap;
+}
+
+.watlas-item-meta .watlas-item-field {
+    color: var(--atlas-brass-text);
+}
+
+.watlas-file {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 .9rem;
+    border-inline-start: 1px solid var(--atlas-line);
+    font-family: "Reem Kufi", "Noto Kufi Arabic", system-ui, sans-serif;
+    font-size: .7rem;
+    font-weight: 700;
+    color: var(--atlas-brass-text);
+    text-decoration: none;
+}
+
+.watlas-file:hover {
+    background: rgba(166, 122, 46, .1);
+}
+
+.watlas-file:focus-visible {
+    outline: 2px solid var(--atlas-water);
+    outline-offset: -2px;
+}
+
+.watlas-empty {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 1.2rem;
+    font-size: .9rem;
+    color: var(--atlas-muted);
+    text-align: center;
+}
+
+/* ---------- dialog / map ---------- */
+body.watlas-modal-open {
+    overflow: hidden;
+}
+
+.watlas-dialog {
+    width: min(1080px, calc(100% - 2rem));
+    max-height: min(92vh, 900px);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--atlas-brass);
+    background: var(--atlas-night);
+    color: var(--atlas-cream);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+    overflow: auto;
+}
+
+.watlas-dialog::backdrop {
+    background: rgba(6, 16, 13, .68);
+    backdrop-filter: blur(2px);
+}
+
+.watlas-dialog-head {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .9rem 1.1rem;
+    background: linear-gradient(180deg, var(--atlas-night-2), var(--atlas-night));
+    border-bottom: 1px solid rgba(201, 163, 95, .35);
+}
+
+.watlas-dialog-head h3 {
+    color: var(--atlas-cream);
+    font-size: 1.12rem;
+    margin-top: .15rem;
+}
+
+.watlas-dialog-head .code {
+    color: #9d9075;
+}
+
+.watlas-close {
+    appearance: none;
+    width: 2.2rem;
+    height: 2.2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(201, 163, 95, .45);
+    background: transparent;
+    color: var(--atlas-brass-2);
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.watlas-close:hover {
+    background: rgba(201, 163, 95, .12);
+    color: #fff;
+}
+
+.watlas-close:focus-visible {
+    outline: 2px solid var(--atlas-brass-2);
+    outline-offset: 2px;
+}
+
+.watlas-map-wrap {
+    position: relative;
+    padding: 1rem 1.1rem .4rem;
+}
+
+.watlas-map {
+    position: relative;
+    min-height: 260px;
+    border: 1px solid rgba(201, 163, 95, .22);
+    background:
+        radial-gradient(circle at 60% 35%, rgba(46, 111, 104, .16), transparent 62%),
+        linear-gradient(180deg, #0a1a15, #081411);
+    overflow: hidden;
+}
+
+.watlas-map-status {
+    margin: 0;
+    min-height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    text-align: center;
+    font-size: .9rem;
+    color: #b7ab91;
+}
+
+.watlas-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.watlas-grid line {
+    stroke: rgba(201, 163, 95, .12);
+    stroke-width: .6;
+}
+
+.watlas-land {
+    fill: rgba(201, 163, 95, .10);
+    stroke: rgba(201, 163, 95, .34);
+    stroke-width: .8;
+    stroke-linejoin: round;
+}
+
+.watlas-river {
+    fill: none;
+    stroke: #4f9d99;
+    stroke-width: 1.1;
+    stroke-linecap: round;
+    opacity: .72;
+}
+
+.watlas-route {
+    fill: none;
+    stroke: var(--atlas-brass-2);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 4px rgba(201, 163, 95, .55));
+}
+
+.watlas-city .watlas-glow {
+    opacity: .18;
+    transition: opacity .3s ease, r .3s ease;
+}
+
+.watlas-city .watlas-core {
+    fill: var(--atlas-brass-2);
+    stroke: #0b1c17;
+    stroke-width: 1;
+    transition: r .3s ease, fill .3s ease;
+}
+
+.watlas-city.is-lit .watlas-core {
+    fill: #e9c987;
+}
+
+.watlas-city.is-active .watlas-core {
+    fill: #fff6de;
+    stroke: var(--atlas-water-2);
+    stroke-width: 1.6;
+}
+
+.watlas-city.is-off {
+    opacity: .22;
+}
+
+.watlas-label {
+    font-family: "Noto Naskh Arabic", "Reem Kufi", serif;
+    font-size: 11px;
+    fill: #d8cdb5;
+    direction: rtl;
+    text-anchor: middle;
+    paint-order: stroke;
+    stroke: #081411;
+    stroke-width: 2.4px;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+.watlas-city.is-active .watlas-label {
+    fill: #fff6de;
+}
+
+.watlas-map-desc {
+    margin: .55rem 0 0;
+    font-size: .78rem;
+    line-height: 1.9;
+    color: #a99d85;
+}
+
+.watlas-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem .9rem;
+    margin-top: .5rem;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 9px;
+    letter-spacing: .04em;
+    color: #b7ab91;
+}
+
+.watlas-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+}
+
+.watlas-legend i {
+    width: 14px;
+    height: 6px;
+    display: inline-block;
+    border: 1px solid rgba(201, 163, 95, .5);
+}
+
+.watlas-legend .lg-river {
+    background: #4f9d99;
+    border-color: #4f9d99;
+}
+
+.watlas-legend .lg-route {
+    background: var(--atlas-brass-2);
+    border-color: var(--atlas-brass-2);
+}
+
+.watlas-legend .lg-city {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--atlas-brass-2);
+    border-color: var(--atlas-brass-2);
+}
+
+.watlas-detail {
+    margin: .8rem 1.1rem 0;
+    border: 1px solid rgba(201, 163, 95, .3);
+    background: rgba(255, 255, 255, .035);
+    padding: .85rem 1rem;
+}
+
+.watlas-detail[hidden] {
+    display: none;
+}
+
+.watlas-detail h4 {
+    color: var(--atlas-cream);
+    font-size: .98rem;
+}
+
+.watlas-detail p {
+    margin: .25rem 0 0;
+    font-size: .82rem;
+    line-height: 1.9;
+    color: #c3b79e;
+}
+
+.watlas-detail a {
+    display: inline-flex;
+    margin-top: .5rem;
+    font-family: "Reem Kufi", "Noto Kufi Arabic", system-ui, sans-serif;
+    font-size: .74rem;
+    font-weight: 700;
+    color: var(--atlas-brass-2);
+    border-bottom: 1px solid rgba(201, 163, 95, .45);
+    text-decoration: none;
+}
+
+.watlas-credit {
+    margin: .25rem 1.1rem 1rem;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 8.5px;
+    letter-spacing: .04em;
+    color: #857b66;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 760px) {
+    .watlas-instrument {
+        grid-template-columns: 1fr;
+    }
+
+    .watlas-bowl svg {
+        max-width: 150px;
+    }
+
+    .watlas-item {
+        grid-template-columns: 28px minmax(0, 1fr);
+    }
+
+    .watlas-item-meta {
+        grid-column: 2;
+        justify-items: start;
+        display: flex;
+        gap: .6rem;
+    }
+
+    .watlas-dialog {
+        width: 100%;
+        max-width: none;
+        max-height: 94vh;
+        margin: 0;
+        margin-top: auto;
+        border-inline: 0;
+        border-bottom: 0;
+    }
+
+    .watlas-map {
+        min-height: 220px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .watlas-bowl .wb-water,
+    .watlas-bowl .wb-surface,
+    .watlas-city .watlas-glow,
+    .watlas-city .watlas-core,
+    .watlas-chip,
+    .watlas-item,
+    .watlas-open {
+        transition: none;
+    }
+
+    .watlas-range {
+        scroll-behavior: auto;
+    }
+}

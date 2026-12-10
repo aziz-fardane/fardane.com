@@ -8,6 +8,11 @@ image: /dist/images/scientists/al-biruni.jpg
 category: engineering
 region: mashriq
 order: 10
+year: 440
+field: "فيزياء وقياس"
+cities:
+  - "خوارزم"
+  - "غزنة"
 tags:
   - الهيدرولوجيا
   - الجيولوجيا المائية

@@ -8,6 +8,11 @@ image: https://images.akhbarelyom.com/images/images/large/20250621213202308.jpg
 category: engineering
 region: mashriq
 order: 12
+year: 430
+field: "فيزياء وقياس"
+cities:
+  - "البصرة"
+  - "القاهرة"
 tags:
   - فيزياء السوائل
   - الهيدرولوجيا

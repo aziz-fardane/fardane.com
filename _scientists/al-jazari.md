@@ -8,6 +8,10 @@ image: /dist/images/scientists/al-jazari.jpg
 category: engineering
 region: mashriq
 order: 16
+year: 603
+field: "هندسة وآلات"
+cities:
+  - "ديار بكر"
 tags:
   - الهندسة المائية
   - الآليات الهيدروليكية

@@ -15,6 +15,8 @@ permalink: /scientists/
 {% assign atlas = maghreb | concat: andalus | sort: "order" %}
 {% assign mashriq = site.scientists | where: "region", "mashriq" | sort: "order" %}
 
+<link rel="stylesheet" href="{{ '/files/scientists/atlas.css' | relative_url }}">
+
 <style>
     @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap');
 
@@ -1009,6 +1011,118 @@ permalink: /scientists/
                     </ul>
                 </article>
             </div>
+        </div>
+    </section>
+
+    <!-- ================= WATER ATLAS ================= -->
+    <section id="water-atlas" class="eng-section watlas" data-geo="{{ '/files/geo/atlas-map.geojson' | relative_url }}" aria-labelledby="watlas-title">
+        <div class="eng-wrap">
+            <div class="sec-head">
+                <div>
+                    <p class="code"><b>PL. 07</b> · WATER ATLAS</p>
+                    <h2 id="watlas-title">أطلس الماء: قرون ومدن ومسارات</h2>
+                </div>
+                <p class="sec-note">مسطرة القرون 3–13هـ<br>حرّك المسطرة، صفِّ المجال أو الإقليم، ثم افتح الخريطة</p>
+            </div>
+
+            <div class="watlas-shell">
+                <div class="watlas-instrument">
+                    <figure class="watlas-bowl" aria-hidden="true">
+                        <svg viewBox="0 0 220 190" fill="none">
+                            <defs>
+                                <clipPath id="watlas-bowl-clip">
+                                    <path d="M34 58 H186 L160 146 Q150 156 110 156 Q70 156 60 146 Z"/>
+                                </clipPath>
+                            </defs>
+                            <g clip-path="url(#watlas-bowl-clip)">
+                                <rect id="watlas-bowl-water" class="wb-water" x="30" y="58" width="160" height="98"/>
+                            </g>
+                            <path class="wb-outline" d="M34 58 H186 L160 146 Q150 156 110 156 Q70 156 60 146 Z"/>
+                            <path class="wb-soft" d="M44 58 H176"/>
+                            <line id="watlas-bowl-surface" class="wb-surface" x1="34" y1="58" x2="186" y2="58"/>
+                            <g class="wb-tick">
+                                <line x1="190" y1="58" x2="198" y2="58"/>
+                                <line x1="190" y1="74" x2="198" y2="74"/>
+                                <line x1="190" y1="90" x2="198" y2="90"/>
+                                <line x1="190" y1="107" x2="198" y2="107"/>
+                                <line x1="190" y1="123" x2="198" y2="123"/>
+                                <line x1="190" y1="140" x2="198" y2="140"/>
+                                <line x1="190" y1="156" x2="198" y2="156"/>
+                            </g>
+                            <text class="wb-num" x="204" y="61">13</text>
+                            <text class="wb-num" x="204" y="159">3</text>
+                        </svg>
+                        <figcaption><span dir="ltr">CLEPSYDRA</span><span>حتى القرن <b id="watlas-bowl-century">13</b> هـ</span></figcaption>
+                    </figure>
+
+                    <div class="watlas-ruler-wrap">
+                        <label class="watlas-ruler-label" for="watlas-century">مسطرة القرون الهجرية</label>
+                        <input class="watlas-range" type="range" id="watlas-century" min="3" max="13" step="1" value="13" aria-describedby="watlas-century-out">
+                        <div class="watlas-ticks" aria-hidden="true">
+                            <span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span>
+                        </div>
+                        <p class="watlas-ruler-out" id="watlas-century-out" aria-live="polite">حتى نهاية القرن <b id="watlas-century-num">13</b> هـ</p>
+                        <p class="watlas-ruler-note">مدى الصفحة: 250هـ – 962هـ</p>
+                    </div>
+                </div>
+
+                <div class="watlas-controls">
+                    <div class="watlas-filter" role="group" aria-label="تصفية حسب المجال">
+                        <span class="watlas-filter-k">المجال</span>
+                        <button type="button" class="watlas-chip" data-field="all" aria-pressed="true">الكل</button>
+                        <button type="button" class="watlas-chip" data-field="جغرافيا" aria-pressed="false">جغرافيا</button>
+                        <button type="button" class="watlas-chip" data-field="فلاحة" aria-pressed="false">فلاحة</button>
+                        <button type="button" class="watlas-chip" data-field="طب وفقه" aria-pressed="false">طب وفقه</button>
+                        <button type="button" class="watlas-chip" data-field="ميقات وفلك" aria-pressed="false">ميقات وفلك</button>
+                        <button type="button" class="watlas-chip" data-field="فيزياء وقياس" aria-pressed="false">فيزياء وقياس</button>
+                        <button type="button" class="watlas-chip" data-field="هندسة وآلات" aria-pressed="false">هندسة وآلات</button>
+                    </div>
+                    <div class="watlas-filter" role="group" aria-label="تصفية حسب الإقليم">
+                        <span class="watlas-filter-k">الإقليم</span>
+                        <button type="button" class="watlas-chip" data-region="all" aria-pressed="true">الكل</button>
+                        <button type="button" class="watlas-chip" data-region="andalus" aria-pressed="false">الأندلس</button>
+                        <button type="button" class="watlas-chip" data-region="maghreb" aria-pressed="false">المغرب</button>
+                        <button type="button" class="watlas-chip" data-region="mashriq" aria-pressed="false">المشرق</button>
+                    </div>
+                    <div class="watlas-actions">
+                        <button type="button" class="watlas-open" id="watlas-open" aria-haspopup="dialog" aria-controls="watlas-dialog">افتح الخريطة <span aria-hidden="true">↗</span></button>
+                        <p class="watlas-count" id="watlas-count" role="status" aria-live="polite"></p>
+                    </div>
+                </div>
+
+                <div class="watlas-detail-inline" id="watlas-detail-inline" hidden></div>
+
+                <ol class="watlas-list" id="watlas-list" aria-label="علماء الماء حتى القرن المختار"></ol>
+            </div>
+
+            <dialog class="watlas-dialog" id="watlas-dialog" aria-labelledby="watlas-dialog-title">
+                <div class="watlas-dialog-head">
+                    <div>
+                        <p class="code" dir="ltr">ATLAS · LIVE</p>
+                        <h3 id="watlas-dialog-title">خريطة الماء</h3>
+                    </div>
+                    <button type="button" class="watlas-close" id="watlas-close" aria-label="إغلاق الخريطة">×</button>
+                </div>
+                <div class="watlas-map-wrap">
+                    <div class="watlas-map" id="watlas-map" role="img" aria-label="خريطة تقريبية لمدن علماء الماء">
+                        <p class="watlas-map-status" id="watlas-map-status">تُحمَّل طبقة الخريطة…</p>
+                    </div>
+                    <p class="watlas-map-desc" id="watlas-map-desc">خريطة تقريبية لليابسة والأنهار بين الأندلس والمغرب والمشرق، ومدن علماء الماء حتى القرن المختار. اختر عالمًا من القائمة لعرض مساره.</p>
+                    <div class="watlas-legend" aria-hidden="true">
+                        <span><i class="lg-river"></i> نهر</span>
+                        <span><i class="lg-route"></i> مسار عالم</span>
+                        <span><i class="lg-city"></i> مدينة مضاءة</span>
+                    </div>
+                </div>
+                <div class="watlas-detail" id="watlas-detail" hidden></div>
+                <p class="watlas-credit">حدود اليابسة والأنهار: Natural Earth (مجال عام) · الإحداثيات تقريبية للعرض لا للحساب</p>
+            </dialog>
+
+            <script type="application/json" id="watlas-data">{
+  "cities": [{% for c in site.data.scientist_cities %}{"name": {{ c.name | jsonify }}, "lat": {{ c.lat }}, "lon": {{ c.lon }}, "region": {{ c.region | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}],
+  "scientists": [{% for s in site.scientists %}{"name": {{ s.name | jsonify }}, "url": {{ s.url | relative_url | jsonify }}, "year": {{ s.year | default: 0 }}, "field": {{ s.field | default: "" | jsonify }}, "region": {{ s.region | jsonify }}, "cities": {{ s.cities | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}],
+  "regions": [{"key": "andalus", "label": "الأندلس"}, {"key": "maghreb", "label": "المغرب"}, {"key": "mashriq", "label": "المشرق"}]
+}</script>
         </div>
     </section>
 
@@ -2334,5 +2448,7 @@ permalink: /scientists/
     })();
     // WATER-KNOWLEDGE:JS:END
     </script>
+
+    <script defer src="{{ '/files/scientists/atlas.js' | relative_url }}"></script>
 
 </div>

@@ -8,6 +8,10 @@ image: /dist/images/scientists/ibn-al-awwam.jpg
 category: agriculture
 region: andalus
 order: 5
+year: 550
+field: "فلاحة"
+cities:
+  - "إشبيلية"
 tags:
   - الزراعة المائية
   - إدارة الموارد المائية

@@ -8,6 +8,11 @@ image: /dist/images/scientists/al-kashani.jpg
 category: engineering
 region: mashriq
 order: 17
+year: 833
+field: "ميقات وفلك"
+cities:
+  - "كاشان"
+  - "سمرقند"
 tags:
   - الساعات المائية
   - الرياضيات

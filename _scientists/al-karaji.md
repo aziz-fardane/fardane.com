@@ -8,6 +8,11 @@ image: /dist/images/scientists/al-karaji.webp
 category: engineering
 region: mashriq
 order: 13
+year: 420
+field: "هندسة وآلات"
+cities:
+  - "كرج"
+  - "بغداد"
 tags:
   - هندسة المياه الجوفية
   - الرياضيات التطبيقية

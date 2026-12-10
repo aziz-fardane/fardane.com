@@ -8,6 +8,11 @@ image: /dist/images/scientists/al-masudi.jpg
 category: geography
 region: mashriq
 order: 15
+year: 345
+field: "جغرافيا"
+cities:
+  - "بغداد"
+  - "مصر"
 tags:
   - الجغرافيا المائية
   - التاريخ البيئي

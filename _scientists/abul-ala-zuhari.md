@@ -8,6 +8,10 @@ image: /dist/images/scientists/abul-ala-zuhari.jpg
 category: medicine
 region: andalus
 order: 3
+year: 557
+field: "طب وفقه"
+cities:
+  - "إشبيلية"
 tags:
   - الطب المائي
   - علوم التغذية

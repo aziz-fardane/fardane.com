@@ -8,6 +8,10 @@ image: https://ideogram.ai/assets/image/balanced/response/dYAl2-ABR8KadX5GYtaPhQ
 category: engineering
 region: mashriq
 order: 11
+year: 250
+field: "هندسة وآلات"
+cities:
+  - "بغداد"
 tags:
   - الهندسة الميكانيكية
   - الآليات الهيدروليكية

@@ -8,6 +8,10 @@ image: /dist/images/scientists/al-qarafi.jpg
 category: engineering
 region: mashriq
 order: 14
+year: 684
+field: "طب وفقه"
+cities:
+  - "قرافة مصر"
 tags:
   - الآليات الميكانيكية
   - الفقه الإسلامي

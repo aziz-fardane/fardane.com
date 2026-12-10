@@ -8,6 +8,12 @@ image: /dist/images/scientists/ibn-sina.jpg
 category: medicine
 region: mashriq
 order: 9
+year: 428
+field: "طب وفقه"
+cities:
+  - "بخارى"
+  - "همذان"
+  - "أصفهان"
 tags:
   - الطب المائي
   - الكيمياء المائية

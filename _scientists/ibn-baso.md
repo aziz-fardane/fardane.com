@@ -8,6 +8,10 @@ image: /dist/images/scientists/ibn-baso.webp
 category: engineering
 region: andalus
 order: 7
+year: 850
+field: "طب وفقه"
+cities:
+  - "غرناطة"
 tags:
   - الهندسة المائية
   - الآلات المائية

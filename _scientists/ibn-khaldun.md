@@ -8,6 +8,13 @@ image: /dist/images/scientists/ibn-khaldun.jpg
 category: geography
 region: maghreb
 order: 8
+year: 808
+field: "جغرافيا"
+cities:
+  - "تونس"
+  - "فاس"
+  - "غرناطة"
+  - "القاهرة"
 tags:
   - علم الاجتماع المائي
   - الاقتصاد البيئي

@@ -8,6 +8,11 @@ image: /dist/images/scientists/ibn-bassal.jpg
 category: agriculture
 region: andalus
 order: 2
+year: 450
+field: "فلاحة"
+cities:
+  - "طليطلة"
+  - "إشبيلية"
 tags:
   - هندسة الري
   - الهيدرولوجيا الزراعية
