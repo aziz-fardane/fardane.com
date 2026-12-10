@@ -1,18 +1,16 @@
 ---
 layout: default
 page_schema: true
-title: "علماء الماء في المغرب والأندلس — أرشيف هندسي"
-seo_title: "علماء الماء في المغرب والأندلس — سير وأرشيف الهندسة المائية"
-description: "أرشيف علماء الماء في المغرب والأندلس: سير المسعودي والكرجي وابن سينا والوزان، وتقنيات رفع الماء والساعات المائية ونظم الري وهوامش التحقق."
-keywords: "علماء الماء, تاريخ الماء في المغرب, إنباط المياه, مكتبة الماء, الكرجي, الدمنهوري, العطار الدمشقي, حساب الماء, الأواني المستطرقة, الإدريسي, ابن العوام, ابن بصال, ابن الحباك, ابن خلدون, الهندسة المائية, Water scientists Morocco, historical hydraulics, water corpus"
+title: "علماء الماء في المغرب والأندلس والمشرق — أرشيف هندسي"
+seo_title: "علماء الماء في المغرب والأندلس والمشرق — سير وأرشيف الهندسة المائية"
+description: "أرشيف علماء الماء في المغرب والأندلس والمشرق: 23 سيرة، من قرطبة وفاس إلى بغداد ومرو والقاهرة، مع مقياس النيل وميزان الحكمة وقوانين الدواوين والساعات المائية ونظم الري."
+keywords: "علماء الماء, تاريخ الماء في المغرب, إنباط المياه, مكتبة الماء, الكرجي, الدمنهوري, العطار الدمشقي, حساب الماء, الأواني المستطرقة, الإدريسي, ابن العوام, ابن بصال, ابن الحباك, ابن خلدون, الفرغاني, الخازني, ابن مماتي, رضوان الساعاتي, التلمساني, مقياس النيل, ميزان الحكمة, دار الماغانا, الهندسة المائية, Water scientists Morocco, historical hydraulics, water corpus"
 image: /dist/images/profile.jpg
-last_modified_at: 2026-12-05
+last_modified_at: 2026-12-10
 permalink: /scientists/
 ---
 
-{% assign maghreb = site.scientists | where: "region", "maghreb" %}
-{% assign andalus = site.scientists | where: "region", "andalus" %}
-{% assign atlas = maghreb | concat: andalus | sort: "order" %}
+{% assign atlas = site.scientists | sort: "year" %}
 {% assign mashriq = site.scientists | where: "region", "mashriq" | sort: "order" %}
 
 <link rel="stylesheet" href="{{ '/files/scientists/atlas.css' | relative_url }}">
@@ -646,7 +644,7 @@ permalink: /scientists/
 
             <h1>
                 علماء الماء<br>
-                <span>في المغرب والأندلس</span>
+                <span>في المغرب والأندلس والمشرق</span>
             </h1>
 
             <div class="dim" aria-hidden="true">
@@ -654,8 +652,9 @@ permalink: /scientists/
             </div>
 
             <p class="hero-lede">
-                تسعة أعلام، من قرطبة إلى فاس: خرائط وصفية، وتقنيات رفع وريّ، وساعات مائية،
-                ومعرفة فلاحية. أرشيف مبني على لغة الرسم الهندسي الوسيط، حيث يُقاس الماء
+                {{ site.scientists | size }} علمًا، من قرطبة وفاس إلى بغداد ومرو والقاهرة:
+                خرائط وصفية، وتقنيات رفع وريّ، وساعات مائية، ومقياس النيل، وميزان الحكمة.
+                أرشيف مبني على لغة الرسم الهندسي الوسيط، حيث يُقاس الماء
                 بالزمن والمسافة لا بالكلمات.
             </p>
 
@@ -663,7 +662,7 @@ permalink: /scientists/
                 <div class="fact">
                     <span class="k" dir="ltr">FIGURES</span>
                     <span class="v">{{ atlas | size }}</span>
-                    <span class="u">أعلام المغرب والأندلس</span>
+                    <span class="u">أعلام المشرق والمغرب والأندلس</span>
                 </div>
                 <div class="fact">
                     <span class="k" dir="ltr">FILES</span>
@@ -672,7 +671,7 @@ permalink: /scientists/
                 </div>
                 <div class="fact">
                     <span class="k" dir="ltr">PERIOD</span>
-                    <span class="v">5–10</span>
+                    <span class="v">3–13</span>
                     <span class="u">القرون الهجرية</span>
                 </div>
             </div>
@@ -705,7 +704,7 @@ permalink: /scientists/
                     <p class="code"><b>PL. 02</b> · INDEX</p>
                     <h2>فهرس الأعلام</h2>
                 </div>
-                <p class="sec-note">مرتّبون حسب تاريخ الوفاة<br>اضغط على أي اسم لفتح الملف الكامل</p>
+                <p class="sec-note">مرتّبون حسب السنة (الوفاة أو النشاط)<br>اضغط على أي اسم لفتح الملف الكامل</p>
             </div>
 
             <div class="idx">
@@ -729,7 +728,7 @@ permalink: /scientists/
                         <span class="idx-sub">
                             {{ s.location }}
                             <i>·</i> {{ s.dates }}
-                            <i>·</i> <span class="rg">{% if s.region == 'andalus' %}الأندلس{% else %}المغرب{% endif %}</span>
+                            <i>·</i> <span class="rg">{% case s.region %}{% when 'andalus' %}الأندلس{% when 'mashriq' %}المشرق{% else %}المغرب{% endcase %}</span>
                             <i>·</i> {% case s.category %}{% when 'engineering' %}هندسة الماء{% when 'geography' %}جغرافيا الماء{% when 'medicine' %}طب الماء{% when 'agriculture' %}فلاحة الماء{% when 'astronomy' %}فلك ومواقيت{% when 'chemistry' %}كيمياء الماء{% when 'jurisprudence' %}فقه الماء{% else %}علوم الماء{% endcase %}
                         </span>
                     </span>
@@ -751,7 +750,7 @@ permalink: /scientists/
                     <p class="code"><b>PL. 03</b> · CHRONOLOGY</p>
                     <h2>مقياس زمني</h2>
                 </div>
-                <p class="sec-note">كل تدريجة = 10 سنوات هجرية<br>من 480 هـ إلى 970 هـ</p>
+                <p class="sec-note">كل تدريجة = 10 سنوات هجرية<br>مقياس المغرب والأندلس · 480–970هـ</p>
             </div>
 
             <div class="scale-scroll">
@@ -865,7 +864,7 @@ permalink: /scientists/
                     <p class="code"><b>PL. 05</b> · EASTERN SCHOOL</p>
                     <h2>ملحق: علماء المشرق</h2>
                 </div>
-                <p class="sec-note">{{ mashriq | size }} ملفاً<br>امتداد المدرسة نفسها شرقاً</p>
+                <p class="sec-note">{{ mashriq | size }} ملفاً · عرض بطاقات<br>جميعهم مدرجون في الفهرس أعلاه</p>
             </div>
 
             <div class="mash">

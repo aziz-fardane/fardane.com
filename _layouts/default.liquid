@@ -199,7 +199,10 @@
         {% if _alt_en and _lang != 'en' %}<meta property="og:locale:alternate" content="en_GB">{% endif %}
         {% if _alt_fr and _lang != 'fr' %}<meta property="og:locale:alternate" content="fr_FR">{% endif %}
         {% if _alt_ar and _lang != 'ar' %}<meta property="og:locale:alternate" content="ar_MA">{% endif %}
-        {% if page.image %}
+        {% if page.og_image %}
+        {% assign _og_img_key = page.og_image | remove_first: '/' %}
+        <meta property="og:image" content="{{ site.data.manifest[_og_img_key] | default: page.og_image | absolute_url }}">
+        {% elsif page.image %}
         {% assign _og_img_key = page.image | remove_first: '/' %}
         <meta property="og:image" content="{{ site.data.manifest[_og_img_key] | default: page.image | absolute_url }}">
         {% elsif page.thumbnail %}
@@ -212,11 +215,11 @@
         <meta property="og:image:height" content="630">
         <meta property="og:image:alt" content="{{ page.image_alt | default: _seo_title | default: site.title | strip_html | escape }}">
 
-        {% if page.layout == 'post' or page.layout == 'post-feature' or page.layout == 'news' or page.layout == 'news-article' %}
-        <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
-        <meta property="article:modified_time" content="{{ page.last_modified_at | default: page.date | date_to_xmlschema }}">
-        <meta property="article:author" content="{{ site.author | default: 'عزيز فردان' }}">
-        <meta property="article:section" content="{{ page.type | default: page.category | default: 'أبحاث' | escape }}">
+        {% if page.layout == 'post' or page.layout == 'post-feature' or page.layout == 'news' or page.layout == 'news-article' or page.layout == 'scientist' %}
+        {% if page.date %}<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">{% endif %}
+        {% if page.last_modified_at or page.date %}<meta property="article:modified_time" content="{{ page.last_modified_at | default: page.date | date_to_xmlschema }}">{% endif %}
+        <meta property="article:author" content="{{ page.author | default: site.author | default: 'عزيز فردان' }}">
+        <meta property="article:section" content="{% if page.layout == 'scientist' %}علماء الماء{% else %}{{ page.type | default: page.category | default: 'أبحاث' | escape }}{% endif %}">
         {% endif %}
 
         <!-- Twitter Card -->
@@ -224,7 +227,10 @@
         <meta name="twitter:url" content="{{ page.url | absolute_url }}">
         <meta name="twitter:title" content="{{ _seo_title | default: site.title }}">
         <meta name="twitter:description" content="{{ page.seo_description | default: page.description | default: site.description | strip_html | truncate: 200 }}">
-        {% if page.image %}
+        {% if page.og_image %}
+        {% assign _tw_img_key = page.og_image | remove_first: '/' %}
+        <meta name="twitter:image" content="{{ site.data.manifest[_tw_img_key] | default: page.og_image | absolute_url }}">
+        {% elsif page.image %}
         {% assign _tw_img_key = page.image | remove_first: '/' %}
         <meta name="twitter:image" content="{{ site.data.manifest[_tw_img_key] | default: page.image | absolute_url }}">
         {% elsif page.thumbnail %}
@@ -321,7 +327,7 @@
               "@type": "{{ _page_type }}",
               "@id": "{{ page.url | absolute_url }}#webpage",
               "url": "{{ page.url | absolute_url }}",
-              "name": "{{ page.seo_title | default: page.title | escape }}",
+              "name": "{{ page.seo_title | default: page.title | default: page.name | escape }}",
               "description": "{{ page.seo_description | default: page.description | default: site.description | strip_html | truncate: 200 | escape }}",
               "isPartOf": { "@id": "{{ site.url }}/#website" },
               "about": { "@id": "{{ site.url }}/#person" },
@@ -343,7 +349,7 @@
                 {
                   "@type": "ListItem",
                   "position": 2,
-                  "name": "{{ page.title | escape }}",
+                  "name": "{{ page.title | default: page.name | escape }}",
                   "item": "{{ page.url | absolute_url }}"
                 }
               ]

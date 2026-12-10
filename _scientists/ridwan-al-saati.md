@@ -6,6 +6,7 @@ dates: "توفي 627هـ/1230م"
 location: دمشق
 image: /dist/images/scientists/plate-jayrun.svg
 image_alt: "لوحة رمزية: قرص ساعة من اثنتي عشرة علامة، وقطرة ماء بداخلها هلال، فوق موجات ماء."
+og_image: /dist/images/scientists/og-ridwan-al-saati.png
 motif: "JAYRUN CLOCK"
 plate_no: "04"
 category: astronomy

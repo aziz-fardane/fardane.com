@@ -6,6 +6,7 @@ dates: "758هـ/1357م (ساعة دار الماغانا)"
 location: فاس
 image: /dist/images/scientists/plate-magana.svg
 image_alt: "لوحة رمزية: نجمة ووردة من اثني عشر ضلعًا حول قطرة ماء، تحفّ بها اثنتا عشرة نقطة نحاسية."
+og_image: /dist/images/scientists/og-al-tilimsani.png
 motif: "DAR AL-MAGANA"
 plate_no: "05"
 category: astronomy

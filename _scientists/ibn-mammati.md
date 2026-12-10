@@ -6,6 +6,7 @@ dates: "1149-1209م (606هـ)"
 location: القاهرة - حلب
 image: /dist/images/scientists/plate-nile.svg
 image_alt: "لوحة رمزية: النيل يتفرّع إلى خلجان وترع بين حقول مخطّطة، مع بوصلة صغيرة."
+og_image: /dist/images/scientists/og-ibn-mammati.png
 motif: "NILE · DIWAN"
 plate_no: "03"
 category: geography

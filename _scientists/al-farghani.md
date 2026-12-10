@@ -6,6 +6,7 @@ dates: "247هـ/861م (سنة المقياس؛ وتوفي بعدها)"
 location: فرغانة - بغداد - القاهرة
 image: /dist/images/scientists/plate-nilometer.svg
 image_alt: "لوحة رمزية: عمود مقياس النيل المدرّج ومنسوب الماء، داخل إطار نحاسي على ورق عاجي."
+og_image: /dist/images/scientists/og-al-farghani.png
 motif: "NILOMETER"
 plate_no: "01"
 category: engineering

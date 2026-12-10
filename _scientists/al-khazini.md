@@ -6,6 +6,7 @@ dates: "القرن 6هـ/12م (توفي نحو 550هـ/1155م)"
 location: مرو، خراسان
 image: /dist/images/scientists/plate-mizan.svg
 image_alt: "لوحة رمزية: ميزان الحكمة بكفّتين، إحداهما أوزان والأخرى جسم مغمور في وعاء ماء."
+og_image: /dist/images/scientists/og-al-khazini.png
 motif: "MIZAN AL-HIKMA"
 plate_no: "02"
 category: engineering
