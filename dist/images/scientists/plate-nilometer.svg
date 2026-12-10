@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" role="img" aria-label="لوحة رمزية: عمود مقياس النيل المدرّج ومنسوب الماء">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf7ee"/>
+      <stop offset=".7" stop-color="#f4efe4"/>
+      <stop offset="1" stop-color="#efe8d8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".3" r=".62">
+      <stop offset="0" stop-color="#c9a35f" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#c9a35f" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M50 0H0V50" fill="none" stroke="#a67a2e" stroke-opacity=".10"/>
+    </pattern>
+  </defs>
+
+  <rect width="900" height="1200" fill="url(#bg)"/>
+  <rect width="900" height="1200" fill="url(#grid)"/>
+  <rect width="900" height="1200" fill="url(#glow)"/>
+
+  <g fill="none" stroke="#a67a2e" stroke-opacity=".5">
+    <rect x="34" y="34" width="832" height="1132"/>
+    <rect x="46" y="46" width="808" height="1108" stroke-opacity=".22"/>
+  </g>
+  <g stroke="#a67a2e" stroke-opacity=".75" stroke-width="1.5">
+    <path d="M46 82V46h36"/>
+    <path d="M854 46v36h-36"/>
+    <path d="M46 1118v36h36"/>
+    <path d="M854 1154v-36h-36"/>
+  </g>
+
+  <g>
+    <path d="M320 262Q450 178 580 262V978H320Z" fill="#faf6ec" stroke="#a67a2e" stroke-width="2"/>
+    <path d="M326 620h248v352H326Z" fill="#2e6f68" fill-opacity=".2"/>
+    <path d="M326 620q31-14 62 0t62 0 62 0 62 0" fill="none" stroke="#2f7f8f" stroke-width="3"/>
+
+    <rect x="430" y="246" width="40" height="706" fill="#f4efe4" stroke="#a67a2e" stroke-width="2"/>
+    <path d="M420 246h60l-8-18h-44Z" fill="#c9a35f" fill-opacity=".8" stroke="#a67a2e"/>
+    <circle cx="450" cy="214" r="6" fill="#a67a2e"/>
+
+    <g stroke="#a67a2e" stroke-width="1.6">
+      <path d="M430 300h-24M470 300h24"/>
+      <path d="M430 350h-16M470 350h16"/>
+      <path d="M430 400h-24M470 400h24"/>
+      <path d="M430 450h-16M470 450h16"/>
+      <path d="M430 500h-24M470 500h24"/>
+      <path d="M430 550h-16M470 550h16"/>
+      <path d="M430 600h-24M470 600h24"/>
+      <path d="M430 650h-16M470 650h16"/>
+      <path d="M430 700h-24M470 700h24"/>
+      <path d="M430 750h-16M470 750h16"/>
+      <path d="M430 800h-24M470 800h24"/>
+      <path d="M430 850h-16M470 850h16"/>
+      <path d="M430 900h-24M470 900h24"/>
+    </g>
+
+    <path d="M596 300v260" fill="none" stroke="#8a6122" stroke-width="1.4" stroke-dasharray="5 6"/>
+    <circle cx="596" cy="570" r="13" fill="#c9a35f" stroke="#8a6122"/>
+
+    <path d="M270 978h360v34H270Z" fill="#f4efe4" stroke="#a67a2e" stroke-width="2"/>
+    <path d="M246 1012h408v30H246Z" fill="#f4efe4" stroke="#a67a2e" stroke-width="2"/>
+
+    <g fill="none" stroke="#a67a2e" stroke-width="1.5" stroke-opacity=".7">
+      <path d="M238 978v-28h28v-28h28v-28h28v-28h28"/>
+      <path d="M238 978h-20"/>
+    </g>
+  </g>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#8a6122">
+    <text x="72" y="1116" font-size="15" letter-spacing="6">NILOMETER</text>
+    <text x="828" y="1116" font-size="12" letter-spacing="4" text-anchor="end" fill="#6b5d4d">WATER PLATE</text>
+  </g>
+</svg>
