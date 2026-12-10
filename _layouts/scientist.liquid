@@ -64,30 +64,32 @@ layout: default
     .sci .code b{color:var(--brass-text);font-weight:500}
 
     /* ================= HERO ================= */
-    .sci-hero{position:relative;overflow:hidden;background:linear-gradient(155deg,#0e241e 0%,#0b1c17 55%,#081411 100%);color:#e7dfcc}
+    .sci-hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#fbf7ee 0%,#f4efe4 70%,#efe8d8 100%);color:var(--ink);border-top:1px solid rgba(166,122,46,.55);border-bottom:1px solid rgba(166,122,46,.55)}
+    .sci-hero::before{content:"";position:absolute;inset:12px 12px 46px;border:1px solid rgba(166,122,46,.5);pointer-events:none;z-index:3}
+    .sci-hero::after{content:"";position:absolute;inset:18px 18px 52px;border:1px solid rgba(166,122,46,.18);pointer-events:none;z-index:3}
     .sci-hero-grid{
-        position:absolute;inset:0;pointer-events:none;opacity:.5;
+        position:absolute;inset:0;pointer-events:none;opacity:.55;
         background-image:
-            linear-gradient(to left,rgba(201,163,95,.10) 1px,transparent 1px),
-            linear-gradient(to bottom,rgba(201,163,95,.10) 1px,transparent 1px);
+            linear-gradient(to left,rgba(166,122,46,.16) 1px,transparent 1px),
+            linear-gradient(to bottom,rgba(166,122,46,.16) 1px,transparent 1px);
         background-size:34px 34px;
         mask-image:radial-gradient(circle at 78% 22%,#000 16%,transparent 76%);
         -webkit-mask-image:radial-gradient(circle at 78% 22%,#000 16%,transparent 76%);
     }
     .sci-hero-fig{
         position:absolute;left:-70px;bottom:-40px;width:min(46vw,520px);height:auto;
-        opacity:.3;z-index:1;pointer-events:none;
+        opacity:.22;z-index:1;pointer-events:none;
     }
     .sci-hero-fig line,.sci-hero-fig circle,.sci-hero-fig path{vector-effect:non-scaling-stroke}
     .sci-hero-fig .wheel{transform-box:fill-box;transform-origin:center;animation:sciWheel 150s linear infinite}
     @keyframes sciWheel{to{transform:rotate(-360deg)}}
-    .sci-hero-inner{position:relative;z-index:2;padding:2.6rem 1.5rem 0}
+    .sci-hero-inner{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:3rem 2rem 0}
     .sci-platebar{
         display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
-        border-bottom:1px solid rgba(201,163,95,.28);padding-bottom:.75rem;margin-bottom:2.4rem;
-        font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:#9d9075;
+        border-bottom:1px solid rgba(166,122,46,.4);padding-bottom:.75rem;margin-bottom:2.4rem;
+        font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:#6b5d4d;
     }
-    .sci-platebar .lat{color:var(--brass-2)}
+    .sci-platebar .lat{color:var(--brass-text)}
     .sci-hero-main{
         display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,320px);
         gap:2.6rem;align-items:end;padding-bottom:2.8rem;
@@ -95,53 +97,58 @@ layout: default
     .sci-kicker{
         display:inline-flex;align-items:center;gap:.55rem;
         font-family:var(--kufi);font-size:11px;font-weight:700;letter-spacing:.16em;
-        color:var(--brass-2);margin:0 0 1rem;
+        color:var(--brass-text);margin:0 0 1rem;
     }
-    .sci-kicker::before{content:"";width:22px;height:1px;background:var(--brass-2);opacity:.8}
+    .sci-kicker::before{content:"";width:22px;height:1px;background:var(--brass);opacity:.8}
     .sci-hero h1{
-        font-size:clamp(2.1rem,4.6vw,3.6rem);font-weight:800;color:#f5efdf;line-height:1.26;
+        font-size:clamp(2.1rem,4.6vw,3.6rem);font-weight:800;color:var(--ink);line-height:1.26;
         letter-spacing:-.01em;max-width:22ch;
     }
-    .sci-hero h1 span{color:var(--brass-2)}
+    .sci-hero h1 span{color:var(--brass-text)}
     .sci-meta{
         display:flex;flex-wrap:wrap;gap:.55rem 1.6rem;margin:1.5rem 0 0;
-        border-top:1px solid rgba(201,163,95,.22);border-bottom:1px solid rgba(201,163,95,.22);
+        border-top:1px solid rgba(166,122,46,.4);border-bottom:1px solid rgba(166,122,46,.4);
         padding:.8rem 0;
     }
     .sci-meta div{display:flex;align-items:baseline;gap:.55rem;min-width:0}
     .sci-meta dt{
-        font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:#8e8268;
+        font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:#6b5d4d;
         text-transform:uppercase;white-space:nowrap;
     }
-    .sci-meta dd{margin:0;font-family:var(--kufi);font-size:.82rem;font-weight:600;color:#e6dcc6;line-height:1.7}
+    .sci-meta dd{margin:0;font-family:var(--kufi);font-size:.82rem;font-weight:600;color:var(--ink);line-height:1.7}
     .sci-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.1rem;list-style:none;padding:0}
     .sci-tags li{
-        font-family:var(--kufi);font-size:.68rem;font-weight:600;color:#cdbf9f;
-        border:1px solid rgba(201,163,95,.35);padding:.28rem .62rem;line-height:1.6;
+        font-family:var(--kufi);font-size:.68rem;font-weight:600;color:#5d4f3c;
+        border:1px solid rgba(166,122,46,.45);background:rgba(255,253,247,.65);padding:.28rem .62rem;line-height:1.6;
     }
     .sci-portrait{position:relative;margin:0}
     .sci-portrait-frame{
-        position:relative;border:1px solid rgba(201,163,95,.45);padding:7px;background:rgba(8,20,17,.55);
+        position:relative;border:2px solid var(--brass);padding:7px;background:#fffdf7;
+        box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 12px 30px rgba(43,33,24,.10);
     }
     .sci-portrait-frame::before,.sci-portrait-frame::after{
-        content:"";position:absolute;width:13px;height:13px;border:1px solid var(--brass-2);
+        content:"";position:absolute;width:15px;height:15px;border:2px solid var(--brass-text);
     }
-    .sci-portrait-frame::before{top:-1px;right:-1px;border-left:0;border-bottom:0}
-    .sci-portrait-frame::after{bottom:-1px;left:-1px;border-right:0;border-top:0}
+    .sci-portrait-frame::before{top:-4px;right:-4px;border-left:0;border-bottom:0}
+    .sci-portrait-frame::after{bottom:-4px;left:-4px;border-right:0;border-top:0}
     .sci-portrait img{
         display:block;width:100%;height:300px;object-fit:cover;object-position:center 22%;
         filter:grayscale(.28) sepia(.14) contrast(1.02);
     }
+    .sci-portrait.is-plate img{
+        height:auto;aspect-ratio:3/4;object-fit:contain;object-position:center;
+        filter:none;background:#f4efe4;
+    }
     .sci-portrait figcaption{
         display:flex;justify-content:space-between;gap:.5rem;margin-top:.45rem;
-        font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:#9d9075;
+        font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:#6b5d4d;
     }
-    .sci-portrait figcaption b{font-weight:500;color:var(--brass-2)}
+    .sci-portrait figcaption b{font-weight:500;color:var(--brass-text)}
     .sci-ruler{
-        position:relative;z-index:2;height:34px;border-top:1px solid rgba(201,163,95,.25);
+        position:relative;z-index:2;height:34px;border-top:1px solid rgba(166,122,46,.4);
         background-image:
-            repeating-linear-gradient(to left,rgba(201,163,95,.5) 0 1px,transparent 1px 34px),
-            repeating-linear-gradient(to left,rgba(201,163,95,.9) 0 1px,transparent 1px 170px);
+            repeating-linear-gradient(to left,rgba(166,122,46,.5) 0 1px,transparent 1px 34px),
+            repeating-linear-gradient(to left,rgba(166,122,46,.85) 0 1px,transparent 1px 170px);
         background-size:auto 9px,auto 16px;
         background-repeat:repeat-x;
     }
@@ -251,18 +258,18 @@ layout: default
     .sci-rel b{display:block;font-family:var(--kufi);font-size:.78rem;font-weight:700;color:var(--ink);line-height:1.6}
     .sci-rel a:hover b{color:var(--water)}
     .sci-rel span{display:block;font-size:.7rem;color:var(--muted);line-height:1.7;margin-top:.1rem}
-    .sci-card-archive{background:linear-gradient(150deg,#0e241e,#0b1c17 70%,#081411);border-color:rgba(201,163,95,.4);color:#c9bea6}
-    .sci-card-archive .code{color:#a99d85}
-    .sci-card-archive .code b{color:var(--brass-2)}
-    .sci-card-archive h2{color:#f2ead8;border-bottom-color:rgba(201,163,95,.25)}
-    .sci-card-archive p{font-size:.78rem;line-height:1.9;color:#bdb29b;margin:.2rem 0 .85rem}
+    .sci-card-archive{background:linear-gradient(150deg,#fbf7ee,#f4efe4 70%,#efe8d8);border:2px solid var(--brass);color:var(--graphite);box-shadow:inset 0 0 0 3px #fbf7ee,inset 0 0 0 4px rgba(166,122,46,.35)}
+    .sci-card-archive .code{color:#6b5d4d}
+    .sci-card-archive .code b{color:var(--brass-text)}
+    .sci-card-archive h2{color:var(--ink);border-bottom-color:rgba(166,122,46,.35)}
+    .sci-card-archive p{font-size:.78rem;line-height:1.9;color:var(--muted);margin:.2rem 0 .85rem}
     .sci-card-archive a{
         display:inline-flex;align-items:center;gap:.45rem;font-family:var(--kufi);font-size:.76rem;font-weight:700;
-        color:var(--brass-2);text-decoration:none;border-bottom:1px solid rgba(201,163,95,.45);padding-bottom:.15rem;
+        color:var(--brass-text);text-decoration:none;border-bottom:1px solid rgba(166,122,46,.5);padding-bottom:.15rem;
     }
-    .sci-card-archive a:hover{color:#f2ead8;border-bottom-color:#f2ead8}
+    .sci-card-archive a:hover{color:var(--water);border-bottom-color:var(--water)}
     .sci-card-archive .stamp{
-        display:block;margin-top:.9rem;font-family:var(--mono);font-size:8px;letter-spacing:.12em;color:#8e8268;
+        display:block;margin-top:.9rem;font-family:var(--mono);font-size:8px;letter-spacing:.12em;color:#6b5d4d;
     }
 
     /* ================= SHARED SHELL ON SCIENTIST PAGES ================= */
@@ -271,10 +278,10 @@ layout: default
     body.sci-page #preloader .border-amber-600{border-color:#a67a2e}
     body.sci-page header > div.absolute{background:#f3f0e7!important;box-shadow:none!important;border-bottom:1px solid #d9d2c1}
     body.sci-page header .bg-white{background:#f3f0e7!important}
-    body.sci-page header .text-stone-900{color:#131f1b!important}
-    body.sci-page header .text-stone-800{color:#131f1b!important}
-    body.sci-page header .text-stone-700{color:#3b463f!important}
-    body.sci-page header .text-stone-600{color:#6f6a5c!important}
+    body.sci-page header .text-stone-900{color:#2b2118!important}
+    body.sci-page header .text-stone-800{color:#2b2118!important}
+    body.sci-page header .text-stone-700{color:#4a3728!important}
+    body.sci-page header .text-stone-600{color:#6b5d4d!important}
     body.sci-page header .text-amber-600{color:#8f6524!important}
     body.sci-page header .text-amber-700{color:#2e6f68!important}
     body.sci-page header .bg-amber-600{background:#8f6524!important}
@@ -283,7 +290,7 @@ layout: default
     body.sci-page header .to-amber-400{--tw-gradient-to:#c9a35f!important}
     body.sci-page header .hover\:text-amber-700:hover{color:#2e6f68!important}
     body.sci-page header .hover\:bg-stone-100:hover{background:#e9e3d4!important}
-    body.sci-page footer.bg-stone-900{background:#0b1c17!important;border-top:1px solid rgba(201,163,95,.28)}
+    body.sci-page footer.bg-stone-900{background:#2b2118!important;border-top:1px solid rgba(166,122,46,.4)}
     body.sci-page footer .text-amber-400{color:#c9a35f!important}
     body.sci-page footer .text-amber-500{color:#a67a2e!important}
     body.sci-page footer .text-amber-600{color:#a67a2e!important}
@@ -291,7 +298,7 @@ layout: default
     body.sci-page footer .hover\:text-amber-300:hover{color:#f2ead8!important}
     body.sci-page footer .bg-amber-700{background:#2e6f68!important}
     body.sci-page footer .hover\:bg-amber-700:hover{background:#2e6f68!important}
-    body.sci-page footer .bg-stone-800{background:#132a23!important}
+    body.sci-page footer .bg-stone-800{background:#3a2c20!important}
     body.sci-page footer .text-stone-300{color:#c9bea6!important}
     body.sci-page footer .from-amber-600{--tw-gradient-from:#a67a2e!important}
     body.sci-page footer .to-amber-400{--tw-gradient-to:#c9a35f!important}
@@ -397,16 +404,16 @@ layout: default
                     {% endif %}
                 </div>
 
-                <figure class="sci-portrait">
+                <figure class="sci-portrait{% if page.motif %} is-plate{% endif %}">
                     <div class="sci-portrait-frame">
                         {% if _sci_webp %}<picture>
                             <source srcset="{{ _sci_webp }}" type="image/webp">
-                            <img src="{{ _sci_url }}" alt="{{ page.name }}" fetchpriority="high" decoding="async">
-                        </picture>{% else %}<img src="{{ _sci_url }}" alt="{{ page.name }}" fetchpriority="high" decoding="async">{% endif %}
+                            <img src="{{ _sci_url }}" alt="{{ page.image_alt | default: page.name }}" fetchpriority="high" decoding="async">
+                        </picture>{% else %}<img src="{{ _sci_url }}" alt="{{ page.image_alt | default: page.name }}" fetchpriority="high" decoding="async">{% endif %}
                     </div>
                     <figcaption>
-                        <span dir="ltr">PLATE · PORTRAIT</span>
-                        <b dir="ltr">FIG. 01</b>
+                        <span dir="ltr">{% if page.motif %}PLATE · {{ page.motif }}{% else %}PLATE · PORTRAIT{% endif %}</span>
+                        <b dir="ltr">FIG. {{ page.plate_no | default: '01' }}</b>
                     </figcaption>
                 </figure>
             </div>

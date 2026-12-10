@@ -73,6 +73,14 @@
   lat: 33.31
   lon: 44.36
   region: mashriq
+- name: دمشق
+  lat: 33.51
+  lon: 36.29
+  region: mashriq
+- name: مرو
+  lat: 37.66
+  lon: 62.19
+  region: mashriq
 - name: البصرة
   lat: 30.51
   lon: 47.78

@@ -847,3 +847,29 @@ body.watlas-modal-open {
         scroll-behavior: auto;
     }
 }
+
+/* ---------- out-of-scope comparison ---------- */
+.watlas-compare {
+    margin-top: 1.25rem;
+    padding: clamp(1rem, 2.2vw, 1.4rem);
+    border: 1px solid var(--atlas-line-strong);
+    border-right: 3px solid var(--atlas-brass);
+    background: var(--atlas-paper-2);
+}
+
+.watlas-compare .code {
+    margin-bottom: .35rem;
+}
+
+.watlas-compare h3 {
+    font-size: 1.02rem;
+    margin: 0 0 .5rem;
+}
+
+.watlas-compare p {
+    max-width: 75ch;
+    margin: 0;
+    font-size: .92rem;
+    line-height: 1.95;
+    color: var(--atlas-graphite);
+}
