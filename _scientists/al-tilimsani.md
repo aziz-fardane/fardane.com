@@ -2,6 +2,8 @@
 last_modified_at: 2026-12-10
 layout: scientist
 name: أبو الحسن علي التلمساني
+latin_name: "Abu al-Hasan Ali al-Tilimsani"
+seo_title: "التلمساني ودار الماغانا — الساعة المائية في فاس"
 dates: "758هـ/1357م (ساعة دار الماغانا)"
 location: فاس
 image: /dist/images/scientists/plate-magana.svg

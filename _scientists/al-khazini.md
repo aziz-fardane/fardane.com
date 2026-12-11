@@ -2,6 +2,8 @@
 last_modified_at: 2026-12-10
 layout: scientist
 name: عبد الرحمن الخازني
+latin_name: "Abd al-Rahman al-Khazini"
+seo_title: "الخازني وميزان الحكمة — الكثافة النوعية ووزن الماء"
 dates: "القرن 6هـ/12م (توفي نحو 550هـ/1155م)"
 location: مرو، خراسان
 image: /dist/images/scientists/plate-mizan.svg

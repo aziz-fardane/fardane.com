@@ -60,6 +60,7 @@ layout: default
       "@type": "Person",
       "@id": "{{ page.url | absolute_url }}#person",
       "name": {{ page.name | jsonify }},
+      {% if page.latin_name %}"alternateName": {{ page.latin_name | jsonify }},{% endif %}
       "description": {{ page.seo_description | default: page.description | strip_html | truncate: 300 | jsonify }},
       "url": "{{ page.url | absolute_url }}",
       "image": "{{ page.og_image | default: _sci_url | absolute_url }}",
@@ -70,7 +71,9 @@ layout: default
       "@type": "Article",
       "@id": "{{ page.url | absolute_url }}#article",
       "headline": {{ page.name | jsonify }},
+      {% if page.latin_name %}"alternateName": {{ page.latin_name | jsonify }},{% endif %}
       "description": {{ page.seo_description | default: page.description | strip_html | truncate: 300 | jsonify }},
+      {% if page.tags.size > 0 %}"keywords": {{ page.tags | join: ", " | jsonify }},{% endif %}
       {% if page.og_image %}"image": "{{ page.og_image | absolute_url }}",{% endif %}
       "about": { "@id": "{{ page.url | absolute_url }}#person" },
       "author": { "@id": "{{ site.url }}/#person" },

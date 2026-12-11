@@ -2,6 +2,8 @@
 last_modified_at: 2026-12-10
 layout: scientist
 name: رضوان بن محمد الساعاتي
+latin_name: "Ridwan ibn Muhammad al-Sa'ati"
+seo_title: "رضوان الساعاتي وساعة جرون — الساعات المائية في دمشق"
 dates: "توفي 627هـ/1230م"
 location: دمشق
 image: /dist/images/scientists/plate-jayrun.svg

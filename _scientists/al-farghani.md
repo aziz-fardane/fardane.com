@@ -2,6 +2,8 @@
 last_modified_at: 2026-12-10
 layout: scientist
 name: أحمد بن كثير الفرغاني
+latin_name: "Ahmad ibn Kathir al-Farghani"
+seo_title: "الفرغاني ومقياس النيل — فلكي مهندس الماء في بغداد والقاهرة"
 dates: "247هـ/861م (سنة المقياس؛ وتوفي بعدها)"
 location: فرغانة - بغداد - القاهرة
 image: /dist/images/scientists/plate-nilometer.svg

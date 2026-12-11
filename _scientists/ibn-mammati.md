@@ -2,6 +2,8 @@
 last_modified_at: 2026-12-10
 layout: scientist
 name: الأسعد بن مماتي
+latin_name: "al-As'ad ibn Mammati"
+seo_title: "ابن مماتي وقوانين الدواوين — النيل والري والخراج"
 dates: "1149-1209م (606هـ)"
 location: القاهرة - حلب
 image: /dist/images/scientists/plate-nile.svg
