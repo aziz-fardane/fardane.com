@@ -9,7 +9,7 @@ layout: null
   {% unless p.url and p.sitemap != false and p.noindex != true and p.published != false %}
     {% continue %}
   {% endunless %}
-  {% assign img = p.image | default: p.thumbnail %}
+  {% assign img = p.og_image | default: p.image | default: p.thumbnail %}
   {% unless img %}
     {% continue %}
   {% endunless %}
@@ -19,6 +19,7 @@ layout: null
   {% assign img_key = img | remove_first: '/' %}
   {% assign img_path = site.data.manifest[img_key] | default: img %}
   {% assign title = p.title | default: p.name | default: site.title %}
+  {% assign caption = p.seo_description | default: p.description %}
   {% assign modified = p.last_modified_at | default: p.date %}
   <url>
     <loc>{{ p.url | absolute_url | xml_escape }}</loc>
@@ -26,6 +27,7 @@ layout: null
     <image:image>
       <image:loc>{{ img_path | absolute_url | xml_escape }}</image:loc>
       <image:title>{{ title | strip_html | xml_escape }}</image:title>
+      {% if caption %}<image:caption>{{ caption | strip_html | truncate: 200 | xml_escape }}</image:caption>{% endif %}
     </image:image>
   </url>
 {% endfor %}
