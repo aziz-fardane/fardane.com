@@ -18,7 +18,7 @@ layout: null
   {% endif %}
   {% assign img_key = img | remove_first: '/' %}
   {% assign img_path = site.data.manifest[img_key] | default: img %}
-  {% assign title = p.title | default: p.name | default: site.title %}
+  {% assign title = p.name | default: p.title | default: site.title %}
   {% assign caption = p.seo_description | default: p.description %}
   {% assign modified = p.last_modified_at | default: p.date %}
   <url>
