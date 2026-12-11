@@ -9,12 +9,19 @@ sitemap: false
 {%- assign now_ts = site.time | date: "%s" | plus: 0 -%}
 {%- assign window_seconds = 172800 -%}
 {%- assign emitted = 0 -%}
+{%- comment -%}
+  Google only accepts news metadata for articles published in the last two
+  days. Older articles stay in the sitemap as regular URLs (without the
+  <news:news> block) so the file is never empty and never carries stale news
+  metadata — an empty <urlset> is reported as a missing <url> tag error.
+{%- endcomment -%}
 {%- for item in site.news reversed -%}
   {%- assign item_ts = item.date | date: "%s" | plus: 0 -%}
   {%- assign age = now_ts | minus: item_ts -%}
-  {%- if age >= 0 and age <= window_seconds and emitted < 1000 %}
   <url>
     <loc>{{ item.url | absolute_url | xml_escape }}</loc>
+    <lastmod>{{ item.date | date_to_xmlschema }}</lastmod>
+    {%- if age >= 0 and age <= window_seconds and emitted < 1000 %}
     <news:news>
       <news:publication>
         <news:name>{{ site.title | xml_escape }}</news:name>
@@ -23,29 +30,8 @@ sitemap: false
       <news:publication_date>{{ item.date | date_to_xmlschema }}</news:publication_date>
       <news:title>{{ item.title | xml_escape }}</news:title>
     </news:news>
+    {%- assign emitted = emitted | plus: 1 -%}
+    {%- endif %}
   </url>
-  {%- assign emitted = emitted | plus: 1 -%}
-  {%- endif -%}
-{%- endfor -%}
-{%- comment -%}
-  Google ignores a news sitemap with no <url> element and reports it as an
-  error ("Balise XML manquante"). When the 48-hour window is empty we still
-  emit the most recent news item so the file stays valid between publications.
-{%- endcomment -%}
-{%- if emitted == 0 -%}
-  {%- assign latest = site.news | sort: "date" | last -%}
-  {%- if latest %}
-  <url>
-    <loc>{{ latest.url | absolute_url | xml_escape }}</loc>
-    <news:news>
-      <news:publication>
-        <news:name>{{ site.title | xml_escape }}</news:name>
-        <news:language>{{ site.lang | default: 'ar' }}</news:language>
-      </news:publication>
-      <news:publication_date>{{ latest.date | date_to_xmlschema }}</news:publication_date>
-      <news:title>{{ latest.title | xml_escape }}</news:title>
-    </news:news>
-  </url>
-  {%- endif -%}
-{%- endif %}
+{%- endfor %}
 </urlset>
