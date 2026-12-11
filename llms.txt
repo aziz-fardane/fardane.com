@@ -25,7 +25,7 @@ English section: https://fardane.com/en/
 - Timeline: https://fardane.com/timeline/
 - Digital archive: https://fardane.com/archive/
 - Contact: https://fardane.com/contact/
-- Privacy policy: https://fardane.com/privacy-policy/
+- Editorial and privacy policy: https://fardane.com/editorial-policy/
 - Data deletion: https://fardane.com/data-deletion/
 
 ## Example research
