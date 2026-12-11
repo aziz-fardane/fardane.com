@@ -26,5 +26,26 @@ sitemap: false
   </url>
   {%- assign emitted = emitted | plus: 1 -%}
   {%- endif -%}
-{%- endfor %}
+{%- endfor -%}
+{%- comment -%}
+  Google ignores a news sitemap with no <url> element and reports it as an
+  error ("Balise XML manquante"). When the 48-hour window is empty we still
+  emit the most recent news item so the file stays valid between publications.
+{%- endcomment -%}
+{%- if emitted == 0 -%}
+  {%- assign latest = site.news | sort: "date" | last -%}
+  {%- if latest %}
+  <url>
+    <loc>{{ latest.url | absolute_url | xml_escape }}</loc>
+    <news:news>
+      <news:publication>
+        <news:name>{{ site.title | xml_escape }}</news:name>
+        <news:language>{{ site.lang | default: 'ar' }}</news:language>
+      </news:publication>
+      <news:publication_date>{{ latest.date | date_to_xmlschema }}</news:publication_date>
+      <news:title>{{ latest.title | xml_escape }}</news:title>
+    </news:news>
+  </url>
+  {%- endif -%}
+{%- endif %}
 </urlset>
