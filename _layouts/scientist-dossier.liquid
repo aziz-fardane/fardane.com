@@ -1,0 +1,423 @@
+---
+layout: default
+---
+{% assign _sci_key = page.image | remove_first: '/' %}
+{% assign _sci_url = site.data.manifest[_sci_key] | default: page.image | default: '/dist/images/scientists/default.jpg' %}
+{% assign _fig1 = '/dist/images/scientists/jazari/fig-01-plate.svg' %}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "{{ site.url }}/" },
+    { "@type": "ListItem", "position": 2, "name": "العلماء", "item": "{{ site.url }}/scientists/" },
+    { "@type": "ListItem", "position": 3, "name": {{ page.name | escape | jsonify }}, "item": "{{ page.url | absolute_url }}" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "{{ page.url | absolute_url }}#person",
+      "name": {{ page.name | jsonify }},
+      "description": {{ page.seo_description | default: page.description | strip_html | truncate: 300 | jsonify }},
+      "url": "{{ page.url | absolute_url }}",
+      "image": "{{ _sci_url | absolute_url }}",
+      "mainEntityOfPage": "{{ page.url | absolute_url }}",
+      "knowsAbout": [{% for t in page.tags %}{{ t | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}]
+    },
+    {
+      "@type": "Article",
+      "@id": "{{ page.url | absolute_url }}#article",
+      "headline": {{ page.title | default: page.name | jsonify }},
+      "description": {{ page.seo_description | default: page.description | strip_html | truncate: 300 | jsonify }},
+      {% if page.tags.size > 0 %}"keywords": {{ page.tags | join: ", " | jsonify }},{% endif %}
+      "about": { "@id": "{{ page.url | absolute_url }}#person" },
+      "author": { "@id": "{{ site.url }}/#person" },
+      "publisher": { "@id": "{{ site.url }}/#person" },
+      {% if page.last_modified_at %}"dateModified": "{{ page.last_modified_at | date_to_xmlschema }}",{% endif %}
+      "mainEntityOfPage": { "@id": "{{ page.url | absolute_url }}" },
+      "isPartOf": { "@id": "{{ site.url }}/#website" },
+      "inLanguage": "ar",
+      "isAccessibleForFree": true
+    }
+  ]
+}
+</script>
+
+<div class="eng id-palette-b jz-page">
+<style>
+    .jz-page{background:var(--paper);color:var(--graphite);font-family:var(--naskh);--jz-paper:#f3f0e7;--jz-paper-2:#faf8f2;--jz-card:#fffdf7;--jz-ink:#131f1b;--jz-graphite:#3b463f;--jz-muted:#6f6a5c;--jz-line:#d9d2c1;--jz-line-strong:#c3baa5;--jz-brass:#a67a2e;--jz-brass-2:#c9a35f;--jz-brass-text:#8f6524;--jz-water:#2e6f68;--jz-water-soft:#e4ede9}
+    .jz-page *{box-sizing:border-box}
+    .jz-page h1,.jz-page h2,.jz-page h3,.jz-page h4{font-family:var(--kufi);color:var(--jz-ink);line-height:1.45;margin:0}
+    .jz-page p{margin:0}
+    .jz-page a{color:inherit;text-decoration:none}
+    .jz-wrap{max-width:1180px;margin:0 auto;padding:0 1.5rem}
+
+    /* ---------- HERO ---------- */
+    .jz-hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#f7f3e9 0%,var(--jz-paper) 70%,#efe9da 100%);border-bottom:1px solid var(--jz-line-strong)}
+    .jz-hero::before{
+        content:"";position:absolute;inset:auto -140px -220px auto;width:560px;height:560px;pointer-events:none;opacity:.35;
+        background:radial-gradient(circle at center,transparent 0 58%,rgba(166,122,46,.16) 58.2% 58.6%,transparent 59%),
+                   repeating-conic-gradient(from 0deg,rgba(166,122,46,.13) 0deg 1deg,transparent 1deg 15deg);
+        border-radius:50%;
+    }
+    .jz-hero-in{padding:1.5rem 0 3.2rem;position:relative}
+    .jz-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--jz-muted);text-transform:uppercase}
+    .jz-crumb a{display:inline-flex;align-items:center;gap:.35rem;color:var(--jz-brass-text);transition:.18s}
+    .jz-crumb a:hover{color:var(--jz-ink)}
+    .jz-crumb i{font-size:.62rem}
+    .jz-crumb .sep{color:var(--jz-line-strong)}
+    .jz-crumb b{font-weight:500;color:var(--jz-ink)}
+
+    .jz-hero-card{
+        margin-top:1.35rem;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(1.4rem,3vw,2.8rem);
+        align-items:center;background:var(--jz-card);border:1px solid var(--jz-line-strong);
+        padding:clamp(1.2rem,3vw,2.1rem);position:relative;
+    }
+    .jz-hero-card::before,.jz-hero-card::after{content:"";position:absolute;width:14px;height:14px;border:1px solid var(--jz-brass);opacity:.55}
+    .jz-hero-card::before{top:-1px;right:-1px;border-left:0;border-bottom:0}
+    .jz-hero-card::after{bottom:-1px;left:-1px;border-right:0;border-top:0}
+    .jz-badges{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin-bottom:.9rem}
+    .jz-badge{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--jz-line-strong);padding:.24rem .55rem;font-family:var(--kufi);font-size:.64rem;font-weight:700;line-height:1.8;color:var(--jz-muted)}
+    .jz-badge.is-brass{background:#f6ecd7;border-color:#d9c08c;color:#6f4c12}
+    .jz-badge.is-ink{background:var(--jz-ink);border-color:var(--jz-ink);color:#f2ecdd}
+    .jz-badge.is-mono{font-family:var(--mono);font-size:9px;letter-spacing:.06em;background:#f4f0e5;color:var(--jz-muted)}
+    .jz-hero h1{font-size:clamp(1.75rem,3.5vw,2.85rem);font-weight:800;line-height:1.35;letter-spacing:-.01em;color:var(--jz-ink);margin:0 0 .85rem;text-wrap:balance}
+    .jz-standfirst{font-size:1rem;line-height:2.05;color:var(--jz-graphite);max-width:46rem}
+    .jz-standfirst strong{color:var(--jz-ink);font-weight:700}
+    .jz-orn{display:flex;align-items:center;gap:.8rem;margin:1.05rem 0 .95rem;color:var(--jz-brass)}
+    .jz-orn span{height:1px;flex:1;background:var(--jz-line-strong)}
+    .jz-orn svg{width:22px;height:22px;flex:0 0 auto}
+    .jz-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem;padding-top:.2rem}
+    .jz-meta div{display:flex;flex-direction:column;gap:.18rem;min-width:0}
+    .jz-meta dt,.jz-meta .k{font-family:var(--mono);font-size:8.5px;letter-spacing:.09em;color:var(--jz-muted);text-transform:uppercase}
+    .jz-meta dd,.jz-meta .v{margin:0;font-family:var(--kufi);font-size:.76rem;font-weight:700;color:var(--jz-ink);line-height:1.75}
+    .jz-meta .v.is-num{font-family:var(--mono);font-size:.7rem;font-weight:500;direction:rtl}
+    .jz-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:1.25rem}
+    .jz-btn{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--jz-ink);background:var(--jz-ink);color:#f6f1e4;padding:.62rem 1rem;font-family:var(--kufi);font-size:.76rem;font-weight:700;cursor:pointer;transition:.18s}
+    .jz-btn:hover{background:#20342c;border-color:#20342c}
+    .jz-btn.is-line{background:transparent;border-color:var(--jz-line-strong);color:var(--jz-ink)}
+    .jz-btn.is-line:hover{background:#f4efe3;border-color:var(--jz-brass)}
+    .jz-btn i{font-size:.8rem;color:var(--jz-brass-2)}
+    .jz-btn.is-line i{color:var(--jz-brass)}
+    .jz-cite-toast{margin-top:.75rem;border:1px solid #d9c08c;background:#f8efd9;color:#6f4c12;padding:.55rem .75rem;font-size:.78rem;line-height:1.8}
+    .jz-cite-toast[hidden]{display:none!important}
+
+    .jz-hero-fig{margin:0;background:#f6f1e6;border:1px solid var(--jz-line-strong);padding:.55rem;display:flex;flex-direction:column;gap:.5rem}
+    .jz-fig-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem}
+    .jz-tag{display:inline-flex;align-items:center;border:1px solid #d9c08c;background:#f6ecd7;color:#6f4c12;font-family:var(--kufi);font-size:.6rem;font-weight:700;padding:.16rem .45rem;line-height:1.8}
+    .jz-tag.is-ink{background:var(--jz-ink);border-color:var(--jz-ink);color:#dfeee8}
+    .jz-fig-no{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;color:var(--jz-muted);direction:ltr;white-space:nowrap}
+    .jz-hero-fig img{display:block;width:100%;height:auto;background:#faf6ec;border:1px solid var(--jz-line)}
+    .jz-hero-fig figcaption{font-size:.7rem;line-height:1.85;color:var(--jz-muted)}
+
+    /* ---------- MOBILE TOC ---------- */
+    .jz-mobile-toc{display:none;background:#efeadb;border-bottom:1px solid var(--jz-line-strong)}
+    .jz-mobile-toc .jz-wrap{padding-top:.8rem;padding-bottom:.8rem;display:flex;flex-direction:column;gap:.55rem}
+    .jz-mobile-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    .jz-mobile-head b{font-family:var(--kufi);font-size:.82rem;color:var(--jz-ink)}
+    .jz-mobile-head span{font-family:var(--mono);font-size:9px;color:var(--jz-brass-text)}
+    .jz-chips{display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.15rem;scrollbar-width:thin}
+    .jz-chips a{flex:0 0 auto;border:1px solid var(--jz-line-strong);background:var(--jz-card);padding:.32rem .65rem;font-family:var(--kufi);font-size:.66rem;font-weight:700;color:var(--jz-graphite);white-space:nowrap}
+    .jz-chips a:first-child{background:var(--jz-ink);border-color:var(--jz-ink);color:#f6f1e4}
+
+    /* ---------- LAYOUT ---------- */
+    .jz-grid{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(1.4rem,3vw,2.4rem);align-items:start;padding-top:2.4rem;padding-bottom:3.4rem}
+    .jz-article{min-width:0;display:flex;flex-direction:column;gap:1.6rem}
+    .jz-aside{min-width:0;position:sticky;top:1rem;display:flex;flex-direction:column;gap:1rem}
+    .jz-card{background:var(--jz-card);border:1px solid var(--jz-line-strong);padding:1.1rem 1.15rem;display:flex;flex-direction:column;gap:.7rem}
+    .jz-card.is-soft{background:#f6f1e6}
+    .jz-card-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;border-bottom:1px solid var(--jz-line);padding-bottom:.55rem}
+    .jz-card-head h2,.jz-card-head h3{font-size:.9rem;font-weight:800}
+    .jz-card-head span{font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;color:var(--jz-brass-text)}
+    .jz-toc{display:flex;flex-direction:column;gap:.15rem}
+    .jz-toc a{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.34rem .5rem;font-family:var(--kufi);font-size:.73rem;font-weight:600;line-height:1.75;color:var(--jz-graphite);border-inline-start:2px solid transparent;transition:.16s}
+    .jz-toc a:hover{background:#f4efe3;color:var(--jz-ink)}
+    .jz-toc a.is-on{background:#f4efe3;border-inline-start-color:var(--jz-brass);color:var(--jz-ink);font-weight:700}
+    .jz-toc-sub{display:flex;flex-direction:column;gap:.05rem;margin:.1rem 0 .1rem 0;padding-inline-start:.55rem;border-inline-start:1px solid var(--jz-line-strong)}
+    .jz-toc-sub a{font-size:.65rem;font-weight:600;padding:.22rem .45rem;color:var(--jz-muted)}
+    .jz-legend{display:flex;flex-direction:column;gap:.55rem}
+    .jz-legend p{font-size:.72rem;line-height:1.85;color:var(--jz-muted)}
+    .jz-legend-row{display:flex;align-items:flex-start;gap:.5rem;font-size:.71rem;line-height:1.8;color:var(--jz-graphite)}
+    .jz-legend-row i{width:12px;height:12px;flex:0 0 auto;margin-top:.22rem;border:1px solid var(--jz-line-strong);background:#f6ecd7}
+    .jz-legend-row.is-ink i{background:var(--jz-ink);border-color:var(--jz-ink)}
+    .jz-legend-row b{color:var(--jz-ink);font-weight:700}
+    .jz-dl{display:flex;flex-direction:column;gap:.45rem;margin:0}
+    .jz-dl div{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;border-bottom:1px solid var(--jz-line);padding-bottom:.42rem}
+    .jz-dl div:last-child{border-bottom:0;padding-bottom:0}
+    .jz-dl dt{font-size:.66rem;color:var(--jz-muted);white-space:nowrap}
+    .jz-dl dd{margin:0;font-family:var(--kufi);font-size:.68rem;font-weight:700;color:var(--jz-ink);text-align:left}
+    .jz-dl dd.is-mono{font-family:var(--mono);font-size:.62rem;font-weight:500;direction:rtl}
+
+    /* ---------- ARTICLE SECTIONS ---------- */
+    .jz-sec{background:var(--jz-card);border:1px solid var(--jz-line-strong);padding:clamp(1.05rem,2.6vw,1.9rem);display:flex;flex-direction:column;gap:1rem;scroll-margin-top:5.5rem}
+    .jz-sec-k{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;border-bottom:1px solid var(--jz-line);padding-bottom:.6rem;font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;color:var(--jz-brass-text)}
+    .jz-sec-k span:last-child{font-family:var(--kufi);font-size:.62rem;font-weight:700;letter-spacing:0;color:var(--jz-muted)}
+    .jz-sec h2{font-size:clamp(1.18rem,2.3vw,1.6rem);font-weight:800;line-height:1.5;text-wrap:balance}
+    .jz-sec h3{font-size:1.02rem;font-weight:800;line-height:1.6}
+    .jz-sec p{font-size:.95rem;line-height:2.05;color:var(--jz-graphite);text-align:justify;text-justify:inter-word}
+    .jz-sec p strong{color:var(--jz-ink);font-weight:700}
+    .jz-sec .jz-num{font-family:var(--mono);font-size:.78em;color:var(--jz-brass-text);direction:rtl;white-space:nowrap}
+    .jz-sec .jz-em{color:var(--jz-water);font-weight:700}
+
+    .jz-figs{display:flex;flex-direction:column;gap:.8rem}
+    .jz-fig{margin:0;background:#f8f3e8;border:1px solid var(--jz-line-strong);padding:.55rem;display:flex;flex-direction:column;gap:.5rem}
+    .jz-fig img{display:block;width:100%;height:auto;background:#faf6ec;border:1px solid var(--jz-line)}
+    .jz-fig figcaption{font-size:.69rem;line-height:1.85;color:var(--jz-muted)}
+
+    .jz-two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+    .jz-note{background:#f6f1e6;border:1px solid var(--jz-line-strong);padding:.85rem .9rem;display:flex;flex-direction:column;gap:.5rem}
+    .jz-note h3{display:flex;align-items:center;gap:.4rem;font-size:.8rem}
+    .jz-note h3 i{color:var(--jz-water);font-size:.82rem}
+    .jz-note.is-brass h3 i{color:var(--jz-brass)}
+    .jz-note ul{margin:0;padding-inline-start:1.1rem;display:flex;flex-direction:column;gap:.35rem;font-size:.74rem;line-height:1.85;color:var(--jz-graphite)}
+    .jz-note li::marker{color:var(--jz-brass)}
+    .jz-note li strong{color:var(--jz-ink)}
+
+    .jz-spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+    .jz-spec div{background:#f6f1e6;border:1px solid var(--jz-line-strong);padding:.7rem .75rem;display:flex;flex-direction:column;gap:.28rem}
+    .jz-spec span{font-family:var(--mono);font-size:8px;letter-spacing:.08em;color:var(--jz-brass-text);text-transform:uppercase}
+    .jz-spec p{font-size:.72rem;line-height:1.85;text-align:right;color:var(--jz-graphite)}
+
+    .jz-table-wrap{background:#f6f1e6;border:1px solid var(--jz-line-strong);padding:.8rem;display:flex;flex-direction:column;gap:.55rem}
+    .jz-table-wrap h3{font-size:.82rem}
+    .jz-scroll{overflow-x:auto}
+    .jz-table{width:100%;border-collapse:collapse;text-align:right;font-size:.72rem;min-width:560px}
+    .jz-table th{border-bottom:1px solid var(--jz-line-strong);padding:.5rem .6rem;font-family:var(--kufi);font-size:.66rem;font-weight:700;color:var(--jz-muted);white-space:nowrap}
+    .jz-table td{border-bottom:1px solid var(--jz-line);padding:.55rem .6rem;line-height:1.8;color:var(--jz-graphite);vertical-align:top}
+    .jz-table tr:last-child td{border-bottom:0}
+    .jz-table td:first-child{color:var(--jz-ink);font-weight:600}
+    .jz-table .mono{font-family:var(--mono);font-size:.66rem;direction:rtl;white-space:nowrap}
+
+    .jz-refs{background:#f6f1e6;border:1px solid var(--jz-line-strong);padding:.8rem .9rem;display:flex;flex-direction:column;gap:.45rem}
+    .jz-refs h3{font-size:.82rem}
+    .jz-refs ol{margin:0;padding-inline-start:1.1rem;display:flex;flex-direction:column;gap:.4rem;font-size:.72rem;line-height:1.9;color:var(--jz-graphite)}
+    .jz-refs em{color:var(--jz-ink);font-style:normal;font-weight:600}
+    .jz-refs .ltr{direction:ltr;text-align:left;font-family:var(--mono);font-size:.66rem}
+    .jz-updated{border-top:1px solid var(--jz-line-strong);padding-top:.7rem;font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;color:var(--jz-muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem}
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width:1023px){
+        .jz-hero-card{grid-template-columns:1fr;gap:1.4rem}
+        .jz-hero-fig{max-width:560px}
+        .jz-mobile-toc{display:block}
+        .jz-grid{grid-template-columns:1fr;padding-top:1.6rem}
+        .jz-aside{display:none}
+        .jz-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media (max-width:767px){
+        .jz-hero-in{padding-top:1rem;padding-bottom:2rem}
+        .jz-hero-card{padding:1rem}
+        .jz-hero h1{font-size:1.6rem}
+        .jz-standfirst{font-size:.92rem;line-height:1.95}
+        .jz-meta{grid-template-columns:1fr 1fr;gap:.7rem}
+        .jz-actions .jz-btn{flex:1;justify-content:center}
+        .jz-two{grid-template-columns:1fr}
+        .jz-spec{grid-template-columns:1fr}
+        .jz-sec{padding:1rem .9rem}
+        .jz-sec p{font-size:.92rem;line-height:1.98;text-align:right}
+        .jz-table{min-width:520px}
+        .jz-crumb{font-size:8.5px}
+    }
+    @media (prefers-reduced-motion:reduce){
+        .jz-page{scroll-behavior:auto}
+        .jz-btn,.jz-toc a{transition:none!important}
+    }
+</style>
+
+    <section class="jz-hero" aria-labelledby="jz-title">
+        <div class="jz-wrap jz-hero-in">
+            <nav class="jz-crumb" aria-label="مسار التنقل">
+                <a href="{{ '/' | relative_url }}">الرئيسية</a>
+                <span class="sep">/</span>
+                <a href="{{ '/scientists/' | relative_url }}">العلماء والباحثون</a>
+                <span class="sep">/</span>
+                <span>ملفات تاريخ العلوم والتقنية</span>
+                <span class="sep">/</span>
+                <b>{{ page.name }}</b>
+            </nav>
+
+            <div class="jz-hero-card">
+                <div class="jz-hero-main">
+                    <div class="jz-badges">
+                        <span class="jz-badge is-brass">ملف علمي وتاريخي متخصص</span>
+                        <span class="jz-badge is-ink">الهندسة المائية والحيل الميكانيكية</span>
+                        <span class="jz-badge is-mono" dir="rtl">توفي نحو 602 هـ / 1206 م</span>
+                    </div>
+
+                    <h1 id="jz-title">{{ page.title | default: page.name }}</h1>
+
+                    <p class="jz-standfirst">{{ page.standfirst }}</p>
+
+                    <div class="jz-orn" aria-hidden="true">
+                        <span></span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1">
+                            <polygon points="12,2 14.9,9.1 22,12 14.9,14.9 12,22 9.1,14.9 2,12 9.1,9.1"></polygon>
+                            <rect x="7" y="7" width="10" height="10" transform="rotate(45 12 12)"></rect>
+                            <circle cx="12" cy="12" r="2"></circle>
+                        </svg>
+                        <span></span>
+                    </div>
+
+                    <dl class="jz-meta">
+                        <div><dt>مدة القراءة المقدرة</dt><dd class="v is-num">{{ page.reading | default: '15 دقيقة' }}</dd></div>
+                        <div><dt>الإقليم التاريخي</dt><dd class="v">{{ page.dossier_region | default: 'ديار بكر' }}</dd></div>
+                        <div><dt>الحقبة الحضارية</dt><dd class="v">{{ page.era | default: 'القرن 6 هـ / 12–13 م' }}</dd></div>
+                        <div><dt>المصدر الأساسي</dt><dd class="v">{{ page.primary_source | default: 'الجامع بين العلم والعمل' }}</dd></div>
+                    </dl>
+
+                    <div class="jz-actions">
+                        <a class="jz-btn" href="#sec-intro"><i class="fas fa-book-open" aria-hidden="true"></i> ابدأ قراءة الملف العلمي</a>
+                        <button class="jz-btn is-line" id="jz-cite" type="button"><i class="fas fa-quote-right" aria-hidden="true"></i> نسخ التوثيق المرجعي</button>
+                    </div>
+                    <p class="jz-cite-toast" id="jz-cite-toast" hidden>تم نسخ بيانات الاقتباس الأكاديمي لملف «{{ page.name }}».</p>
+                </div>
+
+                <figure class="jz-hero-fig">
+                    <div class="jz-fig-head">
+                        <span class="jz-tag">لوحة توثيقية مستوحاة من المخطوطات</span>
+                        <span class="jz-fig-no">FIG. 01 · ARTUQID SCHOOL</span>
+                    </div>
+                    <img src="{{ _fig1 | relative_url }}" width="800" height="560" alt="لوحة هندسية مستوحاة من تقاليد التذهيب والرسم الهندسي في المدرسة الأرتقية بديار بكر">
+                    <figcaption>نموذج بصري مستلهم من تقاليد التذهيب والرسم الهندسي في المدرسة الأرتقية بديار بكر (نحو 602 هـ / 1206 م)، يبرز التكامل بين النص التفسيري والرسم المسقطي للآلة.</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <div class="jz-mobile-toc">
+        <div class="jz-wrap">
+            <div class="jz-mobile-head"><b>فهرس محاور الملف العلمي</b><span>6 محاور</span></div>
+            <nav class="jz-chips" aria-label="فهرس المحتوى للجوال">
+                <a href="#sec-intro">1. المدخل التاريخي</a>
+                <a href="#sec-bio">2. السيرة العلمية</a>
+                <a href="#sec-water">3. الماء في عالمه</a>
+                <a href="#sec-machines">4. الآلات المائية</a>
+                <a href="#sec-book">5. الكتاب والمخطوطات</a>
+                <a href="#sec-legacy">6. الأثر الحضاري</a>
+            </nav>
+        </div>
+    </div>
+
+    <div class="jz-wrap jz-grid">
+        <article class="jz-article" id="jz-article">
+            {{ content }}
+            <p class="jz-updated">
+                <span>ملف علمي · {{ site.title }}</span>
+                {% if page.last_modified_at %}<span>آخر تحديث: {{ page.last_modified_at | date: "%Y-%m-%d" }}</span>{% endif %}
+            </p>
+        </article>
+
+        <aside class="jz-aside" aria-label="الفهرس الجانبي للملف">
+            <div class="jz-card">
+                <div class="jz-card-head">
+                    <h2>فهرس المحاور العلمية</h2>
+                    <span>{{ page.reading_short | default: '15 MIN' }}</span>
+                </div>
+                <nav class="jz-toc" aria-label="الانتقال بين أقسام الملف">
+                    <a href="#sec-intro" data-toc="sec-intro">1. مدخل تاريخي: عالم جعل الماء موضوعاً للابتكار</a>
+                    <a href="#sec-bio" data-toc="sec-bio">2. السيرة العلمية للجزري</a>
+                    <a href="#sec-water" data-toc="sec-water">3. الماء في عالم الجزري</a>
+                    <a href="#sec-machines" data-toc="sec-machines">4. الآلات المائية عند الجزري</a>
+                    <div class="jz-toc-sub">
+                        <a href="#machine-lifting">أ. آلات رفع المياه</a>
+                        <a href="#machine-pumps">ب. المضخات والآليات الهيدروليكية</a>
+                        <a href="#machine-saqiya">ج. السواقي والعجلات المائية</a>
+                        <a href="#machine-control">د. آليات الحركة والتحكم</a>
+                        <a href="#machine-clocks">هـ. الساعات المائية وقياس الزمن</a>
+                    </div>
+                    <a href="#sec-book" data-toc="sec-book">5. كتابه: الجامع بين العلم والعمل</a>
+                    <a href="#sec-legacy" data-toc="sec-legacy">6. الجزري في تاريخ الحضارة</a>
+                </nav>
+            </div>
+
+            <div class="jz-card is-soft">
+                <div class="jz-card-head"><h3>دليل تصنيف المواد البصرية</h3></div>
+                <div class="jz-legend">
+                    <p>حرصاً على الدقة المنهجية، يميّز هذا الملف بين فئتين من الأشكال المرافقة:</p>
+                    <div class="jz-legend-row"><i></i><span><b>لوحة توثيقية مستوحاة من المخطوطات:</b> تحاكي أسلوب التصوير الأرتقي في نسخ القرن السابع الهجري.</span></div>
+                    <div class="jz-legend-row is-ink"><i></i><span><b>رسم توضيحي هندسي معاصر:</b> مقاطع تحليلية حديثة لشرح المكونات وميكانيكا التدفق والحركة.</span></div>
+                </div>
+            </div>
+
+            <div class="jz-card">
+                <div class="jz-card-head"><h3>بطاقة التوثيق التاريخي</h3></div>
+                <dl class="jz-dl">
+                    <div><dt>الاسم الكامل</dt><dd>إسماعيل بن الرزاز الجزري</dd></div>
+                    <div><dt>اللقب العلمي</dt><dd>بديع الزمان · رئيس الأعمال</dd></div>
+                    <div><dt>الخدمة البلاطية</dt><dd class="is-mono">1181 – 1206 م (25 عاماً)</dd></div>
+                    <div><dt>أقدم نسخة مخطوطة</dt><dd class="is-mono">Topkapi A.III 3472</dd></div>
+                </dl>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<script>
+(function () {
+    var root = document.querySelector('.jz-page');
+    if (!root) return;
+
+    /* ---- copy citation ---- */
+    var citeBtn = document.getElementById('jz-cite');
+    var toast = document.getElementById('jz-cite-toast');
+    var citation = 'الجزري، بديع الزمان أبو العز إسماعيل بن الرزاز. الجامع بين العلم والعمل النافع في صناعة الحيل. تحقيق أحمد يوسف الحسن. حلب: معهد التراث العلمي العربي، 1979. — ملف علمي، {{ site.title }}، {{ page.url | absolute_url }}';
+    if (citeBtn && toast) {
+        citeBtn.addEventListener('click', function () {
+            var done = function () {
+                toast.hidden = false;
+                window.clearTimeout(toast._t);
+                toast._t = window.setTimeout(function () { toast.hidden = true; }, 5000);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(citation).then(done, done);
+            } else {
+                var ta = document.createElement('textarea');
+                ta.value = citation;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); } catch (e) {}
+                document.body.removeChild(ta);
+                done();
+            }
+        });
+    }
+
+    /* ---- scrollspy for the sidebar TOC ---- */
+    var links = Array.prototype.slice.call(root.querySelectorAll('.jz-toc a[data-toc]'));
+    if (!links.length) return;
+    var sections = links.map(function (a) {
+        return document.getElementById(a.getAttribute('data-toc'));
+    }).filter(Boolean);
+    var setActive = function (id) {
+        links.forEach(function (a) {
+            a.classList.toggle('is-on', a.getAttribute('data-toc') === id);
+        });
+    };
+    if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+            var visible = entries.filter(function (e) { return e.isIntersecting; });
+            if (!visible.length) return;
+            visible.sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top; });
+            setActive(visible[0].target.id);
+        }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
+        sections.forEach(function (s) { io.observe(s); });
+    } else {
+        window.addEventListener('scroll', function () {
+            var current = sections[0];
+            sections.forEach(function (s) {
+                if (s.getBoundingClientRect().top <= 140) current = s;
+            });
+            if (current) setActive(current.id);
+        }, { passive: true });
+    }
+})();
+</script>
