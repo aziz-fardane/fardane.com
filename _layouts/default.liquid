@@ -187,7 +187,7 @@
         {% if site.facebook_app_id %}
         <meta property="fb:app_id" content="{{ site.facebook_app_id }}">
         {% endif %}
-        <meta property="og:type" content="{% if page.layout == 'post' or page.layout == 'post-feature' or page.layout == 'news' or page.layout == 'news-article' or page.layout == 'scientist' %}article{% else %}website{% endif %}">
+        <meta property="og:type" content="{% if page.layout == 'post' or page.layout == 'post-feature' or page.layout == 'news' or page.layout == 'news-article' or page.layout == 'scientist' or page.layout == 'scientist-dossier' %}article{% else %}website{% endif %}">
         <meta property="og:url" content="{{ page.url | absolute_url }}">
         <meta property="og:title" content="{{ _seo_title | default: site.title }}">
         <meta property="og:description" content="{{ page.seo_description | default: page.description | default: site.description | strip_html | truncate: 200 }}">
@@ -215,11 +215,11 @@
         <meta property="og:image:height" content="630">
         <meta property="og:image:alt" content="{{ page.image_alt | default: _seo_title | default: site.title | strip_html | escape }}">
 
-        {% if page.layout == 'post' or page.layout == 'post-feature' or page.layout == 'news' or page.layout == 'news-article' or page.layout == 'scientist' %}
+        {% if page.layout == 'post' or page.layout == 'post-feature' or page.layout == 'news' or page.layout == 'news-article' or page.layout == 'scientist' or page.layout == 'scientist-dossier' %}
         {% if page.date %}<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">{% endif %}
         {% if page.last_modified_at or page.date %}<meta property="article:modified_time" content="{{ page.last_modified_at | default: page.date | date_to_xmlschema }}">{% endif %}
         <meta property="article:author" content="{{ page.author | default: site.author | default: 'عزيز فردان' }}">
-        <meta property="article:section" content="{% if page.layout == 'scientist' %}علماء الماء{% else %}{{ page.type | default: page.category | default: 'أبحاث' | escape }}{% endif %}">
+        <meta property="article:section" content="{% if page.layout == 'scientist' or page.layout == 'scientist-dossier' %}علماء الماء{% else %}{{ page.type | default: page.category | default: 'أبحاث' | escape }}{% endif %}">
         {% endif %}
 
         <!-- Twitter Card -->

@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520" role="img" aria-label="لوحة توثيقية مستوحاة من مخطوطات ساعة الفيل المائية للجزري: فيل يحمل هودجاً بقبة وطائر وتنين وكاتب ووعاء عوامة">
+  <defs>
+    <linearGradient id="p6bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf7ee"/>
+      <stop offset="1" stop-color="#f2ece0"/>
+    </linearGradient>
+    <pattern id="p6grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#a67a2e" stroke-opacity=".07"/>
+    </pattern>
+    <pattern id="p6hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#a67a2e" stroke-opacity=".3" stroke-width="1"/>
+    </pattern>
+    <marker id="p6arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0l10 5-10 5z" fill="#2e6f68"/>
+    </marker>
+  </defs>
+
+  <rect width="800" height="520" fill="url(#p6bg)"/>
+  <rect width="800" height="520" fill="url(#p6grid)"/>
+  <g fill="none" stroke="#a67a2e">
+    <rect x="14" y="14" width="772" height="492" stroke-opacity=".5"/>
+    <rect x="24" y="24" width="752" height="472" stroke-opacity=".18"/>
+  </g>
+  <g stroke="#a67a2e" stroke-opacity=".8" stroke-width="1.6" fill="none">
+    <path d="M24 54V24h30"/>
+    <path d="M776 24v30h-30"/>
+    <path d="M24 466v30h30"/>
+    <path d="M776 496v-30h-30"/>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" letter-spacing="3" fill="#8a6122">
+    <text x="40" y="45">FIG. 06</text>
+    <text x="760" y="45" text-anchor="end">THE ELEPHANT WATER CLOCK</text>
+  </g>
+  <text x="760" y="62" text-anchor="end" font-family="'Segoe UI', Tahoma, sans-serif" font-size="10.5" fill="#6f6a5c">لوحة توثيقية مستوحاة من المخطوطات</text>
+
+  <!-- ground / base -->
+  <line x1="120" y1="434" x2="640" y2="434" stroke="#a67a2e" stroke-opacity=".55" stroke-width="1.4"/>
+  <path d="M120 434h520v14H120z" fill="url(#p6hatch)" stroke="#a67a2e" stroke-opacity=".45"/>
+
+  <!-- elephant -->
+  <g fill="#f7f3e8" stroke="#3b463f" stroke-linejoin="round">
+    <!-- legs -->
+    <path d="M246 356h30v74h-30z" stroke-width="1.7"/>
+    <path d="M296 360h30v70h-30z" stroke-width="1.7"/>
+    <path d="M372 360h30v70h-30z" stroke-width="1.7"/>
+    <path d="M412 356h30v74h-30z" stroke-width="1.7"/>
+    <!-- body -->
+    <ellipse cx="322" cy="328" rx="110" ry="64" stroke-width="1.9"/>
+    <!-- head -->
+    <path d="M420 276c26-6 52 8 58 34 5 22-4 44-22 54l-8-20c12-8 14-24 4-34-8-8-22-8-30 0z" stroke-width="1.9"/>
+    <ellipse cx="418" cy="296" rx="24" ry="34" stroke-width="1.5"/>
+    <ellipse cx="414" cy="294" rx="14" ry="22" stroke-width="1.1" stroke-opacity=".6"/>
+    <!-- trunk -->
+    <path d="M468 306c16 20 22 48 16 74" fill="none" stroke="#3b463f" stroke-width="19" stroke-linecap="round"/>
+    <path d="M484 380c-6 18-14 30-4 38 8 6 18-2 15-12" fill="none" stroke="#3b463f" stroke-width="12" stroke-linecap="round"/>
+    <path d="M487 412c-2 6-6 10-10 10" fill="none" stroke="#3b463f" stroke-width="7" stroke-linecap="round"/>
+    <!-- tusk -->
+    <path d="M470 334c12 0 22 8 26 18-12 0-22-4-28-10z" fill="#faf6ec" stroke-width="1.4"/>
+    <!-- eye -->
+    <circle cx="452" cy="296" r="2.6" fill="#3b463f" stroke="none"/>
+    <!-- tail -->
+    <path d="M214 326c-12 8-14 22-8 34" fill="none" stroke-width="3"/>
+    <!-- caparison -->
+    <path d="M238 300c22 10 62 14 96 8l10 34c-34 12-84 10-112-4z" fill="#f3e6cf" stroke-width="1.3" stroke-opacity=".9"/>
+    <g stroke="#8a6122" stroke-width="1" stroke-opacity=".6">
+      <path d="M250 342l-4 12M278 346l-4 12M306 348l-4 12M334 348l-4 12M362 346l-4 12"/>
+    </g>
+  </g>
+
+  <!-- water tank inside the body -->
+  <g>
+    <rect x="286" y="306" width="92" height="52" fill="#e4ede9" stroke="#2e6f68" stroke-width="1.3" stroke-dasharray="5 4"/>
+    <line x1="288" y1="324" x2="376" y2="324" stroke="#2e6f68" stroke-width="1.4" stroke-dasharray="5 4"/>
+  </g>
+
+  <!-- howdah platform -->
+  <g>
+    <rect x="244" y="258" width="152" height="14" fill="#f3e6cf" stroke="#3b463f" stroke-width="1.7"/>
+    <g stroke="#8a6122" stroke-width="1" stroke-opacity=".55">
+      <path d="M258 272v10M282 272v10M306 272v10M330 272v10M354 272v10M378 272v10"/>
+    </g>
+    <g stroke="#3b463f" stroke-width="2">
+      <line x1="254" y1="258" x2="254" y2="178"/>
+      <line x1="388" y1="258" x2="388" y2="178"/>
+    </g>
+    <!-- dome -->
+    <path d="M244 182c18-46 60-64 76-64s58 18 76 64z" fill="#f7f3e8" stroke="#3b463f" stroke-width="1.8"/>
+    <path d="M258 182c14-34 42-48 62-48s48 14 62 48" fill="none" stroke="#8a6122" stroke-opacity=".4" stroke-width="1.1"/>
+    <g stroke="#8a6122" stroke-opacity=".3" stroke-width="1">
+      <path d="M320 120v62M320 118l-26 64M320 118l26 64"/>
+    </g>
+    <!-- finial + bird -->
+    <line x1="320" y1="118" x2="320" y2="102" stroke="#3b463f" stroke-width="2"/>
+    <circle cx="320" cy="99" r="4" fill="#c9a35f" stroke="#8a6122" stroke-width="1.1"/>
+    <g fill="#f3e6cf" stroke="#3b463f" stroke-width="1.3">
+      <path d="M310 92c0-8 8-13 16-12l10 3-8 4c2 4 0 8-4 9l-10 3z"/>
+      <path d="M336 83l8-3-5 6z"/>
+      <path d="M306 92l-8 8 10-2z"/>
+    </g>
+    <circle cx="326" cy="85" r="1.4" fill="#3b463f" stroke="none"/>
+
+    <!-- float jar -->
+    <g>
+      <path d="M326 216c-9 0-14 8-14 18s5 20 14 20 14-10 14-20-5-18-14-18z" fill="#e4ede9" stroke="#3b463f" stroke-width="1.4"/>
+      <line x1="314" y1="240" x2="338" y2="240" stroke="#2e6f68" stroke-width="1.3"/>
+      <line x1="326" y1="216" x2="326" y2="200" stroke="#3b463f" stroke-width="1.6"/>
+      <circle cx="326" cy="199" r="3" fill="#c9a35f" stroke="#8a6122" stroke-width="1"/>
+    </g>
+    <!-- scribe -->
+    <g stroke="#3b463f" stroke-width="1.6" fill="#f3e6cf">
+      <circle cx="282" cy="220" r="5"/>
+      <path d="M282 225v16" fill="none"/>
+      <path d="M282 229l10 6" fill="none"/>
+      <path d="M282 241l-6 12M282 241l6 12" fill="none"/>
+    </g>
+    <line x1="292" y1="235" x2="304" y2="230" stroke="#8a6122" stroke-width="1.4"/>
+
+    <!-- dragon + ball + basin -->
+    <g fill="#f3e6cf" stroke="#3b463f" stroke-width="1.4">
+      <path d="M382 184c12-4 26 0 32 10l-8 4 10 6-14 4-6-8-10 4z"/>
+      <path d="M398 204h16" stroke="#8a6122" stroke-width="1.2"/>
+    </g>
+    <circle cx="404" cy="212" r="2.8" fill="#c9a35f" stroke="#8a6122" stroke-width="1"/>
+    <path d="M388 222q10 8 22 0" fill="none" stroke="#3b463f" stroke-width="1.3"/>
+    <circle cx="408" cy="206" r="1.2" fill="#3b463f" stroke="none"/>
+  </g>
+
+  <!-- falling ball to the basin below -->
+  <g>
+    <path d="M410 232q-2 26-6 34" fill="none" stroke="#8a6122" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle cx="404" cy="274" r="2.4" fill="#c9a35f" stroke="#8a6122" stroke-width=".9"/>
+    <path d="M474 414h64l-6 16h-52z" fill="#e4ede9" stroke="#3b463f" stroke-width="1.5"/>
+    <path d="M480 422h52" stroke="#2e6f68" stroke-width="1.4"/>
+    <g fill="none" stroke="#2e6f68" stroke-width="1.3" stroke-opacity=".65">
+      <path d="M488 404q0-10 8-14" marker-end="url(#p6arw)"/>
+    </g>
+  </g>
+
+  <!-- labels -->
+  <g font-family="'Segoe UI', Tahoma, sans-serif" font-size="10.5" fill="#3b463f">
+    <g stroke="#a67a2e" stroke-opacity=".65" stroke-width="1">
+      <line x1="452" y1="92" x2="344" y2="86"/>
+      <circle cx="344" cy="86" r="2.4" fill="#a67a2e" stroke="none"/>
+      <line x1="500" y1="198" x2="430" y2="192"/>
+      <circle cx="430" cy="192" r="2.4" fill="#a67a2e" stroke="none"/>
+      <line x1="196" y1="212" x2="272" y2="222"/>
+      <circle cx="272" cy="222" r="2.4" fill="#a67a2e" stroke="none"/>
+      <line x1="200" y1="258" x2="310" y2="240"/>
+      <circle cx="310" cy="240" r="2.4" fill="#a67a2e" stroke="none"/>
+      <line x1="196" y1="332" x2="282" y2="332"/>
+      <circle cx="282" cy="332" r="2.4" fill="#a67a2e" stroke="none"/>
+      <line x1="560" y1="420" x2="546" y2="420"/>
+      <circle cx="546" cy="420" r="2.4" fill="#a67a2e" stroke="none"/>
+    </g>
+    <text x="460" y="88">الطائر (الفينيق)</text>
+    <text x="508" y="196">تنّين يُسقط الكرة</text>
+    <text x="190" y="216" text-anchor="end">الكاتب</text>
+    <text x="194" y="262" text-anchor="end">الطرجهار (وعاء العوامة)</text>
+    <text x="190" y="336" text-anchor="end">خزان الماء داخل الفيل</text>
+    <text x="568" y="424">حوض التفريغ</text>
+  </g>
+
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="8.5" letter-spacing="1.5" fill="#8f6524">
+    <text x="40" y="490">ELEPHANT CLOCK · SCHEMATIC ELEVATION</text>
+    <text x="760" y="490" text-anchor="end">AL-JAZARI · C. 1206 CE</text>
+  </g>
+</svg>
