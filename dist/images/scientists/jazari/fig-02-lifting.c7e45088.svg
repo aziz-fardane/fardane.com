@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520" role="img" aria-label="رسم هندسي معاصر لآلة رفع المياه عند الجزري: عجلة مائية سفلية تنقل الحركة عبر تروس متعامدة إلى سلسلة دلاء تفرغ في قناة ري مرتفعة">
+  <defs>
+    <linearGradient id="p2bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf7ee"/>
+      <stop offset="1" stop-color="#f2ece0"/>
+    </linearGradient>
+    <pattern id="p2grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#a67a2e" stroke-opacity=".07"/>
+    </pattern>
+    <pattern id="p2hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#a67a2e" stroke-opacity=".35" stroke-width="1.2"/>
+    </pattern>
+    <path id="p2bucket" d="M-24 0h48l-8 17h-32z"/>
+    <g id="p2tooth"><rect x="-1.7" y="-29" width="3.4" height="8"/></g>
+    <g id="p2paddle"><rect x="-25" y="-93" width="50" height="13" rx="1"/></g>
+    <g id="p2spoke"><line x1="0" y1="-10" x2="0" y2="-72"/></g>
+  </defs>
+
+  <rect width="800" height="520" fill="url(#p2bg)"/>
+  <rect width="800" height="520" fill="url(#p2grid)"/>
+  <g fill="none" stroke="#a67a2e">
+    <rect x="14" y="14" width="772" height="492" stroke-opacity=".5"/>
+    <rect x="24" y="24" width="752" height="472" stroke-opacity=".18"/>
+  </g>
+  <g stroke="#a67a2e" stroke-opacity=".8" stroke-width="1.6" fill="none">
+    <path d="M24 54V24h30"/>
+    <path d="M776 24v30h-30"/>
+    <path d="M24 466v30h30"/>
+    <path d="M776 496v-30h-30"/>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" letter-spacing="3" fill="#8a6122">
+    <text x="40" y="45">FIG. 02</text>
+    <text x="760" y="45" text-anchor="end">WATER-RAISING MACHINE</text>
+  </g>
+  <text x="760" y="62" text-anchor="end" font-family="'Segoe UI', Tahoma, sans-serif" font-size="10.5" fill="#6f6a5c">مقطع تحليلي · النوع الخامس</text>
+
+  <!-- water channel at the top -->
+  <g>
+    <rect x="352" y="108" width="348" height="24" fill="#e4ede9" stroke="#3b463f" stroke-width="1.4"/>
+    <path d="M360 120h332" stroke="#2e6f68" stroke-opacity=".55" stroke-width="1.4"/>
+    <path d="M352 108l-26 12v24l26 12" fill="#f7f3e8" stroke="#3b463f" stroke-width="1.4"/>
+    <path d="M340 132q10-4 20 0t20 0 20 0" fill="none" stroke="#2e6f68" stroke-width="1.6" stroke-opacity=".7"/>
+    <g stroke="#a67a2e" stroke-opacity=".45" stroke-dasharray="3 4">
+      <line x1="700" y1="132" x2="754" y2="132"/>
+    </g>
+    <path d="M748 128l8 4-8 4" fill="none" stroke="#a67a2e" stroke-width="1.4"/>
+    <text x="748" y="120" text-anchor="end" font-family="'Segoe UI', Tahoma, sans-serif" font-size="10.5" fill="#6f6a5c">إلى الحقول والبساتين</text>
+  </g>
+
+  <!-- vertical shaft and sprockets -->
+  <g stroke="#3b463f" stroke-width="2.2" fill="none">
+    <line x1="330" y1="338" x2="330" y2="132"/>
+    <line x1="338" y1="338" x2="338" y2="132"/>
+  </g>
+  <g fill="#f7f3e8" stroke="#3b463f" stroke-width="1.6">
+    <circle cx="334" cy="132" r="23"/>
+    <circle cx="334" cy="436" r="23"/>
+  </g>
+  <g fill="#3b463f">
+    <use href="#p2tooth" transform="translate(334 132)"/>
+    <use href="#p2tooth" transform="translate(334 132) rotate(30)"/>
+    <use href="#p2tooth" transform="translate(334 132) rotate(60)"/>
+    <use href="#p2tooth" transform="translate(334 132) rotate(90)"/>
+    <use href="#p2tooth" transform="translate(334 132) rotate(120)"/>
+    <use href="#p2tooth" transform="translate(334 132) rotate(150)"/>
+    <use href="#p2tooth" transform="translate(334 132) rotate(180)"/>
+    <use href="#p2tooth" transform="translate(334 132) rotate(210)"/>
+    <use href="#p2tooth" transform="translate(334 132) rotate(240)"/>
+    <use href="#p2tooth" transform="translate(334 132) rotate(270)"/>
+    <use href="#p2tooth" transform="translate(334 132) rotate(300)"/>
+    <use href="#p2tooth" transform="translate(334 132) rotate(330)"/>
+    <use href="#p2tooth" transform="translate(334 436)"/>
+    <use href="#p2tooth" transform="translate(334 436) rotate(30)"/>
+    <use href="#p2tooth" transform="translate(334 436) rotate(60)"/>
+    <use href="#p2tooth" transform="translate(334 436) rotate(90)"/>
+    <use href="#p2tooth" transform="translate(334 436) rotate(120)"/>
+    <use href="#p2tooth" transform="translate(334 436) rotate(150)"/>
+    <use href="#p2tooth" transform="translate(334 436) rotate(180)"/>
+    <use href="#p2tooth" transform="translate(334 436) rotate(210)"/>
+    <use href="#p2tooth" transform="translate(334 436) rotate(240)"/>
+    <use href="#p2tooth" transform="translate(334 436) rotate(270)"/>
+    <use href="#p2tooth" transform="translate(334 436) rotate(300)"/>
+    <use href="#p2tooth" transform="translate(334 436) rotate(330)"/>
+  </g>
+  <g stroke="#3b463f" stroke-width="1.8" stroke-dasharray="6 4">
+    <line x1="311" y1="132" x2="311" y2="436"/>
+    <line x1="357" y1="132" x2="357" y2="436"/>
+  </g>
+  <!-- buckets -->
+  <g fill="#f3e6cf" stroke="#3b463f" stroke-width="1.4">
+    <use href="#p2bucket" transform="translate(334 400)"/>
+    <use href="#p2bucket" transform="translate(334 334)"/>
+    <use href="#p2bucket" transform="translate(334 268)"/>
+    <use href="#p2bucket" transform="translate(334 202)"/>
+  </g>
+  <g transform="translate(334 158) rotate(-38)">
+    <use href="#p2bucket" fill="#dfeee8" stroke="#2e6f68" stroke-width="1.4"/>
+  </g>
+
+  <!-- right-angle gear box -->
+  <g>
+    <rect x="290" y="330" width="88" height="70" fill="#f7f3e8" stroke="#3b463f" stroke-width="1.4"/>
+    <circle cx="312" cy="360" r="17" fill="#f3e6cf" stroke="#3b463f" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <circle cx="344" cy="342" r="14" fill="#f3e6cf" stroke="#3b463f" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <circle cx="312" cy="360" r="3.5" fill="#3b463f"/>
+    <circle cx="344" cy="342" r="3" fill="#3b463f"/>
+    <line x1="329" y1="352" x2="327" y2="350" stroke="#8a6122" stroke-width="2"/>
+  </g>
+
+  <!-- horizontal shaft to the wheel -->
+  <g stroke="#3b463f" stroke-width="2.4" fill="none">
+    <line x1="242" y1="362" x2="292" y2="362"/>
+  </g>
+  <g fill="#3b463f">
+    <rect x="262" y="352" width="8" height="22"/>
+    <rect x="278" y="352" width="8" height="22"/>
+  </g>
+
+  <!-- undershot wheel -->
+  <g>
+    <g fill="none" stroke="#3b463f" stroke-width="1.6">
+      <circle cx="160" cy="360" r="82"/>
+      <circle cx="160" cy="360" r="71"/>
+    </g>
+    <g stroke="#3b463f" stroke-width="1.3">
+      <use href="#p2spoke" transform="translate(160 360)"/>
+      <use href="#p2spoke" transform="translate(160 360) rotate(45)"/>
+      <use href="#p2spoke" transform="translate(160 360) rotate(90)"/>
+      <use href="#p2spoke" transform="translate(160 360) rotate(135)"/>
+      <use href="#p2spoke" transform="translate(160 360) rotate(180)"/>
+      <use href="#p2spoke" transform="translate(160 360) rotate(225)"/>
+      <use href="#p2spoke" transform="translate(160 360) rotate(270)"/>
+      <use href="#p2spoke" transform="translate(160 360) rotate(315)"/>
+    </g>
+    <g fill="#f3e6cf" stroke="#3b463f" stroke-width="1.3" fill-opacity=".85">
+      <use href="#p2paddle" transform="translate(160 360)"/>
+      <use href="#p2paddle" transform="translate(160 360) rotate(45)"/>
+      <use href="#p2paddle" transform="translate(160 360) rotate(90)"/>
+      <use href="#p2paddle" transform="translate(160 360) rotate(135)"/>
+      <use href="#p2paddle" transform="translate(160 360) rotate(180)"/>
+      <use href="#p2paddle" transform="translate(160 360) rotate(225)"/>
+      <use href="#p2paddle" transform="translate(160 360) rotate(270)"/>
+      <use href="#p2paddle" transform="translate(160 360) rotate(315)"/>
+    </g>
+    <circle cx="160" cy="360" r="11" fill="#f7f3e8" stroke="#3b463f" stroke-width="1.6"/>
+    <path d="M120 300a70 70 0 0 1 22-16" fill="none" stroke="#8a6122" stroke-width="1.6"/>
+    <path d="M136 280l6 4-7 4" fill="none" stroke="#8a6122" stroke-width="1.4"/>
+  </g>
+
+  <!-- river -->
+  <g>
+    <rect x="40" y="440" width="720" height="32" fill="#e4ede9" stroke="#2e6f68" stroke-opacity=".4"/>
+    <g fill="none" stroke="#2e6f68" stroke-width="1.5" stroke-opacity=".55">
+      <path d="M48 452q14-5 27 0t27 0 27 0 27 0 27 0 27 0"/>
+      <path d="M320 466q14-5 27 0t27 0 27 0 27 0 27 0 27 0"/>
+      <path d="M560 452q14-5 27 0t27 0 27 0 27 0"/>
+    </g>
+    <line x1="40" y1="440" x2="760" y2="440" stroke="#2e6f68" stroke-width="1.6" stroke-opacity=".7"/>
+  </g>
+
+  <!-- detail inset -->
+  <g>
+    <rect x="470" y="196" width="236" height="180" fill="#faf6ec" stroke="#a67a2e" stroke-opacity=".5" stroke-dasharray="5 4"/>
+    <text x="466" y="190" text-anchor="end" font-family="'Segoe UI', Tahoma, sans-serif" font-size="10" fill="#8a6122">تفصيل الإفراغ العلوي</text>
+    <g transform="translate(520 286)">
+      <rect x="-30" y="-46" width="150" height="16" fill="#e4ede9" stroke="#3b463f" stroke-width="1.3"/>
+      <path d="M-30-46l-20 8v16l20 8" fill="#f7f3e8" stroke="#3b463f" stroke-width="1.3"/>
+      <g transform="translate(-34 -40) rotate(-42)">
+        <use href="#p2bucket" transform="scale(.72)" fill="#dfeee8" stroke="#2e6f68" stroke-width="1.6"/>
+      </g>
+      <path d="M-78-22q-10 14-24 16" fill="none" stroke="#2e6f68" stroke-width="1.6" stroke-dasharray="4 3"/>
+      <path d="M-104-2l-4-6 7-1" fill="none" stroke="#2e6f68" stroke-width="1.4"/>
+      <text x="-96" y="30" font-family="'Segoe UI', Tahoma, sans-serif" font-size="9.5" fill="#6f6a5c">اتجاه الصعود</text>
+      <text x="70" y="-52" text-anchor="middle" font-family="'Segoe UI', Tahoma, sans-serif" font-size="9.5" fill="#6f6a5c">قناة الري</text>
+      <g stroke="#a67a2e" stroke-opacity=".5">
+        <line x1="20" y1="-30" x2="20" y2="-20"/>
+        <line x1="36" y1="-30" x2="36" y2="-20"/>
+        <line x1="52" y1="-30" x2="52" y2="-20"/>
+        <line x1="68" y1="-30" x2="68" y2="-20"/>
+        <line x1="84" y1="-30" x2="84" y2="-20"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- labels -->
+  <g font-family="'Segoe UI', Tahoma, sans-serif" font-size="10.5" fill="#3b463f">
+    <g stroke="#a67a2e" stroke-opacity=".7" stroke-width="1">
+      <line x1="334" y1="272" x2="446" y2="272"/>
+      <circle cx="334" cy="272" r="2.6" fill="#a67a2e" stroke="none"/>
+      <line x1="160" y1="424" x2="94" y2="424"/>
+      <circle cx="160" cy="424" r="2.6" fill="#a67a2e" stroke="none"/>
+      <line x1="470" y1="108" x2="470" y2="80"/>
+      <line x1="358" y1="330" x2="246" y2="330"/>
+      <circle cx="358" cy="330" r="2.6" fill="#a67a2e" stroke="none"/>
+    </g>
+    <text x="456" y="268" text-anchor="end">سلسلة الدلاء</text>
+    <text x="88" y="428" text-anchor="end">عجلة مجدافية غاطسة</text>
+    <text x="470" y="72" text-anchor="middle">قناة الري المرتفعة</text>
+    <text x="240" y="334" text-anchor="end">تروس متعامدة</text>
+  </g>
+
+  <!-- dimension line -->
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="9" fill="#6f6a5c">
+    <g stroke="#6f6a5c" stroke-opacity=".55">
+      <line x1="78" y1="414" x2="78" y2="488"/>
+      <line x1="242" y1="414" x2="242" y2="488"/>
+      <line x1="78" y1="482" x2="242" y2="482"/>
+      <path d="M78 482l8-3v6zM242 482l-8-3v6z" fill="#6f6a5c" stroke="none"/>
+    </g>
+    <text x="160" y="478" text-anchor="middle">D ≈ 4 m</text>
+  </g>
+</svg>

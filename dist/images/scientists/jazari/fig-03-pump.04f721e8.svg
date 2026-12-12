@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520" role="img" aria-label="رسم تحليلي لمضخة الجزري الترددية ذات الأسطوانتين المتقابلتين: مكبسان وصمامات سحب ودفع وعمود مرفق وأنبوب تفريغ مشترك">
+  <defs>
+    <linearGradient id="p3bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf7ee"/>
+      <stop offset="1" stop-color="#f2ece0"/>
+    </linearGradient>
+    <pattern id="p3grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#a67a2e" stroke-opacity=".07"/>
+    </pattern>
+    <marker id="p3arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0l10 5-10 5z" fill="#2e6f68"/>
+    </marker>
+    <marker id="p3arwb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0l10 5-10 5z" fill="#a67a2e"/>
+    </marker>
+  </defs>
+
+  <rect width="800" height="520" fill="url(#p3bg)"/>
+  <rect width="800" height="520" fill="url(#p3grid)"/>
+  <g fill="none" stroke="#a67a2e">
+    <rect x="14" y="14" width="772" height="492" stroke-opacity=".5"/>
+    <rect x="24" y="24" width="752" height="472" stroke-opacity=".18"/>
+  </g>
+  <g stroke="#a67a2e" stroke-opacity=".8" stroke-width="1.6" fill="none">
+    <path d="M24 54V24h30"/>
+    <path d="M776 24v30h-30"/>
+    <path d="M24 466v30h30"/>
+    <path d="M776 496v-30h-30"/>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" letter-spacing="3" fill="#8a6122">
+    <text x="40" y="45">FIG. 03</text>
+    <text x="760" y="45" text-anchor="end">TWIN-CYLINDER PUMP</text>
+  </g>
+  <text x="760" y="62" text-anchor="end" font-family="'Segoe UI', Tahoma, sans-serif" font-size="10.5" fill="#6f6a5c">مقطع تحليلي · الابتكار المحوري</text>
+
+  <!-- delivery pipe -->
+  <g fill="none" stroke="#3b463f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M290 176V120h140V176"/>
+    <path d="M360 120V74h330"/>
+  </g>
+  <g fill="none" stroke="#e4ede9" stroke-width="2">
+    <path d="M290 176V120h140V176"/>
+    <path d="M360 120V74h310"/>
+  </g>
+  <path d="M690 74h18" stroke="#2e6f68" stroke-width="3" marker-end="url(#p3arw)"/>
+  <text x="708" y="62" text-anchor="end" font-family="'Segoe UI', Tahoma, sans-serif" font-size="10.5" fill="#3b463f">إلى خزان مرتفع</text>
+
+  <!-- cylinders -->
+  <g>
+    <rect x="271" y="176" width="38" height="188" fill="#f7f3e8" stroke="#3b463f" stroke-width="2"/>
+    <rect x="411" y="176" width="38" height="188" fill="#f7f3e8" stroke="#3b463f" stroke-width="2"/>
+    <rect x="267" y="170" width="46" height="10" fill="#f3e6cf" stroke="#3b463f" stroke-width="1.4"/>
+    <rect x="407" y="170" width="46" height="10" fill="#f3e6cf" stroke="#3b463f" stroke-width="1.4"/>
+    <rect x="267" y="358" width="46" height="10" fill="#f3e6cf" stroke="#3b463f" stroke-width="1.4"/>
+    <rect x="407" y="358" width="46" height="10" fill="#f3e6cf" stroke="#3b463f" stroke-width="1.4"/>
+  </g>
+
+  <!-- pistons -->
+  <g>
+    <g fill="#c9a35f" fill-opacity=".6" stroke="#8a6122" stroke-width="1.4">
+      <rect x="274" y="240" width="32" height="14"/>
+      <rect x="414" y="306" width="32" height="14"/>
+    </g>
+    <g stroke="#3b463f" stroke-width="2.2">
+      <line x1="290" y1="254" x2="290" y2="376"/>
+      <line x1="430" y1="320" x2="430" y2="376"/>
+    </g>
+    <g fill="#3b463f">
+      <rect x="276" y="240" width="28" height="2"/>
+      <rect x="416" y="306" width="28" height="2"/>
+    </g>
+    <!-- packing rings -->
+    <g stroke="#8a6122" stroke-width="1" stroke-dasharray="2 2">
+      <line x1="274" y1="236" x2="306" y2="236"/>
+      <line x1="274" y1="258" x2="306" y2="258"/>
+      <line x1="414" y1="302" x2="446" y2="302"/>
+      <line x1="414" y1="324" x2="446" y2="324"/>
+    </g>
+  </g>
+
+  <!-- crossheads -->
+  <g fill="#f3e6cf" stroke="#3b463f" stroke-width="1.6">
+    <rect x="276" y="370" width="28" height="10"/>
+    <rect x="416" y="370" width="28" height="10"/>
+  </g>
+
+  <!-- crank -->
+  <g>
+    <circle cx="360" cy="410" r="34" fill="#f7f3e8" stroke="#3b463f" stroke-width="1.8"/>
+    <circle cx="360" cy="410" r="6" fill="#3b463f"/>
+    <circle cx="336" cy="391" r="4.5" fill="#c9a35f" stroke="#8a6122" stroke-width="1.2"/>
+    <circle cx="384" cy="429" r="4.5" fill="#c9a35f" stroke="#8a6122" stroke-width="1.2"/>
+    <g stroke="#3b463f" stroke-width="2">
+      <line x1="336" y1="391" x2="290" y2="375"/>
+      <line x1="384" y1="429" x2="430" y2="375"/>
+    </g>
+    <path d="M360 376a36 36 0 0 1 20 10" fill="none" stroke="#8a6122" stroke-width="1.5"/>
+    <path d="M374 384l6 2-4 5" fill="none" stroke="#8a6122" stroke-width="1.4"/>
+  </g>
+
+  <!-- suction manifold -->
+  <g fill="none" stroke="#3b463f" stroke-width="5" stroke-linejoin="round">
+    <path d="M290 364v26h140v-20"/>
+    <path d="M430 364v26"/>
+    <path d="M360 390v60"/>
+  </g>
+  <g fill="none" stroke="#e4ede9" stroke-width="2">
+    <path d="M290 364v26h140v-20"/>
+    <path d="M360 390v52"/>
+  </g>
+  <!-- foot valve -->
+  <g>
+    <circle cx="360" cy="452" r="9" fill="#f7f3e8" stroke="#3b463f" stroke-width="1.8"/>
+    <path d="M354 452h12" stroke="#8a6122" stroke-width="1.6"/>
+  </g>
+  <!-- suction valves -->
+  <g fill="#dfeee8" stroke="#2e6f68" stroke-width="1.4">
+    <path d="M282 370h16l-8-12z"/>
+    <path d="M422 370h16l-8-12z"/>
+  </g>
+  <!-- discharge valves -->
+  <g fill="#dfeee8" stroke="#2e6f68" stroke-width="1.4">
+    <path d="M282 190h16l-8 12z"/>
+    <path d="M422 190h16l-8 12z"/>
+  </g>
+
+  <!-- well -->
+  <g>
+    <rect x="40" y="452" width="720" height="30" fill="#e4ede9" stroke="#2e6f68" stroke-opacity=".4"/>
+    <g fill="none" stroke="#2e6f68" stroke-width="1.5" stroke-opacity=".55">
+      <path d="M48 464q14-5 27 0t27 0 27 0 27 0"/>
+      <path d="M470 470q14-5 27 0t27 0 27 0 27 0"/>
+    </g>
+    <line x1="40" y1="452" x2="760" y2="452" stroke="#2e6f68" stroke-width="1.6" stroke-opacity=".7"/>
+  </g>
+
+  <!-- rotation arrow from water wheel -->
+  <g>
+    <path d="M258 410a104 104 0 0 1 0-40" fill="none" stroke="#a67a2e" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#p3arwb)"/>
+    <text x="150" y="398" text-anchor="middle" font-family="'Segoe UI', Tahoma, sans-serif" font-size="10.5" fill="#6f6a5c">من العجلة المائية</text>
+  </g>
+
+  <!-- detail inset: valve -->
+  <g>
+    <circle cx="636" cy="272" r="72" fill="#faf6ec" stroke="#a67a2e" stroke-opacity=".5" stroke-dasharray="5 4"/>
+    <g stroke="#3b463f" stroke-width="2" fill="none">
+      <path d="M584 300h34v-8h-40"/>
+      <path d="M612 288v-26"/>
+      <path d="M636 300h34v-32"/>
+    </g>
+    <g>
+      <path d="M604 288l30-13" stroke="#8a6122" stroke-width="3"/>
+      <circle cx="604" cy="288" r="3.2" fill="#8a6122"/>
+      <path d="M600 312q16-8 32-2" fill="none" stroke="#2e6f68" stroke-width="1.8" marker-end="url(#p3arw)"/>
+    </g>
+    <text x="636" y="204" text-anchor="middle" font-family="'Segoe UI', Tahoma, sans-serif" font-size="10" fill="#8a6122">تفصيل صمام أحادي الاتجاه</text>
+    <text x="636" y="358" text-anchor="middle" font-family="'Segoe UI', Tahoma, sans-serif" font-size="9.5" fill="#6f6a5c">مقطع مكبّر</text>
+  </g>
+
+  <!-- labels -->
+  <g font-family="'Segoe UI', Tahoma, sans-serif" font-size="10.5" fill="#3b463f">
+    <g stroke="#a67a2e" stroke-opacity=".7" stroke-width="1">
+      <line x1="306" y1="247" x2="236" y2="212"/>
+      <circle cx="306" cy="247" r="2.6" fill="#a67a2e" stroke="none"/>
+      <line x1="446" y1="315" x2="488" y2="352"/>
+      <circle cx="446" cy="315" r="2.6" fill="#a67a2e" stroke="none"/>
+      <line x1="360" y1="74" x2="360" y2="60"/>
+    </g>
+    <text x="230" y="206" text-anchor="end">مكبس نحاسي بحلقات كتانية</text>
+    <text x="496" y="368">أسطوانتان متقابلتان</text>
+    <text x="352" y="56" text-anchor="end">أنبوب تفريغ مشترك</text>
+  </g>
+
+  <!-- lift dimension -->
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="9" fill="#6f6a5c">
+    <g stroke="#6f6a5c" stroke-opacity=".55">
+      <line x1="512" y1="74" x2="512" y2="282"/>
+      <path d="M512 74l-4 9h8zM512 74l-4-9h8z" fill="#6f6a5c" stroke="none"/>
+      <path d="M512 282l-4 9h8z" fill="#6f6a5c" stroke="none"/>
+    </g>
+    <text x="518" y="176" transform="rotate(90 518 176)" text-anchor="middle">H ≈ 11 m</text>
+  </g>
+</svg>

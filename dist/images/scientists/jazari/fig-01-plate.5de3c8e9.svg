@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560" role="img" aria-label="لوحة توثيقية مستوحاة من تذهيب المدرسة الأرتقية: شمسية هندسية من ستة عشر ضلعًا حول قطرة ماء">
+  <defs>
+    <linearGradient id="p1bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf7ee"/>
+      <stop offset=".72" stop-color="#f5f0e4"/>
+      <stop offset="1" stop-color="#efe8d8"/>
+    </linearGradient>
+    <radialGradient id="p1glow" cx=".5" cy=".42" r=".62">
+      <stop offset="0" stop-color="#c9a35f" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#c9a35f" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="p1grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#a67a2e" stroke-opacity=".08"/>
+    </pattern>
+    <path id="p1petal" d="M0 0C-26-46-20-104 0-146C20-104 26-46 0 0Z"/>
+    <g id="p1dot"><circle cx="0" cy="-172" r="3.4"/></g>
+  </defs>
+
+  <rect width="800" height="560" fill="url(#p1bg)"/>
+  <rect width="800" height="560" fill="url(#p1grid)"/>
+  <rect width="800" height="560" fill="url(#p1glow)"/>
+
+  <g fill="none" stroke="#a67a2e">
+    <rect x="14" y="14" width="772" height="532" stroke-opacity=".55"/>
+    <rect x="24" y="24" width="752" height="512" stroke-opacity=".22"/>
+  </g>
+  <g stroke="#a67a2e" stroke-opacity=".8" stroke-width="1.6" fill="none">
+    <path d="M24 56V24h32"/>
+    <path d="M776 24v32h-32"/>
+    <path d="M24 504v32h32"/>
+    <path d="M776 536v-32h-32"/>
+  </g>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" letter-spacing="3" fill="#8a6122">
+    <text x="40" y="46">FIG. 01</text>
+    <text x="760" y="46" text-anchor="end">ARTUQID PLATE</text>
+  </g>
+
+  <g transform="translate(400 268)">
+    <circle r="196" fill="none" stroke="#a67a2e" stroke-opacity=".3"/>
+    <circle r="188" fill="none" stroke="#a67a2e" stroke-opacity=".14" stroke-dasharray="1.5 9"/>
+
+    <g fill="#f7f0df" stroke="#a67a2e" stroke-width="1.4">
+      <use href="#p1petal" transform="rotate(0)"/>
+      <use href="#p1petal" transform="rotate(22.5)"/>
+      <use href="#p1petal" transform="rotate(45)"/>
+      <use href="#p1petal" transform="rotate(67.5)"/>
+      <use href="#p1petal" transform="rotate(90)"/>
+      <use href="#p1petal" transform="rotate(112.5)"/>
+      <use href="#p1petal" transform="rotate(135)"/>
+      <use href="#p1petal" transform="rotate(157.5)"/>
+      <use href="#p1petal" transform="rotate(180)"/>
+      <use href="#p1petal" transform="rotate(202.5)"/>
+      <use href="#p1petal" transform="rotate(225)"/>
+      <use href="#p1petal" transform="rotate(247.5)"/>
+      <use href="#p1petal" transform="rotate(270)"/>
+      <use href="#p1petal" transform="rotate(292.5)"/>
+      <use href="#p1petal" transform="rotate(315)"/>
+      <use href="#p1petal" transform="rotate(337.5)"/>
+    </g>
+
+    <g fill="#c9a35f" fill-opacity=".85" stroke="#8a6122" stroke-width=".8">
+      <use href="#p1dot" transform="rotate(0)"/>
+      <use href="#p1dot" transform="rotate(22.5)"/>
+      <use href="#p1dot" transform="rotate(45)"/>
+      <use href="#p1dot" transform="rotate(67.5)"/>
+      <use href="#p1dot" transform="rotate(90)"/>
+      <use href="#p1dot" transform="rotate(112.5)"/>
+      <use href="#p1dot" transform="rotate(135)"/>
+      <use href="#p1dot" transform="rotate(157.5)"/>
+      <use href="#p1dot" transform="rotate(180)"/>
+      <use href="#p1dot" transform="rotate(202.5)"/>
+      <use href="#p1dot" transform="rotate(225)"/>
+      <use href="#p1dot" transform="rotate(247.5)"/>
+      <use href="#p1dot" transform="rotate(270)"/>
+      <use href="#p1dot" transform="rotate(292.5)"/>
+      <use href="#p1dot" transform="rotate(315)"/>
+      <use href="#p1dot" transform="rotate(337.5)"/>
+    </g>
+
+    <circle r="76" fill="#fbf7ee" stroke="#a67a2e" stroke-width="1.6"/>
+    <circle r="66" fill="none" stroke="#a67a2e" stroke-opacity=".35" stroke-dasharray="2 7"/>
+
+    <path d="M0-52C15-22 33 0 33 22A33 33 0 0 1-33 22C-33 0-15-22 0-52Z" fill="#2e6f68" fill-opacity=".72" stroke="#8a6122" stroke-width="1.2"/>
+    <path d="M-12 18a12 12 0 0 0 9 13" fill="none" stroke="#eaf2ee" stroke-opacity=".7" stroke-width="1.6"/>
+
+    <g fill="none" stroke="#2e6f68" stroke-width="1.3">
+      <path d="M-54 52q14-6 27 0t27 0 27 0 27 0" stroke-opacity=".55"/>
+      <path d="M-42 62q12-5 23 0t23 0 23 0 23 0" stroke-opacity=".3"/>
+    </g>
+  </g>
+
+  <g font-family="'Segoe UI', Tahoma, sans-serif" fill="#6f6a5c" font-size="11" text-anchor="middle">
+    <text x="400" y="492">تذهيب ورسوم هندسية من المدرسة الأرتقية · ديار بكر</text>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#8a6122" font-size="9" letter-spacing="2.5" text-anchor="middle">
+    <text x="400" y="512">DIYAR BAKR · C. 602 AH / 1206 CE</text>
+  </g>
+</svg>
