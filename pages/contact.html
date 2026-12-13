@@ -1,310 +1,253 @@
 ---
 last_modified_at: 2026-11-25
-layout: null
+layout: default
 page_schema: true
 title: التواصل مع الباحث
 description: للتواصل مع الدكتور عزيز فردان بخصوص الاستشارات المنهجية، الخدمات البحثية، ترجمة المخطوطات، أو التعاون في مشاريع بحثية.
 permalink: /contact/
-kind: collection
-breadcrumb: "اتصل بالباحث"
 ---
-<!DOCTYPE html><html lang="ar" dir="rtl"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>تواصل مع الباحث — د. عزيز فردان</title>
-{% include stitch-seo.html %}
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'accent': '#B58E4C',
-        'light-primary': '#001610',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#122B24',
-        'light-on-primary-container': '#CCE9DE',
-        'light-secondary': '#775A20',
-        'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#FFEED8',
-        'light-on-secondary-container': '#5C4209',
-        'light-tertiary': '#220C09',
-        'light-on-tertiary': '#FFFFFF',
-        'light-error': '#BA1A1A',
-        'light-on-error': '#FFFFFF',
-        'light-background': '#FCF9F2',
-        'light-on-background': '#1C1C18',
-        'light-surface': '#FCF9F2',
-        'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#F6F3EC',
-        'light-surface-container': '#F0EEE7',
-        'light-surface-container-high': '#EBE8E1',
-        'light-on-surface': '#1C1C18',
-        'light-on-surface-variant': '#424845',
-        'light-outline': '#727975',
-        'light-outline-variant': '#C2C8C4',
-        'dark-primary': '#B1CDC2',
-        'dark-on-primary': '#1C352E',
-        'dark-primary-container': '#122B24',
-        'dark-on-primary-container': '#CCE9DE',
-        'dark-secondary': '#E7C17D',
-        'dark-on-secondary': '#412D00',
-        'dark-secondary-container': '#5F450C',
-        'dark-on-secondary-container': '#FFEED8',
-        'dark-tertiary': '#E8BCB6',
-        'dark-on-tertiary': '#452925',
-        'dark-error': '#FFB4AB',
-        'dark-on-error': '#690005',
-        'dark-background': '#131410',
-        'dark-on-background': '#E5E2DB',
-        'dark-surface': '#131410',
-        'dark-surface-container-lowest': '#0E0E0B',
-        'dark-surface-container-low': '#1C1C18',
-        'dark-surface-container': '#20201C',
-        'dark-surface-container-high': '#2A2A26',
-        'dark-on-surface': '#E5E2DB',
-        'dark-on-surface-variant': '#C2C8C4',
-        'dark-outline': '#8C928F',
-        'dark-outline-variant': '#424845',
-      },
-      borderRadius: {
-        'xs': '2px',
-        'sm': '4px',
-        'DEFAULT': '6px',
-        'md': '8px',
-        'lg': '12px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '48px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Amiri"', 'sans-serif'],
-        'headline': ['"Amiri"', 'sans-serif'],
-        'title': ['"IBM Plex Sans Arabic"', 'sans-serif'],
-        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
-        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
-        'mono': ['"Spline Sans Mono"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['44px', { lineHeight: '56px', letterSpacing: '0px', fontWeight: '700' }],
-        'display-lg-mobile': ['30px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
-        'headline-lg': ['34px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
-        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
-        'headline-md': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
-        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
-        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '150ms',
-        'surface-enter': '220ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>
-    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
-    [hidden] { display: none !important; }
-    @keyframes hydroFlow {
-      0% { transform: translateX(0px); opacity: 0.14; }
-      50% { transform: translateX(-22px); opacity: 0.24; }
-      100% { transform: translateX(0px); opacity: 0.14; }
+
+<div class="ct-page id-palette-a" dir="rtl">
+<style>
+    /* ============================================================
+       CONTACT · صفحة التواصل مع الباحث
+       ============================================================ */
+    .ct-page{
+        background:var(--paper); color:var(--ink); font-family:var(--naskh); line-height:1.9;
     }
-    .anim-hydro-flow { animation: hydroFlow 13s ease-in-out infinite; }
-  </style>
-</head>
-<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    .ct-page *{box-sizing:border-box}
+    .ct-wrap{width:min(1120px,100% - 2.4rem);margin-inline:auto}
 
-  <!-- Institutional Top Header (Exact Shell Parity) -->
-  <header class="bg-light-primary-container text-light-on-primary border-b border-light-outline-variant relative z-20">
-    <div class="max-w-[1280px] mx-auto px-6 py-4 flex items-center justify-between gap-6">
-      <div class="flex items-center gap-4">
-        <div class="w-10 h-10 rounded-sm border border-light-secondary bg-light-primary flex items-center justify-center shrink-0">
-          <span class="material-symbols-outlined text-title-lg text-light-secondary-container" aria-hidden="true">account_balance</span>
-        </div>
-        <div class="flex flex-col">
-          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-primary">د. عزيز فردان · الماء في تاريخ المغرب الوسيط</span>
-          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-primary-container">CV. 01 · CONTACT &amp; COLLABORATION</span>
-        </div>
-      </div>
+    /* ---------- HERO ---------- */
+    .ct-hero{padding:clamp(3rem,7vw,5.4rem) 0 clamp(2.4rem,5vw,3.4rem);border-bottom:1px solid var(--line)}
+    .ct-code{font-family:var(--mono);font-size:9px;letter-spacing:.22em;color:var(--brass-text);margin:0 0 1.1rem;text-transform:uppercase}
+    .ct-title{font-family:var(--kufi);font-weight:800;font-size:clamp(1.9rem,4.6vw,3.1rem);line-height:1.35;margin:0;color:var(--ink)}
+    .ct-title em{display:block;font-style:normal;color:var(--brass-text)}
+    .ct-lede{max-width:56ch;margin:1.1rem 0 0;font-size:clamp(.95rem,1.6vw,1.06rem);color:var(--muted)}
+    .ct-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.9rem}
+    .ct-btn{display:inline-flex;align-items:center;gap:.55rem;padding:.8rem 1.5rem;background:var(--brass-text);color:#fbf7ec;text-decoration:none;font-family:var(--kufi);font-size:.82rem;font-weight:700;transition:background .22s ease,color .22s ease,border-color .22s ease}
+    .ct-btn:hover{background:var(--water);color:#fbf7ec}
+    .ct-btn-ghost{background:transparent;color:var(--brass-text);border:1px solid var(--line-strong)}
+    .ct-btn-ghost:hover{background:transparent;color:var(--water);border-color:var(--water)}
+    .ct-meta{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:2rem 0 0;padding:0;list-style:none;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--muted)}
+    .ct-meta li{display:inline-flex;align-items:center;gap:.45rem}
+    .ct-meta li::before{content:"";width:.3rem;height:.3rem;background:var(--brass-2);border-radius:50%}
 
-      <nav aria-label="التنقل الرئيسي" class="hidden lg:flex items-center gap-5">
-        <a href="/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">الرئيسية</a>
-        <a href="/articles/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">أبحاث ومقالات</a>
-        <a href="/archive/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">الأرشيف الرقمي</a>
-        <a href="/publications/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">المستجدات</a>
-        <a href="/scientists/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">علماء الماء</a>
-        <a href="/services/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">الخدمات</a>
-        <a href="/about/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">السيرة الذاتية</a>
-      </nav>
+    /* ---------- MAIN GRID ---------- */
+    .ct-main{padding:clamp(2.6rem,5vw,4.4rem) 0;border-bottom:1px solid var(--line)}
+    .ct-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:1px;background:var(--line-strong);border:1px solid var(--line-strong)}
+    .ct-panel{background:var(--paper-2);padding:clamp(1.4rem,2.8vw,2.3rem)}
+    .ct-panel h2{font-family:var(--kufi);font-size:clamp(1.2rem,2.2vw,1.5rem);margin:0;color:var(--ink)}
+    .ct-panel-intro{margin:.6rem 0 0;font-size:.88rem;color:var(--muted)}
 
-      <div class="flex items-center gap-3">
-        <a href="/contact/" aria-current="page" class="px-3 py-1.5 rounded-sm bg-light-secondary text-light-on-secondary font-body text-label-md">
-          اتصل بالباحث
-        </a>
-      </div>
-    </div>
-  </header>
+    /* ---------- DIRECT CONTACT ---------- */
+    .ct-direct{margin-top:1.8rem;padding:clamp(1.2rem,2.4vw,1.8rem);border:1px solid var(--line-strong);border-inline-start:3px solid var(--brass-text);background:var(--paper)}
+    .ct-direct-k{margin:0 0 .5rem;font-family:var(--kufi);font-size:.72rem;font-weight:700;color:var(--brass-text)}
+    .ct-direct-mail{display:inline-block;padding-bottom:.15rem;border-bottom:1px solid var(--line-strong);font-family:var(--mono);font-size:clamp(.95rem,2.2vw,1.18rem);color:var(--ink);text-decoration:none;word-break:break-all;transition:color .22s ease,border-color .22s ease}
+    .ct-direct-mail:hover{color:var(--water);border-bottom-color:var(--water)}
+    .ct-direct-btn{display:inline-flex;align-items:center;gap:.55rem;margin-top:1.4rem;padding:.8rem 1.6rem;background:var(--brass-text);color:#fbf7ec;font-family:var(--kufi);font-size:.82rem;font-weight:700;text-decoration:none;transition:background .22s ease}
+    .ct-direct-btn:hover{background:var(--water)}
+    .ct-direct-note{margin:1.3rem 0 0;font-size:.76rem;line-height:1.9;color:var(--muted)}
+    .ct-direct-note a{color:var(--water);text-decoration:none;border-bottom:1px solid rgba(46,111,104,.35)}
+    .ct-direct-note a:hover{color:var(--brass-text)}
+    .ct-direct-list{display:grid;gap:.75rem;margin:1.5rem 0 0;padding:0;list-style:none}
+    .ct-direct-list li{display:grid;gap:.1rem}
+    .ct-direct-list b{font-family:var(--kufi);font-size:.78rem;font-weight:700;color:var(--graphite)}
+    .ct-direct-list span{font-size:.82rem;line-height:1.85;color:var(--muted)}
 
-  <main class="flex-1">
-    <!-- Animated Hero -->
-    <section class="relative overflow-hidden bg-light-primary-container text-light-on-primary border-b border-light-outline-variant">
-      <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-        <svg class="w-full h-full" viewBox="0 0 1280 300" preserveAspectRatio="xMidYMid slice" fill="none">
-          <g class="anim-hydro-flow text-accent" style="transform-box: fill-box; transform-origin: center;">
-            <path d="M-60 110 C 240 60, 500 160, 780 110 C 1040 60, 1200 150, 1340 110" stroke="currentColor" stroke-width="1.1"></path>
-            <path d="M-60 205 C 260 155, 520 255, 800 205 C 1060 155, 1220 245, 1340 205" stroke="currentColor" stroke-width="0.9" stroke-dasharray="6 6"></path>
-          </g>
-        </svg>
-      </div>
+    /* ---------- INFO COLUMN ---------- */
+    .ct-info{display:flex;flex-direction:column;gap:1.5rem;margin-top:1.6rem}
+    .ct-item{display:grid;grid-template-columns:2.3rem 1fr;gap:.9rem;align-items:start}
+    .ct-icon{width:2.3rem;height:2.3rem;display:grid;place-items:center;background:var(--paper);border:1px solid var(--line-strong);color:var(--brass-text);font-size:.9rem}
+    .ct-label{margin:0 0 .25rem;font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;color:var(--brass-text)}
+    .ct-value{margin:0;font-size:.9rem;line-height:1.8;color:var(--graphite)}
+    .ct-value a{color:var(--water);text-decoration:none;border-bottom:1px solid rgba(46,111,104,.35)}
+    .ct-value a:hover{color:var(--brass-text);border-bottom-color:rgba(166,122,46,.45)}
+    .ct-social{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.45rem}
+    .ct-social a{display:inline-flex;align-items:center;gap:.45rem;padding:.35rem .7rem;border:1px solid var(--line-strong);background:var(--paper);color:var(--graphite);text-decoration:none;font-family:var(--mono);font-size:8.5px;letter-spacing:.06em;transition:color .2s ease,border-color .2s ease}
+    .ct-social a:hover{color:var(--brass-text);border-color:var(--brass-2)}
+    .ct-more{display:inline-flex;align-items:center;gap:.4rem;margin-top:.5rem;font-family:var(--kufi);font-size:.76rem;font-weight:700;color:var(--brass-text);text-decoration:none}
+    .ct-more:hover{color:var(--water)}
 
-      <div class="relative z-10 max-w-[1280px] mx-auto px-6 py-12 flex flex-col gap-4">
-        <span class="font-mono text-mono-sm text-light-secondary-container">CV. 01 · CONTACT · الرد خلال 48 ساعة</span>
-        <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-primary text-balance">
-          تواصل مع الباحث د. عزيز فردان
-        </h1>
-        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-primary-container max-w-prose text-pretty">
-          للاستفسارات العلمية، طلب عرض للخدمات البحثية، ترجمة المخطوطات، أو اقتراح تعاون بحثي في مجال تاريخ الماء والعمران. مراكش، المغرب — مع العمل عن بُعد.
+    /* ---------- BEFORE YOU SEND ---------- */
+    .ct-note{padding:clamp(2.4rem,4.5vw,3.6rem) 0}
+    .ct-note-inner{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(1.4rem,3vw,3rem);align-items:start}
+    .ct-note h2{font-family:var(--kufi);font-size:clamp(1.2rem,2.2vw,1.5rem);margin:0 0 .6rem;color:var(--ink)}
+    .ct-note p{margin:0;font-size:.88rem;color:var(--muted)}
+    .ct-tips{display:grid;gap:1px;background:var(--line);border:1px solid var(--line-strong);margin:0;padding:0;list-style:none}
+    .ct-tips li{padding:.9rem 1.1rem;background:var(--paper-2)}
+    .ct-tips b{display:block;margin-bottom:.2rem;font-family:var(--kufi);font-size:.82rem;color:var(--ink)}
+    .ct-tips span{font-size:.8rem;color:var(--muted)}
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width:900px){
+        .ct-grid{grid-template-columns:1fr}
+        .ct-note-inner{grid-template-columns:1fr}
+    }
+    @media (max-width:560px){
+        .ct-direct-btn{width:100%;justify-content:center}
+    }
+    @media (prefers-reduced-motion:reduce){
+        .ct-page *{transition:none!important}
+    }
+</style>
+
+<header class="ct-hero">
+    <div class="ct-wrap">
+        <p class="ct-code"><b>CV. 01</b> · CONTACT</p>
+        <h1 class="ct-title">تواصل <em>مع الباحث</em></h1>
+        <p class="ct-lede">
+            للاستفسارات العلمية، طلب عرض للخدمات البحثية، أو اقتراح تعاون في مشروع.
+            اكتب رسالة موجزة، وسأعود إليك بعرض واضح.
         </p>
-      </div>
-    </section>
-
-    <!-- Contact Channels + Interactive Inquiry Brief Composer -->
-    <section class="max-w-[1280px] mx-auto px-6 py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      <div class="lg:col-span-5 flex flex-col gap-5">
-        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-6 flex flex-col gap-4">
-          <h2 class="font-headline text-headline-md text-light-primary">معلومات التواصل المباشر</h2>
-          <div class="flex flex-col gap-3 font-body text-body-md">
-            <div>
-              <div class="text-light-on-surface-variant">البريد الأكاديمي</div>
-              <div class="font-mono text-mono-sm text-light-primary">fardane.aziz@ced.uca.ma</div>
-            </div>
-            <div>
-              <div class="text-light-on-surface-variant">البريد المباشر</div>
-              <div class="font-mono text-mono-sm text-light-primary">aziz.fardane@gmail.com</div>
-            </div>
-            <div>
-              <div class="text-light-on-surface-variant">الهاتف وواتساب</div>
-              <div class="font-mono text-mono-sm text-light-primary">+212 641 150 123</div>
-            </div>
-            <div>
-              <div class="text-light-on-surface-variant">ORCID</div>
-              <div class="font-mono text-mono-sm text-light-primary">0009-0007-1033-7415</div>
-            </div>
-          </div>
+        <div class="ct-actions">
+            <a class="ct-btn" href="mailto:aziz.fardane@gmail.com">
+                <i class="fas fa-envelope" aria-hidden="true"></i>
+                aziz.fardane@gmail.com
+            </a>
+            <a class="ct-btn ct-btn-ghost" href="{{ '/services/' | relative_url }}">الخدمات البحثية</a>
+            <a class="ct-btn ct-btn-ghost" href="{{ '/consultation/' | relative_url }}">جلسة تشخيص</a>
         </div>
-
-        <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-6 flex flex-col gap-3">
-          <h3 class="font-headline text-title-lg text-light-primary">قبل أن ترسل: ثلاث معلومات تختصر المراسلة</h3>
-          <ul class="font-body text-body-md text-light-on-surface-variant flex flex-col gap-2">
-            <li><strong class="text-light-primary">هدف المشروع:</strong> سطران عن الإشكالية أو النتيجة المطلوبة.</li>
-            <li><strong class="text-light-primary">المادة المتوفرة:</strong> نصوص، صور، خرائط، وثائق أو بيانات.</li>
-            <li><strong class="text-light-primary">المدة والتسليم:</strong> الموعد المطلوب والمراحل الوسيطة.</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Interactive Inquiry Brief Composer -->
-      <div class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded p-6 flex flex-col gap-5">
-        <div class="flex flex-col gap-1">
-          <span class="font-mono text-mono-sm text-light-secondary">INQUIRY BRIEF BUILDER · منشئ رسالة التعاون</span>
-          <h2 class="font-headline text-headline-md text-light-primary">صغ ملخص طلبك العلمي</h2>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="flex flex-col gap-1.5">
-            <label for="req-type" class="font-body text-label-lg text-light-primary">نوع الطلب</label>
-            <select id="req-type" class="rounded-sm border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface">
-              <option value="استشارة منهجية وبناء إشكالية">استشارة منهجية وبناء إشكالية</option>
-              <option value="خرائط تاريخية بنظم المعلومات الجغرافية (ArcGIS)">خرائط تاريخية بنظم المعلومات الجغرافية (ArcGIS)</option>
-              <option value="تحقيق وتفريغ مخطوطات">تحقيق وتفريغ مخطوطات</option>
-              <option value="تعاون بحثي أو ورشة علمية">تعاون بحثي أو ورشة علمية</option>
-            </select>
-          </div>
-
-          <div class="flex flex-col gap-1.5">
-            <label for="req-deadline" class="font-body text-label-lg text-light-primary">الموعد المقترح</label>
-            <input id="req-deadline" type="text" value="خلال 3 أسابيع" class="rounded-sm border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface">
-          </div>
-        </div>
-
-        <div class="flex flex-col gap-1.5">
-          <label for="req-goal" class="font-body text-label-lg text-light-primary">هدف المشروع والمادة المتوفرة</label>
-          <textarea id="req-goal" rows="3" class="rounded-sm border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface">دراسة شبكة الخطارات بواحات تافيلالت مع إسقاط خرائطي للنصوص التاريخية.</textarea>
-        </div>
-
-        <div class="rounded-sm bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-2">
-          <span class="font-mono text-mono-sm text-light-secondary">معاينة الرسالة الجاهزة للإرسال إلى aziz.fardane@gmail.com</span>
-          <p id="brief-preview" class="font-body text-body-md text-light-on-surface text-pretty"></p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3">
-          <a id="mailto-btn" href="mailto:aziz.fardane@gmail.com" class="px-5 py-2.5 rounded-sm bg-light-primary text-light-on-primary font-body text-label-lg flex items-center gap-2">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
-            <span>افتح رسالة جاهزة بالبريد</span>
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Institutional Footer (Exact Shell Parity) -->
-  <footer class="bg-light-surface-container border-t border-light-outline-variant py-8">
-    <div class="max-w-[1280px] mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
-      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-        © 2026 د. عزيز فردان · باحث مستقل في تاريخ الماء بالمغرب الوسيط — جميع الحقوق محفوظة.
-      </p>
-      <div class="flex items-center gap-6">
-        <a href="/about/" data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant hover:text-light-primary">السيرة العلمية</a>
-        <a href="/contact/" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant hover:text-light-primary">ORCID 0009-0007-1033-7415</a>
-        <a href="/contact/" data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant hover:text-light-primary">اتصل بالباحث</a>
-      </div>
+        <ul class="ct-meta">
+            <li>الرد خلال 48 ساعة</li>
+            <li>مراكش، المغرب</li>
+            <li>العمل عن بُعد</li>
+        </ul>
     </div>
-  </footer>
+</header>
 
-  <script>
-    (function () {
-      const typeEl = document.getElementById('req-type');
-      const deadlineEl = document.getElementById('req-deadline');
-      const goalEl = document.getElementById('req-goal');
-      const previewEl = document.getElementById('brief-preview');
-      const mailtoBtn = document.getElementById('mailto-btn');
+<section class="ct-main">
+    <div class="ct-wrap">
+        <div class="ct-grid">
 
-      function updateBrief() {
-        const msg = `السلام عليكم د. عزيز فردان، أرغب في طلب (${typeEl.value}). هدف المشروع: ${goalEl.value} — الموعد المقترح: ${deadlineEl.value}.`;
-        previewEl.textContent = msg;
-        mailtoBtn.href = `mailto:aziz.fardane@gmail.com?subject=${encodeURIComponent(typeEl.value)}&body=${encodeURIComponent(msg)}`;
-      }
+            <div class="ct-panel">
+                <h2>راسلني مباشرة</h2>
+                <p class="ct-panel-intro">
+                    نموذج المراسلة غير مفعّل. اكتب إلى البريد التالي، وسأعود إليك خلال 48 ساعة.
+                </p>
 
-      [typeEl, deadlineEl, goalEl].forEach((el) => el.addEventListener('input', updateBrief));
-      updateBrief();
-    })();
-  </script>
+                <div class="ct-direct">
+                    <p class="ct-direct-k">البريد الإلكتروني</p>
+                    <a class="ct-direct-mail" href="mailto:aziz.fardane@gmail.com" dir="ltr">aziz.fardane@gmail.com</a>
+                    <a class="ct-direct-btn" href="mailto:aziz.fardane@gmail.com?subject={{ 'استفسار عبر موقع فردان' | uri_escape }}">
+                        <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                        افتح رسالة جديدة
+                    </a>
+                </div>
 
+                <ul class="ct-direct-list">
+                    <li>
+                        <b>نوع الطلب</b>
+                        <span>استشارة منهجية، تحرير وتدقيق، خرائط وتوثيق بصري، ترجمة مخطوطات، أو تعاون بحثي.</span>
+                    </li>
+                    <li>
+                        <b>المادة والموعد</b>
+                        <span>ما تتوفر عليه الآن، والموعد الذي تنتظره — سطران يكفيان للبدء.</span>
+                    </li>
+                </ul>
 
-</body></html>
+                <p class="ct-direct-note">
+                    تُرفق الملفات في الرسالة نفسها. لمعرفة الباقات والتفاصيل:
+                    <a href="{{ '/services/' | relative_url }}">الخدمات البحثية</a>.
+                </p>
+            </div>
+
+            <div class="ct-panel">
+                <h2>معلومات مباشرة</h2>
+
+                <div class="ct-info">
+                    <div class="ct-item">
+                        <div class="ct-icon"><i class="fas fa-envelope-open-text" aria-hidden="true"></i></div>
+                        <div>
+                            <p class="ct-label">البريد الإلكتروني</p>
+                            <p class="ct-value"><a href="mailto:aziz.fardane@gmail.com" dir="ltr">aziz.fardane@gmail.com</a></p>
+                        </div>
+                    </div>
+
+                    {% if site.whatsapp %}
+                    <div class="ct-item">
+                        <div class="ct-icon"><i class="fab fa-whatsapp" aria-hidden="true"></i></div>
+                        <div>
+                            <p class="ct-label">واتساب</p>
+                            <p class="ct-value"><a href="https://wa.me/{{ site.whatsapp }}?text={{ 'مرحباً، أستفسر عن الخدمات البحثية' | uri_escape }}" target="_blank" rel="noopener">محادثة مباشرة</a></p>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <div class="ct-item">
+                        <div class="ct-icon"><i class="fas fa-user-graduate" aria-hidden="true"></i></div>
+                        <div>
+                            <p class="ct-label">الصفة العلمية</p>
+                            <p class="ct-value">باحث مستقل حاصل على شهادة الدكتوراه في التاريخ الوسيط</p>
+                        </div>
+                    </div>
+
+                    <div class="ct-item">
+                        <div class="ct-icon"><i class="fas fa-briefcase" aria-hidden="true"></i></div>
+                        <div>
+                            <p class="ct-label">الخدمات</p>
+                            <p class="ct-value">
+                                ترجمة المخطوطات من العربية إلى العربية، والعمل ضمن فرق لإنجاح مشاريع بحثية،
+                                إلى جانب الاستشارة المنهجية والتحرير والخرائط.
+                            </p>
+                            <a class="ct-more" href="{{ '/services/' | relative_url }}">كل الخدمات <span aria-hidden="true">←</span></a>
+                        </div>
+                    </div>
+
+                    <div class="ct-item">
+                        <div class="ct-icon"><i class="fas fa-share-alt" aria-hidden="true"></i></div>
+                        <div>
+                            <p class="ct-label">الشبكات الأكاديمية</p>
+                            <div class="ct-social">
+                                <a href="https://www.linkedin.com/in/aziz-fardane/" target="_blank" rel="noopener noreferrer">
+                                    <i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
+                                </a>
+                                <a href="https://independent.academia.edu/azizfardane" target="_blank" rel="noopener noreferrer">
+                                    <i class="fab fa-academia" aria-hidden="true"></i> Academia
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ct-item">
+                        <div class="ct-icon"><i class="fas fa-location-dot" aria-hidden="true"></i></div>
+                        <div>
+                            <p class="ct-label">نطاق العمل</p>
+                            <p class="ct-value">مراكش، المغرب — مع الباحثين والطلبة والمؤسسات عن بُعد.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="ct-note">
+    <div class="ct-wrap">
+        <div class="ct-note-inner">
+            <div>
+                <h2>قبل أن ترسل</h2>
+                <p>
+                    ثلاث معلومات تختصر جولة كاملة من المراسلات.
+                    المرافقة المنهجية لا تعني كتابة الأعمال الجامعية بدل أصحابها.
+                </p>
+            </div>
+            <ul class="ct-tips">
+                <li>
+                    <b>هدف المشروع</b>
+                    <span>سطران عن الإشكالية أو النتيجة التي تريد الوصول إليها.</span>
+                </li>
+                <li>
+                    <b>المادة المتوفرة</b>
+                    <span>نصوص، صور، خرائط، وثائق، أو بيانات — وما ينقصك منها.</span>
+                </li>
+                <li>
+                    <b>المدة والتسليم</b>
+                    <span>الموعد المطلوب، وهل هناك مرحلة وسيطة تنتظرها.</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</section>
+</div>

@@ -1,5 +1,5 @@
 ---
-layout: null
+layout: default
 title: "خزانة الماء — المستجدات والأبحاث وذاكرة الماء"
 description: "خزانة الماء: المستجدات ومحاور البحث والمنشورات وذاكرة الماء ومكتبة الماء والمعجم والمناطق والمصادر في تاريخ المغرب الوسيط."
 keywords: "خزانة الماء, بحوث ومنشورات, مستجدات, ذاكرة الماء, مكتبة الماء, تاريخ النظم المائية, تاريخ المغرب الوسيط, عزيز فردان"
@@ -12,324 +12,228 @@ redirect_from:
   - "/water-library/"
   - "/water-memory/"
 last_modified_at: 2026-12-06
-kind: collection
-breadcrumb: "المستجدات وخزانة الماء"
 ---
-<!DOCTYPE html><html lang="ar" dir="rtl"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>المستجدات وخزانة الماء — المحطات الست — د. عزيز فردان</title>
-{% include stitch-seo.html %}
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'accent': '#B58E4C',
-        'light-primary': '#001610',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#122B24',
-        'light-on-primary-container': '#CCE9DE',
-        'light-secondary': '#775A20',
-        'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#FFEED8',
-        'light-on-secondary-container': '#5C4209',
-        'light-tertiary': '#220C09',
-        'light-on-tertiary': '#FFFFFF',
-        'light-error': '#BA1A1A',
-        'light-on-error': '#FFFFFF',
-        'light-background': '#FCF9F2',
-        'light-on-background': '#1C1C18',
-        'light-surface': '#FCF9F2',
-        'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#F6F3EC',
-        'light-surface-container': '#F0EEE7',
-        'light-surface-container-high': '#EBE8E1',
-        'light-on-surface': '#1C1C18',
-        'light-on-surface-variant': '#424845',
-        'light-outline': '#727975',
-        'light-outline-variant': '#C2C8C4',
-        'dark-primary': '#B1CDC2',
-        'dark-on-primary': '#1C352E',
-        'dark-primary-container': '#122B24',
-        'dark-on-primary-container': '#CCE9DE',
-        'dark-secondary': '#E7C17D',
-        'dark-on-secondary': '#412D00',
-        'dark-secondary-container': '#5F450C',
-        'dark-on-secondary-container': '#FFEED8',
-        'dark-tertiary': '#E8BCB6',
-        'dark-on-tertiary': '#452925',
-        'dark-error': '#FFB4AB',
-        'dark-on-error': '#690005',
-        'dark-background': '#131410',
-        'dark-on-background': '#E5E2DB',
-        'dark-surface': '#131410',
-        'dark-surface-container-lowest': '#0E0E0B',
-        'dark-surface-container-low': '#1C1C18',
-        'dark-surface-container': '#20201C',
-        'dark-surface-container-high': '#2A2A26',
-        'dark-on-surface': '#E5E2DB',
-        'dark-on-surface-variant': '#C2C8C4',
-        'dark-outline': '#8C928F',
-        'dark-outline-variant': '#424845',
-      },
-      borderRadius: {
-        'xs': '2px',
-        'sm': '4px',
-        'DEFAULT': '6px',
-        'md': '8px',
-        'lg': '12px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '48px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Amiri"', 'sans-serif'],
-        'headline': ['"Amiri"', 'sans-serif'],
-        'title': ['"IBM Plex Sans Arabic"', 'sans-serif'],
-        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
-        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
-        'mono': ['"Spline Sans Mono"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['44px', { lineHeight: '56px', letterSpacing: '0px', fontWeight: '700' }],
-        'display-lg-mobile': ['30px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
-        'headline-lg': ['34px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
-        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
-        'headline-md': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
-        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
-        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '150ms',
-        'surface-enter': '220ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>
-    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
-    [hidden] { display: none !important; }
-    @keyframes hydroFlow {
-      0% { transform: translateX(0px); opacity: 0.14; }
-      50% { transform: translateX(-28px); opacity: 0.25; }
-      100% { transform: translateX(0px); opacity: 0.14; }
-    }
-    .anim-hydro-flow { animation: hydroFlow 11s ease-in-out infinite; }
-  </style>
-</head>
-<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-  <!-- Institutional Top Header (Exact Shell Parity) -->
-  <header class="bg-light-primary-container text-light-on-primary border-b border-light-outline-variant relative z-20">
-    <div class="max-w-[1280px] mx-auto px-6 py-4 flex items-center justify-between gap-6">
-      <div class="flex items-center gap-4">
-        <div class="w-10 h-10 rounded-sm border border-light-secondary bg-light-primary flex items-center justify-center shrink-0">
-          <span class="material-symbols-outlined text-title-lg text-light-secondary-container" aria-hidden="true">account_balance</span>
-        </div>
-        <div class="flex flex-col">
-          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-primary">د. عزيز فردان · الماء في تاريخ المغرب الوسيط</span>
-          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-primary-container">خزانة الماء · ARCHIVE STREAM · 6 STATIONS</span>
-        </div>
-      </div>
+<link rel="stylesheet" href="{{ '/files/publications/portal.css' | relative_url }}?v=20261210">
 
-      <nav aria-label="التنقل الرئيسي" class="hidden lg:flex items-center gap-5">
-        <a href="/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">الرئيسية</a>
-        <a href="/articles/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">أبحاث ومقالات</a>
-        <a href="/archive/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">الأرشيف الرقمي</a>
-        <a href="/publications/" aria-current="page" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary border-b-2 border-accent pb-1">المستجدات</a>
-        <a href="/scientists/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">علماء الماء</a>
-        <a href="/services/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">الخدمات</a>
-        <a href="/about/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">السيرة الذاتية</a>
-      </nav>
+<div class="legacy-anchors" aria-hidden="true">
+  <span id="top"></span>
+  <span id="latest-news"></span>
+  <span id="water-memory"></span>
+  <span id="research-topics"></span>
+  <span id="publications"></span>
+  <span id="water-library"></span>
+  <span id="water-taxonomy"></span>
+  <span id="water-terms"></span>
+  <span id="water-regions"></span>
+  <span id="water-sources"></span>
+  <span id="methodology"></span>
+  <span id="axis-khattara"></span>
+</div>
 
-      <div class="flex items-center gap-3">
-        <a href="/contact/" class="px-3 py-1.5 rounded-sm border border-light-outline text-light-on-primary-container hover:text-light-on-primary font-body text-label-md transition-colors duration-state-change">
-          اتصل بالباحث
-        </a>
-      </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="mark" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="21.4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <circle cx="24" cy="24" r="16.6" fill="none" stroke="currentColor" stroke-width=".6" opacity=".45"/>
+      <path d="M24 9.5c5.9 6.9 8.9 10.9 8.9 14.9a8.9 8.9 0 1 1-17.8 0c0-4 3-8 8.9-14.9z" fill="currentColor" opacity=".9"/>
+      <path d="M20.3 25.6c1.3 2.2 3.9 3.2 6.4 2.6" fill="none" stroke="#14201c" stroke-width="1.1" stroke-linecap="round" opacity=".55"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5M6.5 10v9h11v-9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="hall">
+
+  <header class="bar">
+    <a class="brand" href="#/clepsydra/water-memory" title="الصفحة الأولى">
+      <span class="mark"><svg aria-hidden="true"><use href="#mark"></use></svg></span>
+      <span>
+        <span class="brand-word">خزانة الماء</span>
+        <span class="brand-sub">تاريخ الماء والمجتمع بالمغرب</span>
+      </span>
+    </a>
+    <nav class="bar-nav" aria-label="روابط عامة">
+      <a href="#/clepsydra/latest-news" data-station="latest-news">المستجدات</a>
+      <a href="#/clepsydra/water-memory" data-station="water-memory">ذاكرة الماء</a>
+      <a href="#/clepsydra/research-topics" data-station="research-topics">المحاور</a>
+      <a href="#/clepsydra/water-library" data-station="water-library">المكتبة</a>
+    </nav>
+    <div class="bar-tools">
+      <a class="icon-btn" href="{{ '/' | relative_url }}" aria-label="الصفحة الرئيسية للموقع" title="الصفحة الرئيسية"><svg width="17" height="17" aria-hidden="true"><use href="#i-home"></use></svg></a>
+      <button type="button" class="icon-btn" data-open-search aria-label="بحث شامل" title="بحث شامل (Ctrl/⌘ + K)"><svg width="17" height="17" aria-hidden="true"><use href="#i-search"></use></svg></button>
+      <button type="button" class="icon-btn" data-open-about aria-label="عن الخزانة" title="عن الخزانة">؟</button>
     </div>
   </header>
 
-  <main class="flex-1">
-    <!-- Animated River-Stream Hero -->
-    <section class="relative overflow-hidden bg-light-primary-container text-light-on-primary border-b border-light-outline-variant">
-      <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-        <svg class="w-full h-full" viewBox="0 0 1280 340" preserveAspectRatio="xMidYMid slice" fill="none">
-          <g class="anim-hydro-flow text-accent" style="transform-box: fill-box; transform-origin: center;">
-            <path d="M-60 120 C 240 60, 520 180, 820 120 C 1060 70, 1220 160, 1340 120" stroke="currentColor" stroke-width="1.3"></path>
-            <path d="M-60 210 C 260 150, 540 270, 840 210 C 1080 160, 1240 250, 1340 210" stroke="currentColor" stroke-width="0.9" stroke-dasharray="6 6"></path>
-          </g>
-        </svg>
-      </div>
+  <nav class="quickexit" aria-label="خروج سريع إلى الموقع">
+    <span class="quickexit-label">خروج سريع</span>
+    <a href="{{ '/' | relative_url }}">الرئيسية</a>
+    <a href="{{ '/articles/' | relative_url }}">المقالات</a>
+    <a href="{{ '/scientists/' | relative_url }}">العلماء</a>
+    <a href="{{ '/publications/' | relative_url }}">المنشورات</a>
+    <a href="{{ '/contact/' | relative_url }}">اتصل بنا</a>
+  </nav>
 
-      <div class="relative z-10 max-w-[1280px] mx-auto px-6 py-12 flex flex-col gap-5">
-        <span class="font-mono text-mono-sm text-light-secondary-container">بوابة معرفية · أرشيف حيّ · آخر تحديث: 6 دجنبر 2026</span>
-        <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-primary text-balance">
-          الأبحاث والمنشورات والمستجدات: مجرى واحد بست محطات
-        </h1>
-        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-primary-container max-w-prose text-pretty">
-          ستُّ محطات على مجرى واحد: من المنبع (المستجدات) إلى المصب (المعجم). اتبع الماء من المحطة الأولى إلى السادسة أو انتقل مباشرةً إلى ما تبحث عنه.
-        </p>
+  <section class="hero">
+    <p class="eyebrow">بوابة معرفية · أرشيف حيّ</p>
+    <h1>الأبحاث والمنشورات <em>والمستجدات</em></h1>
+    <p class="lede">ستُّ محطّات على مجرى واحد: الخبر العابر، والأرشيف الموثّق، والمحاور، والمنشورات، والمكتبة، والمعجم. اتبع الماء من المنبع إلى المصب، أو انتقل مباشرةً إلى ما تبحث عنه.</p>
+    <ul class="facts">
+      <li><b>6</b> محطات</li>
+      <li><b>16</b> مصدراً</li>
+      <li><b>4</b> منشورات</li>
+      <li>آخر تحديث: 6 دجنبر 2026</li>
+    </ul>
+  </section>
 
-        <div class="flex flex-wrap gap-4 pt-2 font-mono text-mono-sm text-light-secondary-container tabular-nums">
-          <span>6 محطات</span>
-          <span>·</span>
-          <span>16 مصدراً</span>
-          <span>·</span>
-          <span>4 منشورات</span>
+  <section class="river" id="stage" aria-labelledby="riverTitle">
+    <h2 class="sr-only" id="riverTitle">محطات المجرى الست</h2>
+    <svg class="river-art" viewBox="0 0 800 230" aria-hidden="true" focusable="false">
+      <path class="river-bank" d="M770 70 C680 20 640 150 560 105 S430 30 360 105 S210 170 150 100 S60 60 30 110"/>
+      <path class="river-line" d="M770 70 C680 20 640 150 560 105 S430 30 360 105 S210 170 150 100 S60 60 30 110"/>
+      <path class="river-flow" d="M770 70 C680 20 640 150 560 105 S430 30 360 105 S210 170 150 100 S60 60 30 110"/>
+    </svg>
+
+    <div class="stations" role="group" aria-label="المحطات الست على مجرى النهر">
+      <button type="button" class="stn" style="--x:92.5%;--y:27.826%" data-station="latest-news" aria-label="01 المستجدات — أخبار وتحديثات">
+        <span class="stn-dot" aria-hidden="true">01</span>
+        <span class="stn-text"><b>المستجدات</b><small>أخبار وتحديثات</small></span>
+      </button>
+      <button type="button" class="stn" style="--x:75%;--y:43.478%" data-station="water-memory" aria-label="02 ذاكرة الماء — أرشيف موثّق">
+        <span class="stn-dot" aria-hidden="true">02</span>
+        <span class="stn-text"><b>ذاكرة الماء</b><small>أرشيف موثّق</small></span>
+      </button>
+      <button type="button" class="stn" style="--x:58.75%;--y:30.435%" data-station="research-topics" aria-label="03 محاور البحث والمنهج — الإطار النظري">
+        <span class="stn-dot" aria-hidden="true">03</span>
+        <span class="stn-text"><b>المحاور</b><small>الإطار النظري</small></span>
+      </button>
+      <button type="button" class="stn" style="--x:45%;--y:45.652%" data-station="publications" aria-label="04 المنشورات والأبحاث — أبحاث منشورة">
+        <span class="stn-dot" aria-hidden="true">04</span>
+        <span class="stn-text"><b>المنشورات</b><small>أبحاث منشورة</small></span>
+      </button>
+      <button type="button" class="stn" style="--x:28.75%;--y:65.217%" data-station="water-library" aria-label="05 مكتبة الماء — ببليوغرافيا">
+        <span class="stn-dot" aria-hidden="true">05</span>
+        <span class="stn-text"><b>المكتبة</b><small>ببليوغرافيا</small></span>
+      </button>
+      <button type="button" class="stn" style="--x:13.75%;--y:41.304%" data-station="water-taxonomy" aria-label="06 المعجم والمناطق والمصادر — المعجم والوثائق">
+        <span class="stn-dot" aria-hidden="true">06</span>
+        <span class="stn-text"><b>المعجم</b><small>مناطق ومصادر</small></span>
+      </button>
+    </div>
+
+    <p class="river-cap"><span>المنبع · ما يتجدّد</span><span>المصب · جهاز المرجع</span></p>
+  </section>
+
+  <article class="panel" id="stationPanel" aria-live="polite" aria-busy="false">
+    <div class="panel-overview">
+      <p class="panel-kicker">مجرى واحد · ست محطات</p>
+      <h2 id="panelTitle">اختر محطة من المجرى</h2>
+      <p>من المنبع إلى المصب: المستجدات، فذاكرة الماء، فمحاور البحث، فالمنشورات، فمكتبة الماء، ثم المعجم والمناطق والمصادر. تُحمَّل بيانات كل محطة عند فتحها وحدها.</p>
+      <p class="panel-hint">اختر عقدة من مخطط النهر أعلاه، أو استخدم البحث الشامل (Ctrl/⌘ + K)، أو ابدأ من المحطة التالية.</p>
+    </div>
+  </article>
+
+  <details class="jump">
+    <summary><span>انتقل إلى صفحات الموقع</span><span class="plus" aria-hidden="true">+</span></summary>
+    <div class="jump-groups">
+      <div>
+        <span class="jump-label">الموقع الرئيسي</span>
+        <div class="jump-links">
+          <a href="{{ '/' | relative_url }}">الرئيسية</a>
+          <a href="{{ '/articles/' | relative_url }}">أبحاث ومقالات</a>
+          <a href="{{ '/archive/' | relative_url }}">الأرشيف الرقمي</a>
+          <a href="{{ '/scientists/' | relative_url }}">شخصيات تاريخية</a>
+          <a href="{{ '/publications/' | relative_url }}">المستجدات والمنشورات</a>
+          <a href="{{ '/about/' | relative_url }}">السيرة الذاتية</a>
+          <a href="{{ '/services/' | relative_url }}">الخدمات</a>
+          <a href="{{ '/contact/' | relative_url }}">اتصل بنا</a>
         </div>
       </div>
-    </section>
-
-    <!-- Interactive 6-Station River Switcher -->
-    <section class="max-w-[1280px] mx-auto px-6 py-10 flex flex-col gap-6">
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3" id="station-tabs"></div>
-
-      <div id="station-reader" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-6 lg:p-8 flex flex-col gap-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-light-outline-variant pb-4">
-          <div class="flex items-center gap-3">
-            <span id="st-num" class="px-2.5 py-1 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm">01</span>
-            <h2 id="st-title" class="font-headline text-headline-md text-light-primary">المستجدات · ما يتجدد</h2>
-          </div>
-          <span id="st-badge" class="font-mono text-mono-sm text-light-secondary">المنبع · SOURCE STREAM</span>
+      <div>
+        <span class="jump-label">داخل خزانة الماء</span>
+        <div class="jump-links">
+          <a href="#/clepsydra/latest-news">المستجدات</a>
+          <a href="#/clepsydra/water-memory">ذاكرة الماء</a>
+          <a href="#/clepsydra/research-topics">محاور البحث</a>
+          <a href="#/clepsydra/publications">المنشورات والأبحاث</a>
+          <a href="#/clepsydra/water-library">مكتبة الماء</a>
+          <a href="#/clepsydra/water-taxonomy">المعجم والمناطق والمصادر</a>
         </div>
-
-        <p id="st-desc" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose"></p>
-        <div id="st-items" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
-    </section>
-  </main>
-
-  <!-- Institutional Footer (Exact Shell Parity) -->
-  <footer class="bg-light-surface-container border-t border-light-outline-variant py-8">
-    <div class="max-w-[1280px] mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
-      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-        © 2026 د. عزيز فردان · خزانة الماء — أرشيف حيّ موثّق. لا سجلّ بلا مصدر.
-      </p>
-      <div class="flex items-center gap-6">
-        <a href="/about/" data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant hover:text-light-primary">السيرة العلمية</a>
-        <a href="/contact/" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant hover:text-light-primary">ORCID 0009-0007-1033-7415</a>
-        <a href="/contact/" data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant hover:text-light-primary">اتصل بالباحث</a>
+      <div>
+        <span class="jump-label">روابط خارجية</span>
+        <div class="jump-links">
+          <a href="https://orcid.org/0009-0007-1033-7415" target="_blank" rel="noopener noreferrer">ORCID<svg width="12" height="12" aria-hidden="true"><use href="#i-external"></use></svg></a>
+          <a href="https://scholar.google.com/citations?user=yDZ8H28AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar<svg width="12" height="12" aria-hidden="true"><use href="#i-external"></use></svg></a>
+          <a href="https://www.linkedin.com/in/aziz-fardane/" target="_blank" rel="noopener noreferrer">LinkedIn<svg width="12" height="12" aria-hidden="true"><use href="#i-external"></use></svg></a>
+        </div>
       </div>
     </div>
+  </details>
+
+  <footer class="foot">
+    <p>خزانة الماء — أرشيف حيّ موثّق. لا سجلّ بلا مصدر.</p>
+    <button type="button" class="btn-next" data-next>
+      المحطة التالية <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"></use></svg>
+    </button>
   </footer>
 
-  <script>
-    (function () {
-      const stations = [
-        {
-          num: '01', name: 'المستجدات', badge: 'المنبع · ما يتجدّد',
-          desc: 'أحدث الأنشطة الأكاديمية والمشاركات العلمية والبحوث قيد النشر في تاريخ الماء والعمران بالمغرب الوسيط.',
-          items: [
-            { title: 'يونيو 2026 · دورية كان التاريخية (المجلد 19، العدد 80)', body: 'نشر دراسة: «إسهام الطوبونيميا في التعريف بأعلام المقاومة المغربية» (ص 140–155).' },
-            { title: 'نونبر 2026 · سلسلة دراسات الساعات المائية والخطارات', body: 'إصدار دراستين محكمتين حول الساعات المائية بسجلماسة وتافيلالت ومراكش.' }
-          ]
-        },
-        {
-          num: '02', name: 'ذاكرة الماء', badge: 'سجل النظم والوثائق',
-          desc: 'توثيق حيّ للذاكرة المائية بالواحات والمدن التاريخية: عقود السقي، الأوقاف، وتنظيمات الجماعات المائية.',
-          items: [
-            { title: 'وثائق نوبات السقي بتافيلالت ودرعة', body: 'جرد لوحدات القياس الزمني المائي: التناست، الخروبة، والفردية.' },
-            { title: 'أوقاف المياه بمدينة مراكش وفاس', body: 'حفظ السقايات والحمامات والأحواض العامة ضمن النسيج الوقفي.' }
-          ]
-        },
-        {
-          num: '03', name: 'المحاور', badge: 'البنية المعرفية',
-          desc: 'ستة حقول معرفية تنظم الأرشيف: التشريع المائي، المنشآت، المياه الجبلية، الاقتصاد المائي، البيئة، والمصادر.',
-          items: [
-            { title: 'التشريع والتنظيم المائي', body: 'النوازل الفقهية وعقود المياه وأعراف توزيع الحصص.' },
-            { title: 'المنشآت والتقنيات المائية', body: 'الخطارات، النواعير، السدود، الصهاريج، والساعات المائية.' }
-          ]
-        },
-        {
-          num: '04', name: 'المنشورات', badge: 'الأطروحات والمقالات',
-          desc: 'الأعمال الأكاديمية المنجزة والمنشورة للدكتور عزيز فردان، من أطروحتي الماستر والدكتوراه إلى المقالات المحكمة.',
-          items: [
-            { title: 'أطروحة الدكتوراه (2025 · جامعة القاضي عياض)', body: 'الماء والتعمير بالمغرب الوسيط: الجنوب الشرقي وبلاد القبلة.' },
-            { title: 'أطروحة الماستر (2019 · تقدير امتياز)', body: 'الساعات المائية بالمغرب الوسيط: دراسة تاريخية وتقنية.' }
-          ]
-        },
-        {
-          num: '05', name: 'المكتبة', badge: '16 مصدراً تاريخياً',
-          desc: 'مكتبة المصادر الجغرافية والتاريخية وكتب الحيل الهندسية والنوازل التي يستند إليها الأرشيف الرقمي.',
-          items: [
-            { title: 'المصادر الجغرافية الوسيطة', body: 'المسالك والممالك للبكري، ونزهة المشتاق للشريف الإدريسي.' },
-            { title: 'مدونات الهندسة المائية', body: 'كتاب الحيل لبني موسى، والجامع للجزري، والآثار الباقية للبيروني.' }
-          ]
-        },
-        {
-          num: '06', name: 'المعجم', badge: 'المصب · جهاز المرجع',
-          desc: 'معجم المصطلحات الهيدروليكية المغربية والعربية الوسيطة مع ربط كل مصطلح بالمناطق والمصادر المرتبطة به.',
-          items: [
-            { title: 'الخطارة · الفقارة · بئر الأم', body: 'مصطلحات الاستخراج الجوفي بالانحدار الطبيعي في الواحات.' },
-            { title: 'التناست · المنجانة · الخروبة', body: 'مصطلحات قياس الزمن المائي وتوزيع حصص الري.' }
-          ]
-        }
-      ];
+</div>
 
-      const tabsEl = document.getElementById('station-tabs');
-      const numEl = document.getElementById('st-num');
-      const titleEl = document.getElementById('st-title');
-      const badgeEl = document.getElementById('st-badge');
-      const descEl = document.getElementById('st-desc');
-      const itemsEl = document.getElementById('st-items');
+<dialog class="dlg" id="searchDialog" aria-labelledby="searchTitle">
+  <div class="dlg-head">
+    <h2 id="searchTitle">البحث الشامل</h2>
+    <button type="button" class="dlg-x" data-close-dialog aria-label="إغلاق البحث"><svg width="16" height="16" aria-hidden="true"><use href="#i-close"></use></svg></button>
+  </div>
+  <div class="search-input">
+    <svg aria-hidden="true"><use href="#i-search"></use></svg>
+    <label class="sr-only" for="searchInput">ابحث في الأحداث والمصادر والمنشورات والمصطلحات</label>
+    <input id="searchInput" type="search" placeholder="ابحث في الأحداث والمصادر والمنشورات والمصطلحات…" autocomplete="off" aria-controls="searchResults">
+    <span class="search-kbd" aria-hidden="true">Esc</span>
+  </div>
+  <div class="results" id="searchResults" role="listbox" aria-label="نتائج البحث"></div>
+  <div class="search-foot"><span>↑ ↓ للتنقل · Enter للفتح</span><span data-search-count>56 مدخلاً في الفهرس</span></div>
+</dialog>
 
-      function selectStation(idx) {
-        const s = stations[idx];
-        document.querySelectorAll('.st-btn').forEach((b, i) => {
-          b.className = `st-btn p-4 rounded border text-right transition-colors duration-state-change ${i === idx ? 'bg-light-primary text-light-on-primary border-light-primary' : 'bg-light-surface-container-lowest border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-high'}`;
-        });
-        numEl.textContent = s.num;
-        titleEl.textContent = s.name;
-        badgeEl.textContent = s.badge;
-        descEl.textContent = s.desc;
-        itemsEl.innerHTML = s.items.map((it) => `
-          <div class="p-4 rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
-            <h3 class="font-headline text-title-md text-light-primary">${it.title}</h3>
-            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">${it.body}</p>
-          </div>
-        `).join('');
-      }
+<dialog class="dlg" id="aboutDialog" aria-labelledby="aboutTitle">
+  <div class="dlg-head">
+    <h2 id="aboutTitle">عن الخزانة</h2>
+    <button type="button" class="dlg-x" data-close-dialog aria-label="إغلاق"><svg width="16" height="16" aria-hidden="true"><use href="#i-close"></use></svg></button>
+  </div>
+  <div class="dlg-body">
+    <h3>خزانة الماء</h3>
+    <p>بوابة معرفية تجمع المستجدات وذاكرة الماء ومحاور البحث والمنشورات ومكتبة الماء والمعجم والمناطق والمصادر. تُعرض المحطات على مجرى واحد من المنبع إلى المصب، وتُحمَّل بيانات كل محطة عند فتحها وحدها.</p>
+    <dl>
+      <div><dt>الإعداد العلمي</dt><dd>عزيز فردان — باحث مستقل في تاريخ النظم المائية والعمران</dd></div>
+      <div><dt>آخر تحديث للبيانات</dt><dd>5 دجنبر 2026</dd></div>
+      <div><dt>المنهج</dt><dd>لا سجلّ بلا مصدر: لكل حدث أو مصدر مرجعه، وتُضبط التواريخ بدقة اليوم أو السنة حسب الوثيقة.</dd></div>
+    </dl>
+    <div class="dlg-actions">
+      <a class="btn btn-line" href="{{ '/about/' | relative_url }}">السيرة الذاتية</a>
+      <a class="btn btn-line" href="{{ '/contact/' | relative_url }}">اتصل بنا</a>
+      <a class="btn btn-ghost" href="https://orcid.org/0009-0007-1033-7415" target="_blank" rel="noopener noreferrer">ORCID ↗</a>
+    </div>
+  </div>
+</dialog>
 
-      stations.forEach((s, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.innerHTML = `<div class="font-mono text-mono-sm opacity-80">${s.num}</div><div class="font-headline text-title-md pt-1">${s.name}</div>`;
-        btn.addEventListener('click', () => selectStation(idx));
-        tabsEl.appendChild(btn);
-      });
+<noscript>
+  <div class="portal-noscript" dir="rtl">
+    <h1>خزانة الماء</h1>
+    <p>بوابة معرفية تجمع المستجدات وذاكرة الماء ومحاور البحث والمنشورات ومكتبة الماء والمعجم والمناطق والمصادر. يلزم تشغيل JavaScript لعرض مخطط النهر التفاعلي ولوحة المحطات.</p>
+    <ul>
+      <li><a href="#/clepsydra/latest-news">المستجدات</a></li>
+      <li><a href="#/clepsydra/water-memory">ذاكرة الماء</a></li>
+      <li><a href="#/clepsydra/research-topics">محاور البحث والمنهج</a></li>
+      <li><a href="#/clepsydra/publications">المنشورات</a></li>
+      <li><a href="#/clepsydra/water-library">مكتبة الماء</a></li>
+      <li><a href="#/clepsydra/water-taxonomy">المعجم والمناطق والمصادر</a></li>
+    </ul>
+  </div>
+</noscript>
 
-      selectStation(0);
-    })();
-  </script>
-
-
-</body></html>
+<script src="{{ '/files/publications/portal.js' | relative_url }}?v=20261210"></script>

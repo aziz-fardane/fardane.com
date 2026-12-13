@@ -1,356 +1,850 @@
 ---
-layout: null
+layout: default
 title: المسار الأكاديمي للدكتور عزيز فردان
 description: سيرة ذاتية ومسار أكاديمي للدكتور عزيز فردان، باحث مستقل متخصص في تاريخ النظم المائية والعمران بالمغرب الوسيط
 keywords: "دكتور عزيز فردان, سيرة ذاتية, باحث مستقل, تاريخ النظم المائية, تاريخ الماء في المغرب, مراكش, طوبونيميا, حضارة إسلامية, Aziz Fardane"
 image: /dist/images/profile.jpg
 last_modified_at: 2026-11-19
 permalink: /about/
-kind: collection
-breadcrumb: "السيرة الذاتية"
 ---
-<!DOCTYPE html><html lang="ar" dir="rtl"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>السيرة الذاتية — المسار الأكاديمي لد. عزيز فردان</title>
-{% include stitch-seo.html %}
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'accent': '#B58E4C',
-        'light-primary': '#001610',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#122B24',
-        'light-on-primary-container': '#CCE9DE',
-        'light-secondary': '#775A20',
-        'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#FFEED8',
-        'light-on-secondary-container': '#5C4209',
-        'light-tertiary': '#220C09',
-        'light-on-tertiary': '#FFFFFF',
-        'light-error': '#BA1A1A',
-        'light-on-error': '#FFFFFF',
-        'light-background': '#FCF9F2',
-        'light-on-background': '#1C1C18',
-        'light-surface': '#FCF9F2',
-        'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#F6F3EC',
-        'light-surface-container': '#F0EEE7',
-        'light-surface-container-high': '#EBE8E1',
-        'light-on-surface': '#1C1C18',
-        'light-on-surface-variant': '#424845',
-        'light-outline': '#727975',
-        'light-outline-variant': '#C2C8C4',
-        'dark-primary': '#B1CDC2',
-        'dark-on-primary': '#1C352E',
-        'dark-primary-container': '#122B24',
-        'dark-on-primary-container': '#CCE9DE',
-        'dark-secondary': '#E7C17D',
-        'dark-on-secondary': '#412D00',
-        'dark-secondary-container': '#5F450C',
-        'dark-on-secondary-container': '#FFEED8',
-        'dark-tertiary': '#E8BCB6',
-        'dark-on-tertiary': '#452925',
-        'dark-error': '#FFB4AB',
-        'dark-on-error': '#690005',
-        'dark-background': '#131410',
-        'dark-on-background': '#E5E2DB',
-        'dark-surface': '#131410',
-        'dark-surface-container-lowest': '#0E0E0B',
-        'dark-surface-container-low': '#1C1C18',
-        'dark-surface-container': '#20201C',
-        'dark-surface-container-high': '#2A2A26',
-        'dark-on-surface': '#E5E2DB',
-        'dark-on-surface-variant': '#C2C8C4',
-        'dark-outline': '#8C928F',
-        'dark-outline-variant': '#424845',
-      },
-      borderRadius: {
-        'xs': '2px',
-        'sm': '4px',
-        'DEFAULT': '6px',
-        'md': '8px',
-        'lg': '12px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '48px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Amiri"', 'sans-serif'],
-        'headline': ['"Amiri"', 'sans-serif'],
-        'title': ['"IBM Plex Sans Arabic"', 'sans-serif'],
-        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
-        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
-        'mono': ['"Spline Sans Mono"', 'monospace'],
-      },
-      fontSize: {
-        'display-lg': ['44px', { lineHeight: '56px', letterSpacing: '0px', fontWeight: '700' }],
-        'display-lg-mobile': ['30px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
-        'headline-lg': ['34px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
-        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
-        'headline-md': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
-        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
-        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '150ms',
-        'surface-enter': '220ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>
-    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
-    [hidden] { display: none !important; }
-    @keyframes astrolabeSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+
+<style>
+    .cv-page{
+        background:var(--paper);
+        color:var(--body);
+        font-family:"Noto Naskh Arabic",Georgia,serif;
     }
-    .anim-astrolabe { animation: astrolabeSpin 56s linear infinite; }
-  </style>
-</head>
-<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    .cv-page h1,.cv-page h2,.cv-page h3,.cv-page h4,.cv-kufi{font-family:"Noto Kufi Arabic",system-ui,sans-serif;}
+    .cv-kicker{font-family:"Noto Kufi Arabic",sans-serif;font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--brass-text);}
+    .cv-hero{
+        background:
+            radial-gradient(1200px 500px at 85% -10%, rgba(166,122,46,.13), transparent 60%),
+            radial-gradient(900px 420px at 10% 110%, rgba(29,59,49,.10), transparent 60%),
+            var(--paper-2);
+        border-bottom:1px solid var(--line);
+    }
+    .cv-btn{display:inline-flex;align-items:center;gap:.55rem;background:var(--forest);color:#fbf7ee;padding:.8rem 1.5rem;border-radius:3px;font-family:"Noto Kufi Arabic",sans-serif;font-size:.85rem;font-weight:600;transition:.25s;}
+    .cv-btn:hover{background:var(--forest-2);color:#fff;}
+    .cv-btn-ghost{display:inline-flex;align-items:center;gap:.55rem;border:1px solid var(--brass);color:var(--brass-text);padding:.8rem 1.5rem;border-radius:3px;font-family:"Noto Kufi Arabic",sans-serif;font-size:.85rem;font-weight:600;transition:.25s;}
+    .cv-btn-ghost:hover{background:rgba(166,122,46,.08);color:var(--forest);}
+    .cv-lead{font-size:21px;line-height:2.05;color:var(--forest);}
+    .cv-mark{background:linear-gradient(transparent 60%, #eedcb6 60%);padding:0 .1em;}
+    .cv-quote{background:linear-gradient(135deg,var(--forest) 0%,var(--forest-2) 100%);color:#f2ecdd;}
+    .cv-quote-mark{color:var(--brass-2);opacity:.55;}
+    .cv-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:4rem;}
+    .cv-fact{border-top:1px solid var(--line);padding:1.5rem 0;}
+    .cv-fact + .cv-fact{border-right:1px solid var(--line);padding-right:2rem;}
+    .cv-fact:not(:last-child){padding-left:2rem;}
+    .cv-year{font-family:"Noto Kufi Arabic",sans-serif;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--brass-text);}
+    .cv-card{background:#fff;border:1px solid var(--line);border-radius:2px;transition:.25s;}
+    .cv-card:hover{border-color:var(--brass-2);box-shadow:0 10px 30px -18px rgba(21,39,32,.35);}
+    .cv-chip{display:inline-block;background:#f3ecdd;color:#6b5326;border:1px solid var(--brass-soft);border-radius:9999px;padding:.375rem .75rem;font-size:.75rem;}
+    .cv-sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;border-bottom:1px solid var(--line);padding-bottom:1rem;margin-bottom:2.5rem;}
+    .cv-timeline{position:relative;padding-right:2.5rem;}
+    .cv-timeline::before{content:"";position:absolute;top:.5rem;bottom:.5rem;right:.45rem;width:1px;background:var(--line);}
+    .cv-dot{position:absolute;right:-2.1rem;top:2.25rem;width:15px;height:15px;border-radius:9999px;background:var(--brass);border:3px solid var(--paper-2);box-shadow:0 0 0 1px var(--brass-soft);}
+    .cv-table{width:100%;min-width:800px;border-collapse:collapse;}
+    .cv-table thead th{background:#f3ecdd;color:#5c4a28;font-family:"Noto Kufi Arabic",sans-serif;font-size:.78rem;text-align:right;padding:1rem;font-weight:700;}
+    .cv-table td{padding:1rem;border-bottom:1px solid var(--line);vertical-align:top;font-size:.95rem;}
+    .cv-table tbody tr:hover{background:#fbf8f1;}
+    .cv-module{background:#fff;border:1px solid var(--line);padding:1.5rem;display:flex;flex-direction:column;transition:.25s;}
+    .cv-module:hover{border-color:var(--brass-2);box-shadow:0 10px 30px -18px rgba(21,39,32,.3);}
+    .cv-tag{display:inline-block;background:#f3ecdd;color:#6b5326;border:1px solid var(--brass-soft);border-radius:9999px;padding:.2rem .7rem;font-size:.72rem;}
+    .cv-cta{background:linear-gradient(135deg,var(--forest) 0%,var(--forest-2) 100%);color:#f7f1e3;}
+    .cv-link{color:var(--brass-text);transition:.2s;}
+    .cv-link:hover{color:var(--forest);}
+    /* ---- أغلفة المنشورات: الكتاب المعروض على ورق ---- */
+    .cv-pub{transition:background .3s ease;}
+    .cv-pub:hover{background:linear-gradient(to left,rgba(166,122,46,.06),transparent 72%);}
+    .cv-cover{
+        position:relative;width:128px;flex:0 0 128px;aspect-ratio:3/4;
+        display:flex;align-items:center;justify-content:center;padding:11px;
+        background:radial-gradient(120% 90% at 74% 2%,#fdfaf2 0%,#eee2c9 55%,#e2d3b6 100%);
+        border:1px solid var(--line);border-radius:2px;
+        box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),inset 0 -14px 20px -18px rgba(90,70,35,.4);
+        transition:border-color .3s ease;
+    }
+    .cv-cover img{
+        width:100%;height:100%;object-fit:contain;display:block;border-radius:1px;
+        filter:drop-shadow(0 0 .6px rgba(21,39,32,.5)) drop-shadow(-2px 4px 5px rgba(21,39,32,.30));
+        transition:transform .45s cubic-bezier(.2,.7,.3,1),filter .45s ease;
+    }
+    .cv-pub:hover .cv-cover{border-color:var(--brass-soft);}
+    .cv-pub:hover .cv-cover img{transform:translateY(-1px) scale(1.045);filter:drop-shadow(0 0 .6px rgba(21,39,32,.5)) drop-shadow(-3px 8px 12px rgba(21,39,32,.38));}
+    @media (max-width:767px){
+        .cv-cover{width:108px;flex-basis:108px;padding:8px;}
+    }
+    @media (max-width:1023px){
+        .cv-facts{grid-template-columns:repeat(2,minmax(0,1fr));}
+        .cv-fact:nth-child(2){border-right:none;padding-right:0;}
+        .cv-fact:nth-child(3){padding-right:0;}
+        .cv-timeline{padding-right:0;}
+        .cv-timeline::before,.cv-dot{display:none;}
+    }
+    @media (max-width:639px){
+        .cv-facts{grid-template-columns:1fr;}
+        .cv-fact + .cv-fact{border-right:none;padding-right:0;padding-left:0;}
+        .cv-fact{padding:1.25rem 0;}
+        .cv-lead{font-size:19px;}
+    }
+</style>
 
-  <!-- Institutional Top Header (Exact Shell Parity) -->
-  <header class="bg-light-primary-container text-light-on-primary border-b border-light-outline-variant relative z-20">
-    <div class="max-w-[1280px] mx-auto px-6 py-4 flex items-center justify-between gap-6">
-      <div class="flex items-center gap-4">
-        <div class="w-10 h-10 rounded-sm border border-light-secondary bg-light-primary flex items-center justify-center shrink-0">
-          <span class="material-symbols-outlined text-title-lg text-light-secondary-container" aria-hidden="true">account_balance</span>
+<div class="cv-page id-palette-e">
+
+    <!-- ================= HERO ================= -->
+    <header class="cv-hero">
+        <div class="max-w-6xl mx-auto px-6 py-16 lg:py-24">
+            <div class="max-w-4xl">
+
+                <p class="cv-kicker mb-6">السيرة الذاتية · باحث مستقل · مراكش</p>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.25] mb-6" style="color:var(--ink)">
+                    <span class="block" style="color:var(--brass)">المسار الأكاديمي</span>
+                    <span class="block mt-2">للباحث عزيز فردان</span>
+                </h1>
+
+                <div class="h-px w-24 mb-8" style="background:var(--brass);opacity:.55"></div>
+
+                <p class="cv-kufi text-lg md:text-xl font-medium mb-6" style="color:var(--brass-text)">
+                    باحث في التاريخ والحضارة الإسلامية
+                </p>
+
+                <p class="text-lg md:text-xl leading-relaxed max-w-2xl mb-8" style="color:#4a463d">
+                    متخصص في تاريخ النظم المائية والتفاعل بين الإنسان والبيئة في الحضارة الإسلامية،
+                    مع اهتمام بالتراث المعماري والثقافي المغربي.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-x-7 gap-y-3 text-sm mb-9" style="color:#6b6558">
+                    <span class="flex items-center gap-2"><i class="fas fa-graduation-cap" style="color:var(--brass)"></i> دكتوراه 2025</span>
+                    <span class="flex items-center gap-2"><i class="fas fa-location-dot" style="color:var(--brass)"></i> مراكش، المغرب</span>
+                    <span class="flex items-center gap-2"><i class="fas fa-language" style="color:var(--brass)"></i> العربية · الأمازيغية · الفرنسية · الإنجليزية</span>
+                    <span class="flex items-center gap-2"><i class="fas fa-eye" style="color:var(--brass)"></i> زيارات الصفحة: <span id="about-page-visits" aria-live="polite">—</span></span>
+                </div>
+
+                <div class="flex flex-wrap gap-3">
+                    <a href="#qualifications" class="cv-btn">
+                        <i class="fas fa-graduation-cap"></i>
+                        المؤهلات العلمية
+                    </a>
+                    <a href="#publications" class="cv-btn-ghost">
+                        <i class="fas fa-book-open"></i>
+                        المنشورات العلمية
+                    </a>
+                    <a href="/files/Fardane-Water-History-EN.pdf" target="_blank" rel="noopener" class="cv-btn-ghost" dir="ltr">
+                        <i class="fas fa-file-pdf"></i>
+                        English profile (PDF)
+                    </a>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-8 pt-6 text-sm" style="border-top:1px solid rgba(166,122,46,.35)">
+                    <span class="cv-kicker">معرّفات الباحث</span>
+                    <a href="https://orcid.org/0009-0007-1033-7415" target="_blank" rel="noopener" class="cv-link inline-flex items-center gap-2"><i class="fas fa-fingerprint"></i> ORCID</a>
+                    <a href="https://scholar.google.com/citations?user=yDZ8H28AAAAJ" target="_blank" rel="noopener" class="cv-link inline-flex items-center gap-2"><i class="fas fa-graduation-cap"></i> Google Scholar</a>
+                    <a href="https://zenodo.org/records/24394004" target="_blank" rel="noopener" class="cv-link inline-flex items-center gap-2"><i class="fas fa-database"></i> Zenodo</a>
+                    <a href="https://www.linkedin.com/in/aziz-fardane/" target="_blank" rel="noopener" class="cv-link inline-flex items-center gap-2"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+                </div>
+
+            </div>
         </div>
-        <div class="flex flex-col">
-          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-primary">د. عزيز فردان · الماء في تاريخ المغرب الوسيط</span>
-          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-primary-container">ACADEMIC CV · MARRAKECH · UCA 2025</span>
+    </header>
+
+    <!-- ================= BIO ================= -->
+    <section id="profile" style="background:var(--paper-2);border-bottom:1px solid var(--line)">
+        <div class="max-w-6xl mx-auto px-6 py-16 lg:py-20">
+            <div class="grid lg:grid-cols-[.8fr_1.2fr] gap-12 lg:gap-20">
+
+                <aside class="lg:pt-2">
+                    <p class="cv-kicker mb-4">نبذة</p>
+                    <h2 class="text-3xl md:text-4xl font-bold leading-snug mb-6" style="color:var(--ink)">
+                        عن المسار<br>الأكاديمي
+                    </h2>
+                    <p class="leading-relaxed text-[15px] mb-7" style="color:#6b6558">
+                        دكتوراه في التاريخ الوسيط (2025)، وأعمال منشورة في تاريخ الماء والواحات والمخطوطات العربية.
+                    </p>
+
+                    <div class="flex gap-3 mb-8">
+                        <a href="https://www.linkedin.com/in/aziz-fardane/" target="_blank" rel="noopener" aria-label="LinkedIn" class="w-10 h-10 rounded-full flex items-center justify-center transition-colors" style="background:#f3ecdd;color:var(--brass)">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://orcid.org/0009-0007-1033-7415" target="_blank" rel="noopener" aria-label="ORCID" class="w-10 h-10 rounded-full flex items-center justify-center transition-colors" style="background:#f3ecdd;color:var(--brass)">
+                            <i class="fab fa-orcid"></i>
+                        </a>
+                        <a href="https://independent.academia.edu/azizfardane" target="_blank" rel="noopener" aria-label="Academia.edu" class="w-10 h-10 rounded-full flex items-center justify-center transition-colors" style="background:#f3ecdd;color:var(--brass)">
+                            <i class="fas fa-graduation-cap"></i>
+                        </a>
+                        <a href="{{ '/contact/' | relative_url }}" aria-label="البريد الإلكتروني" class="w-10 h-10 rounded-full flex items-center justify-center transition-colors" style="background:#f3ecdd;color:var(--brass)">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2">
+                        <span class="cv-chip">تاريخ النظم المائية</span>
+                        <span class="cv-chip">العمران الإسلامي</span>
+                        <span class="cv-chip">الواحات المغربية</span>
+                        <span class="cv-chip">التراث الثقافي</span>
+                        <span class="cv-chip">المخطوطات</span>
+                    </div>
+                </aside>
+
+                <div>
+                    <p class="cv-lead mb-6">
+                        بصفتي باحث مستقل في التاريخ الوسيط حاصل على شهادة الدكتوراه من جامعة القاضي عياض بمراكش، أمتلك رؤية أكاديمية متكاملة
+                        ومنهجية بحثية رصينة في مجال <span class="cv-mark font-semibold">تاريخ النظم المائية</span>
+                        وتأثيرها على النسيج العمراني والاجتماعي بالمغرب الوسيط.
+                    </p>
+
+                    <p class="text-[17px] leading-loose mb-10" style="color:#4a463d">
+                        يتركز اهتمامي البحثي حول دراسة العلاقة بين الإنسان والموارد المائية، وكيف شكلت هذه العلاقة
+                        العمران والمجتمع في سياق الثقافة الإسلامية بمنطقة الواحات والجنوب الشرقي المغربي.
+                    </p>
+
+                    <figure class="cv-quote relative rounded-sm p-8 md:p-10 overflow-hidden">
+                        <div class="cv-quote-mark absolute -top-3 left-4 text-6xl">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <blockquote class="relative z-10">
+                            <p class="text-lg md:text-xl leading-loose mb-6" style="color:#f2ecdd">
+                                <span class="font-semibold" style="color:#e2c68d">من المحتمل أن المغاربة القدماء</span>
+                                قد استعملوا عدة تقنيات حسية ومادية للوصول إلى مواطن المياه الجوفية،
+                                خصوصا إذا ما علمنا بأن حانون وسترابون وغيرهم أشاروا إلى جفاف مناطق سكنى الجيتوليين.
+                            </p>
+                            <figcaption class="flex flex-wrap items-center gap-x-2 gap-y-1 pt-4 border-t text-xs" style="border-color:rgba(233,220,194,.22);color:#cdbfa4">
+                                <span style="color:var(--brass-2)">&mdash;</span>
+                                <span class="font-semibold" style="color:#f2ecdd">الدكتور توفيق محمد لقبايبي</span>
+                                <span style="color:#8d7f68">•</span>
+                                <span>حرف الماء في تاريخ المغرب</span>
+                                <span style="color:#8d7f68">•</span>
+                                <span>مؤسسة آفاق، 2020</span>
+                                <span class="px-1.5 py-0.5 rounded-sm" style="background:rgba(201,163,95,.16);color:#e2c68d">ص 54</span>
+                            </figcaption>
+                        </blockquote>
+                    </figure>
+                </div>
+
+            </div>
+
+            <!-- Facts strip -->
+            <div class="cv-facts">
+                <div class="cv-fact">
+                    <p class="cv-year mb-2">الانتماء الحالي</p>
+                    <p class="cv-kufi text-sm font-semibold mb-1" style="color:var(--ink)">باحث مستقل</p>
+                    <p class="text-xs" style="color:#6f6a5c">لا انتماء مؤسسي حالي — مراكش، المغرب</p>
+                    <a href="#qualifications" class="cv-link text-xs inline-flex items-center gap-1 mt-2">
+                        <i class="fas fa-graduation-cap"></i>
+                        المؤهلات العلمية
+                    </a>
+                </div>
+                <div class="cv-fact">
+                    <p class="cv-year mb-2">أعلى شهادة</p>
+                    <p class="cv-kufi text-sm font-semibold mb-1" style="color:var(--ink)">دكتوراه في التاريخ الوسيط</p>
+                    <p class="text-xs" style="color:#6f6a5c">2020 — 2025</p>
+                </div>
+                <div class="cv-fact">
+                    <p class="cv-year mb-2">اللغات</p>
+                    <p class="cv-kufi text-sm font-semibold mb-1" style="color:var(--ink)">العربية · الأمازيغية</p>
+                    <p class="text-xs" style="color:#6f6a5c">الفرنسية · الإنجليزية</p>
+                </div>
+                <div class="cv-fact">
+                    <p class="cv-year mb-2">العضوية المهنية</p>
+                    <p class="cv-kufi text-sm font-semibold mb-1" style="color:var(--ink)">الاتحاد الدولي للغة العربية</p>
+                    <p class="text-xs" style="color:#6f6a5c">رقم العضوية 28-26/01107</p>
+                    <a href="{{ site.data.manifest['dist/pdf/membership-certificate-01107.pdf'] | default: '/dist/pdf/membership-certificate-01107.pdf' }}" target="_blank" rel="noopener noreferrer" class="cv-link text-xs inline-flex items-center gap-1 mt-2">
+                        <i class="fas fa-file-pdf"></i>
+                        عرض الشهادة
+                    </a>
+                </div>
+            </div>
         </div>
-      </div>
-
-      <nav aria-label="التنقل الرئيسي" class="hidden lg:flex items-center gap-5">
-        <a href="/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">الرئيسية</a>
-        <a href="/articles/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">أبحاث ومقالات</a>
-        <a href="/archive/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">الأرشيف الرقمي</a>
-        <a href="/publications/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">المستجدات</a>
-        <a href="/scientists/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">علماء الماء</a>
-        <a href="/services/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">الخدمات</a>
-        <a href="/about/" aria-current="page" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary border-b-2 border-accent pb-1">السيرة الذاتية</a>
-      </nav>
-
-      <div class="flex items-center gap-3">
-        <a href="/contact/" class="px-3 py-1.5 rounded-sm border border-light-outline text-light-on-primary-container hover:text-light-on-primary font-body text-label-md transition-colors duration-state-change">
-          اتصل بالباحث
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <main class="flex-1">
-    <!-- Animated Academic Seal Hero -->
-    <section class="relative overflow-hidden bg-light-primary-container text-light-on-primary border-b border-light-outline-variant">
-      <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-        <svg class="w-full h-full" viewBox="0 0 1280 340" preserveAspectRatio="xMidYMid slice" fill="none">
-          <g transform="translate(170, 170)" class="text-accent">
-            <g class="anim-astrolabe" style="transform-box: fill-box; transform-origin: center;">
-              <circle cx="0" cy="0" r="140" stroke="currentColor" stroke-width="1" stroke-dasharray="8 6" opacity="0.28"></circle>
-              <circle cx="0" cy="0" r="105" stroke="currentColor" stroke-width="1.2" opacity="0.22"></circle>
-              <line x1="-140" y1="0" x2="140" y2="0" stroke="currentColor" stroke-width="0.8" opacity="0.18"></line>
-              <line x1="0" y1="-140" x2="0" y2="140" stroke="currentColor" stroke-width="0.8" opacity="0.18"></line>
-            </g>
-          </g>
-        </svg>
-      </div>
-
-      <div class="relative z-10 max-w-[1280px] mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-8 flex flex-col gap-4">
-          <span class="font-mono text-mono-sm text-light-secondary-container">السيرة الذاتية · باحث مستقل · مراكش، المغرب</span>
-          <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-primary text-balance">
-            المسار الأكاديمي للباحث د. عزيز فردان
-          </h1>
-          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-primary-container max-w-prose text-pretty">
-            باحث في التاريخ والحضارة الإسلامية، متخصص في تاريخ النظم المائية والتفاعل بين الإنسان والبيئة في الحضارة الإسلامية. دكتوراه 2025 من جامعة القاضي عياض بمراكش.
-          </p>
-          <div class="flex flex-wrap gap-3 font-mono text-mono-sm text-light-secondary-container">
-            <span>العربية · الأمازيغية · الفرنسية · الإنجليزية</span>
-            <span>·</span>
-            <span>عضو الاتحاد الدولي للغة العربية (28-26/01107)</span>
-          </div>
-        </div>
-
-        <div class="lg:col-span-4 rounded border border-light-outline bg-light-primary p-5 flex flex-col gap-3">
-          <span class="font-mono text-mono-sm text-light-secondary-container">RESEARCHER IDENTIFIERS</span>
-          <div class="flex flex-col gap-2 font-mono text-mono-sm text-light-on-primary-container">
-            <div>ORCID: 0009-0007-1033-7415</div>
-            <div>Zenodo DOI: 10.5281/zenodo.24394004</div>
-            <div>Google Scholar · Academia · LinkedIn</div>
-          </div>
-        </div>
-      </div>
     </section>
 
-    <!-- Interactive CV Section Tabs -->
-    <section class="max-w-[1280px] mx-auto px-6 py-10 flex flex-col gap-6">
-      <div class="flex flex-wrap gap-2" role="tablist" aria-label="أقسام السيرة الذاتية">
-        <button type="button" data-cv="degrees" class="cv-tab px-4 py-2.5 rounded-sm bg-light-primary text-light-on-primary font-body text-label-lg">01 · المؤهلات الأكاديمية</button>
-        <button type="button" data-cv="pubs" class="cv-tab px-4 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg">02 · الإنتاجات العلمية</button>
-        <button type="button" data-cv="conferences" class="cv-tab px-4 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg">03 · المشاركات العلمية</button>
-        <button type="button" data-cv="teaching" class="cv-tab px-4 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg">04 · المقررات والتدريس</button>
-      </div>
+    <!-- ================= QUALIFICATIONS ================= -->
+    <section id="qualifications" style="background:var(--paper)">
+        <div class="max-w-6xl mx-auto px-6 pb-16 lg:pb-20">
+            <div class="cv-sec-head">
+                <div>
+                    <p class="cv-kicker mb-2">01 — المسار</p>
+                    <h2 class="text-3xl md:text-4xl font-bold" style="color:var(--ink)">المؤهلات الأكاديمية</h2>
+                </div>
+                <p class="hidden md:block text-sm" style="color:#6f6a5c">جامعة القاضي عياض · مراكش</p>
+            </div>
 
-      <!-- Panel: Degrees -->
-      <div id="cv-degrees" class="cv-panel grid grid-cols-1 md:grid-cols-3 gap-6">
-        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-5 flex flex-col gap-2">
-          <span class="font-mono text-mono-sm text-light-secondary">2020 — 2025</span>
-          <h2 class="font-headline text-title-lg text-light-primary">دكتوراه في التاريخ الوسيط</h2>
-          <p class="font-body text-body-md text-light-on-surface-variant">جامعة القاضي عياض، كلية الآداب والعلوم الإنسانية بمراكش. أطروحة: «الماء والتعمير بالمغرب الوسيط: الجنوب الشرقي وبلاد القبلة».</p>
-        </article>
-        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-5 flex flex-col gap-2">
-          <span class="font-mono text-mono-sm text-light-secondary">2017 — 2019</span>
-          <h2 class="font-headline text-title-lg text-light-primary">ماجستير في دراسات تاريخ المغرب</h2>
-          <p class="font-body text-body-md text-light-on-surface-variant">تخصص: الماء في تاريخ المغرب. أطروحة: «الساعات المائية بالمغرب الوسيط» — تقدير امتياز مع مرتبة الشرف الأولى.</p>
-        </article>
-        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-5 flex flex-col gap-2">
-          <span class="font-mono text-mono-sm text-light-secondary">2007 — 2010</span>
-          <h2 class="font-headline text-title-lg text-light-primary">بكالوريوس في التاريخ والحضارة</h2>
-          <p class="font-body text-body-md text-light-on-surface-variant">جامعة القاضي عياض بمراكش. بحث التخرج حول كتاب «المعرفة والسلطة في المغرب».</p>
-        </article>
-      </div>
+            <div class="cv-timeline space-y-6">
+                <article class="cv-card relative p-6 md:p-8">
+                    <span class="cv-dot"></span>
+                    <div class="grid md:grid-cols-[150px_1fr] gap-6">
+                        <div>
+                            <p class="cv-year mb-3">2020 — 2025</p>
+                            <img src="{{ site.data.manifest['dist/images/university-logo.png'] | default: '/dist/images/university-logo.png' }}" alt="شعار جامعة القاضي عياض" class="h-14 w-auto opacity-90" loading="lazy" decoding="async">
+                        </div>
+                        <div>
+                            <h3 class="text-xl md:text-2xl font-bold mb-2" style="color:var(--ink)">دكتوراه في التاريخ الوسيط</h3>
+                            <p class="text-sm mb-3" style="color:#6b6558">جامعة القاضي عياض، كلية الآداب والعلوم الإنسانية "مراكش"</p>
+                            <p class="text-[15px] leading-relaxed" style="color:#4a463d">
+                                أطروحة حول: <span class="font-semibold" style="color:var(--brass-text)">الماء والتعمير بالمغرب الوسيط: الجنوب الشرقي وبلاد القبلة</span>
+                            </p>
+                        </div>
+                    </div>
+                </article>
 
-      <!-- Panel: Publications -->
-      <div id="cv-pubs" class="cv-panel grid grid-cols-1 md:grid-cols-2 gap-5" hidden>
-        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-5 flex flex-col gap-2">
-          <span class="font-mono text-mono-sm text-light-secondary">يونيو 2026 · دورية كان التاريخية (المجلد 19، العدد 80)</span>
-          <h3 class="font-headline text-title-lg text-light-primary">إسهام الطوبونيميا في التعريف بأعلام المقاومة المغربية (1932–1933م)</h3>
-          <p class="font-body text-body-md text-light-on-surface-variant">مقال مشترك: عزيز فردان، أمجهادي عبد الله، نور الدين أيت وشن (ص 140–155).</p>
-        </article>
-        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-5 flex flex-col gap-2">
-          <span class="font-mono text-mono-sm text-light-secondary">2024 · دار بصمة · DOI 10.5281/zenodo.24394004</span>
-          <h3 class="font-headline text-title-lg text-light-primary">أيت سكوكو: رؤية جديدة في دلالات التسمية</h3>
-          <p class="font-body text-body-md text-light-on-surface-variant">مقال مشترك ضمن كتاب «قبيلة أيت سكوكو: المجال، التاريخ، التراث» (CC BY 4.0).</p>
-        </article>
-        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-5 flex flex-col gap-2">
-          <span class="font-mono text-mono-sm text-light-secondary">2022 · مجلة وادي درعة — العدد 40</span>
-          <h3 class="font-headline text-title-lg text-light-primary">جوانب من تدبير الموارد المائية بالواحات المغربية: الساعات المائية نموذجاً</h3>
-          <p class="font-body text-body-md text-light-on-surface-variant">مقال مشترك: عزيز فردان وأمجهادي عبد الله.</p>
-        </article>
-        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-5 flex flex-col gap-2">
-          <span class="font-mono text-mono-sm text-light-secondary">2023 · منشورات فكر وجامعة محمد الخامس</span>
-          <h3 class="font-headline text-title-lg text-light-primary">أغرب الأطعمة في الواحات المغاربية خلال القرنين الثاني والثالث الهجري</h3>
-          <p class="font-body text-body-md text-light-on-surface-variant">مقال مشترك: عزيز فردان وأمجهادي عبد الله.</p>
-        </article>
-      </div>
+                <article class="cv-card relative p-6 md:p-8">
+                    <span class="cv-dot"></span>
+                    <div class="grid md:grid-cols-[150px_1fr] gap-6">
+                        <div>
+                            <p class="cv-year mb-3">2017 — 2019</p>
+                            <img src="{{ site.data.manifest['dist/images/university-logo.png'] | default: '/dist/images/university-logo.png' }}" alt="شعار جامعة القاضي عياض" class="h-14 w-auto opacity-90" loading="lazy" decoding="async">
+                        </div>
+                        <div>
+                            <h3 class="text-xl md:text-2xl font-bold mb-2" style="color:var(--ink)">ماجستير في دراسات تاريخ المغرب</h3>
+                            <p class="text-sm mb-3" style="color:#6b6558">تخصص: الماء في تاريخ المغرب — جامعة القاضي عياض، كلية الآداب والعلوم الإنسانية</p>
+                            <p class="text-[15px] leading-relaxed mb-2" style="color:#4a463d">
+                                أطروحة حول: <span class="font-semibold" style="color:var(--brass-text)">الساعات المائية بالمغرب الوسيط</span>
+                            </p>
+                            <p class="text-sm" style="color:#6f6a5c">حاصل على تقدير امتياز مع مرتبة الشرف الأولى</p>
+                        </div>
+                    </div>
+                </article>
 
-      <!-- Panel: Conferences -->
-      <div id="cv-conferences" class="cv-panel grid grid-cols-1 md:grid-cols-2 gap-5" hidden>
-        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-5 flex flex-col gap-2">
-          <span class="font-mono text-mono-sm text-light-secondary">COP22 · مراكش</span>
-          <h3 class="font-headline text-title-lg text-light-primary">الدورة التكوينية لوحدة التواصل السياحي والتاريخي على هامش COP22</h3>
-          <p class="font-body text-body-md text-light-on-surface-variant">تنظيم وتأطير — كلية اللغة العربية، جامعة القاضي عياض.</p>
-        </article>
-        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-5 flex flex-col gap-2">
-          <span class="font-mono text-mono-sm text-light-secondary">ورقة بحثية · مؤتمر دولي</span>
-          <h3 class="font-headline text-title-lg text-light-primary">النظم المائية التقليدية بواحات المغرب وإسهاماتها في التنمية المستدامة</h3>
-          <p class="font-body text-body-md text-light-on-surface-variant">المؤتمر الدولي للتراث المائي في الحضارة الإسلامية.</p>
-        </article>
-        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-5 flex flex-col gap-2">
-          <span class="font-mono text-mono-sm text-light-secondary">مداخلة علمية · ورزازات</span>
-          <h3 class="font-headline text-title-lg text-light-primary">إعادة قراءة نظم الري التقليدية وأثرها على المجتمعات الواحية</h3>
-          <p class="font-body text-body-md text-light-on-surface-variant">مؤتمر التاريخ المحلي والتنمية المستدامة بورزازات.</p>
-        </article>
-        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-5 flex flex-col gap-2">
-          <span class="font-mono text-mono-sm text-light-secondary">الريصاني · المركز الثقافي</span>
-          <h3 class="font-headline text-title-lg text-light-primary">الماء والعمران بواحات تافيلالت في العصر الوسيط</h3>
-          <p class="font-body text-body-md text-light-on-surface-variant">مقرر الأمسية العلمية — نادي البحث التاريخي بالريصاني.</p>
-        </article>
-      </div>
+                <article class="cv-card relative p-6 md:p-8">
+                    <span class="cv-dot"></span>
+                    <div class="grid md:grid-cols-[150px_1fr] gap-6">
+                        <div>
+                            <p class="cv-year mb-3">2007 — 2010</p>
+                            <img src="{{ site.data.manifest['dist/images/university-logo.png'] | default: '/dist/images/university-logo.png' }}" alt="شعار جامعة القاضي عياض" class="h-14 w-auto opacity-90" loading="lazy" decoding="async">
+                        </div>
+                        <div>
+                            <h3 class="text-xl md:text-2xl font-bold mb-2" style="color:var(--ink)">بكالوريوس في التاريخ والحضارة</h3>
+                            <p class="text-sm mb-3" style="color:#6b6558">جامعة القاضي عياض، كلية الآداب والعلوم الإنسانية "مراكش"</p>
+                            <p class="text-[15px] leading-relaxed" style="color:#4a463d">
+                                بحث التخرج حول قراءة في كتاب: <span class="font-semibold" style="color:var(--brass-text)">المعرفة والسلطة في المغرب: صورة من حياة مثقف من البادية في القرن العشرين</span>
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            </div>
 
-      <!-- Panel: Teaching -->
-      <div id="cv-teaching" class="cv-panel grid grid-cols-1 md:grid-cols-3 gap-5" hidden>
-        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-5 flex flex-col gap-2">
-          <span class="font-mono text-mono-sm text-light-secondary">ماستر · UCA</span>
-          <h3 class="font-headline text-title-lg text-light-primary">تاريخ النظم المائية والحضارة</h3>
-          <p class="font-body text-body-md text-light-on-surface-variant">تحليل معمق لدور الماء في بناء الحضارات وتقنيات تدبير المياه بالمغرب الإسلامي.</p>
-        </article>
-        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-5 flex flex-col gap-2">
-          <span class="font-mono text-mono-sm text-light-secondary">إجازة · UCA</span>
-          <h3 class="font-headline text-title-lg text-light-primary">تحقيق النصوص التاريخية والطوبونيميا</h3>
-          <p class="font-body text-body-md text-light-on-surface-variant">منهجية التعامل مع المخطوطات والوثائق الوسيطة وتفسير دلالات أسماء المواقع.</p>
-        </article>
-        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-5 flex flex-col gap-2">
-          <span class="font-mono text-mono-sm text-light-secondary">إجازة · UCA</span>
-          <h3 class="font-headline text-title-lg text-light-primary">تاريخ المغرب الوسيط والدولة المرينية</h3>
-          <p class="font-body text-body-md text-light-on-surface-variant">دراسة البنيات السياسية والاجتماعية والعمرانية في المغرب والأندلس.</p>
-        </article>
-      </div>
+            <!-- Related articles -->
+            <div class="cv-card mt-12 p-6 md:p-8">
+                <div class="flex items-center mb-6">
+                    <div class="w-12 h-12 rounded-full flex items-center justify-center ml-4 flex-shrink-0" style="background:#f3ecdd;color:var(--brass)">
+                        <i class="fas fa-file-lines text-lg"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold" style="color:var(--ink)">مقالات من المسيرة الأكاديمية</h3>
+                </div>
+                <p class="mb-6 text-sm" style="color:#6b6558">دراسات ومداخلات علمية تعكس اهتمامات بحثية متنوعة، من التاريخ المحلي والمنهج إلى قضايا الماء والبيئة الراهنة:</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <a href="{{ '/articles/استراتيجيات-التكيف-مع-الأزمات-المناخية/' | relative_url }}" class="cv-card p-5 block group">
+                        <div class="flex items-center mb-3">
+                            <span class="w-10 h-10 rounded-full flex items-center justify-center ml-3" style="background:#f3ecdd;color:var(--brass)">
+                                <i class="fas fa-cloud-sun"></i>
+                            </span>
+                            <h4 class="font-bold" style="color:var(--ink)">استراتيجيات التكيف: ردود فعل ساكنة إحاحان على الأزمات المناخية</h4>
+                        </div>
+                        <p class="text-sm" style="color:#6b6558">تحليل سوسيو-تاريخي لآليات التكيف التي طورتها ساكنة إحاحان لمواجهة التقلبات والأزمات المناخية، ودراسة ممارساتها المجتمعية في تدبير الموارد المائية والزراعية.</p>
+                    </a>
+                    <a href="{{ '/articles/أكبر-محطة-تحلية-مياه-في-أفريقيا-الدار-البيضاء-سطات/' | relative_url }}" class="cv-card p-5 block group">
+                        <div class="flex items-center mb-3">
+                            <span class="w-10 h-10 rounded-full flex items-center justify-center ml-3" style="background:#f3ecdd;color:var(--brass)">
+                                <i class="fas fa-droplet"></i>
+                            </span>
+                            <h4 class="font-bold" style="color:var(--ink)">أكبر محطة لتحلية المياه في أفريقيا: الدار البيضاء-سطات</h4>
+                        </div>
+                        <p class="text-sm" style="color:#6b6558">قراءة في أرقام وهندسة أكبر محطة تحلية في أفريقيا (822 ألف م³ يومياً عند اكتمال مرحلتها الثانية في 2028)، وموقعها في تحوّل المغرب نحو المياه غير التقليدية ورهاناته البيئية.</p>
+                    </a>
+                </div>
+            </div>
+        </div>
     </section>
-  </main>
 
-  <!-- Institutional Footer (Exact Shell Parity) -->
-  <footer class="bg-light-surface-container border-t border-light-outline-variant py-8">
-    <div class="max-w-[1280px] mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
-      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-        © 2026 د. عزيز فردان · باحث مستقل في تاريخ الماء بالمغرب الوسيط — جميع الحقوق محفوظة.
-      </p>
-      <div class="flex items-center gap-6">
-        <a href="/about/" data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant hover:text-light-primary">السيرة العلمية</a>
-        <a href="/contact/" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant hover:text-light-primary">ORCID 0009-0007-1033-7415</a>
-        <a href="/contact/" data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant hover:text-light-primary">اتصل بالباحث</a>
-      </div>
-    </div>
-  </footer>
+    <!-- ================= METHODOLOGY ================= -->
+    <section style="background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+        <div class="max-w-6xl mx-auto px-6 py-16 lg:py-20">
+            <div class="cv-sec-head">
+                <div>
+                    <p class="cv-kicker mb-2">02 — المنهج</p>
+                    <h2 class="text-3xl md:text-4xl font-bold" style="color:var(--ink)">المنهجية ومجالات الخبرة</h2>
+                </div>
+            </div>
 
-  <script>
-    (function () {
-      const tabs = document.querySelectorAll('.cv-tab');
-      const panels = {
-        degrees: document.getElementById('cv-degrees'),
-        pubs: document.getElementById('cv-pubs'),
-        conferences: document.getElementById('cv-conferences'),
-        teaching: document.getElementById('cv-teaching')
-      };
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="cv-card p-6 md:p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-full flex items-center justify-center ml-4 flex-shrink-0" style="background:#f3ecdd;color:var(--brass)">
+                            <i class="fas fa-lightbulb text-lg"></i>
+                        </div>
+                        <h3 class="text-xl font-bold" style="color:var(--ink)">المنهجية التعليمية والفلسفة الأكاديمية</h3>
+                    </div>
 
-      tabs.forEach((t) => {
-        t.addEventListener('click', () => {
-          const key = t.dataset.cv;
-          tabs.forEach((x) => {
-            x.classList.remove('bg-light-primary', 'text-light-on-primary');
-            x.classList.add('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest', 'text-light-on-surface');
-          });
-          t.classList.add('bg-light-primary', 'text-light-on-primary');
-          t.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest', 'text-light-on-surface');
-          Object.keys(panels).forEach((k) => {
-            panels[k].hidden = k !== key;
-          });
-        });
-      });
-    })();
-  </script>
+                    <p class="mb-5 text-sm" style="color:#6b6558">أتبنى منهجية تعليمية تجمع بين:</p>
 
+                    <ul class="space-y-3 mb-7">
+                        <li class="flex items-center gap-3">
+                            <span style="color:var(--brass)"><i class="fas fa-check-circle"></i></span>
+                            <span class="font-medium" style="color:#38352e">التحليل النقدي للمصادر التاريخية</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span style="color:var(--brass)"><i class="fas fa-check-circle"></i></span>
+                            <span class="font-medium" style="color:#38352e">التفكير المنهجي والتحليل العميق</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span style="color:var(--brass)"><i class="fas fa-check-circle"></i></span>
+                            <span class="font-medium" style="color:#38352e">ربط النظريات الأكاديمية بالواقع المعاصر</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span style="color:var(--brass)"><i class="fas fa-check-circle"></i></span>
+                            <span class="font-medium" style="color:#38352e">تشجيع البحث المستقل والتفكير الإبداعي</span>
+                        </li>
+                    </ul>
 
-</body></html>
+                    <blockquote class="border-r-2 pr-5 py-3 text-lg" style="border-color:var(--brass);background:#f3ecdd;color:#4a463d">
+                        <p>"العلم ما نفع، لا ما حُفظ" - الإمام الشافعي رحمه الله.</p>
+                    </blockquote>
+                </div>
+
+                <div class="cv-card p-6 md:p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-full flex items-center justify-center ml-4 flex-shrink-0" style="background:#f3ecdd;color:var(--brass)">
+                            <i class="fas fa-microscope text-lg"></i>
+                        </div>
+                        <h3 class="text-xl font-bold" style="color:var(--ink)">مجالات الخبرة والاهتمام البحثي</h3>
+                    </div>
+
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-4 p-3 border-b" style="border-color:var(--line)">
+                            <span style="color:var(--brass)"><i class="fas fa-history"></i></span>
+                            <span class="font-medium" style="color:#38352e">التاريخ الوسيط للمغرب والأندلس</span>
+                        </li>
+                        <li class="flex items-center gap-4 p-3 border-b" style="border-color:var(--line)">
+                            <span style="color:var(--brass)"><i class="fas fa-mosque"></i></span>
+                            <span class="font-medium" style="color:#38352e">تاريخ الحضارة الإسلامية</span>
+                        </li>
+                        <li class="flex items-center gap-4 p-3 border-b" style="border-color:var(--line)">
+                            <span style="color:var(--brass)"><i class="fas fa-scroll"></i></span>
+                            <span class="font-medium" style="color:#38352e">دراسات المخطوطات والوثائق التاريخية</span>
+                        </li>
+                        <li class="flex items-center gap-4 p-3 border-b" style="border-color:var(--line)">
+                            <span style="color:var(--brass)"><i class="fas fa-users"></i></span>
+                            <span class="font-medium" style="color:#38352e">تاريخ النظم الاجتماعية والاقتصادية</span>
+                        </li>
+                        <li class="flex items-center gap-4 p-3">
+                            <span style="color:var(--brass)"><i class="fas fa-book-open"></i></span>
+                            <span class="font-medium" style="color:#38352e">المنهجية التاريخية والبحث الأكاديمي</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PUBLICATIONS ================= -->
+    <section id="publications" style="background:var(--paper)">
+        <div class="max-w-6xl mx-auto px-6 py-16 lg:py-20">
+            <div class="cv-sec-head">
+                <div>
+                    <p class="cv-kicker mb-2">03 — الإنتاج العلمي</p>
+                    <h2 class="text-3xl md:text-4xl font-bold" style="color:var(--ink)">الإنتاجات العلمية</h2>
+                </div>
+            </div>
+
+            <h3 class="text-xl font-bold mb-6" style="color:var(--ink)">الأبحاث المنشورة</h3>
+
+            <div class="divide-y" style="border-color:var(--line)">
+                <article class="cv-pub grid md:grid-cols-[128px_1fr_auto] gap-6 py-7">
+                    <div class="cv-cover">
+                        <img src="{{ site.data.manifest['dist/images/publications/journal-wadi-draa-cover.jpg'] | default: '/dist/images/publications/journal-wadi-draa-cover.jpg' }}" alt="غلاف مجلة وادي درعة العدد 40" class="w-full h-full">
+                    </div>
+                    <div>
+                        <p class="cv-year mb-2">2022 · مجلة وادي درعة — العدد 40</p>
+                        <h4 class="text-lg font-bold leading-relaxed mb-2" style="color:var(--ink)">جوانب من تدبير الموارد المائية بالواحات المغربية خلال العصر الوسيط الساعات المائية نموذجا</h4>
+                        <p class="text-sm" style="color:#6b6558">مقال مشترك: عزيز فردان وأمجهادي عبد الله</p>
+                    </div>
+                    <div class="flex md:flex-col items-start gap-3 md:pt-7">
+                        <a href="http://catalog.fondation.org.ma:81/cgi-bin/koha/opac-detail.pl?biblionumber=774260&query_desc=an%3A179219" target="_blank" rel="noopener noreferrer" class="cv-link text-sm flex items-center gap-2"><i class="fas fa-external-link-alt"></i> رابط المنشور</a>
+                        {% assign _pdf = site.data.manifest['dist/pdf/water-resources-oases-summary.pdf'] %}{% if _pdf %}<a href="{{ _pdf }}" class="cv-link text-sm flex items-center gap-2"><i class="fas fa-file-pdf"></i> تحميل ملخص البحث</a>{% endif %}
+                    </div>
+                </article>
+
+                <article class="cv-pub grid md:grid-cols-[128px_1fr_auto] gap-6 py-7">
+                    <div class="cv-cover">
+                        <img src="{{ site.data.manifest['dist/images/publications/al-waha-magazine-cover.jpeg'] | default: '/dist/images/publications/al-waha-magazine-cover.jpeg' }}" alt="غلاف مجلة الواحة للفكر والثقافة العدد السابع" class="w-full h-full">
+                    </div>
+                    <div>
+                        <p class="cv-year mb-2">2023 · مجلة الواحة للفكر والثقافة — العدد السابع</p>
+                        <h4 class="text-lg font-bold leading-relaxed mb-2" style="color:var(--ink)">صورة المرأة في المجتمع الواحي - نظام الأمومة نموذجا</h4>
+                        <p class="text-sm" style="color:#6b6558">مقال مشترك: عزيز فردان وأمجهادي عبد الله</p>
+                    </div>
+                    <div class="flex md:flex-col items-start gap-3 md:pt-7">
+                        {% assign _pdf = site.data.manifest['dist/pdf/women-oasis-society-summary.pdf'] %}{% if _pdf %}<a href="{{ _pdf }}" class="cv-link text-sm flex items-center gap-2"><i class="fas fa-file-pdf"></i> تحميل ملخص البحث</a>{% endif %}
+                    </div>
+                </article>
+
+                <article class="cv-pub grid md:grid-cols-[128px_1fr_auto] gap-6 py-7">
+                    <div class="cv-cover">
+                        <img src="{{ site.data.manifest['dist/images/publications/mohamed-v-university-book-cover.webp'] | default: '/dist/images/publications/mohamed-v-university-book-cover.webp' }}" alt="غلاف منشورات جامعة محمد الخامس" class="w-full h-full">
+                    </div>
+                    <div>
+                        <p class="cv-year mb-2">2023 · منشورات فكر وجامعة محمد الخامس</p>
+                        <h4 class="text-lg font-bold leading-relaxed mb-2" style="color:var(--ink)">أغرب الأطعمة في الواحات المغاربية خلال القرنين الثاني والثالث الهجري / الثامن والتاسع الميلاديين: استهلاك لحوم الذئاب والكلاب نموذجاً</h4>
+                        <p class="text-sm" style="color:#6b6558">مقال مشترك: عزيز فردان وأمجهادي عبد الله</p>
+                    </div>
+                    <div class="flex md:flex-col items-start gap-3 md:pt-7">
+                        {% assign _pdf = site.data.manifest['dist/pdf/unusual-foods-maghreb-oases-summary.pdf'] %}{% if _pdf %}<a href="{{ _pdf }}" class="cv-link text-sm flex items-center gap-2"><i class="fas fa-file-pdf"></i> تحميل ملخص البحث</a>{% endif %}
+                    </div>
+                </article>
+            </div>
+
+            <h3 class="text-xl font-bold mt-14 mb-6" style="color:var(--ink)">المساهمات العلمية المنشورة في الشق الطوبونيمي</h3>
+
+            <div class="divide-y" style="border-color:var(--line)">
+                <article class="cv-pub grid md:grid-cols-[128px_1fr_auto] gap-6 py-7">
+                    <div class="cv-cover">
+                        <img src="{{ site.data.manifest['dist/images/publications/kan-journal-cover.jpg'] | default: '/dist/images/publications/kan-journal-cover.jpg' }}" alt="غلاف دورية كان التاريخية" class="w-full h-full">
+                    </div>
+                    <div>
+                        <p class="cv-year mb-2">يونيو 2026 · دورية كان التاريخية — المجلد 19، العدد 80، ص 140–155</p>
+                        <h4 class="text-lg font-bold leading-relaxed mb-2" style="color:var(--ink)">اسهام الطوبونيميا في التعريف بأعلام المقاومة المغربية: المقاوم عمرو وسعدون واستهداف القبطان بورنازيل ما بين 1932 – 1933م</h4>
+                        <p class="text-sm mb-2" style="color:#6b6558">مقال مشترك: عزيز فردان، أمجهادي عبد الله، نور الدين أيت وشن</p>
+                        <p class="text-sm leading-relaxed" style="color:#4a463d">دراسة توظّف الطوبونيميا لتوثيق هوية أعلام المقاومة المغربية مطلع ثلاثينيات القرن العشرين، من خلال تتبّع أسماء المواقع المرتبطة بالمقاوم عمرو وسعدون وحادثة استهداف القبطان بورنازيل (1932–1933م).</p>
+                    </div>
+                    <div class="flex md:flex-col items-start gap-3 md:pt-7">
+                        <a href="https://kan.journals.ekb.eg/article_530391.html" target="_blank" rel="noopener" class="cv-link text-sm flex items-center gap-2"><i class="fas fa-external-link-alt"></i> رابط المقال</a>
+                        <a href="https://doi.org/10.21608/kan.2026.480441.1369" target="_blank" rel="noopener" class="cv-link text-sm flex items-center gap-2"><i class="fas fa-fingerprint"></i> DOI</a>
+                    </div>
+                </article>
+
+                <article class="cv-pub grid md:grid-cols-[128px_1fr_auto] gap-6 py-7">
+                    <div class="cv-cover">
+                        <img src="{{ site.data.manifest['dist/images/about/ait-skoukou-new-interpretation-naming-cover.jpg'] | default: '/dist/images/about/ait-skoukou-new-interpretation-naming-cover.jpg' }}" alt="غلاف أيت سكوكو" class="w-full h-full">
+                    </div>
+                    <div>
+                        <p class="cv-year mb-2">2024 · منشورات دار بصمة</p>
+                        <h4 class="text-lg font-bold leading-relaxed mb-2" style="color:var(--ink)">أيت سكوكو رؤية جديدة في دلالات التسمية</h4>
+                        <p class="text-sm mb-2" style="color:#6b6558">مقال مشترك: عزيز فردان وأمجهادي عبد الله</p>
+                        <p class="text-sm" style="color:#4a463d">ضمن كتاب "قبيلة أيت سكوكو المجال، التاريخ، التراث"</p>
+                        <p class="text-xs leading-relaxed mt-3" style="color:#6b6558">
+                            <strong>الاستشهاد المقترح:</strong> فردان، عزيز؛ أمجهادي، عبد الله (2024). «أيت سكوكو: رؤية جديدة في دلالات التسمية». ضمن <em>قبيلة أيت سكوكو: المجال، التاريخ، التراث</em>، دار بصمة.<br>
+                            <span dir="ltr">النسخة المؤرشفة الكاملة: <a href="https://doi.org/10.5281/zenodo.24394004" target="_blank" rel="noopener" class="cv-link">10.5281/zenodo.24394004</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" class="cv-link">CC BY 4.0</a></span>
+                        </p>
+                    </div>
+                    <div class="flex md:flex-col items-start gap-3 md:pt-7">
+                        {% assign _pdf = site.data.manifest['dist/pdf/ait-skoukou-new-interpretation-naming.pdf'] %}{% if _pdf %}<a href="{{ _pdf }}" class="cv-link text-sm flex items-center gap-2"><i class="fas fa-file-pdf"></i> تحميل البحث</a>{% endif %}
+                        {% assign _article = site.data.manifest['dist/pdf/ait-skoukou-new-interpretation-naming-article.pdf'] %}{% if _article %}<a href="{{ _article }}" class="cv-link text-sm flex items-center gap-2"><i class="fas fa-file-pdf"></i> تحميل المقال</a>{% endif %}
+                        <a href="https://doi.org/10.5281/zenodo.24394004" target="_blank" rel="noopener" class="cv-link text-sm flex items-center gap-2"><i class="fas fa-fingerprint"></i> DOI الأرشيف</a>
+                        <span class="text-xs leading-relaxed w-full" style="color:#6b6558" title="يُحدَّث عند كل ضغطة على «تحميل المقال»"><i class="fas fa-download"></i> تحميلات المقال: <span id="ait-skoukou-download-count" aria-live="polite">—</span></span>
+                    </div>
+                </article>
+
+                <article class="cv-pub grid md:grid-cols-[128px_1fr_auto] gap-6 py-7">
+                    <div class="cv-cover">
+                        <img src="{{ site.data.manifest['dist/images/about/telouat-linguistic-strata-historical-facts-cover.jpg'] | default: '/dist/images/about/telouat-linguistic-strata-historical-facts-cover.jpg' }}" alt="غلاف تلوات" class="w-full h-full">
+                    </div>
+                    <div>
+                        <p class="cv-year mb-2">2023 · المطبعة والوراقة الوطنية، مراكش</p>
+                        <h4 class="text-lg font-bold leading-relaxed mb-2" style="color:var(--ink)">تلوات بين الرواسب اللسانية والوقائع التاريخية: ملاحظات أولية</h4>
+                        <p class="text-sm mb-2" style="color:#6b6558">مقال مشترك: عزيز فردان وأمجهادي عبد الله</p>
+                        <p class="text-sm" style="color:#4a463d">ضمن أشغال ندوة "تلوات المجال واللغة والمجتمع"</p>
+                    </div>
+                    <div class="flex md:flex-col items-start gap-3 md:pt-7">
+                        {% assign _pdf = site.data.manifest['dist/pdf/telouat-linguistic-strata-historical-facts-summary.pdf'] %}{% if _pdf %}<a href="{{ _pdf }}" class="cv-link text-sm flex items-center gap-2"><i class="fas fa-file-pdf"></i> تحميل ملخص البحث</a>{% endif %}
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CONFERENCES ================= -->
+    <section style="background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+        <div class="max-w-6xl mx-auto px-6 py-16 lg:py-20">
+            <div class="cv-sec-head">
+                <div>
+                    <p class="cv-kicker mb-2">04 — المشاركات</p>
+                    <h2 class="text-3xl md:text-4xl font-bold" style="color:var(--ink)">المشاركات العلمية والتنظيمية</h2>
+                </div>
+            </div>
+
+            <div class="cv-card overflow-x-auto">
+                <table class="cv-table">
+                    <thead>
+                        <tr>
+                            <th>الفعالية</th>
+                            <th>نوع المشاركة</th>
+                            <th>عنوان المساهمة</th>
+                            <th>الجهة المنظمة / الإطار</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="font-medium" style="color:var(--ink)">مؤتمر الأطراف COP22 – مراكش</td>
+                            <td><span class="flex items-center gap-2" style="color:var(--brass-text)"><i class="fas fa-tasks text-sm"></i><span>تنظيم وتأطير</span></span></td>
+                            <td style="color:#4a463d">الدورة التكوينية لوحدة التواصل السياحي (الديني، الحضاري، والتاريخي) على هامش COP22</td>
+                            <td style="color:#6b6558">كلية اللغة العربية، جامعة القاضي عياض، تحت إشراف د. بشرى عبد المجيد تاكفراست</td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium" style="color:var(--ink)">ندوة "الواحة والتحولات المجتمعية: الإنسان والمجال والمجتمع"</td>
+                            <td><span class="flex items-center gap-2" style="color:var(--forest)"><i class="fas fa-microphone-alt text-sm"></i><span>مداخلة علمية</span></span></td>
+                            <td style="color:#4a463d">أغرب الأطعمة في الواحات المغاربية</td>
+                            <td style="color:#6b6558">ندوة علمية حول التحولات المجتمعية بالمجال الواحي</td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium" style="color:var(--ink)">أمسية ثقافية – الريصاني</td>
+                            <td><span class="flex items-center gap-2" style="color:#5b6b8a"><i class="fas fa-pen text-sm"></i><span>مقرر</span></span></td>
+                            <td style="color:#4a463d">الماء والعمران بواحات تافيلالت في العصر الوسيط</td>
+                            <td style="color:#6b6558">المركز الثقافي بالريصاني، بتنظيم نادي البحث التاريخي بالريصاني</td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium" style="color:var(--ink)">ندوة "تلوات: المجال واللغة والمجتمع"</td>
+                            <td><span class="flex items-center gap-2" style="color:var(--forest)"><i class="fas fa-microphone-alt text-sm"></i><span>مداخلة علمية</span></span></td>
+                            <td style="color:#4a463d">تلوات بين الرواسب اللسانية والأحداث التاريخية</td>
+                            <td style="color:#6b6558">جمعية تلوات للتنمية البشرية وحماية القصبة، بشراكة مع جماعة تلوات ووزارة الشباب والثقافة والتواصل</td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium" style="color:var(--ink)">المؤتمر الدولي للتراث المائي في الحضارة الإسلامية</td>
+                            <td><span class="flex items-center gap-2" style="color:#6b5b8a"><i class="fas fa-file-alt text-sm"></i><span>ورقة بحثية</span></span></td>
+                            <td style="color:#4a463d">النظم المائية التقليدية بواحات المغرب وإسهاماتها في التنمية المستدامة</td>
+                            <td style="color:#6b6558">مؤتمر دولي حول التراث المائي في الحضارة الإسلامية</td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium" style="color:var(--ink)">ندوة الهوية الثقافية والمجال الواحي</td>
+                            <td><span class="flex items-center gap-2" style="color:var(--forest)"><i class="fas fa-microphone-alt text-sm"></i><span>مداخلة علمية</span></span></td>
+                            <td style="color:#4a463d">الاحتفاء بالموروث اللساني في واحات المغرب</td>
+                            <td style="color:#6b6558">جمعية الأمل وحماية الطفولة، مراكش</td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium" style="color:var(--ink)">مؤتمر "التاريخ المحلي والتنمية المستدامة" – ورزازات</td>
+                            <td><span class="flex items-center gap-2" style="color:var(--forest)"><i class="fas fa-microphone-alt text-sm"></i><span>مداخلة علمية</span></span></td>
+                            <td style="color:#4a463d">إعادة قراءة نظم الري التقليدية وأثرها على المجتمعات الواحية</td>
+                            <td style="color:#6b6558">منظمة التعاون الثقافي والتنمية المحلية بواحات الجنوب</td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium" style="color:var(--ink)">ندوة الفن الشعبي والموسيقى التقليدية بالواحات</td>
+                            <td><span class="flex items-center gap-2" style="color:var(--forest)"><i class="fas fa-microphone-alt text-sm"></i><span>مداخلة علمية</span></span></td>
+                            <td style="color:#4a463d">الأغنية الفلاحية بين التعبير الثقافي والتوثيق التاريخي</td>
+                            <td style="color:#6b6558">جمعية حماية التراث الثقافي والهوية الموسيقية</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ACADEMIC PATH ================= -->
+    <section style="background:var(--paper)">
+        <div class="max-w-6xl mx-auto px-6 py-16 lg:py-20">
+            <div class="cv-sec-head">
+                <div>
+                    <p class="cv-kicker mb-2">05 — التدريس</p>
+                    <h2 class="text-3xl md:text-4xl font-bold" style="color:var(--ink)">المسار الدراسي بجامعة القاضي عياض</h2>
+                </div>
+            </div>
+
+            <h3 class="text-xl font-bold mb-6" style="color:var(--ink)">مقررات وتأطير علمي متميز</h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="cv-module">
+                    <div class="flex items-center mb-4">
+                        <div class="w-11 h-11 rounded-full flex items-center justify-center ml-3 flex-shrink-0" style="background:#f3ecdd;color:var(--brass)">
+                            <i class="fas fa-landmark"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold" style="color:var(--ink)">تاريخ المغرب القديم والوسيط</h4>
+                            <span class="cv-tag mt-1 inline-block">إجازة</span>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-relaxed flex-grow" style="color:#4a463d">مقرر أساسي يغطي التحولات الكبرى في تاريخ المغرب، من الفترات القديمة إلى نهاية العصر الوسيط، مع التركيز البنيات السياسية والاجتماعية للمغاربة. ويشمل تكوين نظري في وحدات تاريخ أفريقيا الشمالية وتاريخ الإسلام وحضارته.</p>
+                </div>
+
+                <div class="cv-module">
+                    <div class="flex items-center mb-4">
+                        <div class="w-11 h-11 rounded-full flex items-center justify-center ml-3 flex-shrink-0" style="background:#f3ecdd;color:var(--brass)">
+                            <i class="fas fa-atlas"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold" style="color:var(--ink)">التاريخ الإسلامي</h4>
+                            <span class="cv-tag mt-1 inline-block">إجازة</span>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-relaxed flex-grow" style="color:#4a463d">مقرر أساسي يشمل دراسة تفاعل الإنسان مع مجاله الجغرافي في الحضارة الإسلامية إبان المرحلة الأموية والعباسية، وتحليل أثر العوامل البشرية على التطور التاريخي للمدن والطرق التجارية.</p>
+                </div>
+
+                <div class="cv-module">
+                    <div class="flex items-center mb-4">
+                        <div class="w-11 h-11 rounded-full flex items-center justify-center ml-3 flex-shrink-0" style="background:#f3ecdd;color:var(--brass)">
+                            <i class="fas fa-atlas"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold" style="color:var(--ink)">الطوبونيميا</h4>
+                            <span class="cv-tag mt-1 inline-block">إجازة</span>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-relaxed flex-grow" style="color:#4a463d">مقرر مركزي في الدراسات التاريخية، الطوبونيميا علم يبحث في أصول ومعاني أسماء المواقع والأعلام الجغرافية والأماكن ويستقصي عن معانيها الدفينة ويحاول تفسيرها وتبيان دلالاتها وأسباب تسميتها.</p>
+                </div>
+
+                <div class="cv-module">
+                    <div class="flex items-center mb-4">
+                        <div class="w-11 h-11 rounded-full flex items-center justify-center ml-3 flex-shrink-0" style="background:#f3ecdd;color:var(--brass)">
+                            <i class="fas fa-scroll"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold" style="color:var(--ink)">تحقيق النصوص التاريخية</h4>
+                            <span class="cv-tag mt-1 inline-block">إجازة</span>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-relaxed flex-grow" style="color:#4a463d">مقرر منهجي يركز على تقنيات التعامل مع المصادر والنصوص الوسيطة قراءة وتحليلا، وتصنيفها وفق معايير حسب نوعيتها، مع تطبيقات عملية على نصوص مغربية.</p>
+                </div>
+
+                <div class="cv-module">
+                    <div class="flex items-center mb-4">
+                        <div class="w-11 h-11 rounded-full flex items-center justify-center ml-3 flex-shrink-0" style="background:#f3ecdd;color:var(--brass)">
+                            <i class="fas fa-water"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold" style="color:var(--ink)">تاريخ النظم المائية والحضارة</h4>
+                            <span class="cv-tag mt-1 inline-block">ماستر</span>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-relaxed flex-grow" style="color:#4a463d">تحليل معمق لدور الماء كعنصر أساسي في بناء الحضارات، مع التركيز على تقنيات تدبير المياه وتأثيرها على العمران والاقتصاد في المغرب الإسلامي.</p>
+                </div>
+
+                <div class="cv-module">
+                    <div class="flex items-center mb-4">
+                        <div class="w-11 h-11 rounded-full flex items-center justify-center ml-3 flex-shrink-0" style="background:#f3ecdd;color:var(--brass)">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold" style="color:var(--ink)">التاريخ الاجتماعي للمغرب</h4>
+                            <span class="cv-tag mt-1 inline-block">إجازة</span>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-relaxed flex-grow" style="color:#4a463d">دراسة البنيات الاجتماعية، العلاقات بين الفئات المختلفة الذهنيات، والحياة اليومية في المغرب إبان المرحلة السعدية، بالاعتماد على مصادر متنوعة.</p>
+                </div>
+
+                <div class="cv-module">
+                    <div class="flex items-center mb-4">
+                        <div class="w-11 h-11 rounded-full flex items-center justify-center ml-3 flex-shrink-0" style="background:#f3ecdd;color:var(--brass)">
+                            <i class="fas fa-city"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold" style="color:var(--ink)">تاريخ المساجد والعمران بالغرب الإسلامي</h4>
+                            <span class="cv-tag mt-1 inline-block">تكوين</span>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-relaxed flex-grow" style="color:#4a463d">تحليل نشأة وتطور المساجد والمدن في المغرب والأندلس، ودراسة وظائفهما الحضرية، وبنياتها المعمارية، وتنظيمها المجالي والاجتماعي.</p>
+                </div>
+
+                <div class="cv-module">
+                    <div class="flex items-center mb-4">
+                        <div class="w-11 h-11 rounded-full flex items-center justify-center ml-3 flex-shrink-0" style="background:#f3ecdd;color:var(--brass)">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold" style="color:var(--ink)">تاريخ الاستعمار وحركات التحرر</h4>
+                            <span class="cv-tag mt-1 inline-block">إجازة</span>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-relaxed flex-grow" style="color:#4a463d">مقرر أساسي يبين أهمية حركات التحرر في تاريخ المغرب، وأفريقيا، وآسيا، وأمريكا اللاتينية، بعد الحرب العالمية الثانية لإنهاء الاحتلال والاستعمار، واستعادة الحق في الحكم وبناء دول مستقلة ذات سيادة.</p>
+                </div>
+
+                <div class="cv-module">
+                    <div class="flex items-center mb-4">
+                        <div class="w-11 h-11 rounded-full flex items-center justify-center ml-3 flex-shrink-0" style="background:#f3ecdd;color:var(--brass)">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold" style="color:var(--ink)">تاريخ اليابان</h4>
+                            <span class="cv-tag mt-1 inline-block">إجازة</span>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-relaxed flex-grow" style="color:#4a463d">مقرر انفتح على تاريخ اليابان التي شهدت تحولاً مذهلاً من مجتمع تقليدي إلى قوة صناعية وتقنية في فترة زمنية قصيرة. وعرفت تطورات سياسية كبيرة من النظام الإقطاعي (العصر الإيدو) إلى النظام الإمبراطوري الحديث، هذا النموذج يدرس عالميًا كمصدر إلهام.</p>
+                </div>
+
+                <div class="cv-module">
+                    <div class="flex items-center mb-4">
+                        <div class="w-11 h-11 rounded-full flex items-center justify-center ml-3 flex-shrink-0" style="background:#f3ecdd;color:var(--brass)">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold" style="color:var(--ink)">الدولة المرينية</h4>
+                            <span class="cv-tag mt-1 inline-block">إجازة</span>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-relaxed flex-grow" style="color:#4a463d">يتناول هذا المقرر دراسة نشأة وتطور الحضارة الإسلامية في فترة الدولة المرينية (القرن 7–8 هـ / 13–15 م) في شمال أفريقيا والأندلس. يركز المقرر على الأبعاد السياسية والاجتماعية والثقافية والاقتصادية والدينية، مع تحليل المؤسسات الحكومية، الحركة العمرانية، والنتاج الفكري والفني.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FUTURE VISION ================= -->
+    <section style="background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+        <div class="max-w-6xl mx-auto px-6 py-16 lg:py-20">
+            <div class="cv-sec-head">
+                <div>
+                    <p class="cv-kicker mb-2">06 — الأفق</p>
+                    <h2 class="text-3xl md:text-4xl font-bold" style="color:var(--ink)">الرؤية المستقبلية</h2>
+                </div>
+            </div>
+
+            <p class="text-lg leading-relaxed mb-8" style="color:#4a463d">
+                أتطلع إلى المساهمة في تطوير البحث العلمي في مجال التاريخ الوسيط والدراسات المائية من خلال:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">
+                <div class="cv-card p-6 text-center">
+                    <div class="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4" style="background:#f3ecdd;color:var(--brass)">
+                        <i class="fas fa-book text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-3" style="color:var(--ink)">مشروع موسوعة النظم المائية</h3>
+                    <p class="text-sm leading-relaxed" style="color:#4a463d">
+                        إعداد موسوعة علمية شاملة توثق النظم والتقنيات المائية التقليدية في العالم الإسلامي، من خلال فريق بحثي متعدد التخصصات.
+                    </p>
+                </div>
+
+                <div class="cv-card p-6 text-center">
+                    <div class="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4" style="background:#f3ecdd;color:var(--brass)">
+                        <i class="fas fa-graduation-cap text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-3" style="color:var(--ink)">تأسيس مركز دراسات متخصص</h3>
+                    <p class="text-sm leading-relaxed" style="color:#4a463d">
+                        تأسيس مركز متخصص في دراسة التراث المائي وتطبيقاته المعاصرة، يجمع بين الباحثين والمهندسين والمختصين في التنمية المستدامة.
+                    </p>
+                </div>
+            </div>
+
+            <figure class="cv-quote rounded-sm p-6 md:p-8 mb-8">
+                <blockquote>
+                    <p class="text-lg md:text-xl leading-loose" style="color:#f2ecdd">
+                        «يكشف وصف البكري لمدينة سجلماسة الواقعة "على نهرين وعنصرهما من موضع يقال له أجلف تمده عيون كثيرة" عن أهمية شبكات العيون والجداول في تدبير الموراد المائية بالمدن الإسلامية الوسيطة، ويستدعي ذلك دراسة العلاقة بين مصادر الماء الطبيعية وأنماط الاستيطان والتقنيات التقليدية لتوزيع المياه.»
+                    </p>
+                    <figcaption class="mt-4 text-xs leading-relaxed" style="color:#cdbfa4">
+                        مصدر الاقتباس: البكري، المسالك والممالك، تحقيق أدريان فانليوفن وأندري فيري، الجزء الثاني، دار الغرب الإسلامي، 1992، ص. 836.
+                    </figcaption>
+                </blockquote>
+            </figure>
+
+            <p class="text-lg leading-relaxed" style="color:#4a463d">
+                كما أسعى إلى تطوير برامج أكاديمية متخصصة في دراسات المياه من منظور تاريخي وثقافي، وإقامة شراكات بحثية مع مؤسسات دولية مهتمة بقضايا المياه والتنمية المستدامة، وإشراك الطلاب والباحثين الشباب في مشاريع بحثية تطبيقية تساهم في حل المشكلات المائية المعاصرة.
+            </p>
+        </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="cv-cta">
+        <div class="max-w-4xl mx-auto px-6 py-16 text-center">
+            <p class="cv-kicker mb-4" style="color:var(--brass-2)">تواصل</p>
+            <h2 class="text-3xl md:text-4xl font-bold mb-5" style="color:#f7f1e3">هل ترغب في التواصل؟</h2>
+            <p class="text-lg leading-relaxed mb-9 max-w-2xl mx-auto" style="color:#cfc4ae">
+                للاستفسارات العلمية أو اقتراح التعاون البحثي في المجالات ذات الاهتمام المشترك
+            </p>
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="{{ '/articles/' | relative_url }}" class="inline-flex items-center gap-2 px-7 py-3 rounded-md cv-kufi text-sm font-semibold" style="background:var(--brass-text);color:#fff">
+                    <i class="fas fa-book-open"></i>
+                    استعراض المقالات
+                </a>
+                <a href="{{ '/contact/' | relative_url }}" class="inline-flex items-center gap-2 px-7 py-3 rounded-md cv-kufi text-sm font-semibold border" style="border-color:rgba(233,220,194,.35);color:#f2ecdd">
+                    <i class="fas fa-envelope"></i>
+                    تواصل مع الباحث
+                </a>
+            </div>
+        </div>
+    </section>
+
+</div>
+
