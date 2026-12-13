@@ -1,159 +1,361 @@
 ---
 last_modified_at: 2026-11-29
-layout: default
+layout: null
 page_schema: true
 title: الخدمات البحثية والاستشارات العلمية
 description: خدمات بحثية للباحثين والمؤسسات — محاضرات وورشات، مرافقة المشاريع التراثية، ترجمة المخطوطات، والعمل ضمن فرق بحثية.
 permalink: /services/
 keywords: خدمات بحثية, استشارات علمية, تحرير أكاديمي, خرائط تاريخية, تاريخ الماء, التراث
+kind: collection
+breadcrumb: "الخدمات"
 ---
-
-<div class="sv-page id-palette-a" dir="rtl">
-<style>
-    /* ============================================================
-       SERVICES · بطاقات الخدمات البحثية
-       ============================================================ */
-    .sv-page{
-        background:var(--paper); color:var(--ink); font-family:var(--naskh); line-height:1.9;
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الخدمات البحثية والاستشارات العلمية — د. عزيز فردان</title>
+{% include stitch-seo.html %}
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#B58E4C',
+        'light-primary': '#001610',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#122B24',
+        'light-on-primary-container': '#CCE9DE',
+        'light-secondary': '#775A20',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEED8',
+        'light-on-secondary-container': '#5C4209',
+        'light-tertiary': '#220C09',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#FCF9F2',
+        'light-on-background': '#1C1C18',
+        'light-surface': '#FCF9F2',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EC',
+        'light-surface-container': '#F0EEE7',
+        'light-surface-container-high': '#EBE8E1',
+        'light-on-surface': '#1C1C18',
+        'light-on-surface-variant': '#424845',
+        'light-outline': '#727975',
+        'light-outline-variant': '#C2C8C4',
+        'dark-primary': '#B1CDC2',
+        'dark-on-primary': '#1C352E',
+        'dark-primary-container': '#122B24',
+        'dark-on-primary-container': '#CCE9DE',
+        'dark-secondary': '#E7C17D',
+        'dark-on-secondary': '#412D00',
+        'dark-secondary-container': '#5F450C',
+        'dark-on-secondary-container': '#FFEED8',
+        'dark-tertiary': '#E8BCB6',
+        'dark-on-tertiary': '#452925',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#131410',
+        'dark-on-background': '#E5E2DB',
+        'dark-surface': '#131410',
+        'dark-surface-container-lowest': '#0E0E0B',
+        'dark-surface-container-low': '#1C1C18',
+        'dark-surface-container': '#20201C',
+        'dark-surface-container-high': '#2A2A26',
+        'dark-on-surface': '#E5E2DB',
+        'dark-on-surface-variant': '#C2C8C4',
+        'dark-outline': '#8C928F',
+        'dark-outline-variant': '#424845',
+      },
+      borderRadius: {
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Amiri"', 'sans-serif'],
+        'headline': ['"Amiri"', 'sans-serif'],
+        'title': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '56px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes hydroFlow {
+      0% { transform: translateX(0px); opacity: 0.14; }
+      50% { transform: translateX(-24px); opacity: 0.24; }
+      100% { transform: translateX(0px); opacity: 0.14; }
     }
-    .sv-page *{box-sizing:border-box}
-    .sv-wrap{width:min(1120px,100% - 2.4rem);margin-inline:auto}
+    .anim-hydro-flow { animation: hydroFlow 12s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-    /* ---------- HERO ---------- */
-    .sv-hero{padding:clamp(3rem,7vw,5.8rem) 0 clamp(2.4rem,5vw,3.6rem);border-bottom:1px solid var(--line)}
-    .sv-code{font-family:var(--mono);font-size:9px;letter-spacing:.22em;color:var(--brass-text);margin:0 0 1.1rem;text-transform:uppercase}
-    .sv-title{font-family:var(--kufi);font-weight:800;font-size:clamp(1.9rem,4.6vw,3.1rem);line-height:1.35;margin:0;color:var(--ink)}
-    .sv-title em{display:block;font-style:normal;color:var(--brass-text)}
-    .sv-lede{max-width:58ch;margin:1.1rem 0 0;font-size:clamp(.95rem,1.6vw,1.06rem);color:var(--muted)}
-    .sv-btn{display:inline-flex;align-items:center;gap:.55rem;padding:.8rem 1.5rem;background:var(--brass-text);color:#fbf7ec;text-decoration:none;font-family:var(--kufi);font-size:.82rem;font-weight:700;transition:background .22s ease,color .22s ease,border-color .22s ease}
-    .sv-btn:hover{background:var(--water);color:#fbf7ec}
-    .sv-btn-ghost{background:transparent;color:var(--brass-text);border:1px solid var(--line-strong)}
-    .sv-btn-ghost:hover{background:transparent;color:var(--water);border-color:var(--water)}
-    .sv-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:2rem 0 0;padding:0;list-style:none}
-    .sv-tags li{font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;color:var(--graphite);border:1px solid var(--line-strong);padding:.35rem .7rem;background:var(--paper-2)}
+  <!-- Institutional Top Header (Exact Shell Parity) -->
+  <header class="bg-light-primary-container text-light-on-primary border-b border-light-outline-variant relative z-20">
+    <div class="max-w-[1280px] mx-auto px-6 py-4 flex items-center justify-between gap-6">
+      <div class="flex items-center gap-4">
+        <div class="w-10 h-10 rounded-sm border border-light-secondary bg-light-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg text-light-secondary-container" aria-hidden="true">account_balance</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-primary">د. عزيز فردان · الماء في تاريخ المغرب الوسيط</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-primary-container">SV. 01 · RESEARCH &amp; GIS SERVICES</span>
+        </div>
+      </div>
 
-    /* ---------- SECTIONS ---------- */
-    .sv-section{padding:clamp(2.8rem,5.5vw,4.6rem) 0;border-bottom:1px solid var(--line)}
-    .sv-section.alt{background:var(--paper-2)}
-    .sv-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;margin-bottom:2rem;flex-wrap:wrap}
-    .sv-head h2{font-family:var(--kufi);font-size:clamp(1.35rem,2.6vw,1.9rem);margin:0;color:var(--ink)}
-    .sv-head p{font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;color:var(--brass-text);margin:0}
+      <nav aria-label="التنقل الرئيسي" class="hidden lg:flex items-center gap-5">
+        <a href="/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">الرئيسية</a>
+        <a href="/articles/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">أبحاث ومقالات</a>
+        <a href="/archive/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">الأرشيف الرقمي</a>
+        <a href="/publications/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">المستجدات</a>
+        <a href="/scientists/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">علماء الماء</a>
+        <a href="/services/" aria-current="page" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary border-b-2 border-accent pb-1">الخدمات</a>
+        <a href="/about/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">السيرة الذاتية</a>
+      </nav>
 
-    /* ---------- SERVICES GRID ---------- */
-    .sv-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line-strong)}
-    .sv-card{display:flex;flex-direction:column;gap:.55rem;padding:1.5rem 1.4rem 1.6rem;background:var(--paper-2);transition:background .2s ease}
-    .sv-card:hover{background:#f2ebdd}
-    .sv-num{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--brass-text)}
-    .sv-card h3{font-family:var(--kufi);font-size:1rem;font-weight:700;margin:0;color:var(--ink)}
-    .sv-card p{font-size:.85rem;line-height:1.95;color:var(--muted);margin:0}
-    .sv-list{margin:.35rem 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.3rem}
-    .sv-list li{position:relative;padding-inline-start:.9rem;font-size:.78rem;color:var(--graphite)}
-    .sv-list li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:.3rem;height:.3rem;border-radius:50%;background:var(--brass-2)}
+      <div class="flex items-center gap-3">
+        <a href="/contact/" class="px-3 py-1.5 rounded-sm border border-light-outline text-light-on-primary-container hover:text-light-on-primary font-body text-label-md transition-colors duration-state-change">
+          اتصل بالباحث
+        </a>
+      </div>
+    </div>
+  </header>
 
-    /* ---------- FINAL CTA ---------- */
-    .sv-cta{padding:clamp(2.6rem,5vw,4rem) 0;background:var(--night);color:#f3f0e7}
-    .sv-cta .sv-wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2rem}
-    .sv-cta h2{font-family:var(--kufi);font-size:clamp(1.3rem,2.6vw,1.8rem);margin:0 0 .4rem;color:#f3f0e7}
-    .sv-cta p{margin:0;font-size:.9rem;color:rgba(243,240,231,.72)}
-    .sv-cta .sv-btn{background:var(--brass-2);color:var(--night)}
-    .sv-cta .sv-btn:hover{background:#f3f0e7;color:var(--night)}
+  <main class="flex-1">
+    <!-- Animated Hero -->
+    <section class="relative overflow-hidden bg-light-primary-container text-light-on-primary border-b border-light-outline-variant">
+      <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+        <svg class="w-full h-full" viewBox="0 0 1280 340" preserveAspectRatio="xMidYMid slice" fill="none">
+          <g class="anim-hydro-flow text-accent" style="transform-box: fill-box; transform-origin: center;">
+            <path d="M-60 115 C 240 65, 500 165, 780 115 C 1040 65, 1200 155, 1340 115" stroke="currentColor" stroke-width="1.1"></path>
+            <path d="M-60 225 C 260 175, 520 275, 800 225 C 1060 175, 1220 265, 1340 225" stroke="currentColor" stroke-width="0.9" stroke-dasharray="6 6"></path>
+          </g>
+        </svg>
+      </div>
 
-    /* ---------- RESPONSIVE ---------- */
-    @media (max-width:1100px){
-        .sv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-    }
-    @media (max-width:980px){
-    }
-    @media (max-width:680px){
-        .sv-grid{grid-template-columns:1fr}
-        .sv-cta .sv-wrap{align-items:flex-start}
-    }
-    @media (prefers-reduced-motion:reduce){
-        .sv-page *{transition:none!important}
-    }
-</style>
-
-<header class="sv-hero">
-    <div class="sv-wrap">
-        <p class="sv-code"><b>SV. 01</b> · SERVICES</p>
-        <h1 class="sv-title">الخدمات البحثية <em>والاستشارات العلمية</em></h1>
-        <p class="sv-lede">
-            أساعد الباحثين والمؤسسات على إنجاز أعمالهم العلمية بدقة: من صياغة الإشكالية وبناء المنهج،
-            إلى التوثيق والخرائط، وصولاً إلى ملف جاهز للنشر.
+      <div class="relative z-10 max-w-[1280px] mx-auto px-6 py-12 flex flex-col gap-4">
+        <span class="font-mono text-mono-sm text-light-secondary-container">SV. 01 · SERVICES · المرافقة العلمية والمنهجية</span>
+        <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-primary text-balance">
+          الخدمات البحثية والاستشارات العلمية
+        </h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-primary-container max-w-prose text-pretty">
+          أساعد الباحثين والمؤسسات على إنجاز أعمالهم العلمية بدقة: من صياغة الإشكالية وبناء المنهج، إلى التوثيق والخرائط التاريخية بنظم المعلومات الجغرافية، وصولاً إلى ملف جاهز للنشر.
         </p>
-        <ul class="sv-tags" aria-label="مجالات التخصص">
-            <li>التاريخ الوسيط</li>
-            <li>تاريخ الماء والبيئة</li>
-            <li>التراث الثقافي</li>
-            <li>نظم المعلومات الجغرافية</li>
-            <li>المنهج والتوثيق</li>
-        </ul>
-    </div>
-</header>
 
-<section class="sv-section" id="services">
-    <div class="sv-wrap">
-        <div class="sv-head">
-            <h2>ما أقدّمه</h2>
-            <p>04 · SERVICES</p>
+        <div class="flex flex-wrap gap-2 pt-2">
+          <span class="px-3 py-1 rounded-sm border border-light-outline text-light-on-primary-container font-body text-label-md">التاريخ الوسيط</span>
+          <span class="px-3 py-1 rounded-sm border border-light-outline text-light-on-primary-container font-body text-label-md">تاريخ الماء والبيئة</span>
+          <span class="px-3 py-1 rounded-sm border border-light-outline text-light-on-primary-container font-body text-label-md">التراث الثقافي</span>
+          <span class="px-3 py-1 rounded-sm border border-light-outline text-light-on-primary-container font-body text-label-md">نظم المعلومات الجغرافية (ArcGIS)</span>
+          <span class="px-3 py-1 rounded-sm border border-light-outline text-light-on-primary-container font-body text-label-md">المنهج والتوثيق</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Core Services Grid -->
+    <section class="max-w-[1280px] mx-auto px-6 py-10 flex flex-col gap-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-6 flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-light-secondary">01 · WORKSHOPS</span>
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">co_present</span>
+            </div>
+            <h2 class="font-headline text-headline-md text-light-primary">محاضرات وورشات علمية</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              مداخلات وورشات في تاريخ الماء والبيئة والتراث، ومناهج البحث، ونظم المعلومات الجغرافية للباحثين والطلبة.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-label-md">عرض محاضرة</span>
+            <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-label-md">مادة تدريبية</span>
+            <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-label-md">تمرين تطبيقي</span>
+          </div>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-6 flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-light-secondary">02 · HERITAGE &amp; GIS</span>
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">map</span>
+            </div>
+            <h2 class="font-headline text-headline-md text-light-primary">مرافقة المشاريع التراثية والخرائطية</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              المحتوى العلمي لملفات التعريف والمعارض والمسارات التراثية، وتوثيق المواقع والموارد المائية عبر خرائط ArcGIS.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-label-md">محتوى علمي محرّر</span>
+            <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-label-md">بطاقات موقع</span>
+            <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-label-md">مراجع وتوثيق</span>
+          </div>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-6 flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-light-secondary">03 · MANUSCRIPTS</span>
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">history_edu</span>
+            </div>
+            <h2 class="font-headline text-headline-md text-light-primary">ترجمة المخطوطات من العربية إلى العربية</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              تحويل نص المخطوط من العربية القديمة إلى عربية معاصرة مقروءة، مع ضبط الأعلام والمصطلحات المائية والجغرافية.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-label-md">نص مفرَّغ ومضبوط</span>
+            <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-label-md">حواشٍ توضيحية</span>
+            <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-label-md">ملف Word وPDF</span>
+          </div>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-6 flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-light-secondary">04 · RESEARCH TEAMS</span>
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">groups</span>
+            </div>
+            <h2 class="font-headline text-headline-md text-light-primary">العمل ضمن فرق لإنجاح مشاريع بحثية</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              الانضمام إلى فريق بحثي أو قيادة جزء منه: توزيع المهام، مراجعة المخرجات، والتنسيق العلمي حتى التسليم النهائي.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-label-md">خطة توزيع المهام</span>
+            <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-label-md">مراجعة المخرجات</span>
+            <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-label-md">تنسيق التسليم</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Interactive Service Scope Estimator -->
+      <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-6 flex flex-col gap-5">
+        <div class="flex flex-col gap-1">
+          <span class="font-mono text-mono-sm text-light-secondary">INTERACTIVE SCOPE BUILDER · محدد نطاق المشروع</span>
+          <h2 class="font-headline text-headline-md text-light-primary">لديك مشروع بحثي في الأفق؟ حدد نوع المرافقة المطلوبة</h2>
         </div>
 
-        <div class="sv-grid">
-            <article class="sv-card">
-                <span class="sv-num">01</span>
-                <h3>محاضرات وورشات</h3>
-                <p>مدخلات وورشات في تاريخ الماء والبيئة والتراث، ومناهج البحث، ونظم المعلومات الجغرافية للباحثين.</p>
-                <ul class="sv-list">
-                    <li>عرض محاضرة</li>
-                    <li>مادة تدريبية</li>
-                    <li>تمرين تطبيقي</li>
-                </ul>
-            </article>
-
-            <article class="sv-card">
-                <span class="sv-num">02</span>
-                <h3>مرافقة المشاريع التراثية</h3>
-                <p>المحتوى العلمي لملفات التعريف والمعارض والمسارات، وتوثيق المواقع والموارد المائية.</p>
-                <ul class="sv-list">
-                    <li>محتوى علمي محرَّر</li>
-                    <li>بطاقات موقع</li>
-                    <li>مراجع وتوثيق</li>
-                </ul>
-            </article>
-
-            <article class="sv-card">
-                <span class="sv-num">03</span>
-                <h3>ترجمة المخطوطات من العربية إلى العربية</h3>
-                <p>تحويل نص المخطوط من العربية القديمة إلى عربية معاصرة مقروءة، مع ضبط الأعلام والمصطلحات.</p>
-                <ul class="sv-list">
-                    <li>نص مفرَّغ ومضبوط</li>
-                    <li>حواشٍ توضيحية</li>
-                    <li>ملف Word وPDF</li>
-                </ul>
-            </article>
-
-            <article class="sv-card">
-                <span class="sv-num">04</span>
-                <h3>العمل ضمن فرق لإنجاح مشاريع بحثية</h3>
-                <p>الانضمام إلى فريق بحثي أو قيادة جزء منه: توزيع المهام، مراجعة المخرجات، والتنسيق حتى التسليم.</p>
-                <ul class="sv-list">
-                    <li>خطة توزيع المهام</li>
-                    <li>مراجعة المخرجات</li>
-                    <li>تنسيق التسليم النهائي</li>
-                </ul>
-            </article>
+        <div class="flex flex-wrap gap-2" id="scope-btns">
+          <button type="button" data-scope="gis" class="scope-btn px-4 py-2 rounded-sm bg-light-primary text-light-on-primary font-body text-label-lg">خرائط تاريخية (ArcGIS)</button>
+          <button type="button" data-scope="manuscript" class="scope-btn px-4 py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg">تحقيق وتفريغ مخطوط</button>
+          <button type="button" data-scope="workshop" class="scope-btn px-4 py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-lg">ورشة أو محاضرة أكاديمية</button>
         </div>
-    </div>
-</section>
 
-<section class="sv-cta">
-    <div class="sv-wrap">
-        <div>
-            <h2>لديك مشروع بحثي في الأفق؟</h2>
-            <p>أرسل وصفاً موجزاً، وسأعود إليك بعرض واضح خلال أيام.</p>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h3 id="scope-title" class="font-headline text-title-lg text-light-primary">حزمة التوثيق الخرائطي التاريخي (ArcGIS)</h3>
+            <p id="scope-desc" class="font-body text-body-md text-light-on-surface-variant">إسقاط المواقع والخطارات والطرق التاريخية على طبقات جغرافية دقيقة مع بطاقات تعريفية ومراجع أرشيفية.</p>
+          </div>
+          <a href="/contact/" class="px-5 py-2.5 rounded-sm bg-light-secondary text-light-on-secondary font-body text-label-lg shrink-0">
+            اطلب عرضاً للخدمة ←
+          </a>
         </div>
-        <a class="sv-btn" href="{{ '/contact/' | relative_url }}" data-cta="contact">تواصل معي <span aria-hidden="true">←</span></a>
-    </div>
-</section>
-</div>
+      </div>
+    </section>
+  </main>
 
+  <!-- Institutional Footer (Exact Shell Parity) -->
+  <footer class="bg-light-surface-container border-t border-light-outline-variant py-8">
+    <div class="max-w-[1280px] mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+        © 2026 د. عزيز فردان · باحث مستقل في تاريخ الماء بالمغرب الوسيط — جميع الحقوق محفوظة.
+      </p>
+      <div class="flex items-center gap-6">
+        <a href="/about/" data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant hover:text-light-primary">السيرة العلمية</a>
+        <a href="/contact/" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant hover:text-light-primary">ORCID 0009-0007-1033-7415</a>
+        <a href="/contact/" data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant hover:text-light-primary">اتصل بالباحث</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const scopes = {
+        gis: {
+          title: 'حزمة التوثيق الخرائطي التاريخي (ArcGIS)',
+          desc: 'إسقاط المواقع والخطارات والطرق التاريخية على طبقات جغرافية دقيقة مع بطاقات تعريفية ومراجع أرشيفية.'
+        },
+        manuscript: {
+          title: 'حزمة تحقيق وتفريغ المخطوطات المائية',
+          desc: 'قراءة النص المخطوط ونقله إلى عربية معاصرة مضبوطة مع فهرسة الأعلام والمصطلحات وحواشٍ تاريخية.'
+        },
+        workshop: {
+          title: 'حزمة الورشات والمحاضرات المنهجية',
+          desc: 'إعداد مادة علمية وتطبيقية لطلبة الدكتوراه والماستر في مناهج البحث التاريخي وتاريخ النظم المائية.'
+        }
+      };
+
+      const btns = document.querySelectorAll('.scope-btn');
+      const titleEl = document.getElementById('scope-title');
+      const descEl = document.getElementById('scope-desc');
+
+      btns.forEach((b) => {
+        b.addEventListener('click', () => {
+          const d = scopes[b.dataset.scope];
+          if (!d) return;
+          btns.forEach((x) => {
+            x.classList.remove('bg-light-primary', 'text-light-on-primary');
+            x.classList.add('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest', 'text-light-on-surface');
+          });
+          b.classList.add('bg-light-primary', 'text-light-on-primary');
+          b.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest', 'text-light-on-surface');
+          titleEl.textContent = d.title;
+          descEl.textContent = d.desc;
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,745 @@
+---
+layout: null
+permalink: /lab-showcase/
+title: "مختبر علماء الماء — المحاكاة الحية والخلفيات المتحركة"
+description: "مختبر علماء الماء: محاكاة حية لآلات العصر الوسيط الهيدروليكية أمام معايير المختبرات العالمية، مع تقييم مدير مختبر جامعي."
+image: /dist/images/profile.jpg
+kind: collection
+breadcrumb: "مختبر علماء الماء"
+last_modified_at: 2026-12-13
+---
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مختبر علماء الماء — المحاكاة الحية والخلفيات المتحركة — د. عزيز فردان</title>
+{% include stitch-seo.html %}
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#B58E4C',
+        'light-primary': '#001610',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#122B24',
+        'light-on-primary-container': '#CCE9DE',
+        'light-secondary': '#775A20',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEED8',
+        'light-on-secondary-container': '#5C4209',
+        'light-tertiary': '#220C09',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#FCF9F2',
+        'light-on-background': '#1C1C18',
+        'light-surface': '#FCF9F2',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EC',
+        'light-surface-container': '#F0EEE7',
+        'light-surface-container-high': '#EBE8E1',
+        'light-on-surface': '#1C1C18',
+        'light-on-surface-variant': '#424845',
+        'light-outline': '#727975',
+        'light-outline-variant': '#C2C8C4',
+        'dark-primary': '#B1CDC2',
+        'dark-on-primary': '#1C352E',
+        'dark-primary-container': '#122B24',
+        'dark-on-primary-container': '#CCE9DE',
+        'dark-secondary': '#E7C17D',
+        'dark-on-secondary': '#412D00',
+        'dark-secondary-container': '#5F450C',
+        'dark-on-secondary-container': '#FFEED8',
+        'dark-tertiary': '#E8BCB6',
+        'dark-on-tertiary': '#452925',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#131410',
+        'dark-on-background': '#E5E2DB',
+        'dark-surface': '#131410',
+        'dark-surface-container-lowest': '#0E0E0B',
+        'dark-surface-container-low': '#1C1C18',
+        'dark-surface-container': '#20201C',
+        'dark-surface-container-high': '#2A2A26',
+        'dark-on-surface': '#E5E2DB',
+        'dark-on-surface-variant': '#C2C8C4',
+        'dark-outline': '#8C928F',
+        'dark-outline-variant': '#424845',
+      },
+      borderRadius: {
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Amiri"', 'sans-serif'],
+        'headline': ['"Amiri"', 'sans-serif'],
+        'title': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '56px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+
+    /* Scientific Animated Backgrounds (transform & opacity only) */
+    @keyframes hydroFlow {
+      0% { transform: translateX(0px); opacity: 0.14; }
+      50% { transform: translateX(-28px); opacity: 0.24; }
+      100% { transform: translateX(0px); opacity: 0.14; }
+    }
+    @keyframes hydroFlowReverse {
+      0% { transform: translateX(0px); opacity: 0.12; }
+      50% { transform: translateX(24px); opacity: 0.22; }
+      100% { transform: translateX(0px); opacity: 0.12; }
+    }
+    @keyframes astrolabeSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes astrolabeCounterSpin {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes pistonLeft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-22px); }
+    }
+    @keyframes pistonRight {
+      0%, 100% { transform: translateY(-22px); }
+      50% { transform: translateY(0px); }
+    }
+    @keyframes waterPulse {
+      0%, 100% { opacity: 0.45; transform: translateY(0px); }
+      50% { opacity: 0.85; transform: translateY(-6px); }
+    }
+
+    .anim-hydro-flow { animation: hydroFlow 11s ease-in-out infinite; }
+    .anim-hydro-flow-rev { animation: hydroFlowReverse 14s ease-in-out infinite; }
+    .anim-astrolabe { animation: astrolabeSpin 48s linear infinite; }
+    .anim-astrolabe-rev { animation: astrolabeCounterSpin 36s linear infinite; }
+    .anim-wheel-fast { animation: astrolabeSpin 4s linear infinite; }
+    .anim-piston-l { animation: pistonLeft 2s ease-in-out infinite; }
+    .anim-piston-r { animation: pistonRight 2s ease-in-out infinite; }
+    .anim-water-pulse { animation: waterPulse 2.4s ease-in-out infinite; }
+    .paused-anim * { animation-play-state: paused !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Institutional Top Header (Exact Shell Parity) -->
+  <header class="bg-light-primary-container text-light-on-primary border-b border-light-outline-variant relative z-20">
+    <div class="max-w-[1280px] mx-auto px-6 py-4 flex items-center justify-between gap-6">
+      <div class="flex items-center gap-4">
+        <div class="w-10 h-10 rounded-sm border border-light-secondary bg-light-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg text-light-secondary-container" aria-hidden="true">account_balance</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-primary">د. عزيز فردان · الماء في تاريخ المغرب الوسيط</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-primary-container">INDEPENDENT RESEARCH · FARDANE</span>
+        </div>
+      </div>
+
+      <nav aria-label="التنقل الرئيسي" class="hidden lg:flex items-center gap-6">
+        <a href="#home" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">الرئيسية</a>
+        <a href="#articles" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">الأبحاث والمقالات</a>
+        <a href="/atlas/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">الأرشيف الرقمي</a>
+        <a href="/scientists/" aria-current="page" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary border-b-2 border-accent pb-1">العلماء والباحثون</a>
+        <a href="#lab-eval" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">معايير المختبر</a>
+        <a href="#about" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">السيرة الذاتية</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button type="button" class="px-3 py-1.5 rounded-sm border border-light-outline text-light-on-primary-container hover:text-light-on-primary font-mono text-mono-sm transition-colors duration-state-change">
+          EN / FR
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- ANIMATED HYDRODYNAMIC HERO (Living Medieval Hydraulics Lab) -->
+    <section class="relative overflow-hidden bg-light-primary-container text-light-on-primary border-b border-light-outline-variant">
+      <!-- Animated SVG Background Layer: Hydrodynamic Streamlines & Astrolabe Gear -->
+      <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+        <svg class="w-full h-full" viewBox="0 0 1280 560" preserveAspectRatio="xMidYMid slice" fill="none">
+          <!-- Flowing Hydrodynamic Streamlines -->
+          <g class="anim-hydro-flow text-light-on-primary-container" style="transform-box: fill-box; transform-origin: center;">
+            <path d="M-80 120 C 180 60, 380 180, 640 120 C 900 60, 1100 180, 1360 120" stroke="currentColor" stroke-width="1.2"></path>
+            <path d="M-80 175 C 200 115, 420 235, 680 175 C 940 115, 1140 235, 1360 175" stroke="currentColor" stroke-width="1"></path>
+            <path d="M-80 230 C 160 170, 400 290, 640 230 C 880 170, 1120 290, 1360 230" stroke="currentColor" stroke-width="0.9" stroke-dasharray="6 6"></path>
+          </g>
+          <g class="anim-hydro-flow-rev text-accent" style="transform-box: fill-box; transform-origin: center;">
+            <path d="M-80 340 C 220 280, 460 400, 720 340 C 980 280, 1160 400, 1360 340" stroke="currentColor" stroke-width="1.1"></path>
+            <path d="M-80 395 C 240 335, 480 455, 740 395 C 1000 335, 1180 455, 1360 395" stroke="currentColor" stroke-width="0.8"></path>
+          </g>
+
+          <!-- Rotating Astrolabe / Saqiya Geometric Rings (Top Left in RTL) -->
+          <g transform="translate(170, 260)" class="text-accent">
+            <g class="anim-astrolabe" style="transform-box: fill-box; transform-origin: center;">
+              <circle cx="0" cy="0" r="190" stroke="currentColor" stroke-width="1" stroke-dasharray="8 6" opacity="0.28"></circle>
+              <circle cx="0" cy="0" r="150" stroke="currentColor" stroke-width="1.2" opacity="0.22"></circle>
+              <polygon points="0,-190 12,-170 -12,-170" fill="currentColor" opacity="0.25"></polygon>
+              <polygon points="0,190 12,170 -12,170" fill="currentColor" opacity="0.25"></polygon>
+              <polygon points="-190,0 -170,12 -170,-12" fill="currentColor" opacity="0.25"></polygon>
+              <polygon points="190,0 170,12 170,-12" fill="currentColor" opacity="0.25"></polygon>
+            </g>
+            <g class="anim-astrolabe-rev" style="transform-box: fill-box; transform-origin: center;">
+              <rect x="-95" y="-95" width="190" height="190" stroke="currentColor" stroke-width="1" opacity="0.2"></rect>
+              <rect x="-95" y="-95" width="190" height="190" stroke="currentColor" stroke-width="1" transform="rotate(45)" opacity="0.2"></rect>
+              <circle cx="0" cy="0" r="64" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.28"></circle>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Hero Foreground Content -->
+      <div class="relative z-10 max-w-[1280px] mx-auto px-6 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 flex flex-col gap-5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span data-design-text-token="label-md" class="px-2.5 py-1 rounded-sm bg-light-secondary text-light-on-secondary font-body text-label-md">
+              مختبر المحاكاة الهيدروليكية الحية
+            </span>
+            <span data-design-text-token="mono-sm" class="px-2.5 py-1 rounded-sm bg-light-primary border border-light-outline text-light-on-primary-container font-mono text-mono-sm tabular-nums">
+              DIGITAL TWIN · LAB BENCHMARKING
+            </span>
+          </div>
+
+          <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-primary text-balance">
+            من المخطوطة الساكنة إلى المختبر الحي: علماء الماء أمام معايير المختبرات العالمية
+          </h1>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-primary-container text-pretty max-w-prose">
+            تخيل أنك <strong class="text-light-on-primary font-semibold">عالم ماء في العصر الوسيط</strong> تعرض آلاتك وتجاربك أمام <strong class="text-light-on-primary font-semibold">مدير مختبر هيدروليكا في جامعة عالمية</strong>. هنا تتحول المخطوطات من نصوص تاريخية إلى نماذج فيزيائية متحركة قابلة للقياس، الاختبار، والمقارنة المخبرية المعاصرة.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#live-lab" class="inline-flex items-center gap-2 px-5 py-2.5 bg-light-secondary text-light-on-secondary rounded-sm font-body text-label-lg hover:bg-accent transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">science</span>
+              <span>تشغيل المختبر التفاعلي الحي</span>
+            </a>
+            <a href="#lab-eval" class="inline-flex items-center gap-2 px-4 py-2.5 bg-light-primary border border-light-outline text-light-on-primary rounded-sm font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+              <span>مقترحات مدير المختبر الجامعي</span>
+            </a>
+            <a href="/scientists/" class="inline-flex items-center gap-2 px-4 py-2.5 bg-light-surface-container-lowest text-light-primary rounded-sm font-body text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              <span>العودة إلى أرشيف الـ 23 عالماً</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Lab Telemetry Summary Card -->
+        <div class="lg:col-span-4 bg-light-primary border border-light-outline rounded p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between border-b border-light-outline pb-3">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-primary">بطاقة التحقق المخبري</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent tabular-nums">VERIFIED LAB</span>
+          </div>
+          <dl class="flex flex-col gap-3 font-body text-body-md">
+            <div class="flex items-baseline justify-between gap-2 border-b border-light-outline pb-2">
+              <dt class="text-light-on-primary-container">نماذج المحاكاة الحية</dt>
+              <dd class="font-mono text-mono-sm text-light-on-primary tabular-nums">3 تجارب تفاعلية</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-2 border-b border-light-outline pb-2">
+              <dt class="text-light-on-primary-container">دقة قياس البيروني (نندانة)</dt>
+              <dd class="font-mono text-mono-sm text-accent tabular-nums">±0.48% مقابل الحديث</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-2 border-b border-light-outline pb-2">
+              <dt class="text-light-on-primary-container">دقة البيكنومتر المخروطي</dt>
+              <dd class="font-mono text-mono-sm text-accent tabular-nums">±0.12% (g/cm³)</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-2">
+              <dt class="text-light-on-primary-container">ربط الأرشيف الجغرافي</dt>
+              <dd class="font-mono text-mono-sm text-light-on-primary tabular-nums">23 عالماً · ArcGIS</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: LIVE INTERACTIVE HYDRAULIC LABORATORY (3 Switchable Experiments) -->
+    <section id="live-lab" class="relative overflow-hidden bg-light-surface-container-low border-b border-light-outline-variant py-12">
+      <!-- Subtle Animated Contour Background -->
+      <div class="absolute inset-0 pointer-events-none opacity-40" aria-hidden="true">
+        <svg class="w-full h-full text-light-outline-variant" viewBox="0 0 1280 700" preserveAspectRatio="xMidYMid slice" fill="none">
+          <g class="anim-hydro-flow" style="transform-box: fill-box; transform-origin: center;">
+            <path d="M-40 160 Q 320 100, 640 160 T 1320 160" stroke="currentColor" stroke-width="1"></path>
+            <path d="M-40 320 Q 320 260, 640 320 T 1320 320" stroke="currentColor" stroke-width="1" stroke-dasharray="5 5"></path>
+            <path d="M-40 480 Q 320 420, 640 480 T 1320 480" stroke="currentColor" stroke-width="1"></path>
+          </g>
+        </svg>
+      </div>
+
+      <div class="relative z-10 max-w-[1280px] mx-auto px-6 flex flex-col gap-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-light-outline-variant pb-4">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary tabular-nums">LIVING HYDRAULIC BENCH · 3 EXPERIMENTS</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary">
+              1. منضدة المحاكاة الحية: اختبر آلات العصر الوسيط رقمياً
+            </h2>
+          </div>
+
+          <!-- Experiment Tabs -->
+          <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="اختيار التجربة الهيدروليكية">
+            <button type="button" data-exp="jazari" class="exp-tab px-4 py-2 rounded-sm bg-light-primary text-light-on-primary font-body text-label-md transition-colors duration-state-change">
+              1. مضخة الجزري الترددية
+            </button>
+            <button type="button" data-exp="biruni" class="exp-tab px-4 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-label-md hover:bg-light-surface-container transition-colors duration-state-change">
+              2. بيكنومتر البيروني المخروطي
+            </button>
+            <button type="button" data-exp="banu-musa" class="exp-tab px-4 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-label-md hover:bg-light-surface-container transition-colors duration-state-change">
+              3. صمام بني موسى ذو العوامة
+            </button>
+          </div>
+        </div>
+
+        <!-- EXPERIMENT 1: AL-JAZARI TWIN PUMP -->
+        <div id="panel-jazari" class="exp-panel bg-light-surface-container-lowest border border-light-outline-variant rounded p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 bg-light-surface-container-low border border-light-outline-variant rounded p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="px-2.5 py-0.5 rounded-sm bg-light-primary-container text-light-on-primary-container font-body text-label-md">محاكاة ميكانيكية حية</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary tabular-nums">AL-JAZARI · 1206 CE</span>
+            </div>
+
+            <!-- Animated SVG Twin-Cylinder Pump -->
+            <div id="jazari-svg-stage" class="bg-light-surface border border-light-outline-variant rounded-sm p-4">
+              <svg viewBox="0 0 600 320" class="w-full h-64" fill="none" aria-label="محاكاة متحركة لمضخة الجزري الترددية">
+                <!-- Supply Sump -->
+                <rect x="40" y="250" width="520" height="45" rx="4" class="fill-light-primary-container opacity-20 stroke-light-primary" stroke-width="1.5"></rect>
+                <!-- Rotating Waterwheel -->
+                <g transform="translate(120, 175)">
+                  <g class="anim-wheel-fast text-light-secondary" style="transform-box: fill-box; transform-origin: center;">
+                    <circle cx="0" cy="0" r="56" stroke="currentColor" stroke-width="3"></circle>
+                    <circle cx="0" cy="0" r="14" stroke="currentColor" stroke-width="2"></circle>
+                    <line x1="-56" y1="0" x2="56" y2="0" stroke="currentColor" stroke-width="2"></line>
+                    <line x1="0" y1="-56" x2="0" y2="56" stroke="currentColor" stroke-width="2"></line>
+                    <line x1="-40" y1="-40" x2="40" y2="40" stroke="currentColor" stroke-width="1.5"></line>
+                    <line x1="-40" y1="40" x2="40" y2="-40" stroke="currentColor" stroke-width="1.5"></line>
+                  </g>
+                </g>
+                <!-- Crank Shaft -->
+                <line x1="120" y1="175" x2="310" y2="175" class="stroke-light-primary" stroke-width="4"></line>
+                <!-- Left Cylinder & Piston -->
+                <rect x="285" y="120" width="52" height="110" rx="3" class="fill-light-surface-container-low stroke-light-primary" stroke-width="2"></rect>
+                <g class="anim-piston-l" style="transform-box: fill-box; transform-origin: center;">
+                  <rect x="291" y="165" width="40" height="24" rx="2" class="fill-light-secondary"></rect>
+                  <line x1="311" y1="120" x2="311" y2="165" class="stroke-light-primary" stroke-width="3"></line>
+                </g>
+                <!-- Right Cylinder & Piston -->
+                <rect x="395" y="120" width="52" height="110" rx="3" class="fill-light-surface-container-low stroke-light-primary" stroke-width="2"></rect>
+                <g class="anim-piston-r" style="transform-box: fill-box; transform-origin: center;">
+                  <rect x="401" y="165" width="40" height="24" rx="2" class="fill-light-secondary"></rect>
+                  <line x1="421" y1="120" x2="421" y2="165" class="stroke-light-primary" stroke-width="3"></line>
+                </g>
+                <!-- Rising Delivery Pipe & Water Pulse -->
+                <path d="M311 120 L311 65 L485 65 L485 35" class="stroke-light-primary" stroke-width="6" stroke-linecap="round"></path>
+                <path d="M421 120 L421 65" class="stroke-light-primary" stroke-width="6"></path>
+                <g class="anim-water-pulse" style="transform-box: fill-box; transform-origin: center;">
+                  <circle cx="485" cy="24" r="8" class="fill-light-primary-container"></circle>
+                  <circle cx="502" cy="30" r="5" class="fill-light-secondary"></circle>
+                  <circle cx="468" cy="28" r="5" class="fill-light-primary-container"></circle>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">مضخة الجزري ذات الأسطوانتين المتقابلتين</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              تحوّل الحركة الدائرية للعجلة المائية عبر عمود المرفق إلى حركة ترددية متعاكسة في أسطوانتين نحاسيتين، لضخ الماء بضغط مستمر دون انقطاع.
+            </p>
+
+            <!-- RPM Control -->
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-4 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <label for="jazari-rpm" class="font-body text-label-md text-light-primary">سرعة دوران العجلة (RPM):</label>
+                <span id="jazari-rpm-val" class="font-mono text-mono-sm text-light-secondary tabular-nums">30 RPM</span>
+              </div>
+              <input id="jazari-rpm" type="range" min="10" max="60" value="30" step="5" class="w-full accent-light-primary cursor-pointer">
+              <div class="flex items-center gap-2">
+                <button id="jazari-toggle" type="button" class="px-3.5 py-1.5 rounded-sm bg-light-primary text-light-on-primary font-body text-label-md">إيقاف مؤقت</button>
+              </div>
+            </div>
+
+            <!-- Live Lab Telemetry -->
+            <div class="grid grid-cols-3 gap-3">
+              <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-3 flex flex-col gap-0.5">
+                <span class="font-body text-label-md text-light-on-surface-variant">معدل التدفق</span>
+                <span id="jazari-flow" class="font-mono text-title-md text-light-primary tabular-nums">42.0 L/m</span>
+              </div>
+              <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-3 flex flex-col gap-0.5">
+                <span class="font-body text-label-md text-light-on-surface-variant">علو الرفع</span>
+                <span id="jazari-head" class="font-mono text-title-md text-light-primary tabular-nums">11.5 m</span>
+              </div>
+              <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-3 flex flex-col gap-0.5">
+                <span class="font-body text-label-md text-light-on-surface-variant">انتظام الضخ</span>
+                <span class="font-mono text-title-md text-light-secondary tabular-nums">94.2%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EXPERIMENT 2: AL-BIRUNI CONICAL PYCNOMETER -->
+        <div id="panel-biruni" hidden class="exp-panel bg-light-surface-container-lowest border border-light-outline-variant rounded p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 bg-light-surface-container-low border border-light-outline-variant rounded p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="px-2.5 py-0.5 rounded-sm bg-light-primary-container text-light-on-primary-container font-body text-label-md">مقارنة معيارية مخبرية (NIST)</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary tabular-nums">AL-BIRUNI · 1044 CE</span>
+            </div>
+
+            <div class="bg-light-surface border border-light-outline-variant rounded-sm p-4">
+              <svg viewBox="0 0 600 320" class="w-full h-64" fill="none" aria-label="محاكاة جهاز القياس المخروطي للبيروني">
+                <!-- Conical Flask -->
+                <polygon points="220,70 300,70 350,245 170,245" class="fill-light-primary-container opacity-20 stroke-light-primary" stroke-width="2.5"></polygon>
+                <!-- Side Overflow Spout -->
+                <path d="M292 105 L385 135 L385 160" class="stroke-light-primary" stroke-width="4" stroke-linecap="round"></path>
+                <!-- Displaced Water Droplets -->
+                <g class="anim-water-pulse" style="transform-box: fill-box; transform-origin: center;">
+                  <circle cx="385" cy="180" r="5" class="fill-light-primary-container"></circle>
+                  <circle cx="385" cy="202" r="5" class="fill-light-primary-container"></circle>
+                </g>
+                <!-- Collecting Beaker -->
+                <rect x="355" y="210" width="60" height="55" rx="3" class="fill-light-surface-container-low stroke-light-secondary" stroke-width="2"></rect>
+                <rect id="biruni-beaker-fill" x="357" y="232" width="56" height="31" class="fill-light-primary-container opacity-35"></rect>
+                <!-- Suspended Sample -->
+                <line x1="260" y1="30" x2="260" y2="165" class="stroke-light-secondary" stroke-width="1.5" stroke-dasharray="3 3"></line>
+                <circle id="biruni-sample-orb" cx="260" cy="175" r="18" class="fill-light-secondary stroke-light-primary" stroke-width="2"></circle>
+              </svg>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">مقياس الكثافة المخروطي للبيروني (البيكنومتر الأول)</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              اختر مادة من جدول البيروني في «الجماهر في معرفة الجواهر» لمقارنة قياسه المخبري بالإزاحة المائية مع القيمة المعيارية الحديثة:
+            </p>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-mat="gold" class="mat-btn px-3 py-1.5 rounded-sm bg-light-primary text-light-on-primary font-body text-label-md">الذهب الخالص</button>
+              <button type="button" data-mat="mercury" class="mat-btn px-3 py-1.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-label-md">الزئبق</button>
+              <button type="button" data-mat="emerald" class="mat-btn px-3 py-1.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-label-md">الزمرد</button>
+              <button type="button" data-mat="iron" class="mat-btn px-3 py-1.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-label-md">الحديد</button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 pt-2">
+              <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-3 flex flex-col gap-0.5">
+                <span class="font-body text-label-md text-light-on-surface-variant">قياس البيروني</span>
+                <span id="biruni-val" class="font-mono text-title-md text-light-primary tabular-nums">19.26</span>
+              </div>
+              <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-3 flex flex-col gap-0.5">
+                <span class="font-body text-label-md text-light-on-surface-variant">القيمة الحديثة</span>
+                <span id="modern-val" class="font-mono text-title-md text-light-primary tabular-nums">19.32</span>
+              </div>
+              <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-3 flex flex-col gap-0.5">
+                <span class="font-body text-label-md text-light-on-surface-variant">نسبة الانحراف</span>
+                <span id="error-val" class="font-mono text-title-md text-light-secondary tabular-nums">0.31%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EXPERIMENT 3: BANU MUSA CONICAL FEEDBACK VALVE -->
+        <div id="panel-banu-musa" hidden class="exp-panel bg-light-surface-container-lowest border border-light-outline-variant rounded p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 bg-light-surface-container-low border border-light-outline-variant rounded p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="px-2.5 py-0.5 rounded-sm bg-light-primary-container text-light-on-primary-container font-body text-label-md">التحكم الآلي بالتغذية الراجعة</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary tabular-nums">BANU MUSA · 850 CE</span>
+            </div>
+
+            <div class="bg-light-surface border border-light-outline-variant rounded-sm p-4">
+              <svg viewBox="0 0 600 320" class="w-full h-64" fill="none" aria-label="محاكاة صمام بني موسى المخروطي ذي العوامة">
+                <!-- Main Tank -->
+                <rect x="140" y="90" width="320" height="190" rx="4" class="fill-light-surface-container-low stroke-light-primary" stroke-width="2.5"></rect>
+                <!-- Dynamic Water Level -->
+                <rect id="bm-water-rect" x="142" y="160" width="316" height="118" class="fill-light-primary-container opacity-25"></rect>
+                <!-- Inlet Pipe & Conical Seat -->
+                <path d="M60 120 L185 120 L185 145" class="stroke-light-primary" stroke-width="6"></path>
+                <!-- Conical Valve Plug -->
+                <polygon id="bm-cone-plug" points="175,160 195,160 185,142" class="fill-light-secondary stroke-light-primary" stroke-width="1.5"></polygon>
+                <!-- Lever Arm & Float -->
+                <line id="bm-lever" x1="185" y1="160" x2="360" y2="160" class="stroke-light-primary" stroke-width="3"></line>
+                <ellipse id="bm-float" cx="360" cy="160" rx="34" ry="18" class="fill-light-secondary stroke-light-primary" stroke-width="2"></ellipse>
+              </svg>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">صمام بني موسى المخروطي ذو العوامة</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              عندما يرتفع منسوب الماء في الخزان، ترفع العوامة ذراع الرافعة فيستقر المخروط النحاسي داخل مقعده ويغلق التدفق تلقائياً.
+            </p>
+
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-4 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <label for="bm-inflow" class="font-body text-label-md text-light-primary">ضبط منسوب المعايرة المطلوب:</label>
+                <span id="bm-level-val" class="font-mono text-mono-sm text-light-secondary tabular-nums">62% · مغلق جزئياً</span>
+              </div>
+              <input id="bm-inflow" type="range" min="25" max="90" value="62" step="1" class="w-full accent-light-primary cursor-pointer">
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-3 flex flex-col gap-0.5">
+                <span class="font-body text-label-md text-light-on-surface-variant">حالة الصمام المخروطي</span>
+                <span id="bm-valve-state" class="font-body text-title-md text-light-primary">توازن آلي</span>
+              </div>
+              <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-3 flex flex-col gap-0.5">
+                <span class="font-body text-label-md text-light-on-surface-variant">استقرار المنسوب</span>
+                <span class="font-mono text-title-md text-light-secondary tabular-nums">±0.3 mm</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: UNIVERSITY LAB DIRECTOR EVALUATION & DEVELOPMENT PROPOSALS -->
+    <section id="lab-eval" class="max-w-[1280px] mx-auto px-6 py-12 flex flex-col gap-8">
+      <div class="flex flex-col gap-2 border-b border-light-outline-variant pb-4">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary tabular-nums">UNIVERSITY LAB DIRECTOR PERSPECTIVE · 4 PROPOSALS</span>
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary">
+          2. كيف يقيّم مدير مختبر في جامعة عالمية صفحة العلماء؟ وما مقترحات التطوير؟
+        </h2>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose">
+          إذا قيّم مدير مختبر هيدروليكا في جامعة بحثية (مثل MIT أو ETH Zürich) أرشيفنا الحالي، فسيعجبه التوثيق المخطوطي والرصانة الأكاديمية، لكنه سيطلب أربع نقلات نوعية لتحويل الموقع إلى منصة بحثية وتعليمية دولية:
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-6 flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container border border-light-secondary font-mono text-mono-sm">PROPOSAL 01</span>
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">deployed_code</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">التوأم الرقمي (Digital Twin) وملفات CAD / CFD</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              لا يكتفي مدير المختبر بالرسم ثنائي الأبعاد؛ بل يطلب إتاحة نماذج هندسية ثلاثية الأبعاد (`STEP / STL`) لمضخة الجزري وصمامات بني موسى مع محاكاة ديناميكا الموائع الحسابية (`CFD`)، كي يتمكن طلبته من طباعتها ثلاثياً واختبارها في قنوات المختبر.
+            </p>
+          </div>
+          <span class="font-mono text-mono-sm text-light-secondary">المعيار الجامعي: قابلية إعادة الإنتاج التجريبي (Reproducibility)</span>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-6 flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container border border-light-secondary font-mono text-mono-sm">PROPOSAL 02</span>
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">analytics</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">المعايرة الكمية ومقارنة هامش الخطأ (Benchmarking)</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              تحويل الأرقام التاريخية (كجداول البيروني للأوزان النوعية، وقياس نندانة `6,340 كم`، وحسابات الخازني) إلى جداول بيانات قابلة للتصدير (`CSV / JSON`) تُظهر نسبة الدقة مقارنةً بالمعايير الحديثة (`NIST` و`WGS 84`).
+            </p>
+          </div>
+          <span class="font-mono text-mono-sm text-light-secondary">المعيار الجامعي: التحقق الإحصائي والقياسي</span>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-6 flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container border border-light-secondary font-mono text-mono-sm">PROPOSAL 03</span>
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">hub</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">الربط بين المخطوطة (`IIIF`) والخرائط المكانية (`ArcGIS`)</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              دمج صفحات المخطوطات الأصلية بمعيار `IIIF` الدولي مع الطبقات الجغرافية في `ArcGIS`، بحيث يقرأ الباحث وصف الكرجي للكاريز أو وصف الوزان لخطارات مراكش ويشاهد إسقاطها الطبوغرافي في الواجهة نفسها.
+            </p>
+          </div>
+          <span class="font-mono text-mono-sm text-light-secondary">المعيار الجامعي: الإنسانيات الرقمية الموثقة</span>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-6 flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container border border-light-secondary font-mono text-mono-sm">PROPOSAL 04</span>
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">school</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">وحدة التدريس المفتوحة (Open Courseware Lab)</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              توفير واجهة ثنائية اللغة (عربي / إنجليزي) مع أوراق عمل مخبرية (`Lab Sheets`) لطلبة الهندسة الميكانيكية والمدنية، تربط تاريخ العلوم بتحديات الاستدامة المائية المعاصرة في المناطق الجافة.
+            </p>
+          </div>
+          <span class="font-mono text-mono-sm text-light-secondary">المعيار الجامعي: الأثر التعليمي والبحث المشترك</span>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Institutional Footer (Exact Shell Parity) -->
+  <footer class="bg-light-surface-container border-t border-light-outline-variant py-8">
+    <div class="max-w-[1280px] mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+        © 2026 د. عزيز فردان · باحث مستقل في تاريخ الماء بالمغرب الوسيط — جميع الحقوق محفوظة.
+      </p>
+      <div class="flex items-center gap-6">
+        <a href="#editorial" data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant hover:text-light-primary">السياسة التحريرية</a>
+        <a href="#orcid" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant hover:text-light-primary">ORCID</a>
+        <a href="/contact/" data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant hover:text-light-primary">اتصل بالباحث</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const expTabs = document.querySelectorAll('.exp-tab');
+      const expPanels = {
+        jazari: document.getElementById('panel-jazari'),
+        biruni: document.getElementById('panel-biruni'),
+        'banu-musa': document.getElementById('panel-banu-musa')
+      };
+
+      expTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-exp');
+          expTabs.forEach((t) => {
+            const active = t === tab;
+            t.className = active
+              ? 'exp-tab px-4 py-2 rounded-sm bg-light-primary text-light-on-primary font-body text-label-md transition-colors duration-state-change'
+              : 'exp-tab px-4 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-label-md hover:bg-light-surface-container transition-colors duration-state-change';
+          });
+          Object.keys(expPanels).forEach((key) => {
+            expPanels[key].hidden = key !== target;
+          });
+        });
+      });
+
+      // Experiment 1: Jazari RPM & Toggle
+      const rpmSlider = document.getElementById('jazari-rpm');
+      const rpmVal = document.getElementById('jazari-rpm-val');
+      const jazariFlow = document.getElementById('jazari-flow');
+      const jazariHead = document.getElementById('jazari-head');
+      const jazariToggle = document.getElementById('jazari-toggle');
+      const jazariStage = document.getElementById('jazari-svg-stage');
+      let jazariRunning = true;
+
+      if (rpmSlider) {
+        rpmSlider.addEventListener('input', (e) => {
+          const rpm = Number(e.target.value);
+          rpmVal.textContent = `${rpm} RPM`;
+          jazariFlow.textContent = `${(rpm * 1.4).toFixed(1)} L/m`;
+          jazariHead.textContent = `${(6.5 + rpm * 0.16).toFixed(1)} m`;
+        });
+      }
+
+      if (jazariToggle) {
+        jazariToggle.addEventListener('click', () => {
+          jazariRunning = !jazariRunning;
+          jazariStage.classList.toggle('paused-anim', !jazariRunning);
+          jazariToggle.textContent = jazariRunning ? 'إيقاف مؤقت' : 'تشغيل المحاكاة';
+        });
+      }
+
+      // Experiment 2: Biruni Materials
+      const materials = {
+        gold: { biruni: '19.26', modern: '19.32', err: '0.31%', beakerY: '226', beakerH: '37' },
+        mercury: { biruni: '13.56', modern: '13.55', err: '0.07%', beakerY: '232', beakerH: '31' },
+        emerald: { biruni: '2.75', modern: '2.76', err: '0.36%', beakerY: '245', beakerH: '18' },
+        iron: { biruni: '7.74', modern: '7.87', err: '1.65%', beakerY: '238', beakerH: '25' }
+      };
+      const matBtns = document.querySelectorAll('.mat-btn');
+      const biruniVal = document.getElementById('biruni-val');
+      const modernVal = document.getElementById('modern-val');
+      const errorVal = document.getElementById('error-val');
+      const beakerFill = document.getElementById('biruni-beaker-fill');
+
+      matBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const m = materials[btn.getAttribute('data-mat')];
+          if (!m) return;
+          matBtns.forEach((b) => {
+            b.className = b === btn
+              ? 'mat-btn px-3 py-1.5 rounded-sm bg-light-primary text-light-on-primary font-body text-label-md'
+              : 'mat-btn px-3 py-1.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-label-md';
+          });
+          biruniVal.textContent = m.biruni;
+          modernVal.textContent = m.modern;
+          errorVal.textContent = m.err;
+          beakerFill.setAttribute('y', m.beakerY);
+          beakerFill.setAttribute('height', m.beakerH);
+        });
+      });
+
+      // Experiment 3: Banu Musa Conical Valve
+      const bmSlider = document.getElementById('bm-inflow');
+      const bmLevelVal = document.getElementById('bm-level-val');
+      const bmValveState = document.getElementById('bm-valve-state');
+      const bmWaterRect = document.getElementById('bm-water-rect');
+      const bmFloat = document.getElementById('bm-float');
+      const bmLever = document.getElementById('bm-lever');
+
+      if (bmSlider) {
+        bmSlider.addEventListener('input', (e) => {
+          const pct = Number(e.target.value);
+          const waterTop = Math.round(270 - (pct / 100) * 160);
+          const waterH = 278 - waterTop;
+          bmWaterRect.setAttribute('y', String(waterTop));
+          bmWaterRect.setAttribute('height', String(waterH));
+          bmFloat.setAttribute('cy', String(waterTop));
+          bmLever.setAttribute('y2', String(waterTop));
+
+          if (pct >= 80) {
+            bmLevelVal.textContent = `${pct}% · إغلاق تام`;
+            bmValveState.textContent = 'مقعد الصمام مغلق';
+          } else if (pct <= 40) {
+            bmLevelVal.textContent = `${pct}% · تدفق مفتوح`;
+            bmValveState.textContent = 'تعبئة متواصلة';
+          } else {
+            bmLevelVal.textContent = `${pct}% · مغلق جزئياً`;
+            bmValveState.textContent = 'توازن آلي';
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
