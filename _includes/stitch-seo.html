@@ -4,7 +4,7 @@
   document keeps its markup while the site keeps its indexing metadata.
 {% endcomment %}
 {% assign _st_title = page.title | default: site.title %}
-{% assign _st_desc = page.seo_description | default: page.description | default: site.description | strip_html %}
+{% assign _st_desc = page.description | default: site.description | strip_html %}
 {% assign _st_url = page.url | absolute_url %}
 {% assign _st_img = page.image | default: '/dist/images/university-logo.png' | absolute_url %}
 {% assign _st_author = page.author | default: site.author %}
@@ -59,7 +59,6 @@
 <meta name="DC.rights" content="© 2026 د. عزيز فردان — جميع الحقوق محفوظة">
 
 <!-- Schema.org -->
-{% unless page.seo_own_schema %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -88,7 +87,6 @@
   "datePublished": "{% if page.date %}{{ page.date | date_to_xmlschema }}{% else %}2026-12-13T00:00:00+01:00{% endif %}"{% endif %}
 }
 </script>
-{% endunless %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
