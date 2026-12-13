@@ -1,0 +1,99 @@
+{% comment %}
+  SEO / provenance head for the literal Stitch screens.
+  Injected right after <title> in every design-locked page so the exported
+  document keeps its markup while the site keeps its indexing metadata.
+{% endcomment %}
+{% assign _st_title = page.title | default: site.title %}
+{% assign _st_desc = page.description | default: site.description | strip_html %}
+{% assign _st_url = page.url | absolute_url %}
+{% assign _st_img = page.image | default: '/dist/images/university-logo.png' | absolute_url %}
+{% assign _st_author = page.author | default: site.author %}
+<meta name="description" content="{{ _st_desc | escape }}">
+<meta name="author" content="{{ _st_author }}">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#122B24">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="{{ _st_url }}">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="{{ '/sitemap.xml' | absolute_url }}">
+<link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | absolute_url }}">
+<link rel="icon" href="{{ site.data.manifest['dist/images/favicon.svg'] | default: '/dist/images/favicon.svg' }}" sizes="any">
+<link rel="apple-touch-icon" href="{{ site.data.manifest['dist/images/apple-touch-icon.png'] | default: '/dist/images/apple-touch-icon.png' }}">
+
+<!-- Open Graph -->
+<meta property="og:type" content="{% if page.kind == 'article' %}article{% else %}website{% endif %}">
+<meta property="og:url" content="{{ _st_url }}">
+<meta property="og:title" content="{{ _st_title | escape }}">
+<meta property="og:description" content="{{ _st_desc | truncate: 200 | escape }}">
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:locale" content="ar_MA">
+<meta property="og:image" content="{{ _st_img }}">
+{% if site.facebook_app_id %}<meta property="fb:app_id" content="{{ site.facebook_app_id }}">{% endif %}
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ _st_title | escape }}">
+<meta name="twitter:description" content="{{ _st_desc | truncate: 200 | escape }}">
+<meta name="twitter:image" content="{{ _st_img }}">
+{% if site.twitter.username %}<meta name="twitter:site" content="@{{ site.twitter.username }}">{% endif %}
+
+<!-- Highwire citation metadata for scholarly indexing -->
+<meta name="citation_title" content="{{ page.title | escape }}">
+<meta name="citation_author" content="عزيز فردان">
+<meta name="citation_author_institution" content="{% if page.citation_institution %}{{ page.citation_institution | escape }}{% else %}Cadi Ayyad University, Marrakech, Morocco{% endif %}">
+<meta name="citation_author_orcid" content="https://orcid.org/0009-0007-1033-7415">
+<meta name="citation_publication_date" content="{% if page.date %}{{ page.date | date: '%Y/%m/%d' }}{% elsif page.last_modified_at %}{{ page.last_modified_at | date: '%Y/%m/%d' }}{% else %}2026/12/13{% endif %}">
+<meta name="citation_language" content="ar">
+<meta name="citation_publisher" content="فردان — fardane.com">
+<meta name="citation_fulltext_html_url" content="{{ _st_url }}">
+<meta name="citation_abstract_html_url" content="{{ _st_url }}">
+<meta name="citation_abstract" content="{{ _st_desc | truncate: 350 | escape }}">
+{% if page.tags.size > 0 %}<meta name="citation_keywords" content="{{ page.tags | join: ', ' | replace: '-', ' ' | escape }}">{% endif %}
+
+<!-- Dublin Core -->
+<meta name="DC.title" content="{{ _st_title | escape }}">
+<meta name="DC.creator" content="عزيز فردان">
+<meta name="DC.language" content="ar">
+<meta name="DC.description" content="{{ _st_desc | escape }}">
+<meta name="DC.date" content="{% if page.date %}{{ page.date | date: '%Y-%m-%d' }}{% elsif page.last_modified_at %}{{ page.last_modified_at | date: '%Y-%m-%d' }}{% else %}2026-12-13{% endif %}">
+<meta name="DC.identifier" content="{{ _st_url }}">
+<meta name="DC.rights" content="© 2026 د. عزيز فردان — جميع الحقوق محفوظة">
+
+<!-- Schema.org -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "{% if page.kind == 'article' %}ScholarlyArticle{% else %}CollectionPage{% endif %}",
+  "@id": "{{ _st_url }}#main",
+  "url": "{{ _st_url }}",
+  "name": {{ _st_title | jsonify }},
+  "description": {{ _st_desc | jsonify }},
+  "inLanguage": "ar",
+  "isPartOf": { "@id": "{{ site.url }}/#website" },
+  "author": {
+    "@type": "Person",
+    "@id": "{{ site.url }}/#person",
+    "name": "د. عزيز فردان",
+    "jobTitle": "باحث مستقل في تاريخ الماء بالمغرب الوسيط",
+    "identifier": "https://orcid.org/0009-0007-1033-7415",
+    "sameAs": [
+      "https://orcid.org/0009-0007-1033-7415",
+      "https://www.linkedin.com/in/aziz-fardane/"
+    ]
+  },
+  "publisher": { "@id": "{{ site.url }}/#person" },
+  "image": {{ _st_img | jsonify }},
+  "mainEntityOfPage": "{{ _st_url }}"{% if page.kind == 'article' %},
+  "headline": {{ page.title | jsonify }},
+  "datePublished": "{% if page.date %}{{ page.date | date_to_xmlschema }}{% else %}2026-12-13T00:00:00+01:00{% endif %}"{% endif %}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "{{ site.url }}/" },
+    { "@type": "ListItem", "position": 2, "name": {{ page.breadcrumb | default: page.title | jsonify }}, "item": "{{ _st_url }}" }
+  ]
+}
+</script>
