@@ -18,8 +18,14 @@ tags:
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>الأطلس التاريخي التفاعلي والطبونميا المائية — خرائط المغرب الوسيط عبر ArcGIS</title>
-  {% include stitch-seo.html %}
+  <meta name="description" content="أطلس رقمي تفاعلي عبر ArcGIS للماء في تاريخ المغرب الوسيط: شبكة خطارات مراكش، صهاريج أكدال والمنارة، ومعجم الطبونميا المائية المغربية.">
   <meta name="keywords" content="الطبونميا المائية المغربية, خرائط ArcGIS التاريخية, خطارات مراكش, أكدال, سجلماسة, أنجقة, تناست, الخروبة, د. عزيز فردان">
+  <meta name="citation_author" content="Fardane, Aziz">
+  <meta name="citation_title" content="الأطلس التاريخي التفاعلي والطبونميا المائية بالمغرب الوسيط">
+  <meta name="DC.Title" content="الأطلس التاريخي التفاعلي والطبونميا المائية — المغرب الوسيط">
+  <meta name="DC.Creator" content="Dr. Aziz Fardane (ORCID: 0009-0007-1033-7415)">
+  <meta name="DC.Coverage" content="Morocco; Marrakech; Tafilalt; Draa; Figuig (800-1600 CE)">
+  <link rel="canonical" href="https://fardane.com/atlas/">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -173,7 +179,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <nav aria-label="التنقل الرئيسي" class="hidden lg:flex items-center gap-6">
         <a href="/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">الرئيسية</a>
         <a href="/articles/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">الأبحاث والمقالات</a>
-        <a href="/archive/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">الأرشيف الرقمي</a>
+        <a href="/archive/" aria-current="page" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary border-b-2 border-accent pb-1">الأرشيف الرقمي</a>
         <a href="/scientists/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">العلماء والباحثون</a>
         <a href="/publications/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">المستجدات</a>
         <a href="/about/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">السيرة الذاتية</a>
@@ -769,8 +775,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         © 2026 د. عزيز فردان · باحث مستقل في تاريخ الماء بالمغرب الوسيط — جميع الحقوق محفوظة.
       </p>
       <div class="flex items-center gap-6">
-        <a href="/editorial-policy/" data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant hover:text-light-primary">السياسة التحريرية</a>
-        <a href="https://orcid.org/0009-0007-1033-7415" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant hover:text-light-primary">ORCID</a>
+        <a href="#editorial" data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant hover:text-light-primary">السياسة التحريرية</a>
+        <a href="#orcid" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant hover:text-light-primary">ORCID</a>
         <a href="/contact/" data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant hover:text-light-primary">اتصل بالباحث</a>
       </div>
     </div>
@@ -851,7 +857,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           desc: 'آبار متتابعة متصلة بأنفاق مائلة تحت سطح الأرض (Qanats / Khettaras) تلتقط الفرشة المائية الباطنية وتمنع التبخر في مناخ مراكش شبه الجاف.',
           layer: 'طبقة الخطارات الجوفية',
           source: 'المسح الهيدرولوجي التاريخي',
-          href: '/articles/',
+          href: '/articles/#khettara-lab',
           linkText: 'فتح مختبر الخطّارة التفاعلي'
         }
       };
@@ -897,7 +903,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           desc: 'منظومة القنوات الجوفية (الخطارات) التي نقلت المياه من سفوح الأطلس الكبير إلى بساتين مراكش ومساجدها دون مضخات، عبر حسابات دقيقة للانحدار.',
           layer: 'الخطارات والأفلاج المغربية',
           source: 'أرشيف النظم المائية · فردان',
-          href: '/articles/',
+          href: '/articles/#khettara-lab',
           linkText: 'فتح مختبر الخطّارة التفاعلي',
           region: 'maghreb'
         }
