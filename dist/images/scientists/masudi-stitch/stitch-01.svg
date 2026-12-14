@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="لوحة مخطوطية: وردة الرياح والتيارات البحرية في تراث المسعودي">
+  <defs>
+    <linearGradient id="m1bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf7ee"/>
+      <stop offset="0.72" stop-color="#f4efe4"/>
+      <stop offset="1" stop-color="#ece3cf"/>
+    </linearGradient>
+    <radialGradient id="m1glow" cx="0.5" cy="0.42" r="0.62">
+      <stop offset="0" stop-color="#c9a35f" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#c9a35f" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="m1grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#a67a2e" stroke-opacity="0.09"/>
+    </pattern>
+    <marker id="m1arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#2e6f68"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#m1bg)"/>
+  <rect width="1200" height="800" fill="url(#m1grid)"/>
+  <rect width="1200" height="800" fill="url(#m1glow)"/>
+
+  <g fill="none" stroke="#a67a2e" stroke-opacity="0.55">
+    <rect x="40" y="40" width="1120" height="720"/>
+    <rect x="54" y="54" width="1092" height="692" stroke-opacity="0.25"/>
+  </g>
+  <g fill="none" stroke="#a67a2e" stroke-opacity="0.8" stroke-width="1.6">
+    <path d="M54 92V54h38"/>
+    <path d="M1146 54v38h-38"/>
+    <path d="M54 708v38h38"/>
+    <path d="M1146 746v-38h-38"/>
+  </g>
+
+  <g fill="none" stroke="#2e6f68" stroke-opacity="0.55" stroke-width="2.2">
+    <path d="M110 300 C 300 240, 470 360, 660 300 S 980 250, 1090 320" marker-end="url(#m1arw)"/>
+    <path d="M110 520 C 320 470, 520 590, 720 520 S 1000 470, 1090 540" marker-end="url(#m1arw)" stroke-dasharray="9 8"/>
+    <path d="M160 650 C 340 610, 520 700, 700 650" marker-end="url(#m1arw)" stroke-opacity="0.35"/>
+  </g>
+
+  <g transform="translate(600 398)">
+    <circle r="252" fill="none" stroke="#a67a2e" stroke-opacity="0.5" stroke-dasharray="2 13"/>
+    <circle r="214" fill="none" stroke="#a67a2e" stroke-opacity="0.45"/>
+    <circle r="168" fill="none" stroke="#a67a2e" stroke-opacity="0.3"/>
+    <circle r="104" fill="none" stroke="#2e6f68" stroke-opacity="0.35"/>
+
+    <g fill="#c9a35f" fill-opacity="0.16" stroke="#a67a2e" stroke-opacity="0.85">
+      <path d="M0 -214 L26 -26 L0 0 L-26 -26 Z"/>
+      <path d="M0 214 L26 26 L0 0 L-26 26 Z"/>
+      <path d="M-214 0 L-26 -26 L0 0 L-26 26 Z"/>
+      <path d="M214 0 L26 -26 L0 0 L26 26 Z"/>
+    </g>
+    <g fill="#2e6f68" fill-opacity="0.12" stroke="#2e6f68" stroke-opacity="0.7" transform="rotate(45)">
+      <path d="M0 -150 L19 -19 L0 0 L-19 -19 Z"/>
+      <path d="M0 150 L19 19 L0 0 L-19 19 Z"/>
+      <path d="M-150 0 L-19 -19 L0 0 L-19 19 Z"/>
+      <path d="M150 0 L19 -19 L0 0 L19 19 Z"/>
+    </g>
+    <g stroke="#a67a2e" stroke-opacity="0.3">
+      <line x1="0" y1="-214" x2="0" y2="214"/>
+      <line x1="-214" y1="0" x2="214" y2="0"/>
+    </g>
+    <circle r="12" fill="#c9a35f" stroke="#a67a2e"/>
+    <circle r="26" fill="none" stroke="#a67a2e" stroke-opacity="0.6"/>
+
+    <g font-family="Georgia, serif" font-size="20" fill="#8a6122" text-anchor="middle">
+      <text x="0" y="-232">N</text>
+      <text x="0" y="246">S</text>
+      <text x="238" y="7">E</text>
+      <text x="-238" y="7">W</text>
+    </g>
+  </g>
+
+  <g fill="#a67a2e" fill-opacity="0.5">
+    <path d="M180 180 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4 Z"/>
+    <path d="M1000 200 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4 Z"/>
+    <path d="M960 640 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3 Z"/>
+    <path d="M250 600 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3 Z"/>
+  </g>
+
+  <g font-family="Amiri, 'Times New Roman', serif" fill="#8a6122">
+    <text x="600" y="118" font-size="34" text-anchor="middle" letter-spacing="1">وردةُ الرياح والتيارات البحرية</text>
+    <text x="600" y="152" font-size="17" text-anchor="middle" fill="#6b5d4d" letter-spacing="3">AL-MASUDI · MANUSCRIPT FOLIO</text>
+  </g>
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" fill="#8a6122">
+    <text x="96" y="724" font-size="14" letter-spacing="5">WINDS · CURRENTS</text>
+    <text x="1104" y="724" font-size="12" letter-spacing="4" text-anchor="end" fill="#6b5d4d">PLATE I</text>
+  </g>
+</svg>
