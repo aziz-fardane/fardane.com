@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="لوحة هيدروغرافية لدجلة والفرات وتكوين البطائح والترسيب النهري">
+  <defs>
+    <linearGradient id="m3bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf7ee"/>
+      <stop offset="0.72" stop-color="#f4efe4"/>
+      <stop offset="1" stop-color="#ece3cf"/>
+    </linearGradient>
+    <pattern id="m3grid" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M50 0H0V50" fill="none" stroke="#a67a2e" stroke-opacity="0.08"/>
+    </pattern>
+    <marker id="m3a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#a67a2e"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#m3bg)"/>
+  <rect width="1200" height="800" fill="url(#m3grid)"/>
+
+  <g fill="#efe8d8" stroke="#a67a2e" stroke-opacity="0.65" stroke-width="1.6">
+    <path d="M150 320 L262 158 L374 320 Z"/>
+    <path d="M262 330 L392 150 L522 330 Z"/>
+    <path d="M402 320 L522 186 L642 320 Z"/>
+  </g>
+  <g fill="none" stroke="#a67a2e" stroke-opacity="0.4" stroke-width="1">
+    <path d="M262 158 L262 320"/>
+    <path d="M392 150 L392 330"/>
+    <path d="M522 186 L522 330"/>
+  </g>
+
+  <g fill="none" stroke="#2e6f68" stroke-width="11" stroke-opacity="0.20">
+    <path d="M300 320 C360 390, 330 470, 420 540 C480 590, 520 620, 560 652"/>
+    <path d="M560 320 C600 390, 560 460, 600 540 C630 596, 620 624, 620 652"/>
+  </g>
+  <g fill="none" stroke="#2e6f68" stroke-width="3.6">
+    <path d="M300 320 C360 390, 330 470, 420 540 C480 590, 520 620, 560 652"/>
+    <path d="M560 320 C600 390, 560 460, 600 540 C630 596, 620 624, 620 652"/>
+  </g>
+  <g fill="none" stroke="#2e6f68" stroke-width="1.4" stroke-opacity="0.45" stroke-dasharray="7 8">
+    <path d="M300 320 C360 390, 330 470, 420 540 C480 590, 520 620, 560 652"/>
+    <path d="M560 320 C600 390, 560 460, 600 540 C630 596, 620 624, 620 652"/>
+  </g>
+
+  <path d="M455 646 C560 620, 700 620, 800 650 C866 670, 822 710, 720 714 C618 718, 520 708, 455 684 Z" fill="#2e6f68" fill-opacity="0.16" stroke="#2e6f68" stroke-opacity="0.7" stroke-width="2"/>
+  <g stroke="#2e6f68" stroke-opacity="0.55" stroke-width="1.4">
+    <path d="M500 648 v-26M520 644 v-30M540 642 v-24M700 646 v-28M720 650 v-32M740 654 v-26M760 660 v-24"/>
+    <path d="M505 634 l-9 -8M525 628 l9 -8M705 632 l-9 -8M745 640 l9 -8"/>
+  </g>
+
+  <g fill="none" stroke="#a67a2e" stroke-width="2" stroke-opacity="0.7">
+    <path d="M600 666 C660 676, 700 690, 738 722" marker-end="url(#m3a)"/>
+    <path d="M660 668 C710 682, 748 700, 782 724" marker-end="url(#m3a)" stroke-opacity="0.45"/>
+  </g>
+
+  <rect x="54" y="726" width="1092" height="20" fill="#2e6f68" fill-opacity="0.18"/>
+  <path d="M54 732 C220 722, 380 742, 560 732 C740 722, 940 744, 1146 732" fill="none" stroke="#2e6f68" stroke-opacity="0.55" stroke-width="1.6"/>
+
+  <g font-family="Amiri, 'Times New Roman', serif" fill="#8a6122">
+    <text x="286" y="410" font-size="28" fill="#1d4c47">دجلة</text>
+    <text x="636" y="430" font-size="28" fill="#1d4c47">الفرات</text>
+    <text x="648" y="688" font-size="26" text-anchor="middle">البطائح</text>
+    <text x="905" y="742" font-size="22" fill="#1d4c47">الخليج العربي</text>
+    <text x="600" y="118" font-size="30" text-anchor="middle">دجلة والفرات وتكوين البطائح</text>
+    <text x="600" y="150" font-size="16" text-anchor="middle" fill="#6b5d4d" letter-spacing="3">TIGRIS · EUPHRATES · MARSHES</text>
+  </g>
+
+  <g fill="none" stroke="#a67a2e" stroke-opacity="0.55">
+    <rect x="40" y="40" width="1120" height="720"/>
+    <rect x="54" y="54" width="1092" height="692" stroke-opacity="0.25"/>
+  </g>
+  <g fill="none" stroke="#a67a2e" stroke-opacity="0.8" stroke-width="1.6">
+    <path d="M54 92V54h38"/>
+    <path d="M1146 54v38h-38"/>
+    <path d="M54 708v38h38"/>
+    <path d="M1146 746v-38h-38"/>
+  </g>
+
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" fill="#8a6122">
+    <text x="96" y="724" font-size="13" letter-spacing="4">FLUVIAL SEDIMENTATION</text>
+    <text x="1104" y="724" font-size="12" letter-spacing="4" text-anchor="end" fill="#6b5d4d">PLATE III</text>
+  </g>
+</svg>

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="خريطة تخطيطية لتيارات بحر الزنج والمحيط الهندي والرياح الموسمية">
+  <defs>
+    <linearGradient id="m2bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf7ee"/>
+      <stop offset="0.72" stop-color="#f4efe4"/>
+      <stop offset="1" stop-color="#ece3cf"/>
+    </linearGradient>
+    <pattern id="m2grid" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M50 0H0V50" fill="none" stroke="#a67a2e" stroke-opacity="0.08"/>
+    </pattern>
+    <marker id="m2a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#2e6f68"/>
+    </marker>
+    <marker id="m2b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#a67a2e"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#m2bg)"/>
+  <rect width="1200" height="800" fill="url(#m2grid)"/>
+  <rect x="54" y="54" width="1092" height="692" fill="#2e6f68" fill-opacity="0.055"/>
+
+  <g stroke="#2e6f68" stroke-opacity="0.14">
+    <path d="M204 54V746M354 54V746M504 54V746M654 54V746M804 54V746M954 54V746M1104 54V746"/>
+    <path d="M54 154H1146M54 254H1146M54 354H1146M54 454H1146M54 554H1146M54 654H1146"/>
+  </g>
+
+  <g fill="#efe8d8" stroke="#a67a2e" stroke-opacity="0.6" stroke-width="1.6">
+    <path d="M54 54 L360 54 C340 170, 390 270, 350 390 C315 500, 370 610, 330 746 L54 746 Z"/>
+    <path d="M520 54 L820 54 L800 220 L700 320 L600 300 L545 170 Z"/>
+    <path d="M900 54 L1146 54 L1146 300 L1010 430 L930 300 Z"/>
+    <path d="M392 560 C430 545, 462 566, 452 610 C444 648, 408 656, 390 626 C374 598, 372 572, 392 560 Z"/>
+  </g>
+
+  <line x1="54" y1="420" x2="1146" y2="420" stroke="#a67a2e" stroke-opacity="0.5" stroke-dasharray="6 8"/>
+  <text x="84" y="412" font-family="Amiri, 'Times New Roman', serif" font-size="17" fill="#8a6122">خط الاستواء</text>
+
+  <g fill="none" stroke="#2e6f68" stroke-width="3" stroke-opacity="0.8">
+    <path d="M420 690 C520 620, 600 560, 700 500" marker-end="url(#m2a)"/>
+    <path d="M520 720 C640 640, 740 580, 850 520" marker-end="url(#m2a)"/>
+    <path d="M640 700 C760 650, 860 600, 960 560" marker-end="url(#m2a)" stroke-opacity="0.55"/>
+  </g>
+  <g fill="none" stroke="#a67a2e" stroke-width="2.4" stroke-opacity="0.75" stroke-dasharray="9 7">
+    <path d="M820 340 C720 400, 620 470, 520 560" marker-end="url(#m2b)"/>
+    <path d="M960 380 C840 450, 740 520, 640 610" marker-end="url(#m2b)"/>
+  </g>
+
+  <g font-family="Amiri, 'Times New Roman', serif" text-anchor="middle">
+    <text x="445" y="505" font-size="30" fill="#1d4c47">بحر الزنج</text>
+    <text x="715" y="660" font-size="32" fill="#1d4c47">المحيط الهندي</text>
+    <text x="760" y="372" font-size="26" fill="#1d4c47">بحر العرب</text>
+    <text x="185" y="620" font-size="26" fill="#8a6122">أفريقيا</text>
+    <text x="665" y="190" font-size="23" fill="#8a6122">الجزيرة العربية</text>
+    <text x="1010" y="180" font-size="24" fill="#8a6122">الهند</text>
+  </g>
+
+  <g transform="translate(1052 148)">
+    <circle r="52" fill="none" stroke="#a67a2e" stroke-opacity="0.6"/>
+    <circle r="38" fill="none" stroke="#a67a2e" stroke-opacity="0.35"/>
+    <g stroke="#a67a2e" stroke-opacity="0.7">
+      <line x1="0" y1="-52" x2="0" y2="52"/>
+      <line x1="-52" y1="0" x2="52" y2="0"/>
+    </g>
+    <path d="M0 -46 L10 0 L0 46 L-10 0 Z" fill="#2e6f68" fill-opacity="0.25" stroke="#2e6f68" stroke-opacity="0.7"/>
+    <text x="0" y="-66" font-family="Georgia, serif" font-size="16" fill="#8a6122" text-anchor="middle">N</text>
+  </g>
+
+  <g transform="translate(84 706)">
+    <line x1="0" y1="0" x2="180" y2="0" stroke="#8a6122" stroke-opacity="0.7" stroke-width="1.6"/>
+    <g stroke="#8a6122" stroke-opacity="0.7">
+      <line x1="0" y1="-6" x2="0" y2="6"/>
+      <line x1="45" y1="-4" x2="45" y2="4"/>
+      <line x1="90" y1="-6" x2="90" y2="6"/>
+      <line x1="135" y1="-4" x2="135" y2="4"/>
+      <line x1="180" y1="-6" x2="180" y2="6"/>
+    </g>
+    <text x="0" y="24" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#8a6122">0</text>
+    <text x="180" y="24" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#8a6122" text-anchor="end">1:20M</text>
+  </g>
+
+  <g fill="none" stroke="#a67a2e" stroke-opacity="0.55">
+    <rect x="40" y="40" width="1120" height="720"/>
+    <rect x="54" y="54" width="1092" height="692" stroke-opacity="0.25"/>
+  </g>
+  <g fill="none" stroke="#a67a2e" stroke-opacity="0.8" stroke-width="1.6">
+    <path d="M54 92V54h38"/>
+    <path d="M1146 54v38h-38"/>
+    <path d="M54 708v38h38"/>
+    <path d="M1146 746v-38h-38"/>
+  </g>
+
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" fill="#8a6122">
+    <text x="1104" y="100" font-size="13" letter-spacing="3" text-anchor="end">INDIAN OCEAN · MONSOON CURRENTS</text>
+    <text x="1104" y="724" font-size="12" letter-spacing="4" text-anchor="end" fill="#6b5d4d">PLATE II</text>
+  </g>
+</svg>

@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="لوحة هيدروغرافية لمقياس النيل الروضة والقياس الجيوديسي للفيضان">
+  <defs>
+    <linearGradient id="m4bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf7ee"/>
+      <stop offset="0.72" stop-color="#f4efe4"/>
+      <stop offset="1" stop-color="#ece3cf"/>
+    </linearGradient>
+    <pattern id="m4grid" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M50 0H0V50" fill="none" stroke="#a67a2e" stroke-opacity="0.08"/>
+    </pattern>
+    <marker id="m4a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#a67a2e"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#m4bg)"/>
+  <rect width="1200" height="800" fill="url(#m4grid)"/>
+
+  <g fill="none" stroke="#2e6f68" stroke-width="12" stroke-opacity="0.18">
+    <path d="M96 646 C240 600, 380 700, 520 648 C660 596, 820 692, 1104 636"/>
+  </g>
+  <g fill="none" stroke="#2e6f68" stroke-width="3.4">
+    <path d="M96 646 C240 600, 380 700, 520 648 C660 596, 820 692, 1104 636"/>
+  </g>
+  <g fill="none" stroke="#2e6f68" stroke-width="2.6">
+    <path d="M560 652 C540 688, 500 714, 470 738"/>
+    <path d="M566 654 C566 694, 566 720, 566 744"/>
+    <path d="M572 652 C596 690, 632 714, 664 738"/>
+  </g>
+
+  <g transform="translate(300 318)">
+    <circle r="122" fill="none" stroke="#a67a2e" stroke-opacity="0.6"/>
+    <circle r="104" fill="none" stroke="#a67a2e" stroke-opacity="0.3"/>
+    <circle r="74" fill="none" stroke="#2e6f68" stroke-opacity="0.4"/>
+    <circle r="6" fill="#c9a35f" stroke="#a67a2e"/>
+    <g stroke="#a67a2e" stroke-opacity="0.6">
+      <line x1="-122" y1="0" x2="122" y2="0"/>
+      <line x1="0" y1="-122" x2="0" y2="122"/>
+      <line x1="-86" y1="-86" x2="86" y2="86"/>
+      <line x1="-86" y1="86" x2="86" y2="-86"/>
+    </g>
+    <g stroke="#a67a2e" stroke-opacity="0.75" stroke-width="1.5">
+      <line x1="-108" y1="-52" x2="108" y2="52"/>
+    </g>
+    <g stroke="#8a6122" stroke-opacity="0.55" stroke-dasharray="3 6">
+      <line x1="86" y1="-86" x2="380" y2="-170"/>
+      <line x1="108" y1="52" x2="430" y2="120"/>
+    </g>
+    <text x="0" y="-134" font-family="Georgia, serif" font-size="16" fill="#8a6122" text-anchor="middle">N</text>
+  </g>
+
+  <g transform="translate(780 150)">
+    <rect x="-72" y="0" width="144" height="472" fill="#efe8d8" stroke="#a67a2e" stroke-opacity="0.7" stroke-width="1.8"/>
+    <rect x="-54" y="150" width="108" height="322" fill="#2e6f68" fill-opacity="0.20"/>
+    <line x1="-54" y1="150" x2="54" y2="150" stroke="#2e6f68" stroke-width="2.4"/>
+    <g stroke="#a67a2e" stroke-opacity="0.7">
+      <line x1="-72" y1="20" x2="-40" y2="20"/>
+      <line x1="-72" y1="60" x2="-40" y2="60"/>
+      <line x1="-72" y1="100" x2="-40" y2="100"/>
+      <line x1="-72" y1="140" x2="-40" y2="140"/>
+      <line x1="-72" y1="180" x2="-40" y2="180"/>
+      <line x1="-72" y1="220" x2="-40" y2="220"/>
+      <line x1="-72" y1="260" x2="-40" y2="260"/>
+      <line x1="-72" y1="300" x2="-40" y2="300"/>
+      <line x1="-72" y1="340" x2="-40" y2="340"/>
+      <line x1="-72" y1="380" x2="-40" y2="380"/>
+      <line x1="-72" y1="420" x2="-40" y2="420"/>
+      <line x1="-72" y1="460" x2="-40" y2="460"/>
+    </g>
+    <g stroke="#a67a2e" stroke-opacity="0.4">
+      <line x1="40" y1="20" x2="72" y2="20"/>
+      <line x1="40" y1="60" x2="72" y2="60"/>
+      <line x1="40" y1="100" x2="72" y2="100"/>
+      <line x1="40" y1="140" x2="72" y2="140"/>
+      <line x1="40" y1="180" x2="72" y2="180"/>
+      <line x1="40" y1="220" x2="72" y2="220"/>
+      <line x1="40" y1="260" x2="72" y2="260"/>
+      <line x1="40" y1="300" x2="72" y2="300"/>
+      <line x1="40" y1="340" x2="72" y2="340"/>
+      <line x1="40" y1="380" x2="72" y2="380"/>
+      <line x1="40" y1="420" x2="72" y2="420"/>
+      <line x1="40" y1="460" x2="72" y2="460"/>
+    </g>
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#8a6122" text-anchor="end">
+      <text x="-82" y="24">16</text>
+      <text x="-82" y="64">15</text>
+      <text x="-82" y="104">14</text>
+      <text x="-82" y="144">13</text>
+      <text x="-82" y="184">12</text>
+      <text x="-82" y="224">11</text>
+      <text x="-82" y="264">10</text>
+      <text x="-82" y="304">9</text>
+      <text x="-82" y="344">8</text>
+      <text x="-82" y="384">7</text>
+      <text x="-82" y="424">6</text>
+      <text x="-82" y="464">5</text>
+    </g>
+    <path d="M-72 0 L-96 -34 L-48 -34 Z" fill="#c9a35f" stroke="#a67a2e" stroke-opacity="0.7"/>
+    <circle cx="0" cy="150" r="7" fill="#fbf7ee" stroke="#2e6f68" stroke-width="2"/>
+  </g>
+
+  <g font-family="Amiri, 'Times New Roman', serif" fill="#8a6122">
+    <text x="600" y="112" font-size="30" text-anchor="middle">النيل ومقياس الروضة والفيضان السنوي</text>
+    <text x="600" y="144" font-size="16" text-anchor="middle" fill="#6b5d4d" letter-spacing="3">NILOMETER · GEODESY</text>
+    <text x="300" y="480" font-size="24" text-anchor="middle">الإسطرلاب والقياس</text>
+    <text x="780" y="652" font-size="24" text-anchor="middle">عمود مقياس النيل</text>
+    <text x="200" y="770" font-size="22" fill="#1d4c47">نهر النيل</text>
+    <text x="566" y="776" font-size="20" fill="#1d4c47" text-anchor="middle">الدلتا</text>
+  </g>
+
+  <g fill="none" stroke="#a67a2e" stroke-opacity="0.55">
+    <rect x="40" y="40" width="1120" height="720"/>
+    <rect x="54" y="54" width="1092" height="692" stroke-opacity="0.25"/>
+  </g>
+  <g fill="none" stroke="#a67a2e" stroke-opacity="0.8" stroke-width="1.6">
+    <path d="M54 92V54h38"/>
+    <path d="M1146 54v38h-38"/>
+    <path d="M54 708v38h38"/>
+    <path d="M1146 746v-38h-38"/>
+  </g>
+
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" fill="#8a6122">
+    <text x="96" y="724" font-size="13" letter-spacing="4">FLOOD GAUGE</text>
+    <text x="1104" y="724" font-size="12" letter-spacing="4" text-anchor="end" fill="#6b5d4d">PLATE IV</text>
+  </g>
+</svg>
