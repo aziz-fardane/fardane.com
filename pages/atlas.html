@@ -338,7 +338,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div id="map-transform-box" class="relative transition-transform duration-surface-enter origin-center">
                 <!-- VIEW 1: Medieval Marrakech GIS Map -->
                 <div id="view-marrakech" class="relative">
-                  <img src="/dist/images/news/marrakech-water-atlas.jpg" alt="خريطة كارتوغرافية تاريخية لمراكش في العصر الوسيط وشبكة الخطارات والأكدال" class="w-full h-72 sm:h-96 lg:h-[440px] object-cover">
+                  <div aria-hidden="true" class="w-full h-72 sm:h-96 lg:h-[440px]"></div>
                   <!-- Live Hydrological & Cartographic Vector Canvas -->
                   <canvas id="atlas-hydro-canvas" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
 
@@ -375,7 +375,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
                 <!-- VIEW 2: Regional Medieval Islamic World Map -->
                 <div id="view-regional" class="relative" hidden>
-                  <img src="/dist/images/news/gis-cartography-water-morocco.jpg" alt="خريطة كارتوغرافية تاريخية لمسارات الهندسة المائية في العصر الوسيط عبر ArcGIS" class="w-full h-72 sm:h-96 lg:h-[440px] object-cover">
+                  <div aria-hidden="true" class="w-full h-72 sm:h-96 lg:h-[440px]"></div>
                   <canvas id="regional-hydro-canvas" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
                   <div class="absolute top-3 left-3 px-2.5 py-1.5 rounded-sm bg-light-surface-container-lowest/90 border border-light-outline-variant flex items-center gap-3 pointer-events-none">
                     <div class="flex items-center gap-1.5">
