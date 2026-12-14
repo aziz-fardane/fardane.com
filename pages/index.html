@@ -338,7 +338,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div id="map-transform-box" class="relative transition-transform duration-surface-enter origin-center">
                 <!-- VIEW 1: Medieval Marrakech GIS Map -->
                 <div id="view-marrakech" class="relative">
-                  <div aria-hidden="true" class="w-full h-72 sm:h-96 lg:h-[440px]"></div>
+                  <img src="/dist/images/news/marrakech-water-atlas.jpg" alt="خريطة كارتوغرافية تاريخية لمراكش في العصر الوسيط وشبكة الخطارات والأكدال" class="w-full h-72 sm:h-96 lg:h-[440px] object-cover">
                   <!-- Live Hydrological & Cartographic Vector Canvas -->
                   <canvas id="atlas-hydro-canvas" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
 
@@ -375,7 +375,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
                 <!-- VIEW 2: Regional Medieval Islamic World Map -->
                 <div id="view-regional" class="relative" hidden>
-                  <div aria-hidden="true" class="w-full h-72 sm:h-96 lg:h-[440px]"></div>
+                  <img src="/dist/images/news/gis-cartography-water-morocco.jpg" alt="خريطة كارتوغرافية تاريخية لمسارات الهندسة المائية في العصر الوسيط عبر ArcGIS" class="w-full h-72 sm:h-96 lg:h-[440px] object-cover">
                   <canvas id="regional-hydro-canvas" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
                   <div class="absolute top-3 left-3 px-2.5 py-1.5 rounded-sm bg-light-surface-container-lowest/90 border border-light-outline-variant flex items-center gap-3 pointer-events-none">
                     <div class="flex items-center gap-1.5">
@@ -539,7 +539,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
         <div class="lg:col-span-6">
           <figure class="bg-light-surface-container-low border border-light-outline-variant rounded p-3 flex flex-col gap-2.5">
-            <div aria-hidden="true" class="w-full h-64 rounded-sm border border-light-outline-variant bg-light-surface-container"></div>
+            <img src="/dist/images/news/morocco-water-infrastructure.jpg" alt="نموذج إسقاط قناة الجعفرية وخطوط الكنتور الهيدروليكية في ArcGIS" class="w-full h-64 object-cover rounded-sm border border-light-outline-variant">
             <figcaption data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
               تحليل طبوغرافي وهيدروليكي لمسار القناة التاريخية باستخدام أسلوب التظليل الورقي المخصص في ArcGIS Vector Tile Style Editor.
             </figcaption>
@@ -756,6 +756,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
             </div>
 
+            <div class="bg-light-primary-container text-light-on-primary-container rounded p-3.5 flex flex-col gap-1.5">
+              <span class="font-mono text-mono-sm text-light-secondary-container">GEOJSON FEATURE SNIPPET</span>
+              <code id="topo-geojson" class="font-mono text-mono-sm text-light-on-primary break-all" dir="ltr">
+                {&#34;type&#34;:&#34;Feature&#34;,&#34;properties&#34;:{&#34;toponym&#34;:&#34;Agdal&#34;,&#34;era&#34;:&#34;Almohad&#34;},&#34;geometry&#34;:{&#34;type&#34;:&#34;Point&#34;,&#34;coordinates&#34;:[-7.9810,31.5955]}}
+              </code>
+            </div>
           </aside>
         </div>
       </section>
@@ -1623,6 +1629,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const topoLayer = document.getElementById('topo-layer');
       const topoEtymology = document.getElementById('topo-etymology');
       const topoSource = document.getElementById('topo-source');
+      const topoGeojson = document.getElementById('topo-geojson');
 
       topoCards.forEach((card) => {
         card.addEventListener('click', () => {
@@ -1640,6 +1647,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           topoLayer.textContent = item.layer;
           topoEtymology.textContent = item.etymology;
           topoSource.textContent = item.source;
+          topoGeojson.textContent = item.geojson;
         });
       });
 
