@@ -1,9 +1,9 @@
 ---
 layout: null
 permalink: /
-title: "الماء في تاريخ المغرب الوسيط"
-description: "المرجع العلمي للدكتور عزيز فردان، باحث مستقل حاصل على الماستر والدكتوراه في الماء في تاريخ المغرب الوسيط: النظم المائية، الساعات المائية، الخطارات، الجبل، والطبونميا المائية."
-keywords: "تاريخ الماء في المغرب, الماء في تاريخ المغرب, النظم المائية بالمغرب, حضارة الماء, العمران والماء, المغرب الوسيط, الخطارة, الساعات المائية, الواحات, الطوبونميا المائية, Water history Morocco, water systems Morocco, historical hydraulics, histoire de l'eau Maroc"
+title: "الماء في تاريخ المغرب الوسيط: النظم المائية والعمران"
+description: "منصة علمية محكمة للدكتور عزيز فردان متخصصة في تاريخ الماء والنظم المائية والطبونميا المائية والعمران بالمغرب الوسيط، مدعومة بأطلس ArcGIS التفاعلي."
+keywords: "الماء في تاريخ المغرب الوسيط, الطبونميا المائية, الخطارات, الساعات المائية, عزيز فردان, ArcGIS التاريخي, مراكش, سجلماسة, تافيلالت, Hydro-Toponymy Morocco"
 image: /dist/images/profile.jpg
 author: "د. عزيز فردان — Dr. Aziz Fardane"
 last_modified_at: 2026-12-14
@@ -18,7 +18,7 @@ tags:
 <!DOCTYPE html><html lang="ar" dir="rtl"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ديوان الموقّت — الرئيسية التفاعلية | د. عزيز فردان: الماء في تاريخ المغرب الوسيط</title>
+  <title>الرئيسية — د. عزيز فردان: الماء في تاريخ المغرب الوسيط</title>
   {% include stitch-seo.html %}
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
@@ -138,19 +138,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
     html { scroll-behavior: smooth; }
-    .kaghad-grid {
-      background-image:
-        linear-gradient(to left, rgba(181, 142, 76, 0.07) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(181, 142, 76, 0.07) 1px, transparent 1px);
-      background-size: 32px 32px;
+    @keyframes hydroFlow {
+      0% { transform: translateX(0px); opacity: 0.14; }
+      50% { transform: translateX(-28px); opacity: 0.25; }
+      100% { transform: translateX(0px); opacity: 0.14; }
     }
+    @keyframes hydroFlowRev {
+      0% { transform: translateX(0px); opacity: 0.12; }
+      50% { transform: translateX(24px); opacity: 0.22; }
+      100% { transform: translateX(0px); opacity: 0.12; }
+    }
+    @keyframes astrolabeSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes noriaWheel {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .anim-hydro-flow { animation: hydroFlow 12s ease-in-out infinite; }
+    .anim-hydro-flow-rev { animation: hydroFlowRev 15s ease-in-out infinite; }
+    .anim-astrolabe { animation: astrolabeSpin 52s linear infinite; }
+    .anim-noria { animation: noriaWheel 14s linear infinite; }
   </style>
 </head>
-<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
-  <!-- Full-Page Living Hydraulic & Astrolabe Background Canvas -->
-  <canvas id="page-living-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-  <!-- Shared App Shell Header -->
+  <!-- Institutional Top Header (Exact Shell Parity) -->
   <header class="bg-light-primary-container text-light-on-primary border-b border-light-outline-variant relative z-20">
     <div class="max-w-[1280px] mx-auto px-6 py-4 flex items-center justify-between gap-6">
       <div class="flex items-center gap-4">
@@ -159,7 +173,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
         <div class="flex flex-col">
           <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-primary">د. عزيز فردان · الماء في تاريخ المغرب الوسيط</span>
-          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-primary-container">ARCHIVE F.01 · WATER · SETTLEMENT · MOROCCO</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-primary-container">ARCHIVE F.01 · WATER &amp; SETTLEMENT · MOROCCO</span>
         </div>
       </div>
 
@@ -181,617 +195,369 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </header>
 
-  <main class="flex-1 relative z-10">
-    <!-- PL. 01 · THE MUWAQQIT'S HYDRAULIC OBSERVATORY HERO -->
-    <section id="muwaqqit-hero" class="relative overflow-hidden bg-light-primary-container text-light-on-primary border-b border-light-outline-variant">
-      <!-- Live Calibrated Muwaqqit Water-Clock Canvas -->
-      <canvas id="muwaqqit-hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+  <main class="flex-1">
+    <!-- PL. 01 · ANIMATED HYDRODYNAMIC HERO -->
+    <section class="relative overflow-hidden bg-light-primary-container text-light-on-primary border-b border-light-outline-variant">
+      <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+        <svg class="w-full h-full" viewBox="0 0 1280 560" preserveAspectRatio="xMidYMid slice" fill="none">
+          <g class="anim-hydro-flow text-light-on-primary-container" style="transform-box: fill-box; transform-origin: center;">
+            <path d="M-80 110 C 180 50, 380 170, 640 110 C 900 50, 1100 170, 1360 110" stroke="currentColor" stroke-width="1.2"></path>
+            <path d="M-80 170 C 200 110, 420 230, 680 170 C 940 110, 1140 230, 1360 170" stroke="currentColor" stroke-width="1"></path>
+            <path d="M-80 230 C 160 170, 400 290, 640 230 C 880 170, 1120 290, 1360 230" stroke="currentColor" stroke-width="0.9" stroke-dasharray="6 6"></path>
+          </g>
+          <g class="anim-hydro-flow-rev text-accent" style="transform-box: fill-box; transform-origin: center;">
+            <path d="M-80 360 C 220 300, 460 420, 720 360 C 980 300, 1160 420, 1360 360" stroke="currentColor" stroke-width="1.1"></path>
+            <path d="M-80 415 C 240 355, 480 475, 740 415 C 1000 355, 1180 475, 1360 415" stroke="currentColor" stroke-width="0.8"></path>
+          </g>
+          <g transform="translate(185, 275)" class="text-accent">
+            <g class="anim-astrolabe" style="transform-box: fill-box; transform-origin: center;">
+              <circle cx="0" cy="0" r="195" stroke="currentColor" stroke-width="1" stroke-dasharray="8 6" opacity="0.28"></circle>
+              <circle cx="0" cy="0" r="145" stroke="currentColor" stroke-width="1.1" opacity="0.22"></circle>
+              <line x1="-195" y1="0" x2="195" y2="0" stroke="currentColor" stroke-width="0.8" opacity="0.18"></line>
+              <line x1="0" y1="-195" x2="0" y2="195" stroke="currentColor" stroke-width="0.8" opacity="0.18"></line>
+            </g>
+          </g>
+        </svg>
+      </div>
 
-      <div class="relative z-10 max-w-[1280px] mx-auto px-6 py-12 lg:py-16">
-        <!-- Top Engineering Plate Strip -->
-        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-light-outline/40">
-          <div class="flex flex-wrap items-center gap-3">
-            <span data-design-text-token="mono-sm" class="px-2.5 py-1 rounded-sm border border-accent bg-light-primary-container font-mono text-mono-sm text-light-secondary-container tabular-nums">PL. 01 · DOSSIER</span>
-            <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-primary-container">ديوان الموقّت والماء · بوابة الأرشيف العلمي</span>
+      <div class="relative z-10 max-w-[1280px] mx-auto px-6 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 flex flex-col gap-5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span data-design-text-token="label-md" class="px-2.5 py-1 rounded-sm bg-light-secondary text-light-on-secondary font-body text-label-md">
+              PL. 01 · ملف أكاديمي
+            </span>
+            <span data-design-text-token="mono-sm" class="px-2.5 py-1 rounded-sm border border-light-outline text-light-on-primary-container font-mono text-mono-sm tabular-nums">
+              ORCID 0009-0007-1033-7415
+            </span>
           </div>
-          <div class="flex items-center gap-3">
-            <span id="muwaqqit-live-clock" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary-container tabular-nums">نوبة: 001 · 45:00 دقيقة</span>
-            <button id="toggle-muwaqqit-motion" type="button" class="px-2.5 py-1 rounded-sm border border-light-outline bg-light-primary text-light-on-primary-container hover:text-light-on-primary font-body text-label-md flex items-center gap-1.5 transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-body-md" aria-hidden="true">pause_circle</span>
-              <span id="toggle-muwaqqit-label">إيقاف الآلة</span>
+
+          <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-primary text-balance">
+            الماءُ في تاريخ المغرب الوسيط: النظم المائية والعمران
+          </h1>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-primary-container max-w-prose text-pretty">
+            باحث متخصص في تاريخ الماء والنظم المائية والعمران بالمغرب الوسيط. أطروحة الدكتوراه: «الماء والتعمير بالمغرب الوسيط: الجنوب الشرقي وبلاد القبلة» — جامعة القاضي عياض بمراكش.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="/archive/" class="px-5 py-2.5 rounded-sm bg-light-secondary text-light-on-secondary hover:opacity-90 font-body text-label-lg flex items-center gap-2 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">explore</span>
+              <span data-design-text-token="label-lg">افتح الأرشيف التفاعلي</span>
+            </a>
+            <a href="/articles/" class="px-5 py-2.5 rounded-sm border border-light-outline text-light-on-primary hover:bg-light-primary font-body text-label-lg flex items-center gap-2 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+              <span data-design-text-token="label-lg">المنشورات العلمية (15)</span>
+            </a>
+            <a href="/atlas/" class="px-4 py-2.5 rounded-sm bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container font-body text-label-lg flex items-center gap-2 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">hourglass_bottom</span>
+              <span data-design-text-token="label-lg">مختبر الخطّارة والساعة المائية</span>
+            </a>
+            <a href="/atlas/" class="px-4 py-2.5 rounded-sm border border-light-outline text-light-on-primary-container hover:text-light-on-primary hover:bg-light-primary font-body text-label-lg flex items-center gap-2 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">science</span>
+              <span data-design-text-token="label-lg">المختبر الهيدروليكي الحي</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- PLATE I · Composite Animated Engineering Plate (Noria + Khettara) -->
+        <div class="lg:col-span-5">
+          <div class="rounded border border-light-outline bg-light-primary p-5 flex flex-col gap-4">
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary-container">PLATE I · FIG. 1.1</span>
+              <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-primary-container">ناعورة وخطّارة · لوحة مركّبة</span>
+            </div>
+
+            <div class="rounded-sm border border-light-outline bg-light-surface-container-lowest p-3">
+              <svg viewBox="0 0 380 200" class="w-full h-44" fill="none" aria-label="رسم تخطيطي متحرك للناعورة والخطارة">
+                <!-- Aquifer & Tunnel (Khettara Section) -->
+                <path d="M20 155 L 360 155" stroke="#727975" stroke-width="1" stroke-dasharray="4 4"></path>
+                <path d="M180 155 L 340 165" stroke="#775A20" stroke-width="3"></path>
+                <line x1="205" y1="85" x2="205" y2="156" stroke="#424845" stroke-width="2"></line>
+                <line x1="255" y1="95" x2="255" y2="159" stroke="#424845" stroke-width="1.5"></line>
+                <line x1="305" y1="108" x2="305" y2="162" stroke="#424845" stroke-width="1.5"></line>
+                <text x="205" y="76" text-anchor="middle" fill="#1C1C18" font-size="9" font-family="IBM Plex Sans Arabic">بئر الأم</text>
+                <text x="280" y="88" text-anchor="middle" fill="#424845" font-size="9" font-family="IBM Plex Sans Arabic">آبار التهوية</text>
+                <!-- Rotating Noria -->
+                <g transform="translate(90, 102)">
+                  <g class="anim-noria" style="transform-box: fill-box; transform-origin: center;">
+                    <circle cx="0" cy="0" r="46" stroke="#122B24" stroke-width="2.2"></circle>
+                    <circle cx="0" cy="0" r="34" stroke="#775A20" stroke-width="1.2" stroke-dasharray="5 4"></circle>
+                    <line x1="-46" y1="0" x2="46" y2="0" stroke="#122B24" stroke-width="1.4"></line>
+                    <line x1="0" y1="-46" x2="0" y2="46" stroke="#122B24" stroke-width="1.4"></line>
+                    <line x1="-32" y1="-32" x2="32" y2="32" stroke="#122B24" stroke-width="1"></line>
+                    <line x1="-32" y1="32" x2="32" y2="-32" stroke="#122B24" stroke-width="1"></line>
+                  </g>
+                  <circle cx="0" cy="0" r="5" fill="#775A20"></circle>
+                </g>
+                <rect x="30" y="150" width="120" height="12" rx="2" fill="#CCE9DE"></rect>
+              </svg>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-light-on-primary-container font-body text-body-md">
+              <div class="flex flex-col">
+                <span class="font-mono text-mono-sm text-light-secondary-container">DEGREE</span>
+                <span data-design-text-token="label-md" class="font-body text-label-md">دكتوراه · 2025</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-mono text-mono-sm text-light-secondary-container">INSTITUTION</span>
+                <span data-design-text-token="label-md" class="font-body text-label-md">جامعة القاضي عياض</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PL. 02 · RESEARCH AXES -->
+    <section class="max-w-[1280px] mx-auto px-6 py-12 flex flex-col gap-6">
+      <div class="flex flex-col gap-2">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">PL. 02 · RESEARCH AXES</span>
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary text-balance">
+          محاور البحث: ثلاثة مداخل إلى ملف الماء والعمران
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-6 flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-3">
+            <span class="font-mono text-mono-sm text-light-secondary tabular-nums">01 · HYDRAULICS</span>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">النظم المائية التقليدية</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              دراسة توثيقية لتقنيات إدارة المياه في الواحات المغربية من الخطارات والسواقي وأثرها على التشكيلات العمرانية.
+            </p>
+          </div>
+          <a href="/archive/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-secondary hover:text-light-primary flex items-center gap-1">
+            <span>استكشف المصطلحات</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          </a>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-6 flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-3">
+            <span class="font-mono text-mono-sm text-light-secondary tabular-nums">02 · CLEPSYDRA</span>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">الساعات المائية</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              تحليل تاريخي وتقني للابتكارات الهيدروليكية في قياس الزمن بالماء وتوزيع الحصص خلال العصر الإسلامي.
+            </p>
+          </div>
+          <a href="/articles/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-secondary hover:text-light-primary flex items-center gap-1">
+            <span>محاكي الساعة المائية المغربية</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          </a>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-6 flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-3">
+            <span class="font-mono text-mono-sm text-light-secondary tabular-nums">03 · URBANISM</span>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">العمران الإسلامي</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              رصد للعلاقة بين توزيع الموارد المائية والتخطيط العمراني في المدن الإسلامية والواحات المغربية.
+            </p>
+          </div>
+          <a href="/atlas/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-secondary hover:text-light-primary flex items-center gap-1">
+            <span>أطلس مراكش التفاعلي</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- PL. 04 & PL. 06 · ACADEMIC RECORD & INTERACTIVE HYDRAULIC TIMELINE -->
+    <section class="bg-light-surface-container-low border-y border-light-outline-variant py-12">
+      <div class="max-w-[1280px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Column: Academic Record -->
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">PL. 03–04 · ACADEMIC RECORD</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary text-balance">
+            التكوين والمنهج والإنجازات البحثية
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            منهجية بحثية تجمع بين التاريخ والأنثروبولوجيا والجغرافيا التاريخية، مع قراءة نقدية للنصوص ومقاربة أركيولوجية للمنشآت المائية.
+          </p>
+
+          <div class="grid grid-cols-2 gap-4 pt-2">
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4">
+              <div class="font-headline text-headline-lg text-light-primary tabular-nums">15</div>
+              <div data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">بحثاً منشوراً</div>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4">
+              <div class="font-headline text-headline-lg text-light-primary tabular-nums">8</div>
+              <div data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">مؤتمرات وطنية ودولية</div>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4">
+              <div class="font-headline text-headline-lg text-light-primary tabular-nums">4</div>
+              <div data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">ندوات علمية متخصصة</div>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-4">
+              <div class="font-headline text-headline-lg text-light-primary tabular-nums">6</div>
+              <div data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">جوائز وتقديرات</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Era Switcher (Almoravid/Almohad -> Marinid -> Saadian) -->
+        <div class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded p-6 flex flex-col gap-5">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">PL. 06 · HYDRAULIC TIMELINE</span>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">من الخطّارة إلى الساعة: تحولات التدبير المائي</h3>
+          </div>
+
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="الحقب التاريخية المائية">
+            <button type="button" data-era="almoravid" class="era-tab px-4 py-2 rounded-sm bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change">
+              القرن 11–12 · المرابطون والموحدون
+            </button>
+            <button type="button" data-era="marinid" class="era-tab px-4 py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+              القرن 13–14 · العصر المريني
+            </button>
+            <button type="button" data-era="saadian" class="era-tab px-4 py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+              القرن 15–16 · العصر السعدي
             </button>
           </div>
-        </div>
 
-        <!-- Two-Column Asymmetric Scholarly Entry -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <!-- Right 7 Columns: Scholar Identity, Thesis & Actions -->
-          <div class="lg:col-span-7 flex flex-col gap-6">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-1 rounded-sm bg-light-primary-container border border-light-outline text-light-on-primary-container font-body text-label-md">د. عزيز فردان</span>
-              <span class="px-2.5 py-1 rounded-sm bg-light-primary-container border border-light-outline text-light-secondary-container font-mono text-mono-sm tabular-nums">ORCID 0009-0007-1033-7415</span>
+          <div id="era-panel" class="rounded-sm bg-light-surface-container-low border border-light-outline-variant p-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span id="era-title" class="font-headline text-title-lg text-light-primary">عصر المرابطين والموحدين (القرن 11–12م)</span>
+              <span id="era-tag" class="font-mono text-mono-sm text-light-secondary">MARRAKECH · SIJILMASSA</span>
             </div>
-
-            <h1 data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-primary text-balance">
-              الماءُ في تاريخ المغرب الوسيط
-            </h1>
-
-            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-primary-container max-w-prose text-pretty">
-              «حين صار الماءُ ساعةً والزمنُ حصّةً» — مدخلٌ تفاعليّ إلى أبحاث <strong class="text-light-on-primary font-semibold">الدكتور عزيز فردان</strong>، باحث متخصص في تاريخ الماء، النظم المائية، والعمران بالمغرب الوسيط. يجمع هذا الديوان بين <strong class="text-light-secondary-container font-semibold">الوثيقة الأصلية</strong> و<strong class="text-light-secondary-container font-semibold">إعادة البناء الهندسي</strong> و<strong class="text-light-secondary-container font-semibold">التفسير التاريخي الحديث</strong>.
+            <p id="era-desc" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              شهد هذا العصر تطوراً ملحوظاً في نظم إدارة المياه وتقنيات الري، حيث برز دور المؤسسات الدينية والوقفية في تنظيم الموارد المائية، مع توسع شبكات الخطارات والسواقي في مراكش والواحات.
             </p>
-
-            <!-- Real Thesis Metadata Grid (from fardane.com) -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div class="p-3 rounded-sm bg-light-primary border border-light-outline/60 flex flex-col gap-1">
-                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent">FIELD</span>
-                <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-primary">تاريخ الماء والنظم المائية</span>
-              </div>
-              <div class="p-3 rounded-sm bg-light-primary border border-light-outline/60 flex flex-col gap-1">
-                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent">DEGREE</span>
-                <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-primary tabular-nums">دكتوراه · 2025</span>
-              </div>
-              <div class="p-3 rounded-sm bg-light-primary border border-light-outline/60 flex flex-col gap-1">
-                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent">INSTITUTION</span>
-                <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-primary">جامعة القاضي عياض</span>
-              </div>
-              <div class="p-3 rounded-sm bg-light-primary border border-light-outline/60 flex flex-col gap-1">
-                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent">STATUS</span>
-                <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-primary">باحث مستقل</span>
-              </div>
-            </div>
-
-            <!-- Primary Thesis Citation Callout -->
-            <div class="p-4 rounded-sm bg-light-primary border-r-2 border-accent flex flex-col gap-1.5">
-              <span data-design-text-token="label-md" class="font-body text-label-md text-light-secondary-container">أطروحة الدكتوراه (2025):</span>
-              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary">
-                الماء والتعمير بالمغرب الوسيط: الجنوب الشرقي وبلاد القبلة — كلية الآداب والعلوم الإنسانية، جامعة القاضي عياض بمراكش.
-              </p>
-            </div>
-
-            <!-- Action Row -->
-            <div class="flex flex-wrap items-center gap-3 pt-1">
-              <a href="/about/" class="px-4 py-2.5 rounded-sm bg-accent text-light-primary font-body text-label-lg hover:bg-light-secondary-container transition-colors duration-state-change flex items-center gap-2">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_book</span>
-                <span>السيرة الأكاديمية</span>
-              </a>
-              <a href="/publications/" class="px-4 py-2.5 rounded-sm border border-light-outline bg-light-primary text-light-on-primary hover:border-accent font-body text-label-lg transition-colors duration-state-change flex items-center gap-2">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
-                <span>المنشورات العلمية (15)</span>
-              </a>
-              <a href="/atlas/" class="px-4 py-2.5 rounded-sm border border-light-outline bg-light-primary text-light-on-primary-container hover:text-light-on-primary font-body text-label-lg transition-colors duration-state-change flex items-center gap-2">
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">precision_manufacturing</span>
-                <span>مختبر الآلات المائية</span>
-              </a>
-              <button id="copy-home-apa" type="button" class="px-3.5 py-2.5 rounded-sm border border-light-outline/60 text-light-on-primary-container hover:text-light-on-primary font-body text-label-md transition-colors duration-state-change flex items-center gap-1.5">
-                <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
-                <span id="copy-home-apa-label">نسخ الاستشهاد (APA)</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Left 5 Columns: Interactive Muwaqqit Instrument Control Plate -->
-          <div class="lg:col-span-5 rounded-md border border-light-outline bg-light-primary p-5 flex flex-col gap-4">
-            <div class="flex items-center justify-between border-b border-light-outline/50 pb-3">
-              <div class="flex flex-col">
-                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent">FIG. 01 · NOT TO SCALE</span>
-                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-primary">لوحة الموقّت التفاعلية</h2>
-              </div>
-              <span class="px-2 py-0.5 rounded-sm border border-accent text-light-secondary-container font-mono text-mono-sm">إعادة بناء</span>
-            </div>
-
-            <!-- 3 Historical Regime Switcher -->
-            <div class="grid grid-cols-3 gap-2" role="tablist" aria-label="أنماط آلة الموقّت">
-              <button type="button" data-regime="tanast" class="regime-btn px-2.5 py-2 rounded-sm bg-accent text-light-primary font-body text-label-md text-center transition-colors duration-state-change">التناست</button>
-              <button type="button" data-regime="khettara" class="regime-btn px-2.5 py-2 rounded-sm border border-light-outline bg-light-primary-container text-light-on-primary-container font-body text-label-md text-center transition-colors duration-state-change">الخطّارة</button>
-              <button type="button" data-regime="minjana" class="regime-btn px-2.5 py-2 rounded-sm border border-light-outline bg-light-primary-container text-light-on-primary-container font-body text-label-md text-center transition-colors duration-state-change">المنجانة</button>
-            </div>
-
-            <!-- Regime Technical Readout -->
-            <div class="p-3.5 rounded-sm bg-light-primary-container border border-light-outline/50 flex flex-col gap-2">
-              <div class="flex items-center justify-between gap-2">
-                <span id="regime-title" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-primary">التناست · سجلماسة وفجيج</span>
-                <span id="regime-coords" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent tabular-nums">31.26°N, 4.26°W</span>
-              </div>
-              <p id="regime-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary-container">
-                طاسة نحاسية مثقوبة تغوص في الماء لقياس «النوبة» الزمنية بدقة، فتحوّل جريان الماء إلى عدالة زراعية موثقة في سجلات أمناء الماء.
-              </p>
-              <div class="grid grid-cols-3 gap-2 pt-2 border-t border-light-outline/40">
-                <div class="flex flex-col">
-                  <span class="font-body text-label-md text-light-on-primary-container">الوحدة</span>
-                  <span id="regime-unit" class="font-mono text-mono-sm text-light-secondary-container tabular-nums">1 خَرّوبة = 45 د</span>
-                </div>
-                <div class="flex flex-col">
-                  <span class="font-body text-label-md text-light-on-primary-container">الآلية</span>
-                  <span id="regime-mech" class="font-mono text-mono-sm text-light-secondary-container">غمر بالثقل</span>
-                </div>
-                <div class="flex flex-col">
-                  <span class="font-body text-label-md text-light-on-primary-container">السند</span>
-                  <span id="regime-src" class="font-mono text-mono-sm text-light-secondary-container">فردان (2019)</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Interactive Calibration Slider (Water Head / Flow Rate) -->
-            <div class="flex flex-col gap-1.5">
-              <div class="flex items-center justify-between">
-                <label for="head-slider" data-design-text-token="label-md" class="font-body text-label-md text-light-on-primary-container">معايرة صبيب الماء وسرعة الدوران:</label>
-                <span id="head-value" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary-container tabular-nums">1.0× قياسي</span>
-              </div>
-              <input id="head-slider" type="range" min="0.5" max="2.5" step="0.25" value="1" class="w-full accent-light-secondary cursor-pointer">
-            </div>
-
-            <!-- Preview Thumbnail of Current Plate -->
-            <div class="flex items-center gap-3 pt-2 border-t border-light-outline/40">
-              <img id="regime-img" src="/dist/images/news/islamic-water-clock-medieval.jpg" alt="لوحة الساعة المائية المغربية" class="w-16 h-16 rounded-sm object-cover border border-light-outline shrink-0">
-              <div class="flex flex-col gap-0.5 min-w-0">
-                <span class="font-body text-label-md text-light-secondary-container">الوثيقة المرجعية المرافقة:</span>
-                <p id="regime-quote" class="font-body text-label-md text-light-on-primary-container line-clamp-2">
-                  «وتُقسَم المياهُ بالطاسةِ النحاسيةِ المثقوبة، فإذا غاصتْ تمّتِ النوبةُ بالعدلِ والقياس.»
-                </p>
-              </div>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span id="era-key1" class="px-2.5 py-1 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-body text-label-md text-light-primary">نظام الخطارات</span>
+              <span id="era-key2" class="px-2.5 py-1 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-body text-label-md text-light-primary">الأوقاف المائية</span>
+              <span id="era-key3" class="px-2.5 py-1 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-body text-label-md text-light-primary">أمين الماء والنوبة</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- EPISTEMIC PROVENANCE BAR (Mandatory distinction between Primary Source, Reconstruction, Modern Interpretation) -->
-    <section class="bg-light-surface-container-low/80 border-b border-light-outline-variant py-4">
-      <div class="max-w-[1280px] mx-auto px-6 flex flex-wrap items-center justify-between gap-4">
-        <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-primary flex items-center gap-2">
-          <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">verified</span>
-          <span>ميثاق التتبع المنهجي في هذا الديوان:</span>
-        </span>
-        <div class="flex flex-wrap items-center gap-3">
-          <span class="px-3 py-1 rounded-sm border border-light-primary bg-light-surface-container-lowest font-body text-label-md text-light-primary flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-light-primary inline-block"></span>
-            وثيقة أصلية / مخطوط تاريخي
-          </span>
-          <span class="px-3 py-1 rounded-sm border border-light-secondary bg-light-secondary-container font-body text-label-md text-light-on-secondary-container flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-light-secondary inline-block"></span>
-            إعادة بناء توضيحي وهندسي
-          </span>
-          <span class="px-3 py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-body text-label-md text-light-on-surface-variant flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-light-outline inline-block"></span>
-            تفسير حديث وتحليل تاريخي
-          </span>
+    <!-- PL. 08 · LATEST STUDIES PREVIEW -->
+    <section class="max-w-[1280px] mx-auto px-6 py-12 flex flex-col gap-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">PL. 08 · LATEST STUDIES</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary">أحدث الدراسات من الأرشيف الرقمي</h2>
         </div>
-      </div>
-    </section>
-
-    <!-- PL. 02 · RESEARCH AXES (THREE ENTRANCES TO WATER & URBANISM) -->
-    <section class="max-w-[1280px] mx-auto px-6 py-12 border-b border-light-outline-variant">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-        <div class="flex flex-col gap-1.5">
-          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">PL. 02 · RESEARCH AXES · محاور البحث</span>
-          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary">ثلاثة مداخل إلى ملف الماء والعمران</h2>
-        </div>
-        <a href="/archive/" class="font-body text-label-lg text-light-secondary hover:text-light-primary flex items-center gap-1.5 transition-colors duration-state-change">
-          <span>فتح الأرشيف الرقمي الكامل</span>
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <a href="/articles/" class="px-4 py-2 rounded-sm border border-light-outline-variant hover:bg-light-surface-container-low font-body text-label-lg text-light-primary transition-colors duration-state-change">
+          جميع الدراسات (12) ←
         </a>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-        <!-- Axis 01 -->
-        <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden flex flex-col h-full">
-          <img src="/dist/images/articles/khettara-water-civilization.jpg" alt="النظم المائية التقليدية والخطارات بالواحات المغربية" class="w-full h-44 object-cover border-b border-light-outline-variant">
-          <div class="p-5 flex flex-col gap-3 flex-1">
-            <div class="flex items-center justify-between gap-2">
-              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">AXIS 01</span>
-              <span class="px-2 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-label-md text-light-on-surface-variant">تفسير وتوثيق</span>
-            </div>
-            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">النظم المائية التقليدية</h3>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant flex-1">
-              دراسة توثيقية لتقنيات إدارة المياه في الواحات المغربية (الخطارات، السواقي، تقسيم الحصص) وأثرها المباشر على التشكيلات العمرانية.
-            </p>
-            <a href="/atlas/" class="pt-3 border-t border-light-outline-variant font-body text-label-md text-light-primary hover:text-light-secondary flex items-center justify-between transition-colors duration-state-change">
-              <span>اقرأ المزيد في المختبر</span>
-              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
-            </a>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-5 flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-2">
+            <span class="font-mono text-mono-sm text-light-secondary">24 نونبر 2026</span>
+            <h3 class="font-headline text-title-lg text-light-primary">الساعات المائية بالمغرب الوسيط: حين صار الماءُ ساعةً والزمنُ حصّةً</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">من تناست بسجلماسة إلى الخروبة بفيجيج والمنجانة بمراكش وساعة ابن الحبّاك بالقرويين.</p>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <a href="/articles/" class="font-body text-label-lg text-light-secondary hover:text-light-primary">اقرأ الدراسة ←</a>
+            <a href="/articles/" class="font-body text-label-md text-light-primary hover:underline">جرّب المحاكي</a>
           </div>
         </article>
 
-        <!-- Axis 02 -->
-        <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden flex flex-col h-full">
-          <img src="/dist/images/news/islamic-water-clock-medieval.jpg" alt="الساعات المائية بالمغرب الوسيط التناست والمنجانة" class="w-full h-44 object-cover border-b border-light-outline-variant">
-          <div class="p-5 flex flex-col gap-3 flex-1">
-            <div class="flex items-center justify-between gap-2">
-              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">AXIS 02</span>
-              <span class="px-2 py-0.5 rounded-sm bg-light-secondary-container border border-light-secondary font-body text-label-md text-light-on-secondary-container">إعادة بناء</span>
-            </div>
-            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">الساعات المائية</h3>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant flex-1">
-              تحليل تاريخي وتقني للابتكارات الهيدروليكية في قياس الزمن بالماء خلال العصر الإسلامي، من «التناست» بسجلماسة إلى «المنجانة» بمراكش وفاس.
-            </p>
-            <a href="/scientists/" class="pt-3 border-t border-light-outline-variant font-body text-label-md text-light-primary hover:text-light-secondary flex items-center justify-between transition-colors duration-state-change">
-              <span>تصفح أرشيف علماء الماء</span>
-              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
-            </a>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-5 flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-2">
+            <span class="font-mono text-mono-sm text-light-secondary">21 نونبر 2026</span>
+            <h3 class="font-headline text-title-lg text-light-primary">الخطارة ضمن حضارة الماء: متى ظهر الري الجوفي بتافيلالت؟</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">بين رواية الأصل القديم وأطروحة التأخر بعد انهيار سجلماسة، مع نصّ الإدريسي عن «أنجقة».</p>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <a href="/articles/" class="font-body text-label-lg text-light-secondary hover:text-light-primary">اقرأ الدراسة ←</a>
+            <a href="/articles/" class="font-body text-label-md text-light-primary hover:underline">جرّب المحاكي</a>
           </div>
         </article>
 
-        <!-- Axis 03 -->
-        <article class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden flex flex-col h-full">
-          <img src="/dist/images/news/gis-cartography-water-morocco.jpg" alt="العمران الإسلامي والخرائط التاريخية بالمغرب" class="w-full h-44 object-cover border-b border-light-outline-variant">
-          <div class="p-5 flex flex-col gap-3 flex-1">
-            <div class="flex items-center justify-between gap-2">
-              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">AXIS 03</span>
-              <span class="px-2 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-label-md text-light-on-surface-variant">خرائط ArcGIS</span>
-            </div>
-            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">العمران الإسلامي والجبل</h3>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant flex-1">
-              رصد للعلاقة الجدلية بين الماء والتخطيط العمراني في المدن الإسلامية والواحات المغربية، ودور الجبل كخزان مائي استراتيجي.
-            </p>
-            <a href="/atlas/" class="pt-3 border-t border-light-outline-variant font-body text-label-md text-light-primary hover:text-light-secondary flex items-center justify-between transition-colors duration-state-change">
-              <span>استكشف الأطلس التاريخي</span>
-              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
-            </a>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-5 flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-2">
+            <span class="font-mono text-mono-sm text-light-secondary">19 نونبر 2026 · الموارد المائية</span>
+            <h3 class="font-headline text-title-lg text-light-primary">أكبر محطة لتحلية المياه في أفريقيا: الدار البيضاء-سطات</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">قراءة في الأرقام والهندسة والرهانات البيئية لتحوّل المغرب نحو المياه غير التقليدية.</p>
           </div>
+          <a href="/articles/" class="font-body text-label-lg text-light-secondary hover:text-light-primary">اقرأ الدراسة ←</a>
         </article>
       </div>
     </section>
 
-    <!-- PL. 03 & PL. 04 · ACADEMIC PATH, METHODOLOGY & VERIFIED RECORD -->
-    <section class="bg-light-surface-container-low/80 kaghad-grid border-b border-light-outline-variant py-12">
-      <div class="max-w-[1280px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <!-- Academic Path (PL. 03) -->
-        <div class="lg:col-span-7 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col gap-4">
-          <div class="flex items-center justify-between gap-2 border-b border-light-outline-variant pb-3">
-            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">PL. 03 · ACADEMIC PATH · التكوين والمنهج</span>
-            <span class="px-2 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-primary">UCA · MARRAKECH</span>
-          </div>
-          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">المسار الأكاديمي والتكوين العلمي</h2>
-          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface">
-            باحث متخصص في مجال التاريخ الاجتماعي والاقتصادي والحضاري للمغرب الإسلامي في العصر الوسيط، مع اهتمام بحثي عميق بالتفاعلات المعقدة بين الإنسان والبيئة الطبيعية، وتأثيراتها على التشكلات العمرانية والحضارية.
-          </p>
-          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-            تستند المنهجية البحثية على التقاطع المعرفي بين التاريخ والأنثروبولوجيا والجغرافيا التاريخية، مع توظيف قراءة نقدية للنصوص التاريخية ومقاربة أركيولوجية للمصادر المادية والمعمارية، لإعادة بناء التصورات التاريخية حول العلاقة بين الإنسان والماء في المناطق الواحية والمدن التاريخية.
-          </p>
-        </div>
-
-        <!-- Achievements & Record (PL. 04) -->
-        <div class="lg:col-span-5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col gap-5">
-          <div class="flex items-center justify-between gap-2 border-b border-light-outline-variant pb-3">
-            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">PL. 04 · RECORD · التقدير والمشاركات</span>
-            <span class="px-2 py-0.5 rounded-sm bg-light-secondary-container border border-light-secondary font-body text-label-md text-light-on-secondary-container">تقدير مشرّف جداً</span>
-          </div>
-          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-            حظيت أطروحة الدكتوراه بتقدير مشرّف جداً من لجنة المناقشة العلمية بجامعة القاضي عياض للعام الأكاديمي 2025، مع نشر أبحاث محكّمة في دوريات متخصصة.
-          </p>
-          <div class="grid grid-cols-2 gap-3">
-            <div class="p-4 rounded-sm border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-1">
-              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary tabular-nums">15</span>
-              <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">بحث منشور ومحكّم</span>
-            </div>
-            <div class="p-4 rounded-sm border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-1">
-              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary tabular-nums">8</span>
-              <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">مؤتمر وطني ودولي</span>
-            </div>
-            <div class="p-4 rounded-sm border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-1">
-              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary tabular-nums">4</span>
-              <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">ندوة علمية متخصصة</span>
-            </div>
-            <div class="p-4 rounded-sm border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-1">
-              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary tabular-nums">6</span>
-              <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">جائزة وتكريم أكاديمي</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PL. 05 & PL. 06 · PROJECT VISION & INTERACTIVE HYDRAULIC CROSS-SECTION -->
-    <section class="max-w-[1280px] mx-auto px-6 py-12 border-b border-light-outline-variant flex flex-col gap-10">
-      <!-- Project 3 Pillars (PL. 05) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        <div class="lg:col-span-5 flex flex-col gap-3">
-          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">PL. 05 · PROJECT · لماذا هذا الموقع؟</span>
-          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary">المشروع الأكاديمي والرؤية المعرفية</h2>
-          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-            تبلورت فكرة هذا المشروع أثناء إنجاز أطروحة الماستر حول «الساعات المائية بالمغرب الوسيط» (2019)، بعد رصد تباين إبستيمي بين المتداول رقمياً والحقائق الموثقة في المخطوطات والنوازل.
-          </p>
-        </div>
-        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="p-4 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-2">
-            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">01 · التحقيق</span>
-            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-primary">التوثيق والتحقيق</h3>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">تحقيق النصوص والمخطوطات المتعلقة بالماء واستخراج التقنيات الموثقة.</p>
-          </div>
-          <div class="p-4 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-2">
-            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">02 · التحليل</span>
-            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-primary">الرصد والتحليل</h3>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">تحليل العلاقة بين البنى الاجتماعية والسياسية وتوزيع المياه في الحواضر والواحات.</p>
-          </div>
-          <div class="p-4 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-2">
-            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">03 · الإحياء</span>
-            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-primary">الإحياء والتعريف</h3>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">تقديم التراث الهيدروليكي المغربي بأسلوب رقمي يمزج بين الصرامة والتوضيح البصري.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Interactive Hydraulic Cross-Section (PL. 06) -->
-      <div class="rounded-md border border-light-outline-variant bg-light-surface-container-low p-6 flex flex-col gap-6">
-        <div class="flex flex-wrap items-center justify-between gap-4">
-          <div class="flex flex-col gap-1">
-            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">PL. 06 · HYDRAULICS · من الخطّارة إلى الساعة</span>
-            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">مسار الماء في المغرب الوسيط: مقطع تفاعلي</h3>
-          </div>
-          <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="مراحل الدورة المائية">
-            <button type="button" data-stage="mountain" class="stage-btn px-3 py-2 rounded-sm bg-light-primary text-light-on-primary font-body text-label-md transition-colors duration-state-change">1. الجبل والخزان</button>
-            <button type="button" data-stage="khettara" class="stage-btn px-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md transition-colors duration-state-change">2. الخطّارة الجوفية</button>
-            <button type="button" data-stage="clepsydra" class="stage-btn px-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md transition-colors duration-state-change">3. التناست والساعة</button>
-            <button type="button" data-stage="oasis" class="stage-btn px-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md transition-colors duration-state-change">4. الواحة والعمران</button>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <!-- Vector Cross-Section Diagram -->
-          <div class="lg:col-span-7 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest p-4">
-            <svg viewBox="0 0 700 220" class="w-full h-auto" role="img" aria-label="مقطع هندسي لمسار الماء من الجبل إلى الخطارة فالساعة فالواحة">
-              <rect x="0" y="0" width="700" height="220" fill="#FCF9F2"></rect>
-              <!-- Ground / Mountain profile -->
-              <path d="M 20 175 L 95 45 L 185 115 L 440 140 L 680 148 L 680 195 L 20 195 Z" fill="#F0EEE7" stroke="#C2C8C4" stroke-width="1.2"></path>
-              <!-- Khettara underground gallery -->
-              <path d="M 145 125 L 430 146" stroke="#122B24" stroke-width="3" stroke-dasharray="6 4"></path>
-              <!-- Vertical ventilation shafts -->
-              <line x1="210" y1="117" x2="210" y2="130" stroke="#727975" stroke-width="1.5"></line>
-              <line x1="280" y1="124" x2="280" y2="135" stroke="#727975" stroke-width="1.5"></line>
-              <line x1="350" y1="131" x2="350" y2="140" stroke="#727975" stroke-width="1.5"></line>
-              <!-- Interactive Station Nodes -->
-              <circle id="svg-dot-mountain" cx="95" cy="45" r="8" fill="#B58E4C" stroke="#001610" stroke-width="2"></circle>
-              <circle id="svg-dot-khettara" cx="280" cy="135" r="6" fill="#FFFFFF" stroke="#122B24" stroke-width="2"></circle>
-              <circle id="svg-dot-clepsydra" cx="465" cy="145" r="6" fill="#FFFFFF" stroke="#122B24" stroke-width="2"></circle>
-              <circle id="svg-dot-oasis" cx="615" cy="148" r="6" fill="#FFFFFF" stroke="#122B24" stroke-width="2"></circle>
-              <!-- Labels -->
-              <text x="95" y="28" text-anchor="middle" font-family="IBM Plex Sans Arabic" font-size="11" fill="#001610">جبال درن (الأطلس)</text>
-              <text x="280" y="108" text-anchor="middle" font-family="IBM Plex Sans Arabic" font-size="11" fill="#001610">آبار الخطّارة</text>
-              <text x="465" y="128" text-anchor="middle" font-family="IBM Plex Sans Arabic" font-size="11" fill="#001610">حوض التناست</text>
-              <text x="615" y="130" text-anchor="middle" font-family="IBM Plex Sans Arabic" font-size="11" fill="#001610">واحة الجنوب الشرقي</text>
-            </svg>
-          </div>
-
-          <!-- Stage Provenance Detail Card -->
-          <div class="lg:col-span-5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col gap-3">
-            <div class="flex items-center justify-between gap-2">
-              <span id="stage-badge" class="px-2 py-0.5 rounded-sm bg-light-secondary-container border border-light-secondary font-body text-label-md text-light-on-secondary-container">المرحلة 01 · الخزان الجبلي</span>
-              <span id="stage-elev" class="font-mono text-mono-sm text-light-secondary tabular-nums">3,200 m · EPSG:4326</span>
-            </div>
-            <h4 id="stage-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">الجبل كخزان مائي استراتيجي (أدرار)</h4>
-            <p id="stage-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-              تختزن قمم الأطلس الكبير الثلوج شتاءً وتغذي عيون وأودية زيز ودرعة وتانسيفت، وهي المنطلق الطبيعي لكل العمران الواحي بالمغرب الوسيط.
-            </p>
-            <div class="p-3 rounded-sm bg-light-surface-container-low border-r-2 border-light-secondary flex flex-col gap-1">
-              <span id="stage-ref" class="font-mono text-mono-sm text-light-secondary">وثيقة: الإدريسي، نزهة المشتاق · أطروحة 2025</span>
-              <p id="stage-quote" class="font-body text-label-md text-light-on-surface">
-                «ومن جبالِ درنَ تنحدرُ العيونُ والأوديةُ الكبارُ التي عليها مدارُ العُمرانِ في الحوزِ وبلادِ القِبلة.»
-              </p>
-            </div>
-            <a id="stage-link" href="/articles/" class="font-body text-label-md text-light-primary hover:text-light-secondary flex items-center gap-1.5 transition-colors duration-state-change">
-              <span>فتح ملف المرحلة التفصيلي</span>
-              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PL. 07 & PL. 08 · ARCHIVE THESES & LATEST 6 STUDIES (WITH LIVE FILTERING) -->
-    <section class="max-w-[1280px] mx-auto px-6 py-12 border-b border-light-outline-variant flex flex-col gap-10">
-      <!-- Two Core Theses (PL. 07) -->
-      <div class="flex flex-col gap-5">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <div class="flex flex-col gap-1">
-            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">PL. 07 · PUBLICATIONS · نموذجان من الأرشيف</span>
-            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary">الأطروحتان المرجعيتان</h2>
-          </div>
-          <a href="/publications/" class="px-3.5 py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary font-body text-label-md text-light-primary flex items-center gap-1.5 transition-colors duration-state-change">
-            <span>عرض جميع المنشورات (15)</span>
-            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
-          </a>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <article class="p-5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-3">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-primary font-mono text-mono-sm tabular-nums">نوقشت سنة 2025</span>
-              <span class="font-body text-label-md text-light-secondary">أطروحة دكتوراه · العربية</span>
-            </div>
-            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">الماء والتعمير بالمغرب الوسيط: الجنوب الشرقي وبلاد القبلة</h3>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-              تتناول الأطروحة علاقة الإنسان بالتعمير بالمغرب الوسيط، وتُبيّن كيف تحكّم الماءُ في انتشار القبائل واستقرارها بالجنوب الشرقي وبلاد القبلة.
-            </p>
-          </article>
-
-          <article class="p-5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-3">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-0.5 rounded-sm bg-light-secondary-container border border-light-secondary text-light-on-secondary-container font-mono text-mono-sm tabular-nums">2019</span>
-              <span class="font-body text-label-md text-light-secondary">أطروحة ماستر · العربية</span>
-            </div>
-            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">الساعات المائية بالمغرب الوسيط</h3>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-              تتناول تاريخ وتقنيات الساعات المائية بالمغرب الوسيط، مع تحليل لأنواعها وأساليب صناعتها واستخداماتها في الحياة اليومية والعبادات مع إعادة تمثيل تصويري.
-            </p>
-          </article>
-        </div>
-      </div>
-
-      <!-- Latest 6 Studies from fardane.com (PL. 08) -->
-      <div class="flex flex-col gap-6">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-          <div class="flex flex-col gap-1">
-            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">PL. 08 · LATEST STUDIES · من الأرشيف الرقمي</span>
-            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary">أحدث الدراسات والأبحاث المنشورة</h2>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="تصفية الدراسات">
-            <button type="button" data-filter="all" class="study-filter-btn px-3 py-1.5 rounded-sm bg-light-primary text-light-on-primary font-body text-label-md transition-colors duration-state-change">الكل (6)</button>
-            <button type="button" data-filter="history" class="study-filter-btn px-3 py-1.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md transition-colors duration-state-change">الساعات والخطارات</button>
-            <button type="button" data-filter="modern" class="study-filter-btn px-3 py-1.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md transition-colors duration-state-change">الموارد المائية</button>
-            <button type="button" data-filter="method" class="study-filter-btn px-3 py-1.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md transition-colors duration-state-change">المنهج التاريخي</button>
-          </div>
-        </div>
-
-        <div id="studies-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-          <!-- Study 1 -->
-          <article data-cat="history" class="study-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col gap-3 h-full">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-mono text-mono-sm text-light-secondary tabular-nums">24 نونبر 2026</span>
-              <span class="px-2 py-0.5 rounded-sm bg-light-secondary-container font-body text-label-md text-light-on-secondary-container">إعادة بناء + وثيقة</span>
-            </div>
-            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-primary">الساعات المائية بالمغرب الوسيط: حين صار الماءُ ساعةً والزمنُ حصّةً</h3>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant flex-1">
-              من تناست أو تطاست بسجلماسة ودرعة إلى «الخروبة» بفيجيج إلى «المنجانة» بمراكش وساعة ابن الحبّاك بالقرويين: كيف حوّل المغاربة الماء إلى مقياس للزمن؟
-            </p>
-            <a href="/articles/" class="pt-3 border-t border-light-outline-variant font-body text-label-md text-light-primary hover:text-light-secondary flex items-center justify-between">
-              <span>اقرأ الدراسة</span>
-              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
-            </a>
-          </article>
-
-          <!-- Study 2 -->
-          <article data-cat="history" class="study-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col gap-3 h-full">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-mono text-mono-sm text-light-secondary tabular-nums">21 نونبر 2026</span>
-              <span class="px-2 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-label-md text-light-primary">وثيقة + تحليل</span>
-            </div>
-            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-primary">الخطارة ضمن حضارة الماء: متى ظهر الري الجوفي بتافيلالت؟</h3>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant flex-1">
-              دراسة في حضارة الماء وتأريخ الخطارة بتافيلالت: بين رواية الأصل القديم وأطروحة التأخر بعد انهيار سجلماسة، مع فرضية الأصل الصنهاجي.
-            </p>
-            <a href="/articles/" class="pt-3 border-t border-light-outline-variant font-body text-label-md text-light-primary hover:text-light-secondary flex items-center justify-between">
-              <span>اقرأ الدراسة</span>
-              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
-            </a>
-          </article>
-
-          <!-- Study 3 -->
-          <article data-cat="modern" class="study-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col gap-3 h-full">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-mono text-mono-sm text-light-secondary tabular-nums">19 نونبر 2026</span>
-              <span class="px-2 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-label-md text-light-on-surface-variant">الموارد المائية</span>
-            </div>
-            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-primary">أكبر محطة لتحلية المياه في أفريقيا: الدار البيضاء-سطات والثورة المائية المغربية</h3>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant flex-1">
-              عند اكتمال مرحلتها الثانية في 2028، ستبلغ محطة الدار البيضاء-سطات 822 ألف م³ يومياً لتصبح الأكبر في أفريقيا. قراءة في الأرقام والدلالات.
-            </p>
-            <a href="/articles/" class="pt-3 border-t border-light-outline-variant font-body text-label-md text-light-primary hover:text-light-secondary flex items-center justify-between">
-              <span>اقرأ الدراسة</span>
-              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
-            </a>
-          </article>
-
-          <!-- Study 4 -->
-          <article data-cat="modern" class="study-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col gap-3 h-full">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-mono text-mono-sm text-light-secondary">تاريخ مائي معاصر</span>
-              <span class="px-2 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-label-md text-light-on-surface-variant">تفسير حديث</span>
-            </div>
-            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-primary">السدود في المغرب: من الرؤية الحسنية إلى آفاق الألفية الثالثة</h3>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant flex-1">
-              تتبع التحول الهيكلي في السياسة المائية المغربية الكبرى منذ النصف الثاني من القرن العشرين، وربطه بإرث التدبير المائي التاريخي.
-            </p>
-            <a href="/articles/" class="pt-3 border-t border-light-outline-variant font-body text-label-md text-light-primary hover:text-light-secondary flex items-center justify-between">
-              <span>اقرأ الدراسة</span>
-              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
-            </a>
-          </article>
-
-          <!-- Study 5 -->
-          <article data-cat="modern" class="study-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col gap-3 h-full">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-mono text-mono-sm text-light-secondary tabular-nums">2019–2025</span>
-              <span class="px-2 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-label-md text-light-on-surface-variant">تحليل تاريخي</span>
-            </div>
-            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-primary">سبع سنوات من الجفاف بالمغرب (2019–2025): تحليل تاريخي لأزمة مائية غير مسبوقة</h3>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant flex-1">
-              مقارنة تاريخية لدورات الجفاف في المغرب الوسيط والحديث مع الأزمة المناخية المعاصرة وآليات التكيف المجتمعي.
-            </p>
-            <a href="/articles/" class="pt-3 border-t border-light-outline-variant font-body text-label-md text-light-primary hover:text-light-secondary flex items-center justify-between">
-              <span>اقرأ الدراسة</span>
-              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
-            </a>
-          </article>
-
-          <!-- Study 6 -->
-          <article data-cat="method" class="study-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-5 flex flex-col gap-3 h-full">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-mono text-mono-sm text-light-secondary">إبستيمولوجيا التاريخ</span>
-              <span class="px-2 py-0.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-label-md text-light-primary">وثيقة + نقد</span>
-            </div>
-            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-primary">قراءة في المنهج الخلدوني: تحليل نقدي لأسس التفسير التاريخي</h3>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant flex-1">
-              إعادة قراءة مقدمة ابن خلدون بوصفها أداة تحليلية لفهم العمران البشري، العصبية، والبيئة المائية في المغرب الوسيط.
-            </p>
-            <a href="/articles/" class="pt-3 border-t border-light-outline-variant font-body text-label-md text-light-primary hover:text-light-secondary flex items-center justify-between">
-              <span>اقرأ الدراسة</span>
-              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
-            </a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- PL. 09 · INTERACTIVE MEDIEVAL HYDRO-LEXICON -->
-    <section class="bg-light-surface-container-low/80 border-b border-light-outline-variant py-12">
-      <div class="max-w-[1280px] mx-auto px-6 flex flex-col gap-6">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <div class="flex flex-col gap-1">
-            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">PL. 09 · HYDRO-LEXICON · معجم المصطلحات المائية</span>
-            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">قاموس المفاهيم الوسيطية للباحث الزائر</h2>
-          </div>
+    <!-- PL. 09 · MEDIEVAL MOROCCAN HERITAGE IDENTITY & GLOBAL ACADEMIC INDEXING -->
+    <section class="bg-light-primary-container text-light-on-primary border-t border-light-outline-variant py-12">
+      <div class="max-w-[1280px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 flex flex-col gap-4">
           <div class="flex flex-wrap items-center gap-2">
-            <button type="button" data-lex="tanast" class="lex-btn px-3 py-1.5 rounded-sm bg-light-primary text-light-on-primary font-body text-label-md transition-colors duration-state-change">التناست</button>
-            <button type="button" data-lex="anjqa" class="lex-btn px-3 py-1.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md transition-colors duration-state-change">أنجقة والخطّارة</button>
-            <button type="button" data-lex="kharruba" class="lex-btn px-3 py-1.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md transition-colors duration-state-change">الخَرّوبة والنوبة</button>
-            <button type="button" data-lex="ighzer" class="lex-btn px-3 py-1.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md transition-colors duration-state-change">إيغزر وتيزي</button>
+            <span data-design-text-token="mono-sm" class="px-2.5 py-1 rounded-sm bg-light-secondary text-light-on-secondary font-mono text-mono-sm">
+              PL. 09 · MOROCCAN MEDIEVAL IDENTITY &amp; SEO
+            </span>
+            <span data-design-text-token="label-md" class="px-2.5 py-1 rounded-sm border border-light-outline text-light-on-primary-container font-body text-label-md">
+              الماستر والدكتوراه · الماء في تاريخ المغرب الوسيط
+            </span>
+          </div>
+
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-primary text-balance">
+            الهوية المغربية الوسطية والفهرسة العلمية العالمية
+          </h2>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-primary-container text-pretty max-w-prose">
+            بُنيت هذه المنصة لتكون مرجعاً علمياً معتمداً في محركات البحث الأكاديمية العالمية حول تاريخ الماء والطبونميا المائية بالمغرب الوسيط، عبر دمج البيانات الوصفية المهيكلة (<span class="font-mono text-mono-sm">Schema.org · Dublin Core · ORCID</span>) مع خرائط <span class="font-mono text-mono-sm">ArcGIS</span> التاريخية.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="/atlas/" class="px-5 py-2.5 rounded-sm bg-light-secondary text-light-on-secondary hover:opacity-90 font-body text-label-lg inline-flex items-center gap-2 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">map</span>
+              <span data-design-text-token="label-lg">معجم الطبونميا المائية (ArcGIS)</span>
+            </a>
+            <a href="/articles/" class="px-4 py-2.5 rounded-sm bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container font-body text-label-lg inline-flex items-center gap-2 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">landscape</span>
+              <span data-design-text-token="label-lg">الجبل في تاريخ المغرب</span>
+            </a>
+            <button type="button" id="copy-scholar-citation" class="px-4 py-2.5 rounded-sm border border-light-outline text-light-on-primary hover:bg-light-primary font-body text-label-lg inline-flex items-center gap-2 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+              <span id="copy-citation-label" data-design-text-token="label-lg">نسخ الاستشهاد الأكاديمي (APA)</span>
+            </button>
           </div>
         </div>
 
-        <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div class="lg:col-span-7 flex flex-col gap-2">
-            <span id="lex-root" class="font-mono text-mono-sm text-light-secondary">الجذر: اصطلاح هيدروليكي وسيطي</span>
-            <h3 id="lex-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary">التناست / تطاست — الطاسة المثقوبة لقياس الزمن</h3>
-            <p id="lex-body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-              إناء نحاسي معاير مثقوب القاعدة يطفو في حوض مائي ويمتلئ تدريجياً ليغرق في زمن محدد، ويُستعمل لتقسيم حصص الري بين الفلاحين بالعدل والقياس.
-            </p>
-            <span id="lex-region" class="font-mono text-mono-sm text-light-primary">التوطين: سجلماسة، درعة، وفجيج</span>
-          </div>
-          <div class="lg:col-span-5 p-4 rounded-sm bg-light-surface-container-low border-r-2 border-accent flex flex-col gap-2">
-            <span id="lex-source" class="font-mono text-mono-sm text-light-secondary">وثيقة: نوازل السقي · فردان (2019)</span>
-            <p id="lex-gloss" class="font-body text-body-md text-light-on-surface">
-              «يُقاسُ زمانُ النوبةِ بغوصِ الطاسةِ النحاسية، فلا يَحيفُ ساقٍ على جارهِ في قليلٍ ولا كثير.»
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
+        <div class="lg:col-span-5">
+          <div class="rounded border border-light-outline bg-light-primary p-5 flex flex-col gap-4">
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+              <div class="flex items-center gap-2.5">
+                <!-- Medieval Moroccan Octagram (Khatam) Heritage Seal -->
+                <svg viewBox="0 0 40 40" class="w-8 h-8 text-accent shrink-0" fill="none" aria-hidden="true">
+                  <rect x="8" y="8" width="24" height="24" stroke="currentColor" stroke-width="1.4"></rect>
+                  <rect x="8" y="8" width="24" height="24" transform="rotate(45 20 20)" stroke="currentColor" stroke-width="1.4"></rect>
+                  <circle cx="20" cy="20" r="4.5" stroke="currentColor" stroke-width="1.2"></circle>
+                </svg>
+                <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-primary">بطاقة الاعتماد البحثي الدولي</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary-container">INDEXED</span>
+            </div>
 
-    <!-- COLOPHON · حرد المتن -->
-    <section class="bg-light-surface-container-low/80 py-8">
-      <div class="max-w-[1280px] mx-auto px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-sm border border-light-secondary bg-light-surface-container-lowest flex items-center justify-center shrink-0">
-            <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">history_edu</span>
+            <div class="grid grid-cols-2 gap-3 font-body text-body-md">
+              <div class="bg-light-primary-container border border-light-outline rounded-sm p-3 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-secondary-container">ORCID ID</span>
+                <span class="font-mono text-label-md text-light-on-primary tabular-nums">0009-0007-1033-7415</span>
+              </div>
+              <div class="bg-light-primary-container border border-light-outline rounded-sm p-3 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-secondary-container">SCHEMA.ORG</span>
+                <span class="font-body text-label-md text-light-on-primary">Person · Dataset · Scholar</span>
+              </div>
+              <div class="bg-light-primary-container border border-light-outline rounded-sm p-3 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-secondary-container">GIS ENGINE</span>
+                <span class="font-body text-label-md text-light-on-primary">ArcGIS · EPSG:4326</span>
+              </div>
+              <div class="bg-light-primary-container border border-light-outline rounded-sm p-3 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm text-light-secondary-container">METADATA</span>
+                <span class="font-body text-label-md text-light-on-primary">Dublin Core · Google Scholar</span>
+              </div>
+            </div>
           </div>
-          <div class="flex flex-col gap-0.5">
-            <span class="font-headline text-title-md text-light-primary">حَرْدُ المَتْن · التوثيق العلمي المستقل</span>
-            <p class="font-body text-body-md text-light-on-surface-variant">
-              رُقِمَ هذا الفهرس العلمي استناداً إلى أطروحة الماستر (2019) وأطروحة الدكتوراه (2025) بجامعة القاضي عياض بمراكش.
-            </p>
-          </div>
-        </div>
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <span class="px-2.5 py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-sm text-light-primary tabular-nums">ORCID 0009-0007-1033-7415</span>
-          <a href="/about/" class="px-3 py-1 rounded-sm bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-primary-container transition-colors duration-state-change">السيرة العلمية</a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Shared App Shell Footer -->
-  <footer class="bg-light-surface-container border-t border-light-outline-variant py-8 relative z-10">
+  <!-- Institutional Footer (Exact Shell Parity) -->
+  <footer class="bg-light-surface-container border-t border-light-outline-variant py-8">
     <div class="max-w-[1280px] mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
       <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
         © 2026 د. عزيز فردان · باحث مستقل في تاريخ الماء بالمغرب الوسيط — جميع الحقوق محفوظة.
@@ -804,474 +570,67 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </footer>
 
-  <script data-stitch-original-script="c32a7d41345008e6===../../images/archive_maghrib_clepsydra.jpg|||adfd9fe385003c05===../../images/fardane_home_hero_plate.jpg|||b4fe563091379472===../../images/archive_cover_plate.jpg">
+  <script>
     (function () {
-      // 1. Living Full-Page + Hero Muwaqqit Canvas 2D Hydraulic Instruments
-      const pageCanvas = document.getElementById('page-living-canvas');
-      const hero = document.getElementById('muwaqqit-hero');
-      const canvas = document.getElementById('muwaqqit-hero-canvas');
-      const liveClockEl = document.getElementById('muwaqqit-live-clock');
-      const motionBtn = document.getElementById('toggle-muwaqqit-motion');
-      const motionLabel = document.getElementById('toggle-muwaqqit-label');
-      const headSlider = document.getElementById('head-slider');
-      const headValue = document.getElementById('head-value');
-
-      let activeRegime = 'tanast';
-      let speedMult = 1.0;
-      let userPaused = false;
-      let heroVisible = true;
-      let tabActive = !document.hidden;
-      let reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let simTime = 0;
-      let lastTs = 0;
-
-      const pageCtx = pageCanvas && pageCanvas.getContext ? pageCanvas.getContext('2d') : null;
-      const heroCtx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
-      let pW = 0, pH = 0, hW = 0, hH = 0, dpr = 1;
-
-      function resizeAll() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        if (pageCanvas && pageCtx) {
-          pW = window.innerWidth;
-          pH = window.innerHeight;
-          pageCanvas.width = Math.floor(pW * dpr);
-          pageCanvas.height = Math.floor(pH * dpr);
-          pageCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-        if (hero && canvas && heroCtx) {
-          const rect = hero.getBoundingClientRect();
-          hW = rect.width;
-          hH = rect.height;
-          canvas.width = Math.floor(hW * dpr);
-          canvas.height = Math.floor(hH * dpr);
-          heroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-      }
-
-      function drawPageLiving(t) {
-        if (!pageCtx) return;
-        pageCtx.clearRect(0, 0, pW, pH);
-        const scrollRatio = (window.scrollY || 0) * 0.0012;
-
-        // 1. Breathing topographic water-contour waves across the Kaghad parchment
-        for (let w = 0; w < 6; w++) {
-          const baseY = pH * (0.14 + w * 0.15);
-          pageCtx.beginPath();
-          pageCtx.strokeStyle = w % 2 === 0 ? 'rgba(181, 142, 76, 0.14)' : 'rgba(18, 43, 36, 0.07)';
-          pageCtx.lineWidth = w % 2 === 0 ? 1.2 : 0.9;
-          for (let x = 0; x <= pW; x += 28) {
-            const y = baseY + Math.sin(x * 0.006 + t * 0.65 + w * 1.1 + scrollRatio * 2) * (10 + w * 1.5);
-            if (x === 0) pageCtx.moveTo(x, y);
-            else pageCtx.lineTo(x, y);
-          }
-          pageCtx.stroke();
-        }
-
-        // 2. Scroll-coupled Moroccan Khatam astrolabe rings in margins
-        const seals = [
-          { x: pW * 0.08, y: pH * 0.35, r: 120, dir: 1 },
-          { x: pW * 0.92, y: pH * 0.72, r: 150, dir: -1 }
-        ];
-        seals.forEach((s) => {
-          pageCtx.save();
-          pageCtx.translate(s.x, s.y);
-          pageCtx.rotate(s.dir * (t * 0.04 + scrollRatio));
-          pageCtx.strokeStyle = 'rgba(181, 142, 76, 0.13)';
-          pageCtx.lineWidth = 1;
-          pageCtx.beginPath();
-          pageCtx.arc(0, 0, s.r, 0, Math.PI * 2);
-          pageCtx.stroke();
-          const box = s.r * 1.15;
-          pageCtx.strokeRect(-box / 2, -box / 2, box, box);
-          pageCtx.rotate(Math.PI / 4);
-          pageCtx.strokeRect(-box / 2, -box / 2, box, box);
-          pageCtx.restore();
-        });
-
-        // 3. Pulsing Khettara vertical water-level nodes along side channels
-        const shafts = [pW * 0.04, pW * 0.96];
-        shafts.forEach((sx, idx) => {
-          pageCtx.strokeStyle = 'rgba(18, 43, 36, 0.08)';
-          pageCtx.lineWidth = 1;
-          pageCtx.beginPath();
-          pageCtx.moveTo(sx, 0);
-          pageCtx.lineTo(sx, pH);
-          pageCtx.stroke();
-
-          for (let d = 0; d < 4; d++) {
-            const py = ((t * 38 + d * (pH / 4) + idx * 110) % pH);
-            const pulse = 2.2 + Math.sin(t * 2.2 + d) * 0.8;
-            pageCtx.fillStyle = 'rgba(181, 142, 76, 0.32)';
-            pageCtx.beginPath();
-            pageCtx.arc(sx, pH - py, pulse, 0, Math.PI * 2);
-            pageCtx.fill();
-          }
-        });
-      }
-
-      function drawHeroFrame(t) {
-        if (!heroCtx) return;
-        heroCtx.clearRect(0, 0, hW, hH);
-
-        // Subtle architectural grid lines
-        heroCtx.strokeStyle = 'rgba(204, 233, 222, 0.06)';
-        heroCtx.lineWidth = 1;
-        for (let x = 0; x < hW; x += 64) {
-          heroCtx.beginPath();
-          heroCtx.moveTo(x, 0);
-          heroCtx.lineTo(x, hH);
-          heroCtx.stroke();
-        }
-        for (let y = 0; y < hH; y += 64) {
-          heroCtx.beginPath();
-          heroCtx.moveTo(0, y);
-          heroCtx.lineTo(hW, y);
-          heroCtx.stroke();
-        }
-
-        // Center of the Astrolabe / Clepsydra Dial
-        const cx = hW * 0.24;
-        const cy = hH * 0.54;
-        const baseR = Math.min(hW, hH) * 0.44;
-
-        // Pulsing water ripple ring from Tanast center
-        const rippleProgress = (t * 0.45) % 1;
-        heroCtx.strokeStyle = 'rgba(181, 142, 76, ' + (0.28 * (1 - rippleProgress)).toFixed(3) + ')';
-        heroCtx.lineWidth = 1.4;
-        heroCtx.beginPath();
-        heroCtx.arc(cx, cy, baseR * (0.28 + rippleProgress * 0.72), 0, Math.PI * 2);
-        heroCtx.stroke();
-
-        // Concentric calibrated rings
-        heroCtx.save();
-        heroCtx.translate(cx, cy);
-        heroCtx.rotate(t * 0.045);
-
-        heroCtx.strokeStyle = 'rgba(181, 142, 76, 0.24)';
-        heroCtx.lineWidth = 1.2;
-        heroCtx.beginPath();
-        heroCtx.arc(0, 0, baseR, 0, Math.PI * 2);
-        heroCtx.stroke();
-
-        // 24 Kharruba ticks
-        for (let i = 0; i < 24; i++) {
-          const ang = (i / 24) * Math.PI * 2;
-          const inner = i % 2 === 0 ? baseR - 14 : baseR - 7;
-          heroCtx.strokeStyle = i % 6 === 0 ? 'rgba(181, 142, 76, 0.48)' : 'rgba(204, 233, 222, 0.16)';
-          heroCtx.beginPath();
-          heroCtx.moveTo(Math.cos(ang) * inner, Math.sin(ang) * inner);
-          heroCtx.lineTo(Math.cos(ang) * baseR, Math.sin(ang) * baseR);
-          heroCtx.stroke();
-        }
-
-        // Counter-rotating Moroccan Khatam (8-pointed star)
-        heroCtx.rotate(-t * 0.09);
-        const sq = baseR * 0.62;
-        heroCtx.strokeStyle = 'rgba(181, 142, 76, 0.20)';
-        heroCtx.strokeRect(-sq / 2, -sq / 2, sq, sq);
-        heroCtx.rotate(Math.PI / 4);
-        heroCtx.strokeRect(-sq / 2, -sq / 2, sq, sq);
-        heroCtx.restore();
-
-        // Calibrated falling water droplets into the Tanast dial
-        for (let d = 0; d < 3; d++) {
-          const dropPhase = (t * 0.6 + d * 0.33) % 1;
-          const dy = cy - baseR * 0.5 + dropPhase * (baseR * 0.5);
-          heroCtx.fillStyle = 'rgba(255, 238, 216, ' + (0.45 * (1 - dropPhase)).toFixed(3) + ')';
-          heroCtx.beginPath();
-          heroCtx.arc(cx, dy, 2.2, 0, Math.PI * 2);
-          heroCtx.fill();
-        }
-
-        // Laminar hydraulic streamlines across the bottom third
-        const streamCount = activeRegime === 'khettara' ? 5 : 3;
-        for (let s = 0; s < streamCount; s++) {
-          const yBase = hH * (0.72 + s * 0.06);
-          heroCtx.beginPath();
-          heroCtx.strokeStyle = s === 0 ? 'rgba(181, 142, 76, 0.24)' : 'rgba(204, 233, 222, 0.12)';
-          heroCtx.lineWidth = s === 0 ? 1.4 : 1;
-          for (let x = 0; x <= hW; x += 24) {
-            const amp = activeRegime === 'tanast' ? 7 : 4;
-            const y = yBase + Math.sin(x * 0.012 + t * 1.1 + s * 1.3) * amp;
-            if (x === 0) heroCtx.moveTo(x, y);
-            else heroCtx.lineTo(x, y);
-          }
-          heroCtx.stroke();
-        }
-
-        // Update live Nuba / Kharruba readout
-        if (liveClockEl) {
-          const totalSec = Math.floor((t * 18) % 2700);
-          const mins = String(Math.floor(totalSec / 60)).padStart(2, '0');
-          const secs = String(totalSec % 60).padStart(2, '0');
-          const nuba = String(Math.floor((t * 18) / 2700) + 1).padStart(3, '0');
-          liveClockEl.textContent = 'نوبة: ' + nuba + ' · ' + mins + ':' + secs + ' دقيقة';
-        }
-      }
-
-      function tick(ts) {
-        if (!lastTs) lastTs = ts;
-        const dt = Math.min((ts - lastTs) / 1000, 0.05);
-        lastTs = ts;
-        if (!userPaused && tabActive && !reducedMotion) {
-          simTime += dt * speedMult;
-          drawPageLiving(simTime);
-          if (heroVisible) drawHeroFrame(simTime);
-        }
-        requestAnimationFrame(tick);
-      }
-
-      resizeAll();
-      drawPageLiving(0);
-      drawHeroFrame(0);
-      window.addEventListener('resize', resizeAll);
-
-      if ('IntersectionObserver' in window && hero) {
-        const io = new IntersectionObserver((entries) => {
-          heroVisible = entries[0].isIntersecting;
-        }, { threshold: 0.05 });
-        io.observe(hero);
-      }
-
-      document.addEventListener('visibilitychange', () => {
-        tabActive = !document.hidden;
-      });
-
-      requestAnimationFrame(tick);
-
-      if (motionBtn && motionLabel) {
-        motionBtn.addEventListener('click', () => {
-          userPaused = !userPaused;
-          motionLabel.textContent = userPaused ? 'تشغيل الآلة' : 'إيقاف الآلة';
-        });
-      }
-
-      if (headSlider && headValue) {
-        headSlider.addEventListener('input', () => {
-          speedMult = parseFloat(headSlider.value) || 1;
-          headValue.textContent = speedMult + '× ' + (speedMult === 1 ? 'قياسي' : speedMult > 1 ? 'صبيب مرتفع' : 'صبيب هادئ');
-        });
-      }
-
-      // 2. Regime Switcher in Hero Instrument Card
-      const regimes = {
-        tanast: {
-          title: 'التناست · سجلماسة وفجيج',
-          coords: '31.26°N, 4.26°W',
-          desc: 'طاسة نحاسية مثقوبة تغوص في الماء لقياس «النوبة» الزمنية بدقة، فتحوّل جريان الماء إلى عدالة زراعية موثقة في سجلات أمناء الماء.',
-          unit: '1 خَرّوبة = 45 د',
-          mech: 'غمر بالثقل',
-          src: 'فردان (2019)',
-          img: '/dist/images/news/islamic-water-clock-medieval.jpg',
-          quote: '«وتُقسَم المياهُ بالطاسةِ النحاسيةِ المثقوبة، فإذا غاصتْ تمّتِ النوبةُ بالعدلِ والقياس.»'
+      const eras = {
+        almoravid: {
+          title: 'عصر المرابطين والموحدين (القرن 11–12م)',
+          tag: 'MARRAKECH · SIJILMASSA',
+          desc: 'شهد هذا العصر تطوراً ملحوظاً في نظم إدارة المياه وتقنيات الري، حيث برز دور المؤسسات الدينية والوقفية في تنظيم الموارد المائية، مع توسع شبكات الخطارات والسواقي في مراكش والواحات.',
+          keys: ['نظام الخطارات', 'الأوقاف المائية', 'أمين الماء والنوبة']
         },
-        khettara: {
-          title: 'الخطّارة · حوز مراكش وتافيلالت',
-          coords: '31.62°N, 7.98°W',
-          desc: 'قنوات جوفية مائلة تنقل المياه من سفوح الجبال عبر آبار تهوية متتالية بالجاذبية وحدها، دون مضخات وبأقل نسبة تبخير.',
-          unit: 'انحدار 1.5‰',
-          mech: 'جريان جوفي',
-          src: 'فردان (2025)',
-          img: '/dist/images/articles/khettara-water-civilization.jpg',
-          quote: '«واستنبطوا لها المياهَ من بطونِ الأرضِ بسواقيَ غائرةٍ فتَسقي البساتينَ والجنان.»'
+        marinid: {
+          title: 'العصر المريني (القرن 13–14م)',
+          tag: 'FES · CLEPSYDRA',
+          desc: 'تميزت هذه الفترة بتطور كبير في الهندسة المائية، وانتشار السواقي والأحواض والحمامات في المدن الإسلامية الكبرى، وتأسيس ساعات مائية دقيقة في القرويين ومراكش مع تنظيم قانوني متقدم.',
+          keys: ['الساعة المائية', 'الحمامات والسواقي', 'تنظيم الحرف المائية']
         },
-        minjana: {
-          title: 'المنجانة · القرويين ومراكش',
-          coords: '34.06°N, 4.97°W',
-          desc: 'ساعة مائية معمارية ذات 24 كوة زمنية وصنجات نحاسية متوازنة لضبط أوقات الصلاة والعبادات والحصص المدينية.',
-          unit: '24 ساعة زمانية',
-          mech: 'عوامة وصنجات',
-          src: 'ابن الحباك / فردان',
-          img: '/dist/images/articles/water-clocks-collage-v1.jpg',
-          quote: '«ورُكّبتْ المنجانةُ ببيتِ الموقّت، تسقطُ الكُراتُ النحاسيةُ على رأسِ كلّ ساعةٍ بإتقانٍ بديع.»'
+        saadian: {
+          title: 'العصر السعدي (القرن 15–16م)',
+          tag: 'DRAA · TADLA · IRRIGATION',
+          desc: 'مرحلة تحولات عميقة في أنماط استغلال الموارد المائية، مع ظهور تحديات مناخية وسياسية أثرت على النظم المائية التقليدية، ومحاولات تكييف وابتكار في السواقي الكبرى ومزارع القصب.',
+          keys: ['تكييف النوبات', 'سواقي القصب', 'مواجهة الجفاف']
         }
       };
 
-      const regimeBtns = document.querySelectorAll('.regime-btn');
-      regimeBtns.forEach((btn) => {
+      const tabs = document.querySelectorAll('.era-tab');
+      const titleEl = document.getElementById('era-title');
+      const tagEl = document.getElementById('era-tag');
+      const descEl = document.getElementById('era-desc');
+      const k1 = document.getElementById('era-key1');
+      const k2 = document.getElementById('era-key2');
+      const k3 = document.getElementById('era-key3');
+
+      tabs.forEach((btn) => {
         btn.addEventListener('click', () => {
-          const key = btn.dataset.regime;
-          const r = regimes[key];
-          if (!r) return;
-          activeRegime = key;
-          regimeBtns.forEach((b) => {
-            b.className = 'regime-btn px-2.5 py-2 rounded-sm border border-light-outline bg-light-primary-container text-light-on-primary-container font-body text-label-md text-center transition-colors duration-state-change';
+          const data = eras[btn.dataset.era];
+          if (!data) return;
+          tabs.forEach((t) => {
+            t.classList.remove('bg-light-primary', 'text-light-on-primary');
+            t.classList.add('border', 'border-light-outline-variant', 'bg-light-surface-container-low', 'text-light-on-surface');
           });
-          btn.className = 'regime-btn px-2.5 py-2 rounded-sm bg-accent text-light-primary font-body text-label-md text-center transition-colors duration-state-change';
-          document.getElementById('regime-title').textContent = r.title;
-          document.getElementById('regime-coords').textContent = r.coords;
-          document.getElementById('regime-desc').textContent = r.desc;
-          document.getElementById('regime-unit').textContent = r.unit;
-          document.getElementById('regime-mech').textContent = r.mech;
-          document.getElementById('regime-src').textContent = r.src;
-          document.getElementById('regime-img').setAttribute('src', r.img);
-          document.getElementById('regime-quote').textContent = r.quote;
+          btn.classList.add('bg-light-primary', 'text-light-on-primary');
+          btn.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface-container-low', 'text-light-on-surface');
+          titleEl.textContent = data.title;
+          tagEl.textContent = data.tag;
+          descEl.textContent = data.desc;
+          k1.textContent = data.keys[0];
+          k2.textContent = data.keys[1];
+          k3.textContent = data.keys[2];
         });
       });
 
-      // 3. Hydraulic Cross-Section Stage Switcher
-      const stages = {
-        mountain: {
-          badge: 'المرحلة 01 · الخزان الجبلي',
-          elev: '3,200 m · EPSG:4326',
-          title: 'الجبل كخزان مائي استراتيجي (أدرار)',
-          desc: 'تختزن قمم الأطلس الكبير الثلوج شتاءً وتغذي عيون وأودية زيز ودرعة وتانسيفت، وهي المنطلق الطبيعي لكل العمران الواحي بالمغرب الوسيط.',
-          ref: 'وثيقة: الإدريسي، نزهة المشتاق · أطروحة 2025',
-          quote: '«ومن جبالِ درنَ تنحدرُ العيونُ والأوديةُ الكبارُ التي عليها مدارُ العُمرانِ في الحوزِ وبلادِ القِبلة.»',
-          link: '/articles/',
-          dotId: 'svg-dot-mountain'
-        },
-        khettara: {
-          badge: 'المرحلة 02 · النقل الجوفي',
-          elev: '980 m · انحدار 1.5‰',
-          title: 'الخطّارة الجوفية (أنجقة)',
-          desc: 'قنوات محفورة تحت الأرض بآبار تهوية وصيانة متتابعة، تنقل الماء من الفرشة الجوفية عند قدم الجبل إلى البساتين دون تبخير.',
-          ref: 'وثيقة: البكري، المسالك والممالك · أطروحة 2025',
-          quote: '«حفظت وثائق تافيلالت مصطلح (أنجقة) دلالةً على جهد الجماعة في شق القنوات الجوفية.»',
-          link: '/atlas/',
-          dotId: 'svg-dot-khettara'
-        },
-        clepsydra: {
-          badge: 'المرحلة 03 · قياس الزمن المائي',
-          elev: '450 m · 1 خَرّوبة = 45 د',
-          title: 'التناست والمنجانة (حساب النوبة)',
-          desc: 'تُضبط حصة كل بستان وساقية بغوص الطاسة النحاسية المثقوبة، فتغدو الفيزياء الهيدروليكية ضمانة للعدالة الاجتماعية.',
-          ref: 'وثيقة: نوازل السقي والأوقاف · فردان (2019)',
-          quote: '«فإذا غاصتِ الطاسةُ تمّتِ النوبةُ وانتقلَ السقيُ إلى الحقلِ الذي يليه بالعدلِ والقياس.»',
-          link: '/scientists/',
-          dotId: 'svg-dot-clepsydra'
-        },
-        oasis: {
-          badge: 'المرحلة 04 · التعمير والاستقرار',
-          elev: '310 m · سجلماسة ودرعة',
-          title: 'الواحة والتشكّل العمراني',
-          desc: 'ينتج عن التقاء الجبل والخطارة والتناست نظام عمراني متكامل تحكمه مؤسسات «الجماعة» و«أمين الماء» وتدوين العقود المائية.',
-          ref: 'تفسير حديث: فردان (2025)، أطروحة الدكتوراه',
-          quote: '«تحكّم الماءُ في انتشار القبائل واستقرارها بالجنوب الشرقي وبلاد القبلة طوال العصر الوسيط.»',
-          link: '/atlas/',
-          dotId: 'svg-dot-oasis'
-        }
-      };
-
-      const stageBtns = document.querySelectorAll('.stage-btn');
-      const dotIds = ['svg-dot-mountain', 'svg-dot-khettara', 'svg-dot-clepsydra', 'svg-dot-oasis'];
-      stageBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const item = stages[btn.dataset.stage];
-          if (!item) return;
-          stageBtns.forEach((b) => {
-            b.className = 'stage-btn px-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md transition-colors duration-state-change';
-          });
-          btn.className = 'stage-btn px-3 py-2 rounded-sm bg-light-primary text-light-on-primary font-body text-label-md transition-colors duration-state-change';
-          document.getElementById('stage-badge').textContent = item.badge;
-          document.getElementById('stage-elev').textContent = item.elev;
-          document.getElementById('stage-title').textContent = item.title;
-          document.getElementById('stage-desc').textContent = item.desc;
-          document.getElementById('stage-ref').textContent = item.ref;
-          document.getElementById('stage-quote').textContent = item.quote;
-          document.getElementById('stage-link').setAttribute('href', item.link);
-          dotIds.forEach((id) => {
-            const el = document.getElementById(id);
-            if (!el) return;
-            if (id === item.dotId) {
-              el.setAttribute('r', '8');
-              el.setAttribute('fill', '#B58E4C');
-              el.setAttribute('stroke', '#001610');
-            } else {
-              el.setAttribute('r', '6');
-              el.setAttribute('fill', '#FFFFFF');
-              el.setAttribute('stroke', '#122B24');
-            }
-          });
-        });
-      });
-
-      // 4. Studies Category Filter
-      const filterBtns = document.querySelectorAll('.study-filter-btn');
-      const studyCards = document.querySelectorAll('.study-card');
-      filterBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const cat = btn.dataset.filter;
-          filterBtns.forEach((b) => {
-            b.className = 'study-filter-btn px-3 py-1.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md transition-colors duration-state-change';
-          });
-          btn.className = 'study-filter-btn px-3 py-1.5 rounded-sm bg-light-primary text-light-on-primary font-body text-label-md transition-colors duration-state-change';
-          studyCards.forEach((card) => {
-            if (cat === 'all' || card.dataset.cat === cat) {
-              card.classList.remove('hidden');
-            } else {
-              card.classList.add('hidden');
-            }
-          });
-        });
-      });
-
-      // 5. Hydro-Lexicon Switcher
-      const lexicon = {
-        tanast: {
-          root: 'الجذر: اصطلاح هيدروليكي وسيطي',
-          title: 'التناست / تطاست — الطاسة المثقوبة لقياس الزمن',
-          body: 'إناء نحاسي معاير مثقوب القاعدة يطفو في حوض مائي ويمتلئ تدريجياً ليغرق في زمن محدد، ويُستعمل لتقسيم حصص الري بين الفلاحين بالعدل والقياس.',
-          region: 'التوطين: سجلماسة، درعة، وفجيج',
-          source: 'وثيقة: نوازل السقي · فردان (2019)',
-          gloss: '«يُقاسُ زمانُ النوبةِ بغوصِ الطاسةِ النحاسية، فلا يَحيفُ ساقٍ على جارهِ في قليلٍ ولا كثير.»'
-        },
-        anjqa: {
-          root: 'الجذر: مصطلح هندسي واحي',
-          title: 'أنجقة والخطّارة — القنوات الجوفية المائلة',
-          body: 'نظام هندسي لنقل المياه الجوفية من سفوح الجبال عبر أنفاق تحت أرضية تتخللها آبار للتهوية والصيانة، لتخرج المياه إلى السطح دون مضخات وبأقل تبخير.',
-          region: 'التوطين: حوز مراكش، تافيلالت، وتوات',
-          source: 'وثيقة: البكري والإدريسي · أطروحة 2025',
-          gloss: '«حفظت وثائق تافيلالت مصطلح (أنجقة) دلالةً على جهد الجماعة في شق القنوات وحماية الحرم المائي للواحة.»'
-        },
-        kharruba: {
-          root: 'الجذر: وحدة قياس مائية وزمنية',
-          title: 'الخَرّوبة والنوبة — تقنين الحصص المائية',
-          body: 'وحدة زمنية وكمية مضبوطة تُحسب بها حصة الفدان والبستان من الساقية أو العين، وتُدوَّن في سجلات أمناء الماء والوقفيات لضمان استدامة التوزيع عبر الأجيال.',
-          region: 'التوطين: فجيج، فاس، وسوس',
-          source: 'وثيقة: سجلات أمناء الماء',
-          gloss: '«تتحوّل الخرّوبة في الواحة إلى عملة اجتماعية وعقارية تُباع وتُورّث وتُوقف على المساجد والزوايا.»'
-        },
-        ighzer: {
-          root: 'الجذر: طبونيميا أمازيغية جبلية',
-          title: 'إيغزر وتيزي — ذاكرة الماء في الجبل',
-          body: 'أسماء الأماكن الجبلية التي تشير إلى المجرى المائي العميق (إيغزر) والممر الجبلي الفاصل بين الأحواض (تيزي)، وتُستخدم في الخرائط التاريخية لتتبع الاستيطان.',
-          region: 'التوطين: الأطلس الكبير، الأطلس الصغير، والأطلس المتوسط',
-          source: 'وثيقة: أطلس الطبونميا · ArcGIS',
-          gloss: '«قراءة الطبونميا المائية تكشف خريطة السقي القديمة حتى في المناطق التي جفّت عيونها أو تغيّرت مساراتها.»'
-        }
-      };
-
-      const lexBtns = document.querySelectorAll('.lex-btn');
-      lexBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const item = lexicon[btn.dataset.lex];
-          if (!item) return;
-          lexBtns.forEach((b) => {
-            b.className = 'lex-btn px-3 py-1.5 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md transition-colors duration-state-change';
-          });
-          btn.className = 'lex-btn px-3 py-1.5 rounded-sm bg-light-primary text-light-on-primary font-body text-label-md transition-colors duration-state-change';
-          document.getElementById('lex-root').textContent = item.root;
-          document.getElementById('lex-title').textContent = item.title;
-          document.getElementById('lex-body').textContent = item.body;
-          document.getElementById('lex-region').textContent = item.region;
-          document.getElementById('lex-source').textContent = item.source;
-          document.getElementById('lex-gloss').textContent = item.gloss;
-        });
-      });
-
-      // 6. Copy APA Citation
-      const copyBtn = document.getElementById('copy-home-apa');
-      const copyLabel = document.getElementById('copy-home-apa-label');
+      const copyBtn = document.getElementById('copy-scholar-citation');
+      const copyLabel = document.getElementById('copy-citation-label');
       if (copyBtn && copyLabel) {
         copyBtn.addEventListener('click', () => {
           const apa = 'Fardane, A. (2025). الماء والتعمير بالمغرب الوسيط: الجنوب الشرقي وبلاد القبلة [Water and Urbanization in Medieval Morocco]. جامعة القاضي عياض بمراكش. https://orcid.org/0009-0007-1033-7415';
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(apa).catch(() => {});
           }
-          copyLabel.textContent = 'تم نسخ الاستشهاد ✓';
+          copyLabel.textContent = 'تم نسخ الاستشهاد الأكاديمي ✓';
           setTimeout(() => {
-            copyLabel.textContent = 'نسخ الاستشهاد (APA)';
+            copyLabel.textContent = 'نسخ الاستشهاد الأكاديمي (APA)';
           }, 2200);
         });
       }
