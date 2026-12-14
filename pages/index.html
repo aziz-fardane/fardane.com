@@ -756,12 +756,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
             </div>
 
-            <div class="bg-light-primary-container text-light-on-primary-container rounded p-3.5 flex flex-col gap-1.5">
-              <span class="font-mono text-mono-sm text-light-secondary-container">GEOJSON FEATURE SNIPPET</span>
-              <code id="topo-geojson" class="font-mono text-mono-sm text-light-on-primary break-all" dir="ltr">
-                {&#34;type&#34;:&#34;Feature&#34;,&#34;properties&#34;:{&#34;toponym&#34;:&#34;Agdal&#34;,&#34;era&#34;:&#34;Almohad&#34;},&#34;geometry&#34;:{&#34;type&#34;:&#34;Point&#34;,&#34;coordinates&#34;:[-7.9810,31.5955]}}
-              </code>
-            </div>
           </aside>
         </div>
       </section>
@@ -1629,7 +1623,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const topoLayer = document.getElementById('topo-layer');
       const topoEtymology = document.getElementById('topo-etymology');
       const topoSource = document.getElementById('topo-source');
-      const topoGeojson = document.getElementById('topo-geojson');
 
       topoCards.forEach((card) => {
         card.addEventListener('click', () => {
@@ -1647,7 +1640,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           topoLayer.textContent = item.layer;
           topoEtymology.textContent = item.etymology;
           topoSource.textContent = item.source;
-          topoGeojson.textContent = item.geojson;
         });
       });
 
