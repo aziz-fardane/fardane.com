@@ -198,33 +198,111 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 <body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
   <!-- Institutional Top Header (Exact Shell Parity) -->
-  <header class="bg-light-primary-container text-light-on-primary border-b border-light-outline-variant relative z-20">
-    <div class="max-w-[1280px] mx-auto px-6 py-4 flex items-center justify-between gap-6">
-      <div class="flex items-center gap-4">
+  <header class="bg-light-primary-container text-light-on-primary border-b border-light-outline-variant relative z-30">
+    <div class="max-w-[1280px] mx-auto px-6 py-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4 min-w-0">
         <div class="w-10 h-10 rounded-sm border border-light-secondary bg-light-primary flex items-center justify-center shrink-0">
           <span class="material-symbols-outlined text-title-lg text-light-secondary-container" aria-hidden="true">account_balance</span>
         </div>
-        <div class="flex flex-col">
+        <div class="flex flex-col min-w-0">
           <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-primary">د. عزيز فردان · الماء في تاريخ المغرب الوسيط</span>
           <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-primary-container">ARCHIVE F.01 · WATER &amp; SETTLEMENT · MOROCCO</span>
         </div>
       </div>
 
-      <nav aria-label="التنقل الرئيسي" class="hidden lg:flex items-center gap-5">
-        <a href="/" aria-current="page" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary border-b-2 border-accent pb-1">الرئيسية</a>
-        <a href="/articles/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">أبحاث ومقالات</a>
-        <a href="/archive/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">الأرشيف الرقمي</a>
-        <a href="/publications/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">المستجدات</a>
-        <a href="/scientists/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">علماء الماء</a>
-        <a href="/services/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">الخدمات</a>
-        <a href="/about/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">السيرة الذاتية</a>
+      <nav aria-label="التنقل الرئيسي" class="hidden xl:flex items-center gap-1">
+        <a href="/" aria-current="page" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary border-b-2 border-accent px-2 py-1">الرئيسية</a>
+
+        <div class="relative group">
+          <button type="button" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change px-2 py-1 inline-flex items-center gap-1" aria-haspopup="true" aria-expanded="false" data-nav-toggle>
+            المقالات
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">expand_more</span>
+          </button>
+          <div class="absolute right-0 top-full mt-2 w-64 bg-light-primary-container border border-light-outline-variant rounded-sm shadow-lg py-2 hidden group-hover:block group-focus-within:block z-40" data-nav-menu>
+            <a href="/articles/" class="block px-4 py-2 font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary hover:bg-light-primary/40">الأبحاث والمقالات</a>
+            <a href="/publications/" class="block px-4 py-2 font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary hover:bg-light-primary/40">خزانة الماء (المستجدات)</a>
+            <a href="/events/" class="block px-4 py-2 font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary hover:bg-light-primary/40">الأحداث الأكاديمية</a>
+            <a href="/riad-andalus/" class="block px-4 py-2 font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary hover:bg-light-primary/40">الرياض والبيت الأندلسي</a>
+            <a href="/riad-stay/" class="block px-4 py-2 font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary hover:bg-light-primary/40">دار الماء</a>
+          </div>
+        </div>
+
+        <div class="relative group">
+          <button type="button" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change px-2 py-1 inline-flex items-center gap-1" aria-haspopup="true" aria-expanded="false" data-nav-toggle>
+            الأرشيف
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">expand_more</span>
+          </button>
+          <div class="absolute right-0 top-full mt-2 w-64 bg-light-primary-container border border-light-outline-variant rounded-sm shadow-lg py-2 hidden group-hover:block group-focus-within:block z-40" data-nav-menu>
+            <a href="/archive/" class="block px-4 py-2 font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary hover:bg-light-primary/40">الأرشيف الرقمي</a>
+            <a href="/atlas/" class="block px-4 py-2 font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary hover:bg-light-primary/40">الأطلس التاريخي</a>
+            <a href="/manuscripts/" class="block px-4 py-2 font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary hover:bg-light-primary/40">المخطوطات والوثائق</a>
+            <a href="/timeline/" class="block px-4 py-2 font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary hover:bg-light-primary/40">خط الزمن</a>
+          </div>
+        </div>
+
+        <a href="/scientists/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change px-2 py-1">علماء الماء</a>
+
+        <div class="relative group">
+          <button type="button" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change px-2 py-1 inline-flex items-center gap-1" aria-haspopup="true" aria-expanded="false" data-nav-toggle>
+            الخدمات
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">expand_more</span>
+          </button>
+          <div class="absolute right-0 top-full mt-2 w-60 bg-light-primary-container border border-light-outline-variant rounded-sm shadow-lg py-2 hidden group-hover:block group-focus-within:block z-40" data-nav-menu>
+            <a href="/services/" class="block px-4 py-2 font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary hover:bg-light-primary/40">الخدمات البحثية</a>
+            <a href="/consultation/" class="block px-4 py-2 font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary hover:bg-light-primary/40">جلسة تشخيص بحثية</a>
+          </div>
+        </div>
+
+        <div class="relative group">
+          <button type="button" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change px-2 py-1 inline-flex items-center gap-1" aria-haspopup="true" aria-expanded="false" data-nav-toggle>
+            عن الموقع
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">expand_more</span>
+          </button>
+          <div class="absolute left-0 top-full mt-2 w-64 bg-light-primary-container border border-light-outline-variant rounded-sm shadow-lg py-2 hidden group-hover:block group-focus-within:block z-40" data-nav-menu>
+            <a href="/about/" class="block px-4 py-2 font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary hover:bg-light-primary/40">السيرة الذاتية</a>
+            <a href="/contact/" class="block px-4 py-2 font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary hover:bg-light-primary/40">التواصل</a>
+            <a href="/uca/" class="block px-4 py-2 font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary hover:bg-light-primary/40">جامعة القاضي عياض</a>
+            <a href="/editorial-policy/" class="block px-4 py-2 font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary hover:bg-light-primary/40">السياسة التحريرية</a>
+          </div>
+        </div>
+
+        <a href="/search/" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change px-2 py-1 inline-flex items-center gap-1" aria-label="البحث">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">search</span>
+          <span>بحث</span>
+        </a>
       </nav>
 
-      <div class="flex items-center gap-3">
-        <a href="/contact/" class="px-3 py-1.5 rounded-sm border border-light-outline text-light-on-primary-container hover:text-light-on-primary font-body text-label-md transition-colors duration-state-change">
+      <div class="flex items-center gap-2">
+        <a href="/contact/" class="hidden md:inline-flex px-3 py-1.5 rounded-sm border border-light-outline text-light-on-primary-container hover:text-light-on-primary font-body text-label-md transition-colors duration-state-change">
           اتصل بالباحث
         </a>
+        <button type="button" class="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm border border-light-outline text-light-on-primary" aria-controls="mobile-site-nav" aria-expanded="false" aria-label="فتح القائمة" id="mobile-nav-toggle">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
       </div>
+    </div>
+
+    <div id="mobile-site-nav" class="xl:hidden hidden border-t border-light-outline-variant bg-light-primary-container">
+      <nav aria-label="التنقل الرئيسي للموبايل" class="max-w-[1280px] mx-auto px-6 py-4 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
+        <a href="/" aria-current="page" class="py-2 font-body text-label-lg text-light-on-primary border-r-2 border-accent pr-3">الرئيسية</a>
+        <a href="/articles/" class="py-2 font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary">الأبحاث والمقالات</a>
+        <a href="/publications/" class="py-2 font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary">خزانة الماء (المستجدات)</a>
+        <a href="/archive/" class="py-2 font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary">الأرشيف الرقمي</a>
+        <a href="/atlas/" class="py-2 font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary">الأطلس التاريخي</a>
+        <a href="/manuscripts/" class="py-2 font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary">المخطوطات والوثائق</a>
+        <a href="/scientists/" class="py-2 font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary">علماء الماء</a>
+        <a href="/timeline/" class="py-2 font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary">خط الزمن</a>
+        <a href="/events/" class="py-2 font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary">الأحداث الأكاديمية</a>
+        <a href="/services/" class="py-2 font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary">الخدمات البحثية</a>
+        <a href="/consultation/" class="py-2 font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary">جلسة تشخيص بحثية</a>
+        <a href="/about/" class="py-2 font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary">السيرة الذاتية</a>
+        <a href="/contact/" class="py-2 font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary">التواصل</a>
+        <a href="/uca/" class="py-2 font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary">جامعة القاضي عياض</a>
+        <a href="/editorial-policy/" class="py-2 font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary">السياسة التحريرية</a>
+        <a href="/riad-andalus/" class="py-2 font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary">الرياض والبيت الأندلسي</a>
+        <a href="/riad-stay/" class="py-2 font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary">دار الماء</a>
+        <a href="/search/" class="py-2 font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary">بحث</a>
+      </nav>
     </div>
   </header>
 
@@ -959,4 +1037,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
+<script>
+(function(){
+  var btn = document.getElementById('mobile-nav-toggle');
+  var panel = document.getElementById('mobile-site-nav');
+  if(btn && panel){
+    btn.addEventListener('click', function(){
+      var open = !panel.classList.contains('hidden');
+      panel.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!open));
+      btn.setAttribute('aria-label', open ? 'فتح القائمة' : 'إغلاق القائمة');
+    });
+  }
+  document.querySelectorAll('[data-nav-toggle]').forEach(function(b){
+    b.addEventListener('click', function(e){
+      var menu = b.parentElement.querySelector('[data-nav-menu]');
+      if(!menu) return;
+      var isOpen = !menu.classList.contains('hidden');
+      document.querySelectorAll('[data-nav-menu]').forEach(function(m){ if(m!==menu){ m.classList.add('hidden'); var t=m.parentElement.querySelector('[data-nav-toggle]'); if(t) t.setAttribute('aria-expanded','false'); }});
+      menu.classList.toggle('hidden');
+      b.setAttribute('aria-expanded', String(!isOpen));
+      e.preventDefault();
+    });
+  });
+  document.addEventListener('click', function(e){
+    if(e.target.closest('[data-nav-toggle]') || e.target.closest('[data-nav-menu]')) return;
+    document.querySelectorAll('[data-nav-menu]').forEach(function(m){ m.classList.add('hidden'); var t=m.parentElement.querySelector('[data-nav-toggle]'); if(t) t.setAttribute('aria-expanded','false'); });
+  });
+})();
+</script>
 </body></html>
