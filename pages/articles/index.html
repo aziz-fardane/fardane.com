@@ -171,35 +171,39 @@ permalink: /articles/
                         <a href="{{ '/articles/' | relative_url }}">عرض جميع الدراسات</a>
                     </p>
 
-                    {% if paginator.total_pages > 1 %}
-                    <nav class="ar-pager" aria-label="تصفح الصفحات">
+                                        {% if paginator.total_pages > 1 %}
+                    <nav class="ar-pager" aria-label="ØªØ±Ù‚ÙŠÙ… ØµÙØ­Ø§Øª Ø§Ù„Ù…Ù‚Ø§Ù„Ø§Øª">
                         {% if paginator.previous_page %}
-                        <a href="{{ paginator.previous_page_path | relative_url }}" aria-label="السابق">
+                        <a href="{{ paginator.previous_page_path | relative_url }}" rel="prev" aria-label="Ø§Ù„ØµÙØ­Ø© Ø§Ù„Ø³Ø§Ø¨Ù‚Ø©">
                             <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                            <span>Ø§Ù„Ø³Ø§Ø¨Ù‚</span>
                         </a>
                         {% else %}
-                        <span class="is-disabled" aria-hidden="true"><i class="fas fa-chevron-right"></i></span>
+                        <span class="is-disabled" aria-disabled="true"><i class="fas fa-chevron-right" aria-hidden="true"></i><span>Ø§Ù„Ø³Ø§Ø¨Ù‚</span></span>
                         {% endif %}
+
+                        <span class="ar-pager-meta">ØµÙØ­Ø© {{ paginator.page }} Ù…Ù† {{ paginator.total_pages }}</span>
 
                         {% for page in (1..paginator.total_pages) %}
                             {% if page == paginator.page %}
-                            <span class="is-current" aria-current="page">{{ page }}</span>
+                            <span class="is-current" aria-current="page" aria-label="Ø§Ù„ØµÙØ­Ø© {{ page }} (Ø§Ù„Ø­Ø§Ù„ÙŠØ©)">{{ page }}</span>
                             {% elsif page == 1 %}
-                            <a href="{{ '/articles/' | relative_url }}">{{ page }}</a>
+                            <a href="{{ '/articles/' | relative_url }}" aria-label="Ø§Ù„ØµÙØ­Ø© 1">{{ page }}</a>
                             {% else %}
-                            <a href="{{ site.paginate_path | relative_url | replace: ':num', page }}">{{ page }}</a>
+                            <a href="{{ site.paginate_path | relative_url | replace: ':num', page }}" aria-label="Ø§Ù„ØµÙØ­Ø© {{ page }}">{{ page }}</a>
                             {% endif %}
                         {% endfor %}
 
                         {% if paginator.next_page %}
-                        <a href="{{ paginator.next_page_path | relative_url }}" aria-label="التالي">
+                        <a href="{{ paginator.next_page_path | relative_url }}" rel="next" aria-label="Ø§Ù„ØµÙØ­Ø© Ø§Ù„ØªØ§Ù„ÙŠØ©">
+                            <span>Ø§Ù„ØªØ§Ù„ÙŠ</span>
                             <i class="fas fa-chevron-left" aria-hidden="true"></i>
                         </a>
                         {% else %}
-                        <span class="is-disabled" aria-hidden="true"><i class="fas fa-chevron-left"></i></span>
+                        <span class="is-disabled" aria-disabled="true"><span>Ø§Ù„ØªØ§Ù„ÙŠ</span><i class="fas fa-chevron-left" aria-hidden="true"></i></span>
                         {% endif %}
                     </nav>
-                    {% endif %}
+                    {% endif %}%}
                 </div>
 
                 <aside class="ar-side">
