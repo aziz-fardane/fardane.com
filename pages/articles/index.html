@@ -1,441 +1,459 @@
 ---
-layout: default
-page_schema: true
-title: مدونة الدراسات التاريخية والمائية
-description: مدونة علمية متخصصة في تاريخ النظم المائية والعمران في المغرب الوسيط
-seo_description: "أبحاث ومقالات محكّمة في تاريخ الماء والنظم المائية والعمران بالمغرب الوسيط: الخطّارة، النواعير، المدن، الواحات، والمصادر التاريخية."
-keywords: "تاريخ الماء في المغرب, النظم المائية, العمران والماء, مقالات تاريخية, حضارة الماء, Water history Morocco, histoire de l'eau Maroc"
-image: /dist/images/profile.jpg
-last_modified_at: 2026-12-01
+layout: null
 permalink: /articles/
+last_modified_at: 2026-12-17
+title: "مدونة الدراسات التاريخية والمائية — د. عزيز فردان"
+description: "صفحة المقالات من تصميم Stitch."
 ---
-
-<div class="ar-root id-palette-a">
-
-    <header class="ar-hero">
-        <div class="ar-wrap ar-hero-inner">
-            <p class="ar-kicker">ARCHIVE · PL. 05 · RESEARCH NOTES</p>
-            <h1 class="ar-title">أبحاث ومقالات في <span>تاريخ الماء والعمران</span></h1>
-            <p class="ar-lede">
-                دراسات محكّمة في تاريخ النظم المائية والعمران بالمغرب الوسيط،
-                من الخطّارة والناعورة إلى المدينة والواحة: <b>نصوص، وثائق، وقراءات تاريخية</b>.
-            </p>
-
-            <form class="ar-search" action="/search/" method="get" role="search">
-                <label class="sr-only" for="searchInput">ابحث في المدونة</label>
-                <input type="text" name="query" id="searchInput" placeholder="ابحث في المدونة عن موضوع معين...">
-                <button type="submit" aria-label="بحث">
-                    <i class="fas fa-search" aria-hidden="true"></i>
-                </button>
-            </form>
-            <a class="ar-timeline-link" href="{{ '/timeline/' | relative_url }}" style="display:inline-block;margin-top:.8rem;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--id-brass,#a67a2e);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:.15rem">خط الزمن ←</a>
-        </div>
-    </header>
-
-    <div class="ar-main">
-        <div class="ar-wrap">
-            <div class="ar-grid" data-article-index>
-
-                <div class="ar-main-col">
-                    <article class="ar-feature">
-                        <div class="ar-feature-body">
-                            <p class="ar-feature-kicker"><b>STANDALONE STUDY</b> · UCA 01</p>
-                            <h2 class="ar-feature-title">
-                                <a href="{{ '/uca/' | relative_url }}">لمحة عن جامعة القاضي عياض: من الإرث المرابطي إلى الجامعة الحديثة</a>
-                            </h2>
-                            <p class="ar-feature-excerpt">
-                                دراسة تاريخية لنشأة جامعة القاضي عياض وتطورها، من الإرث المرابطي إلى الجامعة الحديثة،
-                                مع تسليط الضوء على دور القاضي عياض وجامع ابن يوسف.
-                            </p>
-                            <ul class="ar-feature-meta">
-                                <li><i class="far fa-folder" aria-hidden="true"></i> تاريخ المؤسسات</li>
-                                <li><i class="far fa-clock" aria-hidden="true"></i> قراءة 10 دقائق</li>
-                                <li><i class="fas fa-location-dot" aria-hidden="true"></i> مراكش · 514هـ — 1978</li>
-                            </ul>
-                            <a class="ar-read" href="{{ '/uca/' | relative_url }}">
-                                قراءة الدراسة
-                                <i class="fas fa-arrow-left" aria-hidden="true"></i>
-                            </a>
-                        </div>
-                        <figure class="ar-feature-fig">
-                            <img src="{{ site.data.manifest['dist/images/uca/ben-toumart.jpeg'] | default: '/dist/images/uca/ben-toumart.jpeg' }}" alt="الإرث الفكري المرابطي والموحدي" width="1024" height="1536" loading="lazy">
-                        </figure>
-                    </article>
-
-                    <div class="ar-section-head">
-                        <h2 class="ar-section-title">جميع المقالات</h2>
-                        <p class="ar-section-code">PL. 05 · {{ site.posts.size }} STUDIES</p>
-                    </div>
-
-                    <nav class="ar-filterbar" id="arFilterBar" aria-label="تصفية الدراسات حسب الموضوع">
-                        <span class="ar-filterbar-label">تصفح حسب الموضوع</span>
-                        <div class="ar-filterbar-chips">
-                            <a class="ar-chip is-active" href="{{ '/articles/' | relative_url }}" aria-controls="arList">الكل</a>
-                            {% assign filter_cats = site.categories | sort %}
-                            {% assign _seen_cats = "" | split: "" %}
-                            {% for _pair in filter_cats %}{% assign _seen_cats = _seen_cats | push: _pair[0] %}{% endfor %}
-                            {% comment %}Most posts use the singular `category` key; include them in the same filter.{% endcomment %}
-                            {% for _p in site.posts %}
-                            {% if _p.category %}
-                            {% unless _seen_cats contains _p.category %}
-                            {% assign _new_pair = _p.category | split: '|' %}
-                            {% assign filter_cats = filter_cats | push: _new_pair %}
-                            {% assign _seen_cats = _seen_cats | push: _p.category %}
-                            {% endunless %}
-                            {% endif %}
-                            {% endfor %}
-                            {% for category in filter_cats %}
-                            <a class="ar-chip" href="{{ '/articles/' | relative_url }}?cat={{ category[0] | uri_escape }}" aria-controls="arList">{{ category[0] | replace: "-", " " }}</a>
-                            {% endfor %}
-                        </div>
-                        <p class="ar-filter-status" id="arFilterStatus" role="status"></p>
-                        <noscript>
-                            <p class="ar-filter-status">التصفية الفورية تتطلّب تفعيل JavaScript؛ جميع الدراسات معروضة أدناه.</p>
-                        </noscript>
-                    </nav>
-
-                    {% comment %}Fall back to every post when pagination is not configured.{% endcomment %}
-                    {% assign ar_posts = paginator.posts %}
-                    {% unless ar_posts %}{% assign ar_posts = site.posts %}{% endunless %}
-
-                    <div class="ar-list" id="arList">
-                        {% for post in ar_posts %}
-                        {% assign _cat = post.categories | first | default: post.category %}
-                        {% assign _rt = post.reading_time %}
-                        {% unless _rt %}
-                            {% assign _w = post.content | strip_html | number_of_words %}
-                            {% assign _rt = _w | plus: 179 | divided_by: 180 | at_least: 1 %}
-                        {% endunless %}
-                        {% assign _n = paginator.page | default: 1 | minus: 1 | times: paginator.per_page | plus: forloop.index %}
-                        {% assign _key = post.thumbnail | remove_first: '/' %}
-
-                        {% assign _cats = post.categories %}
-                        {% unless _cats.size > 0 %}{% if post.category %}{% assign _cats = post.category | split: '|' %}{% endif %}{% endunless %}
-                        <article class="ar-item" data-tags="{{ post.tags | join: '|' | escape }}" data-cats="{{ _cats | join: '|' | escape }}" data-terms="{{ post.taxonomy | join: '|' | escape }}">
-                            <div class="ar-num" aria-hidden="true">{% if _n < 10 %}0{% endif %}{{ _n }}</div>
-
-                            <a class="ar-thumb{% unless post.thumbnail %} is-plain{% endunless %}" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
-                                {% if post.thumbnail %}
-                                {% include picture.html src=post.thumbnail alt=post.title %}
-                                {% endif %}
-                            </a>
-
-                            <div class="ar-item-body">
-                                {% if post.tags.size > 0 %}
-                                <ul class="ar-tags">
-                                    {% for tag in post.tags limit:3 %}
-                                    <li><a href="{{ '/articles/' | relative_url }}?tag={{ tag | uri_escape }}">{{ tag | replace: '-', ' ' }}</a></li>
-                                    {% endfor %}
-                                </ul>
-                                {% endif %}
-
-                                <h3 class="ar-item-title">
-                                    <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-                                </h3>
-
-                                <div class="ar-meta">
-                                    <span>
-                                        <i class="far fa-calendar-alt" aria-hidden="true"></i>
-                                        {% include arabic-date.html date=post.date %}
-                                    </span>
-                                    {% if _cat %}
-                                    <span>
-                                        <i class="far fa-folder" aria-hidden="true"></i>
-                                        {{ _cat | replace: '-', ' ' }}
-                                    </span>
-                                    {% endif %}
-                                    <span>
-                                        <i class="far fa-clock" aria-hidden="true"></i>
-                                        {{ _rt }} دقيقة
-                                    </span>
-                                    {% if post.alt_url %}
-                                    <span class="ar-lang">
-                                        <a href="{{ post.alt_url | relative_url }}" hreflang="en" lang="en" aria-label="English version">EN</a>
-                                    </span>
-                                    {% endif %}
-                                </div>
-
-                                <p class="ar-excerpt">{{ post.description | strip_html | truncate: 180 }}</p>
-
-                                <a class="ar-read" href="{{ post.url | relative_url }}">
-                                    قراءة الدراسة
-                                    <i class="fas fa-arrow-left" aria-hidden="true"></i>
-                                </a>
-                            </div>
-                        </article>
-                        {% endfor %}
-                    </div>
-
-                    <p class="ar-empty" id="arEmpty" hidden>
-                        لا توجد دراسات منشورة في هذا الموضوع بعد.
-                        <a href="{{ '/articles/' | relative_url }}">عرض جميع الدراسات</a>
-                    </p>
-
-                                        {% if paginator.total_pages > 1 %}
-                    <nav class="ar-pager" aria-label="ØªØ±Ù‚ÙŠÙ… ØµÙØ­Ø§Øª Ø§Ù„Ù…Ù‚Ø§Ù„Ø§Øª">
-                        {% if paginator.previous_page %}
-                        <a href="{{ paginator.previous_page_path | relative_url }}" rel="prev" aria-label="Ø§Ù„ØµÙØ­Ø© Ø§Ù„Ø³Ø§Ø¨Ù‚Ø©">
-                            <i class="fas fa-chevron-right" aria-hidden="true"></i>
-                            <span>Ø§Ù„Ø³Ø§Ø¨Ù‚</span>
-                        </a>
-                        {% else %}
-                        <span class="is-disabled" aria-disabled="true"><i class="fas fa-chevron-right" aria-hidden="true"></i><span>Ø§Ù„Ø³Ø§Ø¨Ù‚</span></span>
-                        {% endif %}
-
-                        <span class="ar-pager-meta">ØµÙØ­Ø© {{ paginator.page }} Ù…Ù† {{ paginator.total_pages }}</span>
-
-                        {% for page in (1..paginator.total_pages) %}
-                            {% if page == paginator.page %}
-                            <span class="is-current" aria-current="page" aria-label="Ø§Ù„ØµÙØ­Ø© {{ page }} (Ø§Ù„Ø­Ø§Ù„ÙŠØ©)">{{ page }}</span>
-                            {% elsif page == 1 %}
-                            <a href="{{ '/articles/' | relative_url }}" aria-label="Ø§Ù„ØµÙØ­Ø© 1">{{ page }}</a>
-                            {% else %}
-                            <a href="{{ site.paginate_path | relative_url | replace: ':num', page }}" aria-label="Ø§Ù„ØµÙØ­Ø© {{ page }}">{{ page }}</a>
-                            {% endif %}
-                        {% endfor %}
-
-                        {% if paginator.next_page %}
-                        <a href="{{ paginator.next_page_path | relative_url }}" rel="next" aria-label="Ø§Ù„ØµÙØ­Ø© Ø§Ù„ØªØ§Ù„ÙŠØ©">
-                            <span>Ø§Ù„ØªØ§Ù„ÙŠ</span>
-                            <i class="fas fa-chevron-left" aria-hidden="true"></i>
-                        </a>
-                        {% else %}
-                        <span class="is-disabled" aria-disabled="true"><span>Ø§Ù„ØªØ§Ù„ÙŠ</span><i class="fas fa-chevron-left" aria-hidden="true"></i></span>
-                        {% endif %}
-                    </nav>
-                    {% endif %}%}
-                </div>
-
-                <aside class="ar-side">
-
-                    <div class="ar-card ar-author">
-                        <img src="{{ site.data.manifest['dist/images/profile.jpg'] | default: '/dist/images/profile.jpg' }}" alt="د. عزيز فردان" loading="lazy">
-                        <h3 class="ar-author-name">د. عزيز فردان</h3>
-                        <p class="ar-author-role">باحث في تاريخ النظم المائية والعمران — جامعة القاضي عياض</p>
-                        <a class="ar-author-link" href="{{ '/about/' | relative_url }}">
-                            السيرة العلمية
-                            <i class="fas fa-arrow-left" aria-hidden="true"></i>
-                        </a>
-                    </div>
-
-                    <div class="ar-card">
-                        <h3 class="ar-card-title">
-                            <span>التصنيفات</span>
-                            <i class="fas fa-folder-open" aria-hidden="true"></i>
-                        </h3>
-                        <ul class="ar-cats">
-                            {% assign categories = site.categories | sort %}
-                            {% for category in categories %}
-                            {% if category[1] %}
-                            {% assign _cat_count = category[1].size %}
-                            {% else %}
-                            {% assign _cat_count = site.posts | where: 'category', category[0] | size %}
-                            {% endif %}
-                            <li>
-                                <a href="{{ '/articles/' | relative_url }}?cat={{ category[0] | uri_escape }}">
-                                    <span>{{ category[0] | replace: "-", " " }}</span>
-                                    <b>{{ _cat_count }}</b>
-                                </a>
-                            </li>
-                            {% endfor %}
-                        </ul>
-                    </div>
-
-                    <div class="ar-card">
-                        <h3 class="ar-card-title">
-                            <span>الكلمات المفتاحية</span>
-                            <i class="fas fa-tags" aria-hidden="true"></i>
-                        </h3>
-                        <div class="ar-taglist">
-                            {% assign all_tags = "" | split: "" %}
-                            {% for post in site.posts %}
-                                {% for tag in post.tags %}
-                                    {% assign all_tags = all_tags | push: tag %}
-                                {% endfor %}
-                            {% endfor %}
-                            {% assign tag_counts = all_tags | group_by_exp: "tag", "tag" %}
-                            {% assign sorted_tags = tag_counts | sort: "size" | reverse %}
-                            {% for tag_count in sorted_tags %}
-                            {% assign tag_slug = tag_count.name | slugify %}
-                            <a href="{{ '/articles/' | relative_url }}?tag={{ tag_count.name | uri_escape }}">{{ tag_count.name }}</a>
-                            {% endfor %}
-                        </div>
-                    </div>
-
-                    <div class="ar-card">
-                        <h3 class="ar-card-title">
-                            <span>أحدث المقالات</span>
-                            <i class="fas fa-clock-rotate-left" aria-hidden="true"></i>
-                        </h3>
-                        <ul class="ar-latest">
-                            {% for post in site.posts limit:4 %}
-                            {% assign _lkey = post.thumbnail | remove_first: '/' %}
-                            <li>
-                                <a href="{{ post.url | relative_url }}">
-                                    <span class="ar-latest-thumb{% unless post.thumbnail %} is-plain{% endunless %}">
-                                        {% if post.thumbnail %}
-                                        {% include picture.html src=post.thumbnail alt=post.title %}
-                                        {% endif %}
-                                    </span>
-                                    <span>
-                                        <span class="ar-latest-title">{{ post.title }}</span>
-                                        <span class="ar-latest-date">{% include arabic-date.html date=post.date %}</span>
-                                    </span>
-                                </a>
-                            </li>
-                            {% endfor %}
-                        </ul>
-                    </div>
-
-                    <div class="ar-card ar-uni">
-                        <img src="{{ site.data.manifest['dist/images/university-logo.png'] | default: '/dist/images/university-logo.png' }}" alt="شعار جامعة القاضي عياض" loading="lazy">
-                        <h3>جامعة القاضي عياض</h3>
-                        <a href="/uca/">
-                            اقرأ المزيد عن الجامعة
-                            <i class="fas fa-arrow-left" aria-hidden="true"></i>
-                        </a>
-                    </div>
-
-                </aside>
-            </div>
-        </div>
-    </div>
-</div>
-
-<script>
-(function () {
-    var root = document.querySelector('[data-article-index]');
-    if (!root) return;
-
-    var feature = root.querySelector('.ar-feature');
-    var items = Array.prototype.slice.call(root.querySelectorAll('.ar-item'));
-    var chips = Array.prototype.slice.call(root.querySelectorAll('.ar-chip'));
-    var bar = document.getElementById('arFilterBar');
-    var status = document.getElementById('arFilterStatus');
-    var empty = document.getElementById('arEmpty');
-    var title = root.querySelector('.ar-section-title');
-    var code = root.querySelector('.ar-section-code');
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-    var initialTitle = title ? title.textContent : '';
-    var initialCode = code ? code.textContent : '';
-
-    function readParams(url) {
-        var parsed = new URL(url, window.location.origin);
-        return { cat: parsed.searchParams.get('cat'), tag: parsed.searchParams.get('tag') };
-    }
-
-    function apply(state, options) {
-        var opts = options || {};
-        var active = state.tag || state.cat || '';
-        var label = active ? active.replace(/-/g, ' ') : '';
-        var shown = 0;
-
-        items.forEach(function (item) {
-            var values = state.tag
-                ? (item.getAttribute('data-tags') || '').split('|').concat((item.getAttribute('data-terms') || '').split('|'))
-                : (item.getAttribute('data-cats') || '').split('|');
-            var match = !active || values.indexOf(active) !== -1;
-
-            item.hidden = !match;
-
-            if (match) {
-                shown += 1;
-                var num = item.querySelector('.ar-num');
-                if (num) num.textContent = (shown < 10 ? '0' : '') + shown;
-            }
-        });
-
-        if (feature) feature.hidden = !!active;
-
-        chips.forEach(function (chip) {
-            var chipParams = readParams(chip.getAttribute('href'));
-            var isActive = active
-                ? (state.tag && chipParams.tag === state.tag) || (state.cat && chipParams.cat === state.cat)
-                : !chipParams.cat && !chipParams.tag;
-
-            chip.classList.toggle('is-active', !!isActive);
-            if (isActive) {
-                chip.setAttribute('aria-current', 'true');
-            } else {
-                chip.removeAttribute('aria-current');
-            }
-        });
-
-        if (status) {
-            status.textContent = active ? 'الموضوع: ' + label + ' — ' + shown + ' دراسة' : '';
-        }
-        if (empty) empty.hidden = shown !== 0;
-        if (title) title.textContent = active ? 'دراسات في: ' + label : initialTitle;
-        if (code) code.textContent = active ? 'PL. 05 · ' + shown + (shown === 1 ? ' STUDY' : ' STUDIES') : initialCode;
-
-        if (opts.scroll && bar) {
-            bar.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
-        }
-    }
-
-    function commit(state, scroll) {
-        var query = new URLSearchParams();
-        if (state.cat) query.set('cat', state.cat);
-        if (state.tag) query.set('tag', state.tag);
-
-        var search = query.toString();
-        var next = window.location.pathname + (search ? '?' + search : '');
-        var current = window.location.pathname + window.location.search;
-
-        if (next !== current) {
-            window.history.pushState({ articleFilter: search }, '', next);
-        }
-        apply(state, { scroll: scroll });
-    }
-
-    root.addEventListener('click', function (event) {
-        if (event.defaultPrevented || event.button !== 0) return;
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-
-        var link = event.target.closest ? event.target.closest('a[href]') : null;
-        if (!link || !root.contains(link)) return;
-
-        var target = new URL(link.getAttribute('href'), window.location.origin);
-        if (target.pathname !== window.location.pathname) return;
-
-        event.preventDefault();
-        commit(readParams(target.href), true);
-    });
-
-    window.addEventListener('popstate', function () {
-        apply(readParams(window.location.href), { scroll: false });
-    });
-
-    // Deep links such as ?cat=... and ?tag=... filter on load without moving the page.
-    apply(readParams(window.location.href), { scroll: false });
-})();
-</script>
-<style id="ar-sequential-list">
-  [data-article-index] .ar-list:not(.sw-accordion){display:flex;flex-direction:column;gap:0}
-  [data-article-index] .ar-list:not(.sw-accordion) .ar-item{display:grid;grid-template-columns:3.2rem 190px minmax(0,1fr);width:100%;overflow:visible}
-  [data-article-index] .ar-list:not(.sw-accordion) .ar-item-body{opacity:1!important;padding:0!important;overflow:visible!important}
-  [data-article-index] .sw-toggle{display:none!important}
-</style>
-<script>
-(function () {
-  function sequential() {
-    var list = document.querySelector('[data-article-index] .ar-list');
-    if (!list) return;
-    function clean() {
-      list.classList.remove('sw-accordion');
-      Array.prototype.forEach.call(list.querySelectorAll('.ar-item'), function (item) {
-        item.classList.remove('sw-active');
-        var btn = item.querySelector('.sw-toggle');
-        if (btn && btn.parentNode) btn.parentNode.removeChild(btn);
-      });
-    }
-    clean();
-    if (window.MutationObserver) {
-      new MutationObserver(clean).observe(list, { attributes: true, childList: true, subtree: true, attributeFilter: ['class'] });
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدونة الدراسات التاريخية والمائية — د. عزيز فردان</title>
+  <meta name="description" content="مدونة الدراسات التاريخية والمائية للدكتور عزيز فردان: 12 دراسة محكّمة ومقالاً علمياً في تاريخ الماء والنظم المائية والساعات المائية والطبونميا والبيئة بالمغرب الوسيط.">
+  <meta name="keywords" content="مدونة الدراسات التاريخية والمائية, تاريخ الماء بالمغرب الوسيط, الخطارات, الساعات المائية, التناست, النوازل الفقهية المائية, العمران المائي, الجغرافيا التاريخية, الشريف الإدريسي, ابن خلدون, مراكش, سجلماسة, فاس, عزيز فردان, Dr Aziz Fardane, Medieval Moroccan Water History, Historical Hydrology, Khettara, Clepsydra, Water Rights Nawazil">
+  <meta name="author" content="د. عزيز فردان — Dr. Aziz Fardane">
+  <meta name="robots" content="index, follow">
+  <meta name="DC.Title" content="مدونة الدراسات التاريخية والمائية — د. عزيز فردان">
+  <meta name="DC.Creator" content="Dr. Aziz Fardane (ORCID: 0009-0007-1033-7415)">
+  <meta name="DC.Subject" content="Medieval Moroccan Water History; Historical Hydrology; Khettara; Clepsydra; Urban Water Systems; Archival Studies">
+  <meta name="DC.Language" content="ar, fr, en">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="مدونة الدراسات التاريخية والمائية — د. عزيز فردان">
+  <meta property="og:description" content="12 دراسة محكّمة ومقالاً تحليلياً في تاريخ النظم المائية والعمران والبيئة بالمغرب الوسيط.">
+  <link rel="canonical" href="https://fardane.com/articles/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "مدونة الدراسات التاريخية والمائية — د. عزيز فردان",
+    "url": "https://fardane.com/articles/",
+    "inLanguage": "ar",
+    "keywords": [
+      "مدونة الدراسات التاريخية والمائية",
+      "تاريخ الماء بالمغرب الوسيط",
+      "الخطارات والساعات المائية",
+      "النوازل الفقهية المائية",
+      "العمران والجغرافيا التاريخية",
+      "Medieval Moroccan Water History",
+      "Historical Hydrology",
+      "Khettara & Clepsydra",
+      "Water Rights & Nawazil",
+      "Moroccan Urbanism"
+    ],
+    "author": {
+      "@type": "Person",
+      "name": "د. عزيز فردان",
+      "alternateName": "Dr. Aziz Fardane",
+      "sameAs": "https://orcid.org/0009-0007-1033-7415"
     }
   }
-  if (document.readyState === 'complete') { sequential(); }
-  else { window.addEventListener('load', sequential, { once: true }); }
-})();
+  </script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#B58E4C',
+        'light-primary': '#001610',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#122B24',
+        'light-on-primary-container': '#CCE9DE',
+        'light-secondary': '#775A20',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEED8',
+        'light-on-secondary-container': '#5C4209',
+        'light-tertiary': '#220C09',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#FCF9F2',
+        'light-on-background': '#1C1C18',
+        'light-surface': '#FCF9F2',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EC',
+        'light-surface-container': '#F0EEE7',
+        'light-surface-container-high': '#EBE8E1',
+        'light-on-surface': '#1C1C18',
+        'light-on-surface-variant': '#424845',
+        'light-outline': '#727975',
+        'light-outline-variant': '#C2C8C4',
+        'dark-primary': '#B1CDC2',
+        'dark-on-primary': '#1C352E',
+        'dark-primary-container': '#122B24',
+        'dark-on-primary-container': '#CCE9DE',
+        'dark-secondary': '#E7C17D',
+        'dark-on-secondary': '#412D00',
+        'dark-secondary-container': '#5F450C',
+        'dark-on-secondary-container': '#FFEED8',
+        'dark-tertiary': '#E8BCB6',
+        'dark-on-tertiary': '#452925',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#131410',
+        'dark-on-background': '#E5E2DB',
+        'dark-surface': '#131410',
+        'dark-surface-container-lowest': '#0E0E0B',
+        'dark-surface-container-low': '#1C1C18',
+        'dark-surface-container': '#20201C',
+        'dark-surface-container-high': '#2A2A26',
+        'dark-on-surface': '#E5E2DB',
+        'dark-on-surface-variant': '#C2C8C4',
+        'dark-outline': '#8C928F',
+        'dark-outline-variant': '#424845',
+      },
+      borderRadius: {
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Amiri"', 'sans-serif'],
+        'headline': ['"Amiri"', 'sans-serif'],
+        'title': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '56px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes hydroFlow {
+      0% { transform: translateX(0px); opacity: 0.14; }
+      50% { transform: translateX(-24px); opacity: 0.24; }
+      100% { transform: translateX(0px); opacity: 0.14; }
+    }
+    .anim-hydro-flow { animation: hydroFlow 13s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Institutional Top Header (Exact Shell Parity) -->
+  <header class="bg-light-primary-container text-light-on-primary border-b border-light-outline-variant relative z-20">
+    <div class="max-w-[1280px] mx-auto px-6 py-4 flex items-center justify-between gap-6">
+      <div class="flex items-center gap-4">
+        <div class="w-10 h-10 rounded-sm border border-light-secondary bg-light-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg text-light-secondary-container" aria-hidden="true">account_balance</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-primary">د. عزيز فردان · الماء في تاريخ المغرب الوسيط</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-primary-container">ARCHIVE · PL. 05 · RESEARCH BLOG</span>
+        </div>
+      </div>
+
+      <nav aria-label="التنقل الرئيسي" class="hidden lg:flex items-center gap-5">
+        <a href="/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">الرئيسية</a>
+        <a href="/articles/" aria-current="page" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary border-b-2 border-accent pb-1">أبحاث ومقالات</a>
+        <a href="/archive/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">الأرشيف الرقمي</a>
+        <a href="/publications/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">المستجدات</a>
+        <a href="/scientists/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">علماء الماء</a>
+        <a href="/services/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">الخدمات</a>
+        <a href="/about/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">السيرة الذاتية</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="/contact/" data-design-text-token="label-md" class="px-3 py-1.5 rounded-sm border border-light-outline text-light-on-primary-container hover:text-light-on-primary font-body text-label-md whitespace-nowrap transition-colors duration-state-change">
+          اتصل بالباحث
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Bar (Parity with Desktop Nav) -->
+    <nav aria-label="التنقل الرئيسي للجوال" class="flex lg:hidden items-center gap-4 overflow-x-auto px-6 py-2.5 border-t border-light-outline bg-light-primary">
+      <a href="/" data-design-text-token="label-md" class="font-body text-label-md text-light-on-primary-container whitespace-nowrap">الرئيسية</a>
+      <a href="/articles/" aria-current="page" data-design-text-token="label-md" class="font-body text-label-md text-light-on-primary border-b-2 border-accent pb-0.5 whitespace-nowrap">أبحاث ومقالات</a>
+      <a href="/archive/" data-design-text-token="label-md" class="font-body text-label-md text-light-on-primary-container whitespace-nowrap">الأرشيف الرقمي</a>
+      <a href="/publications/" data-design-text-token="label-md" class="font-body text-label-md text-light-on-primary-container whitespace-nowrap">المستجدات</a>
+      <a href="/scientists/" data-design-text-token="label-md" class="font-body text-label-md text-light-on-primary-container whitespace-nowrap">علماء الماء</a>
+      <a href="/services/" data-design-text-token="label-md" class="font-body text-label-md text-light-on-primary-container whitespace-nowrap">الخدمات</a>
+      <a href="/about/" data-design-text-token="label-md" class="font-body text-label-md text-light-on-primary-container whitespace-nowrap">السيرة الذاتية</a>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <!-- Animated Hero -->
+    <section class="relative overflow-hidden bg-light-primary-container text-light-on-primary border-b border-light-outline-variant">
+      <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+        <svg class="w-full h-full" viewBox="0 0 1280 340" preserveAspectRatio="xMidYMid slice" fill="none">
+          <g class="anim-hydro-flow text-accent" style="transform-box: fill-box; transform-origin: center;">
+            <path d="M-60 95 C 220 45, 480 155, 760 95 C 1020 45, 1180 140, 1340 95" stroke="currentColor" stroke-width="1.1"></path>
+            <path d="M-60 220 C 240 165, 500 275, 780 220 C 1040 165, 1200 265, 1340 220" stroke="currentColor" stroke-width="0.9" stroke-dasharray="6 6"></path>
+          </g>
+        </svg>
+      </div>
+
+      <div class="relative z-10 max-w-[1280px] mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 flex flex-col gap-4">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary-container">PL. 05 · RESEARCH BLOG · 12 PEER-REVIEWED &amp; ARCHIVAL STUDIES</span>
+          <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-primary text-balance">
+            مدونة الدراسات التاريخية والمائية
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-primary-container max-w-prose text-pretty">
+            دراسات محكّمة ومقالات تحليلية في تاريخ النظم المائية والعمران بالمغرب الوسيط، من الخطّارة والناعورة إلى المدينة والواحة: نصوص، وثائق، وقراءات تاريخية.
+          </p>
+        </div>
+
+        <!-- Standalone Study Spotlight UCA 01 -->
+        <a href="../uca-water-knowledge-article/UcaWaterKnowledgeArticle.html" class="lg:col-span-4 rounded border border-light-outline bg-light-primary hover:border-accent p-5 flex flex-col gap-3 transition-colors duration-state-change">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary-container">STANDALONE STUDY · UCA 01 · عتبة البوابة</span>
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-primary">لمحة عن جامعة القاضي عياض: من الإرث المرابطي إلى الجامعة الحديثة</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary-container text-pretty">
+            دراسة تاريخية لنشأة جامعة القاضي عياض بمراكش وتطورها العلمي مع إضاءة دور القاضي عياض وجامع ابن يوسف في تأسيس فلسفة الحفاظ على الماء.
+          </p>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-light-outline">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary-container tabular-nums">مراكش · 514هـ — 1978 · 10 دقائق</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-primary">اقرأ المقال ←</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Epistemic Provenance & Source Traceability Bar -->
+    <section aria-label="دليل التوثيق والتمييز المعرفي" class="bg-light-surface-container-low border-b border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-6 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="font-mono text-mono-sm text-light-secondary">EPISTEMIC PROVENANCE · التمييز المعرفي:</span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-light-primary/10 text-light-primary border border-light-primary/30 font-body text-label-md">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">menu_book</span>
+            <span>الوثيقة الأصلية</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-light-secondary-container text-light-on-secondary-container border border-light-secondary font-body text-label-md">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">architecture</span>
+            <span>إعادة البناء التوضيحي</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-body text-label-md">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">analytics</span>
+            <span>التفسير الحديث</span>
+          </span>
+        </div>
+        <span class="font-body text-label-md text-light-on-surface-variant">كل دراسة موصولة بمرجعها التاريخي أو الميداني وبمستواها المعرفي.</span>
+      </div>
+    </section>
+
+    <!-- Filter Toolbar & Articles Grid -->
+    <section class="max-w-[1280px] mx-auto px-6 py-10 flex flex-col gap-6">
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-5 flex flex-col gap-4">
+        <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+          <div class="relative flex-1">
+            <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-light-outline" aria-hidden="true">search</span>
+            <input id="article-search" type="search" placeholder="ابحث في العناوين أو المصادر أو الكلمات المفتاحية (مثل: الخطارة، الإدريسي، النوازل، مراكش)..." class="w-full pr-10 pl-4 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+          </div>
+          <div class="font-mono text-mono-sm text-light-secondary tabular-nums" id="article-count">عرض 12 من أصل 12 دراسة</div>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="topic-filters">
+          <button type="button" data-cat="all" class="cat-chip px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-md">الكل (12)</button>
+          <button type="button" data-cat="الموارد المائية" class="cat-chip px-3 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-label-md">الموارد المائية</button>
+          <button type="button" data-cat="الحرف التقليدية" class="cat-chip px-3 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-label-md">الحرف والتراث</button>
+          <button type="button" data-cat="جغرافيا تاريخية" class="cat-chip px-3 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-label-md">جغرافيا تاريخية</button>
+          <button type="button" data-cat="التاريخ البيئي" class="cat-chip px-3 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-label-md">التاريخ البيئي</button>
+          <button type="button" data-cat="دراسات فكرية" class="cat-chip px-3 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-label-md">دراسات فكرية</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-light-outline-variant" id="epistemic-filters">
+          <span class="font-mono text-mono-sm text-light-secondary ml-1">المستوى المعرفي:</span>
+          <button type="button" data-ep="all" class="ep-chip px-3 py-1 rounded-sm bg-light-secondary text-light-on-secondary font-body text-label-md">جميع المستويات</button>
+          <button type="button" data-ep="الوثيقة الأصلية" class="ep-chip px-3 py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-label-md">الوثيقة الأصلية</button>
+          <button type="button" data-ep="إعادة البناء التوضيحي" class="ep-chip px-3 py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-label-md">إعادة البناء التوضيحي</button>
+          <button type="button" data-ep="التفسير الحديث" class="ep-chip px-3 py-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-label-md">التفسير الحديث</button>
+        </div>
+      </div>
+
+      <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"></div>
+
+      <!-- PL. 05 · Keywords & Academic Indexing -->
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-5 flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">PL. 05 · KEYWORDS &amp; INDEXING · الكلمات المفاتيح لإنجاح الأرشفة (AR / EN)</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">SCHEMA.ORG · DUBLIN CORE · ORCID</span>
+        </div>
+        <div class="flex flex-col gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-body text-label-md text-light-secondary px-1">العربية:</span>
+            <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-label-md text-light-primary">مدونة الدراسات التاريخية والمائية</span>
+            <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-label-md text-light-primary">تاريخ الماء بالمغرب الوسيط</span>
+            <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-label-md text-light-primary">الخطارات والساعات المائية</span>
+            <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-label-md text-light-primary">النوازل الفقهية المائية</span>
+            <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-label-md text-light-primary">العمران والجغرافيا التاريخية</span>
+            <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-label-md text-light-primary">الحرف المائية والدباغة</span>
+            <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-label-md text-light-primary">الشريف الإدريسي وابن خلدون</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-light-outline-variant" dir="ltr">
+            <span class="font-mono text-mono-sm text-light-secondary px-1">English:</span>
+            <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-primary">Historical &amp; Water Studies Blog</span>
+            <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-primary">Medieval Moroccan Water History</span>
+            <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-primary">Historical Hydrology</span>
+            <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-primary">Khettara &amp; Clepsydra</span>
+            <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-primary">Water Rights &amp; Nawazil</span>
+            <span class="px-2.5 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-primary">Moroccan Urbanism</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Institutional Footer (Exact Shell Parity) -->
+  <footer class="bg-light-surface-container border-t border-light-outline-variant py-8">
+    <div class="max-w-[1280px] mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+        © 2026 د. عزيز فردان · باحث مستقل في تاريخ الماء بالمغرب الوسيط — جميع الحقوق محفوظة.
+      </p>
+      <div class="flex flex-wrap items-center gap-6">
+        <a href="/about/" data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant hover:text-light-primary">السيرة العلمية</a>
+        <a href="/services/" data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant hover:text-light-primary">الخدمات</a>
+        <a href="/contact/" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant hover:text-light-primary">ORCID 0009-0007-1033-7415</a>
+        <a href="/contact/" data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant hover:text-light-primary">اتصل بالباحث</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const studies = [
+        { num: '01', date: '24 نونبر 2026', read: '8 دقائق', cat: 'الموارد المائية', epistemic: 'الوثيقة الأصلية', source: 'نوازل السقي والأوقاف · فردان (2019)', title: 'الساعات المائية بالمغرب الوسيط: حين صار الماءُ ساعةً والزمنُ حصّةً', desc: 'من تناست بسجلماسة ودرعة إلى «الخروبة» بفيجيج إلى «المنجانة» بمراكش وساعة ابن الحبّاك بالقرويين.', articleHref: '../moroccan-water-clocks-article/MoroccanWaterClocksArticle.html', articleLabel: 'اقرأ المقال الحيّ ←', labHref: '../morocco-hydro-lab/MoroccoHydroLab.html#clepsydra-lab', labLabel: 'محاكي الساعة ←' },
+        { num: '02', date: '21 نونبر 2026', read: '20 دقيقة', cat: 'الموارد المائية', epistemic: 'إعادة البناء التوضيحي', source: 'الإدريسي (نزهة المشتاق) · أطروحة فردان (2025)', title: 'الخطارة ضمن حضارة الماء: متى ظهر الري الجوفي بتافيلالت؟', desc: 'بين رواية الأصل القديم وأطروحة التأخر بعد انهيار سجلماسة، مع فرضية الأصل الصنهاجي ونصّ الإدريسي.', articleHref: '../sijilmasa-khettara-article/SijilmasaKhettaraArticle.html', articleLabel: 'اقرأ المقال الحيّ ←', labHref: '../morocco-hydro-lab/MoroccoHydroLab.html#khettara-lab', labLabel: 'محاكي الخطّارة ←' },
+        { num: '03', date: '19 نونبر 2026', read: '17 دقيقة', cat: 'الموارد المائية', epistemic: 'التفسير الحديث', source: 'معطيات هندسية معاصرة · قراءة هيدروليكية', title: 'أكبر محطة لتحلية المياه في أفريقيا: الدار البيضاء-سطات', desc: 'عند اكتمال مرحلتها الثانية في 2028، ستبلغ طاقتها 822 ألف م³ يومياً. قراءة في الأرقام والهندسة.', articleHref: '../casablanca-desalination-article/CasablancaDesalinationArticle.html', articleLabel: 'اقرأ المقال المعاصر ←' },
+        { num: '04', date: '18 نونبر 2026', read: '12 دقيقة', cat: 'الموارد المائية', epistemic: 'التفسير الحديث', source: 'أرشيف السياسة المائية (1967–2025)', title: 'السدود في المغرب: من الرؤية الحسنية إلى آفاق الألفية الثالثة', desc: 'قراءة تاريخية في سياسة السدود بالمغرب منذ خطاب 18 شتنبر 1967 من 13 سداً إلى أكثر من 150 سداً.', articleHref: '../morocco-dams-article/MoroccoDamsArticle.html', articleLabel: 'اقرأ المقال الحيّ ←' },
+        { num: '05', date: '1 فبراير 2026', read: '9 دقائق', cat: 'الموارد المائية', epistemic: 'التفسير الحديث', source: 'سلسلة الجفاف والتاريخ الهيدروليكي · فردان (2026)', title: 'سبع سنوات من الجفاف بالمغرب (2019–2025): تحليل تاريخي', desc: 'تحليل لأزمة الجفاف الأشد في التاريخ الحديث في ضوء التاريخ الهيدروليكي وتراجع النصيب الفردي من الماء.', articleHref: '../morocco-drought-article/MoroccoDroughtArticle.html', articleLabel: 'اقرأ المقال الحيّ ←' },
+        { num: '06', date: '5 أبريل 2025', read: '12 دقيقة', cat: 'دراسات فكرية', epistemic: 'الوثيقة الأصلية', source: 'ابن خلدون · المقدمة (تحليل منهجي)', title: 'قراءة في المنهج الخلدوني: تحليل نقدي لأسس التفسير التاريخي', desc: 'دراسة نقدية للمنهج الخلدوني في كتابة التاريخ وتفسير الظواهر العمرانية والاجتماعية والمائية.', articleHref: '../khaldun-method-water-article/KhaldunMethodWaterArticle.html', articleLabel: 'اقرأ المقال الحيّ ←', labHref: '../ibn-khaldun-dossier/IbnKhaldunDossier.html', labLabel: 'ملف ابن خلدون ←' },
+        { num: '07', date: '24 مارس 2025', read: '12 دقيقة', cat: 'الحرف التقليدية', epistemic: 'إعادة البناء التوضيحي', source: 'الحسن الوزان (وصف إفريقيا) · معاينة ميدانية', title: 'صناعة الدباغة المغربية: تراث مائي بين التقليد والمعاصرة', desc: 'رصد تاريخي وإثنوغرافي لتطور صناعة الدباغة وعلاقتها بالماء في المدن المغربية.', articleHref: '../moroccan-tanning-article/MoroccanTanningArticle.html', articleLabel: 'اقرأ المقال الحيّ ←', labHref: '../al-wazzan-dossier/AlWazzanDossier.html', labLabel: 'ملف الحسن الوزان ←' },
+        { num: '08', date: '17 مارس 2025', read: '19 دقيقة', cat: 'التاريخ البيئي', epistemic: 'التفسير الحديث', source: 'أرشيف إحاحان وأعراف أزرف الجبلية', title: 'استراتيجيات التكيف: ردود فعل ساكنة إحاحان على الأزمات المناخية', desc: 'تحليل سوسيو-تاريخي لآليات التكيف المجتمعي المستدام في تدبير الموارد المائية والزراعية.', articleHref: '../ihahan-climate-adaptation-article/IhahanClimateAdaptationArticle.html', articleLabel: 'اقرأ المقال الحيّ ←', labHref: '../morocco-mountain-history/MoroccoMountainHistory.html', labLabel: 'ملف الجبل المغربي ←' },
+        { num: '09', date: '10 مارس 2025', read: '14 دقيقة', cat: 'دراسات فكرية', epistemic: 'الوثيقة الأصلية', source: 'مناقب الزوايا ووثائق التحبيس المائي', title: 'التصوف والطرق الدينية بالمغرب: تاريخها وتأثيرها المجتمعي', desc: 'دراسة شاملة لدور الزوايا والطرق الصوفية في تشكيل النسيج الاجتماعي والثقافي والعمراني.', articleHref: '../sufism-water-morocco-article/SufismWaterMoroccoArticle.html', articleLabel: 'اقرأ المقال الحيّ ←', labHref: '/archive/', labLabel: 'الأرشيف الرقمي ←' },
+        { num: '10', date: '3 مارس 2025', read: '9 دقائق', cat: 'الحرف التقليدية', epistemic: 'الوثيقة الأصلية', source: 'وثائق الحسبة وسواقي مراكش الوسيطية', title: 'الدباغون ومهنة الدباغة في مراكش: دراسة في حرفة مائية تاريخية', desc: 'دراسة تفصيلية لحرفة الدباغة في مراكش وعلاقتها بشبكة السواقي والبنية العمرانية.', articleHref: '../marrakech-tanners-article/MarrakechTannersArticle.html', articleLabel: 'اقرأ المقال الحيّ ←', labHref: '../moroccan-tanning-article/MoroccanTanningArticle.html', labLabel: 'دراسة الدباغة المغربية ←' },
+        { num: '11', date: '19 فبراير 2025', read: '10 دقائق', cat: 'الحرف التقليدية', epistemic: 'إعادة البناء التوضيحي', source: 'كتب الحسبة والنوازل الحرفية المغربية', title: 'الحرف المائية في المغرب الوسيط: تقنيات وممارسات وتنظيمات', desc: 'دراسة توثيقية للحرف التقليدية المرتبطة بالماء وأنظمة تنظيمها المهنية.', articleHref: '../medieval-water-crafts-article/MedievalWaterCraftsArticle.html', articleLabel: 'اقرأ المقال الحيّ ←', labHref: '../marrakech-tanners-article/MarrakechTannersArticle.html', labLabel: 'دراسة دباغي مراكش ←' },
+        { num: '12', date: '12 فبراير 2025', read: '15 دقيقة', cat: 'جغرافيا تاريخية', epistemic: 'الوثيقة الأصلية', source: 'الشريف الإدريسي · نزهة المشتاق في اختراق الآفاق', title: 'دور الماء في العمران من خلال «نزهة المشتاق» للإدريسي', desc: 'تحليل معمق لأهمية الموارد المائية في تشييد المدن الإسلامية من خلال مصنف الشريف الإدريسي.', articleHref: '../idrisi-water-urbanism-article/IdrisiWaterUrbanismArticle.html', articleLabel: 'اقرأ المقال الحيّ ←', labHref: '../historical-atlas-gis/HistoricalAtlasGIS.html', labLabel: 'الأطلس التفاعلي (ArcGIS) ←' }
+      ];
+
+      const epStyles = {
+        'الوثيقة الأصلية': 'bg-light-primary/10 text-light-primary border-light-primary/30',
+        'إعادة البناء التوضيحي': 'bg-light-secondary-container text-light-on-secondary-container border-light-secondary',
+        'التفسير الحديث': 'bg-light-surface-container-low text-light-primary border-light-outline-variant'
+      };
+
+      const grid = document.getElementById('articles-grid');
+      const countEl = document.getElementById('article-count');
+      const searchEl = document.getElementById('article-search');
+      const chips = document.querySelectorAll('.cat-chip');
+      const epChips = document.querySelectorAll('.ep-chip');
+      let currentCat = 'all';
+      let currentEp = 'all';
+
+      function render() {
+        const q = (searchEl.value || '').trim().toLowerCase();
+        const filtered = studies.filter((s) => {
+          const matchCat = currentCat === 'all' || s.cat === currentCat;
+          const matchEp = currentEp === 'all' || s.epistemic === currentEp;
+          const matchQ = !q || s.title.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || s.cat.toLowerCase().includes(q) || s.source.toLowerCase().includes(q);
+          return matchCat && matchEp && matchQ;
+        });
+
+        countEl.textContent = `عرض ${filtered.length} من أصل ${studies.length} دراسة`;
+        grid.innerHTML = filtered.map((s) => `
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-5 flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-mono text-mono-sm text-light-secondary tabular-nums">${s.num} · ${s.date}</span>
+                <span class="px-2 py-0.5 rounded-sm border font-body text-label-md ${epStyles[s.epistemic] || ''}">${s.epistemic}</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-light-primary">
+                ${s.articleHref ? `<a href="${s.articleHref}" class="hover:text-light-secondary transition-colors duration-state-change">${s.title}</a>` : s.title}
+              </h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">${s.desc}</p>
+              <div class="font-mono text-mono-sm text-light-primary bg-light-surface-container-low border border-light-outline-variant rounded-sm px-2.5 py-1.5">
+                المصدر: ${s.source}
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 border-t border-light-outline-variant pt-3">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">${s.cat} · ${s.read}</span>
+              <div class="flex flex-wrap items-center gap-3">
+                ${s.articleHref ? `<a href="${s.articleHref}" class="font-body text-label-md text-light-primary hover:text-light-secondary font-semibold">${s.articleLabel}</a>` : ''}
+                ${s.labHref
+                  ? `<a href="${s.labHref}" class="font-body text-label-md text-light-secondary hover:text-light-primary font-medium">${s.labLabel}</a>`
+                  : (!s.articleHref ? `<span class="font-body text-label-md text-light-secondary">دراسة موثقة ←</span>` : '')
+                }
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      chips.forEach((c) => {
+        c.addEventListener('click', () => {
+          currentCat = c.dataset.cat;
+          chips.forEach((x) => {
+            x.classList.remove('bg-light-primary', 'text-light-on-primary');
+            x.classList.add('border', 'border-light-outline-variant', 'bg-light-surface-container-low', 'text-light-on-surface');
+          });
+          c.classList.add('bg-light-primary', 'text-light-on-primary');
+          c.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface-container-low', 'text-light-on-surface');
+          render();
+        });
+      });
+
+      epChips.forEach((c) => {
+        c.addEventListener('click', () => {
+          currentEp = c.dataset.ep;
+          epChips.forEach((x) => {
+            x.classList.remove('bg-light-secondary', 'text-light-on-secondary');
+            x.classList.add('border', 'border-light-outline-variant', 'bg-light-surface-container-low', 'text-light-on-surface');
+          });
+          c.classList.add('bg-light-secondary', 'text-light-on-secondary');
+          c.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface-container-low', 'text-light-on-surface');
+          render();
+        });
+      });
+
+      searchEl.addEventListener('input', render);
+      render();
+    })();
+  </script>
+
+
+</body></html>
