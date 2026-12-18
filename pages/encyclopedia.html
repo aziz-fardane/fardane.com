@@ -1,0 +1,124 @@
+---
+layout: default
+title: "الموسوعة التاريخية المغربية"
+description: "نموذج أولي لموسوعة تاريخية معرفية تربط المخطوطات والعلماء والأماكن والمصطلحات والوثائق والأحداث ضمن منظومة واحدة."
+permalink: /encyclopedia/
+last_modified_at: 2026-12-18
+---
+
+<div class="enc-page" dir="rtl">
+  <style>
+    .enc-page{--enc-ink:#1f2a2a;--enc-muted:#5c6b6a;--enc-line:#d9d7cf;--enc-paper:#f7f5f0;--enc-card:#ffffff;--enc-accent:#1f5a56;--enc-accent2:#b58e4c;max-width:1180px;margin:0 auto;padding:28px 18px 56px;color:var(--enc-ink)}
+    .enc-hero{background:linear-gradient(135deg,#f4f1ea 0%,#ece8df 100%);border:1px solid var(--enc-line);border-radius:18px;padding:28px 24px;margin-bottom:22px}
+    .enc-kicker{display:inline-block;font-size:12px;letter-spacing:.08em;color:var(--enc-accent);font-weight:700;margin-bottom:10px}
+    .enc-hero h1{margin:0 0 10px;font-size:clamp(28px,4vw,44px);line-height:1.3}
+    .enc-hero p{margin:0;max-width:860px;color:var(--enc-muted);line-height:1.9;font-size:17px}
+    .enc-note{margin-top:14px;padding:12px 14px;background:#fff;border:1px dashed #cfcabf;border-radius:10px;color:#5a5a52;font-size:14px;line-height:1.8}
+    .enc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0}
+    .enc-portal{background:var(--enc-card);border:1px solid var(--enc-line);border-radius:14px;padding:16px;text-decoration:none;color:inherit;transition:transform .15s ease,border-color .15s ease}
+    .enc-portal:hover{transform:translateY(-2px);border-color:#9fbab8}
+    .enc-portal .n{font-size:12px;color:var(--enc-accent2);font-weight:700;display:block;margin-bottom:8px}
+    .enc-portal h2{font-size:18px;margin:0 0 8px;line-height:1.5}
+    .enc-portal p{margin:0;color:var(--enc-muted);font-size:14px;line-height:1.8}
+    .enc-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:24px 0 14px}
+    .enc-tools input,.enc-tools select{border:1px solid #cbc8bf;background:#fff;border-radius:10px;padding:10px 12px;font:inherit;color:var(--enc-ink);min-height:44px}
+    .enc-tools input{flex:1 1 260px}
+    .enc-tools select{flex:0 1 180px}
+    .enc-count{font-size:14px;color:var(--enc-muted);margin-inline-start:auto}
+    .enc-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .enc-card{background:var(--enc-card);border:1px solid var(--enc-line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+    .enc-type{display:inline-flex;align-self:flex-start;background:#edf4f3;color:var(--enc-accent);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+    .enc-card h3{margin:0;font-size:20px;line-height:1.5}
+    .enc-meta{font-size:13px;color:var(--enc-muted);line-height:1.8}
+    .enc-summary{margin:0;color:#3e4a49;line-height:1.9;font-size:15px}
+    .enc-links,.enc-tags{display:flex;flex-wrap:wrap;gap:8px}
+    .enc-links a{font-size:13px;color:var(--enc-accent);text-decoration:none;border-bottom:1px solid #b9d3d1}
+    .enc-tag{font-size:12px;color:#6a6252;background:#f6f2ea;border:1px solid #ebe4d5;border-radius:999px;padding:3px 8px}
+    .enc-empty{display:none;padding:18px;border:1px dashed var(--enc-line);border-radius:12px;color:var(--enc-muted);background:#fff}
+    @media (max-width:980px){.enc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.enc-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (max-width:640px){.enc-grid,.enc-cards{grid-template-columns:1fr}.enc-hero{padding:22px 16px}.enc-count{margin-inline-start:0;width:100%}}
+  </style>
+
+  <section class="enc-hero">
+    <span class="enc-kicker">النموذج الأولي · ENCYCLOPEDIA PROTOTYPE</span>
+    <h1>الموسوعة التاريخية المغربية</h1>
+    <p>منظومة معرفية تربط العلماء والمخطوطات والوثائق والأماكن والمصطلحات والأحداث والدراسات. هذا نموذج أولي يعمل داخل الموقع الحالي، ويربط المعطيات الموجودة بدل تكرارها، تمهيدًا لدمج أوسع مع MediaWiki/Semantic MediaWiki عند توفر بيئة الاستضافة المناسبة.</p>
+    <div class="enc-note"><strong>حالة التنفيذ:</strong> نموذج أولي قابل للتصفح والبحث والتصفية. الربط قائم مع صفحات الموقع الحالية (الأرشيف، العلماء، المقالات، المخطوطات، الأطلس). لم يُستبدل أي قسم قائم.</div>
+  </section>
+
+  <section aria-label="أبواب الموسوعة">
+    <div class="enc-grid">
+      <a class="enc-portal" href="#entries" data-filter="person"><span class="n">01</span><h2>العلماء والأعلام</h2><p>سير مترابطة بالمؤلفات والأماكن والمفاهيم.</p></a>
+      <a class="enc-portal" href="#entries" data-filter="manuscript"><span class="n">02</span><h2>المخطوطات والمصادر</h2><p>بيانات النشر والحفظ والموضوع والمؤلف.</p></a>
+      <a class="enc-portal" href="#entries" data-filter="document"><span class="n">03</span><h2>الوثائق والنوازل</h2><p>الظهائر والنوازل والوثائق مع السياق التاريخي.</p></a>
+      <a class="enc-portal" href="#entries" data-filter="place"><span class="n">04</span><h2>المدن والأماكن</h2><p>أماكن مرتبطة بالأحداث والشخصيات والمصادر.</p></a>
+      <a class="enc-portal" href="#entries" data-filter="term"><span class="n">05</span><h2>المصطلحات والمفاهيم</h2><p>مفاتيح تفسيرية مرتبطة بالأرشيف والدراسات.</p></a>
+      <a class="enc-portal" href="#entries" data-filter="event"><span class="n">06</span><h2>الدول والأحداث</h2><p>سلالات وأحداث مرتبطة بالمكان والزمن.</p></a>
+      <a class="enc-portal" href="/archive/"><span class="n">07</span><h2>المؤسسات والحياة الاجتماعية</h2><p>بوابة مرتبطة بالأرشيف الرقمي والمعطيات القائمة.</p></a>
+      <a class="enc-portal" href="/atlas/"><span class="n">08</span><h2>الخرائط والتسلسل الزمني</h2><p>ربط مكاني-زمني مع الأطلس والخطوط الزمنية.</p></a>
+    </div>
+  </section>
+
+  <section id="entries" aria-label="مدخلات الموسوعة">
+    <div class="enc-tools">
+      <input id="enc-q" type="search" placeholder="ابحث في العنوان أو الملخص أو المكان أو الوسوم..." aria-label="بحث في الموسوعة">
+      <select id="enc-type" aria-label="تصفية حسب النوع">
+        <option value="">كل الأنواع</option>
+        <option value="person">علماء وأعلام</option>
+        <option value="manuscript">مخطوطات ومصادر</option>
+        <option value="document">وثائق ونوازل</option>
+        <option value="place">مدن وأماكن</option>
+        <option value="term">مصطلحات ومفاهيم</option>
+        <option value="event">دول وأحداث</option>
+      </select>
+      <div class="enc-count"><span id="enc-count"></span></div>
+    </div>
+
+    <div class="enc-cards" id="enc-cards">
+      {% for e in site.data.encyclopedia.entries %}
+      <article class="enc-card" data-type="{{ e.type }}" data-search="{{ e.title }} {{ e.summary }} {{ e.place }} {{ e.period }} {{ e.type_label }} {{ e.tags | join: ' ' }}">
+        <span class="enc-type">{{ e.type_label }}</span>
+        <h3>{{ e.title }}</h3>
+        <div class="enc-meta"><strong>الزمن:</strong> {{ e.period }} · <strong>المكان:</strong> {{ e.place }}</div>
+        <p class="enc-summary">{{ e.summary }}</p>
+        <div class="enc-links">
+          {% for l in e.links %}
+          <a href="{{ l.url | relative_url }}">{{ l.label }}</a>
+          {% endfor %}
+        </div>
+        <div class="enc-tags">
+          {% for tag in e.tags %}<span class="enc-tag">{{ tag }}</span>{% endfor %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="enc-empty" id="enc-empty">لا توجد نتائج مطابقة.</div>
+  </section>
+</div>
+
+<script>
+(function(){
+  var q=document.getElementById('enc-q');
+  var type=document.getElementById('enc-type');
+  var cards=[].slice.call(document.querySelectorAll('.enc-card'));
+  var count=document.getElementById('enc-count');
+  var empty=document.getElementById('enc-empty');
+  function norm(s){return (s||'').toString().toLowerCase().trim();}
+  function apply(){
+    var qv=norm(q.value), tv=type.value, n=0;
+    cards.forEach(function(c){
+      var ok=(!tv || c.getAttribute('data-type')===tv) && (!qv || norm(c.getAttribute('data-search')).indexOf(qv)!==-1);
+      c.style.display=ok?'':'none';
+      if(ok) n++;
+    });
+    count.textContent = n + ' مدخل';
+    empty.style.display = n ? 'none' : 'block';
+  }
+  q.addEventListener('input', apply);
+  type.addEventListener('change', apply);
+  document.querySelectorAll('[data-filter]').forEach(function(a){
+    a.addEventListener('click', function(){ var v=a.getAttribute('data-filter'); if(v){ type.value=v; apply(); } });
+  });
+  apply();
+})();
+</script>
