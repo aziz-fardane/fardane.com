@@ -40,36 +40,31 @@
   var BASE = script && script.src ? script.src.replace(/[^\/]*$/, '') : '/files/publications/';
   var DATA_BASE = BASE + 'data/';
 
-  var ORDER = ['latest-news', 'water-memory', 'research-topics', 'publications', 'water-library', 'water-taxonomy'];
+  var ORDER = ['water-memory', 'research-topics', 'publications', 'water-library', 'water-taxonomy'];
 
   var SECTIONS = [
     {
-      id: 'latest-news', num: '01', title: 'المستجدات', unit: 'مستجد', file: 'latest-news.json',
-      kicker: 'الواجهة الحيّة · ما يتجدّد',
-      lead: 'إعلانات وتحديثات ونشاطات علمية حديثة. كل بطاقة تُفتح على التفاصيل الكاملة دون مغادرة الصفحة.'
-    },
-    {
-      id: 'water-memory', num: '02', title: 'ذاكرة الماء', unit: 'أحداث', file: 'water-memory.json',
+      id: 'water-memory', num: '01', title: 'ذاكرة الماء', unit: 'أحداث', file: 'water-memory.json',
       kicker: 'الواجهة الحيّة · ركن توثيقي',
       lead: 'نافذة يومية تستحضر التشريع والسدود والنزاعات وحقوق الماء وذاكرة الأسماء، وتُعرض بتاريخ وقوعها. لا نملأ الصفحة بواقعة غير مثبتة: كل بطاقة تحمل مصدرها.'
     },
     {
-      id: 'research-topics', num: '03', title: 'محاور البحث والمنهج', unit: 'محاور', file: 'research-topics.json',
+      id: 'research-topics', num: '02', title: 'محاور البحث والمنهج', unit: 'محاور', file: 'research-topics.json',
       kicker: 'العمل البحثي · الإطار النظري',
       lead: 'خمسة محاور تُنظّم دراسة الماء في المغرب الوسيط، يقوم عليها منهج متعدد التخصصات يجمع النص التاريخي والوثيقة الفقهية والمعطى الأنثروبولوجي.'
     },
     {
-      id: 'publications', num: '04', title: 'المنشورات والأبحاث', unit: 'منشورات', file: 'publications.json',
+      id: 'publications', num: '03', title: 'المنشورات والأبحاث', unit: 'منشورات', file: 'publications.json',
       kicker: 'العمل البحثي · ما يُنتَج',
       lead: 'مقالات محكّمة وكتب وأطروحات ومساهمات في مؤتمرات. استخدم المرشّحات للوصول السريع إلى نوع المنشور.'
     },
     {
-      id: 'water-library', num: '05', title: 'مكتبة الماء', unit: 'مصادر', file: 'water-library.json',
+      id: 'water-library', num: '04', title: 'مكتبة الماء', unit: 'مصادر', file: 'water-library.json',
       kicker: 'جهاز المرجع · الببليوغرافيا',
       lead: 'ستة عشر مصدراً من الجغرافيا والرحلات والتاريخ والفقه والإدارة، بالعربية والإنجليزية. ابحث في البطاقات أو صفِّها حسب المجال، ثم افتح البطاقة لقراءة التعريف الكامل.'
     },
     {
-      id: 'water-taxonomy', num: '06', title: 'المعجم والمناطق والمصادر', unit: 'مدخلاً', file: 'water-taxonomy.json',
+      id: 'water-taxonomy', num: '05', title: 'المعجم والمناطق والمصادر', unit: 'مدخلاً', file: 'water-taxonomy.json',
       kicker: 'جهاز المرجع · المعجم والوثائق',
       lead: 'مدخل معرفي واحد يجمع المصطلحات العربية ومقابلاتها الفرنسية والإنجليزية، والمناطق التي ارتبطت بها، وبطاقات المصادر والوثائق. يُستمد هذا القسم من ملفات البيانات نفسها التي يستخدمها البحث الداخلي، فتبقى التسمية موحّدة في كل مكان.'
     }
@@ -79,7 +74,6 @@
   SECTIONS.forEach(function (s) { SEC[s.id] = s; });
 
   var LEGACY = {
-    'latest-news': 'latest-news',
     'water-memory': 'water-memory',
     'research-topics': 'research-topics',
     'publications': 'publications',
@@ -134,7 +128,6 @@
   function pad(n) { return n < 10 ? '0' + n : String(n); }
 
   function countOf(id, d) {
-    if (id === 'latest-news') return (d.news || []).length;
     if (id === 'water-memory') return (d.events || []).length;
     if (id === 'research-topics') return (d.axes || []).length;
     if (id === 'publications') return (d.publications || []).length;
@@ -266,8 +259,6 @@
     var count = panel.querySelector('[data-sec-count]');
     if (count) count.textContent = String(countOf(id, d));
     panel.setAttribute('aria-busy', 'false');
-
-    if (id === 'latest-news') setupNews();
     if (id === 'publications') applyPubFilter();
     if (id === 'water-library') applyLib();
     if (id === 'water-taxonomy') {
@@ -367,7 +358,6 @@
 
   /* ---------------- جسم كل محطة ---------------- */
   function renderBody(id, d) {
-    if (id === 'latest-news') return bodyNews(d);
     if (id === 'water-memory') return bodyMemory(d);
     if (id === 'research-topics') return bodyAxes(d);
     if (id === 'publications') return bodyPubs(d);
