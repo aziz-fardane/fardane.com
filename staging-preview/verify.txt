@@ -1,0 +1,11 @@
+html_files=87
+sitemap_in_output=no
+feed_in_output=no
+noindex_pages=64
+ga_tag_present=0
+staging_banner=43
+nested_preview=no
+empty_pages=0
+fake_url_pages=0
+local_pdfs=1
+local_jpgs=0

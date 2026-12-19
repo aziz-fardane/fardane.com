@@ -1,0 +1,919 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>غياث الدين الكاشاني: مفتاح الحساب وهندسة الصهاريج والقباب — د. عزيز فردان | Al-Kashi Cistern Geometry</title>
+  <meta name="description" content="ملف علمي وتفاعلي معمّق حول الرياضي والمهندس غياث الدين جمشيد الكاشاني (783 – 833 هـ / 1380 – 1429 م)، صاحب «مفتاح الحساب» و«الرسالة المحيطية»، ومقنّن الكسور العشرية وحساب حجوم الصهاريج والقباب المائية، وصلته البنيوية بمطفيات إحاحان وصهاريج أكدال بالمغرب الوسيط — د. عزيز فردان.">
+  <meta name="keywords" content="غياث الدين الكاشاني, جمشيد الكاشاني, مفتاح الحساب, الرسالة المحيطية, نزهة الحدائق, الكسور العشرية, حساب سعة الصهاريج, هندسة القباب والمقرنصات, مطفيات إحاحان, صهريج أكدال والمنارة بمراكش, التابيا والدس, تاريخ الماء في المغرب الوسيط, د. عزيز فردان, Ghiyath al-Din Jamshid al-Kashi, Miftah al-Hisab, Al-Risala al-Muhitiyya, Decimal Fractions, Vaulted Cistern Volume, Moroccan Matfiya Cisterns, Agdal Marrakech, Dr. Aziz Fardane">
+  <meta name="author" content="د. عزيز فردان — Dr. Aziz Fardane">
+  <meta name="robots" content="index, follow">
+  <meta name="DC.title" content="Ghiyath al-Din al-Kashi: Key of Arithmetic, Decimal Fractions, and Vaulted Water Cistern Geometry">
+  <meta name="DC.creator" content="Dr. Aziz Fardane (ORCID: 0009-0007-1033-7415)">
+  <meta name="DC.subject" content="Al-Kashi; Miftah al-Hisab; Al-Risala al-Muhitiyya; Cistern &amp; Dome Volume Calculation; Decimal Fractions; 16-Digit Pi; Moroccan Matfiya &amp; Agdal Reservoirs">
+  <meta name="DC.language" content="ar">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "غياث الدين الكاشاني: مفتاح الحساب وهندسة الصهاريج والقباب",
+    "alternativeHeadline": "Al-Kashi: Miftah al-Hisab, 16-Digit Pi, Decimal Fractions, and Hydraulic Reservoir Capacity Calculation",
+    "inLanguage": ["ar", "en"],
+    "author": {
+      "@type": "Person",
+      "name": "د. عزيز فردان",
+      "alternateName": "Dr. Aziz Fardane",
+      "sameAs": "https://orcid.org/0009-0007-1033-7415"
+    },
+    "about": [
+      "Ghiyath al-Din Jamshid al-Kashi (783–833 AH / 1380–1429 CE)",
+      "Miftah al-Hisab (830 AH / 1427 CE) — Book IV on Mensuration",
+      "Al-Risala al-Muhitiyya (16-digit computation of 2π)",
+      "Cistern, Vault, Dome, and Muqarnas Volume Engineering",
+      "Decimal Fractions for Hydraulic & Architectural Craftsmen",
+      "Comparative Application to Moroccan Matfiya & Agdal Reservoirs"
+    ]
+  }
+  </script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#B58E4C',
+        'light-primary': '#001610',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#122B24',
+        'light-on-primary-container': '#CCE9DE',
+        'light-secondary': '#775A20',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEED8',
+        'light-on-secondary-container': '#5C4209',
+        'light-tertiary': '#220C09',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#FCF9F2',
+        'light-on-background': '#1C1C18',
+        'light-surface': '#FCF9F2',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EC',
+        'light-surface-container': '#F0EEE7',
+        'light-surface-container-high': '#EBE8E1',
+        'light-on-surface': '#1C1C18',
+        'light-on-surface-variant': '#424845',
+        'light-outline': '#727975',
+        'light-outline-variant': '#C2C8C4',
+        'dark-primary': '#B1CDC2',
+        'dark-on-primary': '#1C352E',
+        'dark-primary-container': '#122B24',
+        'dark-on-primary-container': '#CCE9DE',
+        'dark-secondary': '#E7C17D',
+        'dark-on-secondary': '#412D00',
+        'dark-secondary-container': '#5F450C',
+        'dark-on-secondary-container': '#FFEED8',
+        'dark-tertiary': '#E8BCB6',
+        'dark-on-tertiary': '#452925',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#131410',
+        'dark-on-background': '#E5E2DB',
+        'dark-surface': '#131410',
+        'dark-surface-container-lowest': '#0E0E0B',
+        'dark-surface-container-low': '#1C1C18',
+        'dark-surface-container': '#20201C',
+        'dark-surface-container-high': '#2A2A26',
+        'dark-on-surface': '#E5E2DB',
+        'dark-on-surface-variant': '#C2C8C4',
+        'dark-outline': '#8C928F',
+        'dark-outline-variant': '#424845',
+      },
+      borderRadius: {
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Amiri"', 'sans-serif'],
+        'headline': ['"Amiri"', 'sans-serif'],
+        'title': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '56px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body min-h-[1024px] flex flex-col overflow-x-hidden transition-colors duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <header class="bg-light-primary-container dark:bg-dark-surface-container-lowest text-light-on-primary border-b border-light-outline-variant dark:border-dark-outline-variant relative z-20">
+    <div class="max-w-[1280px] mx-auto px-6 py-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div class="w-10 h-10 rounded-sm border border-accent bg-light-primary dark:bg-dark-primary-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg text-light-secondary-container dark:text-dark-secondary" aria-hidden="true">account_balance</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-primary">د. عزيز فردان · الماء في تاريخ المغرب الوسيط</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-primary-container">INDEPENDENT RESEARCH · FARDANE</span>
+        </div>
+      </div>
+
+      <nav aria-label="التنقل الرئيسي" class="hidden lg:flex items-center gap-6">
+        <a href="/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">الرئيسية</a>
+        <a href="/articles/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">الأبحاث والمقالات</a>
+        <a href="/archive/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">الأرشيف الرقمي</a>
+        <a href="/scientists/" aria-current="page" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary border-b-2 border-accent pb-1">العلماء والباحثون</a>
+        <a href="/publications/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">الندوات العلمية</a>
+        <a href="/about/" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">السيرة الذاتية</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="theme-toggle-btn" type="button" aria-label="تبديل الوضع الليلي والنهاري" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm border border-light-outline dark:border-dark-outline-variant text-light-on-primary-container hover:text-light-on-primary hover:border-accent font-body text-label-md whitespace-nowrap transition-colors duration-state-change">
+          <span id="theme-toggle-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+          <span id="theme-toggle-label" data-design-text-token="label-md" class="hidden sm:inline">الوضع الليلي</span>
+        </button>
+        <a href="/contact/" data-design-text-token="label-md" class="px-3 py-1.5 rounded-sm border border-light-outline dark:border-dark-outline-variant text-light-on-primary-container hover:text-light-on-primary hover:border-accent font-body text-label-md whitespace-nowrap transition-colors duration-state-change">
+          اتصل بالباحث
+        </a>
+      </div>
+    </div>
+
+    <nav aria-label="التنقل الرئيسي للجوال" class="flex lg:hidden items-center gap-4 overflow-x-auto px-6 py-2.5 border-t border-light-outline dark:border-dark-outline-variant bg-light-primary dark:bg-dark-surface-container-low">
+      <a href="/" data-design-text-token="label-md" class="font-body text-label-md text-light-on-primary-container whitespace-nowrap">الرئيسية</a>
+      <a href="/articles/" data-design-text-token="label-md" class="font-body text-label-md text-light-on-primary-container whitespace-nowrap">الأبحاث والمقالات</a>
+      <a href="/archive/" data-design-text-token="label-md" class="font-body text-label-md text-light-on-primary-container whitespace-nowrap">الأرشيف الرقمي</a>
+      <a href="/scientists/" aria-current="page" data-design-text-token="label-md" class="font-body text-label-md text-light-on-primary border-b-2 border-accent pb-0.5 whitespace-nowrap">العلماء والباحثون</a>
+      <a href="/publications/" data-design-text-token="label-md" class="font-body text-label-md text-light-on-primary-container whitespace-nowrap">الندوات العلمية</a>
+      <a href="/about/" data-design-text-token="label-md" class="font-body text-label-md text-light-on-primary-container whitespace-nowrap">السيرة الذاتية</a>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <section class="relative overflow-hidden bg-light-primary-container dark:bg-dark-surface-container-lowest text-light-on-primary border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="relative z-10 max-w-[1280px] mx-auto px-6 py-10 lg:py-14 flex flex-col gap-6">
+        <nav aria-label="مسار التنقل" class="flex flex-wrap items-center gap-2 font-body text-label-md text-light-on-primary-container">
+          <a href="/scientists/" class="hover:text-light-on-primary inline-flex items-center gap-1 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            <span data-design-text-token="label-md">رواق علماء العصر الوسيط</span>
+          </a>
+          <span>/</span>
+          <a href="/scientists/" data-design-text-token="label-md" class="hover:text-light-on-primary">الأرشيف (23 ملفاً)</a>
+          <span>/</span>
+          <span data-design-text-token="label-md" class="text-light-secondary-container">غياث الدين الكاشاني · ملف 21</span>
+        </nav>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 flex flex-col gap-5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span data-design-text-token="label-md" class="px-2.5 py-1 rounded-sm bg-light-secondary text-light-on-secondary font-body text-label-md">
+                الرياضيات التطبيقية وهندسة الصهاريج
+              </span>
+              <span data-design-text-token="mono-sm" class="px-2.5 py-1 rounded-sm border border-light-outline text-light-on-primary-container font-mono text-mono-sm tabular-nums">
+                783 – 833 هـ / 1380 – 1429 م · كاشان — سمرقند
+              </span>
+            </div>
+
+            <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-primary text-balance">
+              غياث الدين الكاشاني: مفتاح الحساب وهندسة الصهاريج والقباب
+            </h1>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-primary-container text-justify leading-relaxed">
+              كبير رياضيي مرصد سمرقند؛ وضع في <strong class="text-light-on-primary font-semibold">«مفتاح الحساب» (830 هـ)</strong> أول منهجية متكاملة للكسور العشرية، وحسب النسبة التقريبية (π) إلى 16 خانة عشرية، وخصّص باباً كاملاً لحساب مساحات وحجوم <strong class="text-light-on-primary font-semibold">الصهاريج والبرك والقباب</strong> لمنع الهدر في المنشآت المائية.
+            </p>
+
+            <blockquote class="border-r-2 border-accent pr-4 py-1 flex flex-col gap-1">
+              <p data-design-text-token="title-md" class="font-headline text-title-md text-light-secondary-container text-justify leading-relaxed">
+                «أفرغنا في مساحةِ القبابِ والطاقاتِ والمقرنصاتِ ما يحتاجُ إليه البنّاؤون في تقديرِ سعةِ الصهاريجِ والأحواضِ بلا تقريبٍ مُخلٍّ.»
+              </p>
+              <cite data-design-text-token="label-md" class="font-body text-label-md text-light-on-primary-container not-italic">
+                — استلهام من مقدمة الباب الرابع في «مفتاح الحساب» للكاشاني (830 هـ / 1427 م)
+              </cite>
+            </blockquote>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+              <div class="bg-light-primary border border-light-outline rounded-sm p-3 flex flex-col gap-1">
+                <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-primary-container">دقة النسبة (π)</span>
+                <span data-design-text-token="title-lg" class="font-mono text-title-lg text-light-secondary-container tabular-nums">16 خانة</span>
+              </div>
+              <div class="bg-light-primary border border-light-outline rounded-sm p-3 flex flex-col gap-1">
+                <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-primary-container">المصنف المرجعي</span>
+                <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-secondary-container">مفتاح الحساب</span>
+              </div>
+              <div class="bg-light-primary border border-light-outline rounded-sm p-3 flex flex-col gap-1">
+                <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-primary-container">الإسهام الهندسي</span>
+                <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-secondary-container">حجم الصهاريج</span>
+              </div>
+              <div class="bg-light-primary border border-light-outline rounded-sm p-3 flex flex-col gap-1">
+                <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-primary-container">الموازي المغربي</span>
+                <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-secondary-container">المطفيات والأحواض</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#cistern-calculator" class="inline-flex items-center gap-2 px-5 py-2.5 bg-accent text-light-primary rounded-sm font-body text-label-lg hover:bg-light-secondary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">calculate</span>
+                <span data-design-text-token="label-lg">جرّب حاسبة الصهاريج والقباب</span>
+              </a>
+              <button id="cite-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 bg-light-primary text-light-on-primary border border-light-outline rounded-sm font-body text-label-lg hover:border-accent transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">format_quote</span>
+                <span data-design-text-token="label-lg">نسخ التوثيق المرجعي</span>
+              </button>
+              <a href="/scientists/al-karaji/" class="inline-flex items-center gap-2 px-4 py-2.5 bg-light-primary text-light-on-primary border border-light-outline rounded-sm font-body text-label-lg hover:border-accent transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">water_drop</span>
+                <span data-design-text-token="label-lg">ملف الكرجي (إنباط المياه)</span>
+              </a>
+            </div>
+
+            <div id="cite-toast" hidden class="bg-light-secondary-container dark:bg-dark-surface-container-high text-light-on-secondary-container dark:text-dark-secondary border border-light-secondary dark:border-dark-outline-variant rounded px-4 py-2.5 font-body text-body-md flex items-center justify-between">
+              <span data-design-text-token="body-md">تم نسخ بيانات الاقتباس الأكاديمي لملف «غياث الدين الكاشاني» ضمن مشروع الماء في تاريخ المغرب الوسيط.</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <figure class="bg-light-primary border border-light-outline rounded-sm p-3 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-md" class="px-2.5 py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-body text-label-md">
+                  لوحة أرشيفية · هندسة القباب والصهاريج
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-primary-container tabular-nums">SAMARKAND · 1427 CE</span>
+              </div>
+              <img src="data:image/jpeg;base64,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" alt="لوحة هندسية لمقطع صهريج مائي مقبب وحسابات الكاشاني في مفتاح الحساب" class="w-full h-72 object-cover rounded-sm border border-light-outline">
+              <figcaption data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary-container text-justify leading-relaxed">
+                مقطع هندسي لصهريج مائي مقبب يوضح تقسيم الأقواس لحساب السعة التخزينية القصوى بدقة الكسور العشرية.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mobile & Tablet Quick-Jump Table of Contents -->
+    <div class="lg:hidden bg-light-surface-container dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-6 py-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="title-md" class="font-body text-title-md text-light-primary dark:text-dark-primary">فهرس محاور الملف العلمي</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">8 محاور</span>
+        </div>
+        <nav aria-label="فهرس المحتوى للجوال" class="flex items-center gap-2 overflow-x-auto pb-1">
+          <a href="#sec-intro" class="shrink-0 px-3 py-1.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-md">1. المدخل والسياق</a>
+          <a href="#sec-bio" class="shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-md">2. السيرة وسمرقند</a>
+          <a href="#cistern-calculator" class="shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-md">3. حاسبة الصهاريج</a>
+          <a href="#sec-mechanics" class="shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-md">4. الكسور والقباب</a>
+          <a href="#sec-geometry" class="shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-md">5. معادلات المساحة</a>
+          <a href="#sec-morocco" class="shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-md">6. المطفيات وأكدال</a>
+          <a href="#sec-books" class="shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-md">7. المؤلفات والمراجع</a>
+          <a href="#sec-indexing" class="shrink-0 px-3 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-md">8. الكلمات المفتاحية</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Full-Width Balanced Container -->
+    <div class="max-w-[1280px] mx-auto px-6 py-10 flex flex-col gap-10">
+
+      <!-- Top Reference, Chronology & TOC Band (Desktop 3-Column Strip) -->
+      <section aria-label="فهرس الملف وبطاقة التوثيق" class="hidden lg:grid lg:grid-cols-12 gap-6 items-stretch">
+        <!-- TOC Card -->
+        <div class="lg:col-span-5 bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between border-b border-light-outline-variant dark:border-dark-outline-variant pb-2.5">
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-primary dark:text-dark-primary">فهرس المحاور العلمية</h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">8 محاور</span>
+          </div>
+          <nav aria-label="الانتقال بين أقسام الملف" class="grid grid-cols-2 gap-1.5">
+            <a href="#sec-intro" data-toc-link="sec-intro" class="toc-link flex items-center justify-between gap-2 px-3 py-2 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary border-r-2 border-light-primary dark:border-dark-primary font-body text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">1. المدخل ومفتاح الحساب</span>
+            </a>
+            <a href="#sec-bio" data-toc-link="sec-bio" class="toc-link flex items-center justify-between gap-2 px-3 py-2 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high hover:text-light-primary dark:hover:text-dark-primary font-body text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">2. السيرة ومرصد سمرقند</span>
+            </a>
+            <a href="#cistern-calculator" data-toc-link="cistern-calculator" class="toc-link flex items-center justify-between gap-2 px-3 py-2 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high hover:text-light-primary dark:hover:text-dark-primary font-body text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">3. حاسبة الصهاريج والقباب</span>
+            </a>
+            <a href="#sec-mechanics" data-toc-link="sec-mechanics" class="toc-link flex items-center justify-between gap-2 px-3 py-2 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high hover:text-light-primary dark:hover:text-dark-primary font-body text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">4. الكسور العشرية والقباب</span>
+            </a>
+            <a href="#sec-geometry" data-toc-link="sec-geometry" class="toc-link flex items-center justify-between gap-2 px-3 py-2 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high hover:text-light-primary dark:hover:text-dark-primary font-body text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">5. معادلات المساحة والحجم</span>
+            </a>
+            <a href="#sec-morocco" data-toc-link="sec-morocco" class="toc-link flex items-center justify-between gap-2 px-3 py-2 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high hover:text-light-primary dark:hover:text-dark-primary font-body text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">6. الكاشاني والمغرب الوسيط</span>
+            </a>
+            <a href="#sec-books" data-toc-link="sec-books" class="toc-link flex items-center justify-between gap-2 px-3 py-2 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high hover:text-light-primary dark:hover:text-dark-primary font-body text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">7. المؤلفات والمراجع</span>
+            </a>
+            <a href="#sec-indexing" data-toc-link="sec-indexing" class="toc-link flex items-center justify-between gap-2 px-3 py-2 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high hover:text-light-primary dark:hover:text-dark-primary font-body text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">8. الكلمات المفتاحية للأرشفة</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Chronology Card -->
+        <div class="lg:col-span-4 bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-5 flex flex-col gap-3">
+          <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-primary dark:text-dark-primary border-b border-light-outline-variant dark:border-dark-outline-variant pb-2.5">بطاقة التوثيق التاريخي</h3>
+          <dl class="flex flex-col gap-2 font-body text-body-md">
+            <div class="flex items-baseline justify-between gap-2 border-b border-light-outline-variant dark:border-dark-outline-variant pb-1.5">
+              <dt class="text-light-on-surface-variant dark:text-dark-on-surface-variant">العالم</dt>
+              <dd class="text-light-primary dark:text-dark-primary font-medium text-left">غياث الدين جمشيد مسعود الكاشاني</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-2 border-b border-light-outline-variant dark:border-dark-outline-variant pb-1.5">
+              <dt class="text-light-on-surface-variant dark:text-dark-on-surface-variant">الحقبة</dt>
+              <dd class="text-light-primary dark:text-dark-primary font-mono text-mono-sm tabular-nums">783 – 833 هـ / 1380 – 1429 م</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-2 border-b border-light-outline-variant dark:border-dark-outline-variant pb-1.5">
+              <dt class="text-light-on-surface-variant dark:text-dark-on-surface-variant">الصلة بالمغرب</dt>
+              <dd class="text-light-primary dark:text-dark-primary font-medium text-left">المطفيات، صهاريج أكدال، الدسّ</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-2">
+              <dt class="text-light-on-surface-variant dark:text-dark-on-surface-variant">ملفات متصلة</dt>
+              <dd class="text-left flex items-center gap-3">
+                <a href="/scientists/al-karaji/" class="text-light-secondary dark:text-dark-secondary hover:underline font-body text-label-md">الكرجي</a>
+                <a href="/scientists/ibn-baso/" class="text-light-secondary dark:text-dark-secondary hover:underline font-body text-label-md">ابن باصو</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Visual & Methodological Legend -->
+        <div class="lg:col-span-3 bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant rounded p-5 flex flex-col gap-3">
+          <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-primary dark:text-dark-primary border-b border-light-outline-variant dark:border-dark-outline-variant pb-2.5">دليل القراءة والمختبر</h3>
+          <div class="flex flex-col gap-2.5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-3 h-3 rounded-sm bg-light-secondary-container dark:bg-dark-surface-container border border-light-secondary dark:border-dark-secondary shrink-0" aria-hidden="true"></span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-justify leading-relaxed">
+                <strong class="text-light-secondary dark:text-dark-secondary font-semibold">حاسبة هندسية:</strong> تقدير سعة الصهريج ومساحة التبليط بالدسّ.
+              </span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="w-3 h-3 rounded-sm bg-light-primary-container dark:bg-dark-primary-container border border-light-outline-variant dark:border-dark-outline-variant shrink-0" aria-hidden="true"></span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-justify leading-relaxed">
+                <strong class="text-light-primary dark:text-dark-primary font-semibold">التوطين المغربي:</strong> مقارنة المطفيات وصهاريج أكدال والمنارة.
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <article class="flex flex-col gap-10">
+
+        <!-- SECTION 1: Historical Context -->
+        <section id="sec-intro" class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-6 lg:p-8 flex flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant dark:border-dark-outline-variant pb-4">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">المحور الأول · 01</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">السياق المعرفي في سمرقند التيمورية</span>
+          </div>
+
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary dark:text-dark-primary text-balance">
+            1. مدخل تاريخي: من الحساب الفلكي المجرد إلى هندسة الصهاريج والقباب المائية
+          </h2>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface text-justify leading-relaxed">
+            يمثّل <strong class="text-light-primary dark:text-dark-primary font-semibold">غياث الدين جمشيد بن مسعود الكاشاني</strong> (نحو 783 – 833 هـ / 1380 – 1429 م) حلقةً حاسمة في تاريخ الرياضيات التطبيقية الإسلامية؛ إذ لم يحصر عبقريته في الأزياج الفلكية بمرصد سمرقند، بل نقل الحساب الدقيق من الأبراج السماوية إلى ورشات البنائين ومهندسي المنشآت المائية. ففي كتابه الجامع <strong class="text-light-primary dark:text-dark-primary font-semibold">«مفتاح الحساب»</strong> الذي أتمّه سنة 830 هـ / 1427 م، صاغ الكاشاني أول نسق عملي للكسور العشرية كي يتفادى المهندسون والحرفيون تعقيدات الحساب الستيني عند تقدير سعات <strong class="text-light-primary dark:text-dark-primary font-semibold">الصهاريج والبرك والقباب المعقودة</strong>.
+          </p>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface text-justify leading-relaxed">
+            تكمن القيمة الهيدروليكية الكبرى لمنهج الكاشاني في الربط المحكم بين <strong class="text-light-primary dark:text-dark-primary font-semibold">سعة التخزين المائي</strong> و<strong class="text-light-primary dark:text-dark-primary font-semibold">كمية مواد العزل والبناء</strong>. فبفضل حسابه للنسبة التقريبية (π) بدقة ست عشرة خانة عشرية في <strong class="text-light-primary dark:text-dark-primary font-semibold">«الرسالة المحيطية»</strong>، وتقسيمه القباب والطاقات إلى مقاطع قوسية مضبوطة، أتاح للمعمار تقدير حجم الماء المخزون بدقة، وتحديد المساحة الداخلية الواجب طلاؤها بالجير المائي والآجر المقاوم للتسرب دون تبذير أو عجز.
+          </p>
+        </section>
+
+        <!-- SECTION 2: Biography & Samarkand Observatory -->
+        <section id="sec-bio" class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-6 lg:p-8 flex flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant dark:border-dark-outline-variant pb-4">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">المحور الثاني · 02</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">التحقيق البيوغرافي</span>
+          </div>
+
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary dark:text-dark-primary text-balance">
+            2. السيرة العلمية للكاشاني: من «الطبيب» في كاشان إلى رئيس مرصد سمرقند
+          </h2>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface text-justify leading-relaxed">
+            عُرف جمشيد الكاشاني في مطلع حياته بمدينة <strong class="text-light-primary dark:text-dark-primary font-semibold">كاشان</strong> بلقب «الطبيب»، وعاش سنواتٍ في شظف عيشٍ وتنقّلٍ بين حواضر فارس بحثاً عن الرعاية العلمية، قبل أن يستدعيه الأمير والعالم <strong class="text-light-primary dark:text-dark-primary font-semibold">أولغ بك بن شاه رخ</strong> إلى سمرقند نحو سنة 823 هـ / 1420 م. وهناك تولّى الإشراف الفعلي على بناء مرصد سمرقند وتوجيه فريق من كبار الرياضيين مثل قاضي زادة الرومي وعلي القوشجي، كما تكشف رسائله المحفوظة إلى والده في كاشان عن روح تجريبية وتواضع علمي نادر.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+            <div class="p-4 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-1.5">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">783 – 819 هـ / 1380 – 1416 م</span>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-primary dark:text-dark-primary">كاشان وأصفهان: بدايات الرصد</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-justify leading-relaxed">
+                رصد كسوف القمر في كاشان سنة 809 هـ، وألّف «سلم السماء» و«نزهة الحدائق» في وصف الآلات الفلكية وتصحيح الأزياج قبل التحاقه بالبلاط التيموري.
+              </p>
+            </div>
+            <div class="p-4 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-1.5">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">823 – 827 هـ / 1420 – 1424 م</span>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-primary dark:text-dark-primary">مرصد سمرقند والرسالة المحيطية</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-justify leading-relaxed">
+                أشرف على تصميم القوس السدسي العملاق بمرصد سمرقند، وأنجز «الرسالة المحيطية» (827 هـ) التي بلغت ذروة الدقة العددية في حساب محيط الدائرة.
+              </p>
+            </div>
+            <div class="p-4 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-1.5">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">830 – 833 هـ / 1427 – 1429 م</span>
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-primary dark:text-dark-primary">مفتاح الحساب وهندسة المقرنصات</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-justify leading-relaxed">
+                أهدى «مفتاح الحساب» لأولغ بك سنة 830 هـ، ووضع فيه الباب الرابع في المساحات لتقنين قياس القباب والطاقات والصهاريج المائية، وتوفي في سمرقند سنة 833 هـ.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: Interactive Cistern Volume Calculator -->
+        <section id="cistern-calculator" class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-6 lg:p-8 flex flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant dark:border-dark-outline-variant pb-4">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">المحور الثالث · 03 · INTERACTIVE LAB</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">حاسبة سعة الصهاريج المقببة</span>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary dark:text-dark-primary">
+              3. حاسبة سعة الصهاريج الأسطوانية والمقببة بقانون الكاشاني (π = 3.1415926535897932)
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-justify leading-relaxed">
+              اضبط أبعاد الصهريج ونوع السقف (قبة نصف كروية مانعة للتبخر على نمط المطفيات، أو حوض مفتوح على نمط صهاريج أكدال) لحساب الحجم الهندسي، والسعة باللترات، ومساحة التبليط الداخلي بالجير المائي و«الدسّ».
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant rounded-sm p-6">
+            <div class="lg:col-span-5 flex flex-col gap-5">
+              <div class="flex flex-col gap-2">
+                <label for="kashi-radius" data-design-text-token="label-lg" class="font-body text-label-lg text-light-primary dark:text-dark-primary">1. نصف قطر الصهريج (متر): <span id="kashi-r-val" class="font-mono tabular-nums text-light-secondary dark:text-dark-secondary">4.0</span></label>
+                <input id="kashi-radius" type="range" min="1.5" max="12" step="0.5" value="4.0" class="accent-accent">
+              </div>
+              <div class="flex flex-col gap-2">
+                <label for="kashi-depth" data-design-text-token="label-lg" class="font-body text-label-lg text-light-primary dark:text-dark-primary">2. عمق الحوض المائي (متر): <span id="kashi-d-val" class="font-mono tabular-nums text-light-secondary dark:text-dark-secondary">5.0</span></label>
+                <input id="kashi-depth" type="range" min="2.0" max="10" step="0.5" value="5.0" class="accent-accent">
+              </div>
+              <div class="flex flex-col gap-2">
+                <label for="kashi-type" data-design-text-token="label-lg" class="font-body text-label-lg text-light-primary dark:text-dark-primary">3. شكل السقف المائي</label>
+                <select id="kashi-type" class="rounded-sm border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-body-md">
+                  <option value="dome">صهريج أسطواني مع قبة نصف كروية علوية (نمط المطفية)</option>
+                  <option value="cylinder">حوض أسطواني مفتوح (نمط الصهاريج الكبرى)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-sm p-6 flex flex-col justify-between gap-4">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="p-4 bg-light-surface-container-low dark:bg-dark-surface-container-high rounded-sm border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-1">
+                  <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">الحجم الهندسي</span>
+                  <span id="kashi-vol" data-design-text-token="headline-md" class="font-mono text-headline-md text-light-primary dark:text-dark-primary tabular-nums">385.37 م³</span>
+                </div>
+                <div class="p-4 bg-light-surface-container-low dark:bg-dark-surface-container-high rounded-sm border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-1">
+                  <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">السعة باللترات</span>
+                  <span id="kashi-liters" data-design-text-token="headline-md" class="font-mono text-headline-md text-light-secondary dark:text-dark-secondary tabular-nums">385,369 لتر</span>
+                </div>
+                <div class="p-4 bg-light-surface-container-low dark:bg-dark-surface-container-high rounded-sm border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-1">
+                  <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">مساحة التبليط الداخلي</span>
+                  <span id="kashi-area" data-design-text-token="headline-md" class="font-mono text-headline-md text-light-primary dark:text-dark-primary tabular-nums">175.93 م²</span>
+                </div>
+              </div>
+              <p id="kashi-note" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-justify leading-relaxed">
+                تكفي هذه السعة لتزويد حي حضري متوسط بمياه الشرب لمدة تقارب 40 يوماً في مواسم الانقطاع، وهو الحساب الذي يعتمد عليه المهندسون في تقدير كميات الجير والآجر المقاوم للماء.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: Deep Mathematical Architecture -->
+        <section id="sec-mechanics" class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-6 lg:p-8 flex flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant dark:border-dark-outline-variant pb-4">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">المحور الرابع · 04</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">الحساب الهندسي في مفتاح الحساب</span>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary dark:text-dark-primary">
+              4. منظومة الكاشاني الرياضية: الكسور العشرية، القباب المائية، وضبط الدائرة
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-justify leading-relaxed">
+              لم يكتب الكاشاني رياضيات مجردة معزولة عن الواقع؛ بل خصّص الباب الرابع من <strong class="text-light-on-surface dark:text-dark-on-surface">«مفتاح الحساب»</strong> لتزويد البنائين ومهندسي المياه بقوانين عملية لحساب مساحات السطوح المبلطة وسعات الخزانات المقببة والطاقات المعقودة دون الوقوع في أخطاء التقريب.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <article class="bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant rounded-sm p-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">01 · DECIMAL FRACTIONS</span>
+                <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary" aria-hidden="true">calculate</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary dark:text-dark-primary">الكسور العشرية لورشات البناء</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-justify leading-relaxed">
+                ابتكر الكاشاني تمثيل الكسور العشرية قياساً على الأعداد الصحيحة (الأعشار وثواني الأعشار وثوالثها) لتسهيل حسابات الحجوم والأطوال والأوزان لدى الحرفيين والمهندسين، بعيداً عن تعقيدات النظام الستيني الفلكي.
+              </p>
+            </article>
+
+            <article class="bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant rounded-sm p-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">02 · ARCH &amp; DOME VOLUMES</span>
+                <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary" aria-hidden="true">architecture</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary dark:text-dark-primary">تقسيم القبة لحساب السعة القصوى</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-justify leading-relaxed">
+                قسّم الكاشاني القباب والأسقف المعقودة والطاقات والمقرنصات إلى مقاطع قوسية متدرجة لحساب حجم الفراغ المائي الداخلي بدقة متناهية، وحساب مساحة الطلاء العازل بالجير والآجر دون هدر في المؤونة.
+              </p>
+            </article>
+
+            <article class="bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant rounded-sm p-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">03 · 16-DIGIT PI PRECISION</span>
+                <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary" aria-hidden="true">donut_large</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary dark:text-dark-primary">الرسالة المحيطية وضبط الدائرة</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-justify leading-relaxed">
+                استعمل مضلعاً منتظماً ذا 805,306,368 ضلعاً لحساب النسبة التقريبية (2π) إلى 16 خانة عشرية، ليضمن ألا يتجاوز الخطأ في محيط صهريج أو دائرة فلكية قطرها 600 ضعف قطر الأرض عرضَ شعرة واحدة.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- SECTION 5: Mensuration Formulas & Reservoir Shapes -->
+        <section id="sec-geometry" class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-6 lg:p-8 flex flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant dark:border-dark-outline-variant pb-4">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">المحور الخامس · 05</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">الباب الرابع من مفتاح الحساب</span>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary dark:text-dark-primary">
+              5. معادلات المساحة والحجم في الصهاريج والقباب: بين حساب الكاشاني والقياس الهندسي الحديث
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-justify leading-relaxed">
+              في المقالة الرابعة من «مفتاح الحساب» («في المساحات»)، قدّم الكاشاني قواعد صريحة لتقدير حجم الأجسام المستديرة والمقببة، مستخدماً جداول جيب التمام والأوتار، مع إرشادات مباشرة لتحويل النتائج إلى وحدات القياس العملية الخاصة بالخزانات المائية والأحواض.
+            </p>
+          </div>
+
+          <div class="bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant rounded-sm overflow-hidden">
+            <div class="px-6 py-4 border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-2">
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary dark:text-dark-primary">
+                مقارنة الأشكال المعمارية للخزانات المائية في الباب الرابع
+              </h3>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">BOOK IV · MENSURATION</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse">
+                <thead>
+                  <tr class="bg-light-surface-container dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant">
+                    <th data-design-text-token="label-lg" class="p-4 font-body text-label-lg text-light-primary dark:text-dark-primary">الشكل المعماري المائي</th>
+                    <th data-design-text-token="label-lg" class="p-4 font-body text-label-lg text-light-primary dark:text-dark-primary">طريقة الكاشاني في الحساب</th>
+                    <th data-design-text-token="label-lg" class="p-4 font-body text-label-lg text-light-primary dark:text-dark-primary">الغاية الهندسية والمائية</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                  <tr>
+                    <td data-design-text-token="body-md" class="p-4 font-body text-body-md text-light-primary dark:text-dark-primary"><strong class="font-semibold">الصهريج الأسطواني القائم</strong></td>
+                    <td data-design-text-token="body-md" class="p-4 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">ضرب مساحة القاعدة الدائرية (بـ π الدقيقة) في العمق، وحساب المساحة الجانبية للتبليط.</td>
+                    <td data-design-text-token="body-md" class="p-4 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">تحديد السعة التخزينية القصوى ومؤونة الملاط المقاوم للرطوبة.</td>
+                  </tr>
+                  <tr class="bg-light-surface-container-lowest dark:bg-dark-surface-container">
+                    <td data-design-text-token="body-md" class="p-4 font-body text-body-md text-light-secondary dark:text-dark-secondary"><strong class="font-semibold">القبة المجوفة (سقف الخزان)</strong></td>
+                    <td data-design-text-token="body-md" class="p-4 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">تجزئة القوس المعماري إلى قطاعات كروية أو مخروطية متدرجة وحساب السطحين الداخلي والخارجي.</td>
+                    <td data-design-text-token="body-md" class="p-4 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">تقليص سطح التبخر وحساب عدد الآجر اللازم لإغلاق القبو المائي.</td>
+                  </tr>
+                  <tr>
+                    <td data-design-text-token="body-md" class="p-4 font-body text-body-md text-light-primary dark:text-dark-primary"><strong class="font-semibold">الطاق المعقود والقنطرة المائية</strong></td>
+                    <td data-design-text-token="body-md" class="p-4 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">طرح حجم الفراغ القوسي الداخلي من متوازي المستطيلات المحيط بالكتلة الحجرية.</td>
+                    <td data-design-text-token="body-md" class="p-4 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">حساب ثقل القناطر الحاملة للسواقي وضمان توازن الأساسات المائية.</td>
+                  </tr>
+                  <tr class="bg-light-surface-container-lowest dark:bg-dark-surface-container">
+                    <td data-design-text-token="body-md" class="p-4 font-body text-body-md text-light-primary dark:text-dark-primary"><strong class="font-semibold">الحوض المنحرف الأضلاع</strong></td>
+                    <td data-design-text-token="body-md" class="p-4 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">تطبيق قانون جيب التمام المعمّم (قانون الكاشاني) لحساب الزوايا والأقطار غير القائمة.</td>
+                    <td data-design-text-token="body-md" class="p-4 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">تكييف الصهاريج مع تضاريس السفوح الجبلية والأزقة الحضرية الضيقة.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 6: Moroccan Model Uniqueness -->
+        <section id="sec-morocco" class="bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded p-6 lg:p-8 flex flex-col gap-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant dark:border-dark-outline-variant pb-4">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">المحور السادس · 06 · MOROCCAN MODEL</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">تفرد النموذج المغربي</span>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary dark:text-dark-primary">
+              6. الكاشاني والمغرب الوسيط: من قباب سمرقند التيمورية إلى «المطفيات» و«أكدال»
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-justify leading-relaxed">
+              بينما صيغت معادلات الكاشاني في خدمة <strong class="text-light-on-surface dark:text-dark-on-surface">العمران الإمبراطوري التيموري</strong> بسمرقند، تفرد <strong class="text-light-on-surface dark:text-dark-on-surface">المغرب الوسيط</strong> بتطوير هندسة تخزين مائي متكيفة مع الندرة المناخية، تجمع بين الخزان الجماعي الريفي المحمي بالقبو والصهريج الحضري المخطَّط، مع تقاطعٍ لافت في المنطق الهندسي لحساب السعة وتقليص الفاقد.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant border-t-4 border-t-light-primary dark:border-t-dark-primary rounded-sm p-6 flex flex-col gap-3">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">1 · IHAHAN MATFIYA · مطفيات إحاحان</span>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary dark:text-dark-primary">الخزان القبيّ المضاد للتبخر</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-justify leading-relaxed">
+                تُعدّ «المطفية» في إحاحان وسوس والأطلس الصغير تجسيداً عملياً لهندسة القباب المائية: خزان أرضي مسقوف بقبو حجري مقوّس يحفظ مياه السيول الموسمية في الظل، ويحسب شيوخ القبيلة سعته بعدد أشهر الصمود في الجفاف وتوزيع الحصص الأسرية.
+              </p>
+            </div>
+
+            <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant border-t-4 border-t-accent rounded-sm p-6 flex flex-col gap-3">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">2 · AGDAL RESERVOIRS · صهاريج أكدال</span>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary dark:text-dark-primary">هندسة التخزين المزدوج بمراكش</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-justify leading-relaxed">
+                تفرّد الموحدون في مراكش بربط الخطارات الجوفية القادمة من جبال الأطلس بصهاريج مفتوحة كبرى (صهريج المنارة وصهريجي أكدال) لتأمين ضغط الجاذبية الكافي لسقي البساتين وتعديل المناخ الحضري وتنظيم السقي الدوري.
+              </p>
+            </div>
+
+            <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant border-t-4 border-t-light-secondary dark:border-t-dark-secondary rounded-sm p-6 flex flex-col gap-3">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">3 · TABIA &amp; DASS · التابيا والدسّ</span>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary dark:text-dark-primary">الجير المائي ومقاومة التسرب</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-justify leading-relaxed">
+                طوّر المعلمون المغاربة خلطات التابيا المدكوكة والجير المائي الممزوج بالفخار المسحوق («الدسّ») لعزل جدران الصهاريج والجباب في فاس ومراكش ومنع التسرب، بما يوازي حسابات الكاشاني لمساحة التبليط الداخلي.
+              </p>
+            </div>
+          </div>
+
+          <!-- Comparative Matrix -->
+          <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-sm overflow-hidden">
+            <div class="px-6 py-4 border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-2">
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary dark:text-dark-primary">
+                مصفوفة المقارنة: الهندسة المائية الحسابية بين المشرق والمغرب الوسيط
+              </h3>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">COMPARATIVE MATRIX</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse">
+                <thead>
+                  <tr class="bg-light-surface-container dark:bg-dark-surface-container-high border-b border-light-outline-variant dark:border-dark-outline-variant">
+                    <th data-design-text-token="label-lg" class="p-4 font-body text-label-lg text-light-primary dark:text-dark-primary">العالم / المدرسة</th>
+                    <th data-design-text-token="label-lg" class="p-4 font-body text-label-lg text-light-primary dark:text-dark-primary">الأداة الرياضية والهندسية</th>
+                    <th data-design-text-token="label-lg" class="p-4 font-body text-label-lg text-light-primary dark:text-dark-primary">السياق الأصلي</th>
+                    <th data-design-text-token="label-lg" class="p-4 font-body text-label-lg text-light-primary dark:text-dark-primary">التوطين المغربي المتفرد</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                  <tr>
+                    <td data-design-text-token="body-md" class="p-4 font-body text-body-md text-light-primary dark:text-dark-primary">
+                      <a href="/scientists/al-karaji/" class="font-semibold hover:underline">الكرجي (بغداد، 410 هـ)</a>
+                    </td>
+                    <td data-design-text-token="body-md" class="p-4 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">حساب منسوب القنوات والإنباط الجوفي للآبار.</td>
+                    <td data-design-text-token="body-md" class="p-4 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">استنباط المياه في هضاب إيران والعراق.</td>
+                    <td data-design-text-token="body-md" class="p-4 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">شبكة خطارات مراكش وسجلماسة وتافيلالت.</td>
+                  </tr>
+                  <tr class="bg-light-surface-container-low dark:bg-dark-surface-container-high">
+                    <td data-design-text-token="body-md" class="p-4 font-body text-body-md text-light-secondary dark:text-dark-secondary">
+                      <strong class="font-semibold">الكاشاني (سمرقند، 830 هـ)</strong>
+                    </td>
+                    <td data-design-text-token="body-md" class="p-4 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">الكسور العشرية وحجم القباب والصهاريج والمقرنصات.</td>
+                    <td data-design-text-token="body-md" class="p-4 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">مرصد سمرقند والعمران الإمبراطوري التيموري.</td>
+                    <td data-design-text-token="body-md" class="p-4 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">مطفيات إحاحان المقببة وصهاريج أكدال والمنارة.</td>
+                  </tr>
+                  <tr>
+                    <td data-design-text-token="body-md" class="p-4 font-body text-body-md text-light-primary dark:text-dark-primary">
+                      <a href="/scientists/ibn-baso/" class="font-semibold hover:underline">ابن باصو (غرناطة × فاس)</a>
+                    </td>
+                    <td data-design-text-token="body-md" class="p-4 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">مربع الظل ومسح المنحدرات المثلثي بالصفيحة.</td>
+                    <td data-design-text-token="body-md" class="p-4 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">علم التوقيت والمساحة في الأندلس والمغرب المريني.</td>
+                    <td data-design-text-token="body-md" class="p-4 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">شق السواقي الجبلية بالأطلس والريف بانحدار مضبوط.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 7: Works, Critical Appraisal & References -->
+        <section id="sec-books" class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded p-6 lg:p-8 flex flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant dark:border-dark-outline-variant pb-4">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">المحور السابع · 07 · CRITICAL APPRAISAL</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">المؤلفات والتوثيق النقدي</span>
+          </div>
+
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-primary dark:text-dark-primary">
+            7. المؤلفات المحققة، حدود التوثيق التاريخي، والمصادر المعتمدة
+          </h2>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-justify leading-relaxed">
+            لم يزر الكاشاني المغرب، غير أن قراءة «مفتاح الحساب» بالتوازي مع الخزانات المقببة المغربية (المطفيات والجباب) وصهاريج مراكش الكبرى تكشف وحدة المنطق الهندسي الإسلامي في تقليص التبخر وتوزيع الضغط الهيدروستاتيكي، مع تفرد المغرب في التوطين الاجتماعي والجماعي لهذه الخزانات.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 bg-light-surface-container-low dark:bg-dark-surface-container-high rounded-sm border-r-2 border-r-light-primary dark:border-r-dark-primary flex flex-col gap-1.5">
+              <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-primary dark:text-dark-primary">نقاط مؤكدة في المصادر</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-justify leading-relaxed">
+                إتمامه «مفتاح الحساب» سنة 830 هـ و«الرسالة المحيطية» سنة 827 هـ، وتقنينه للكسور العشرية وحساب حجوم القباب والطاقات والصهاريج، ورئاسته لمرصد سمرقند.
+              </p>
+            </div>
+            <div class="p-4 bg-light-surface-container-low dark:bg-dark-surface-container-high rounded-sm border-r-2 border-r-accent flex flex-col gap-1.5">
+              <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-secondary dark:text-dark-secondary">حدود التوثيق والصلة بالمغرب</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-justify leading-relaxed">
+                الصلة بين الكاشاني والمغرب صلةٌ بنيوية ومقارنةٌ في منطق الهندسة المائية؛ إذ سبقت مطفيات الجنوب وصهاريج أكدال الموحدية عصر الكاشاني، بينما يقدّم «مفتاح الحساب» الإطار الرياضي النظري لحساب سعتها ومساحة تبليطها.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant rounded-sm p-5 flex flex-col gap-3">
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-primary dark:text-dark-primary">قائمة المصادر والمراجع العلمية المعتمدة</h3>
+            <ul class="flex flex-col gap-2 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant leading-relaxed">
+              <li data-design-text-token="body-md">• غياث الدين جمشيد الكاشاني، <em>مفتاح الحساب</em>، تحقيق أحمد سعيد الدمرداش ومحمد حمدي الحفني الشيخ، دار الكاتب العربي، القاهرة، 1967 (وإصدارات نادر النابلسي، دمشق، 1977).</li>
+              <li data-design-text-token="body-md">• أحمد سليم سعيدان، <em>تاريخ علم الحساب العربي</em>، جمعية عمال المطابع التعاونية، عمّان، 1971 (فصل الكسور العشرية عند الكاشاني).</li>
+              <li data-design-text-token="body-md">• E. S. Kennedy, <em>The Planetary Equatorium of Jamshid Ghiyath al-Din al-Kashi</em>, Princeton University Press, 1960.</li>
+              <li data-design-text-token="body-md">• Yvonne Dold-Samplonius, «Practical Arabic Mathematics: Measuring the Muqarnas by al-Kashi», <em>Centaurus</em>, vol. 35, 1992, pp. 193–242.</li>
+              <li data-design-text-token="body-md">• Roshdi Rashed, <em>Entre arithmétique et algèbre: Recherches sur l&#39;histoire des mathématiques arabes</em>, Les Belles Lettres, Paris, 1984.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- SECTION 8: Archival Indexing & Keywords -->
+        <section id="sec-indexing" class="bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant rounded p-6 lg:p-8 flex flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant dark:border-dark-outline-variant pb-4">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">المحور الثامن · 08 · ARCHIVAL INDEXING</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">ORCID 0009-0007-1033-7415</span>
+          </div>
+
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary dark:text-dark-primary">
+            8. الكلمات المفتاحية للأرشفة ومحركات البحث
+          </h2>
+
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-justify leading-relaxed">
+            الواصفات الموضوعية والتاريخية المعتمدة لفهرسة ملف «غياث الدين الكاشاني» في قواعد البيانات الجامعية ومحركات البحث العلمية بالعربية والإنجليزية:
+          </p>
+
+          <div class="flex flex-wrap gap-2" aria-label="الكلمات المفتاحية بالعربية">
+            <span data-design-text-token="label-md" class="px-3 py-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-md text-light-primary dark:text-dark-primary">غياث الدين الكاشاني</span>
+            <span data-design-text-token="label-md" class="px-3 py-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-md text-light-primary dark:text-dark-primary">مفتاح الحساب</span>
+            <span data-design-text-token="label-md" class="px-3 py-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-md text-light-primary dark:text-dark-primary">الرسالة المحيطية</span>
+            <span data-design-text-token="label-md" class="px-3 py-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-md text-light-primary dark:text-dark-primary">الكسور العشرية</span>
+            <span data-design-text-token="label-md" class="px-3 py-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-md text-light-primary dark:text-dark-primary">حساب سعة الصهاريج والقباب</span>
+            <span data-design-text-token="label-md" class="px-3 py-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-md text-light-primary dark:text-dark-primary">المطفيات والجباب المغربية</span>
+            <span data-design-text-token="label-md" class="px-3 py-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-md text-light-primary dark:text-dark-primary">صهريج أكدال والمنارة بمراكش</span>
+            <span data-design-text-token="label-md" class="px-3 py-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-md text-light-primary dark:text-dark-primary">التابيا والدس والجير المائي</span>
+            <span data-design-text-token="label-md" class="px-3 py-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-md text-light-primary dark:text-dark-primary">تاريخ الماء في المغرب الوسيط</span>
+            <span data-design-text-token="label-md" class="px-3 py-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-md text-light-primary dark:text-dark-primary">د. عزيز فردان</span>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 pt-1" dir="ltr" aria-label="English Indexing Keywords">
+            <span data-design-text-token="mono-sm" class="px-2.5 py-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Ghiyath al-Din al-Kashi</span>
+            <span data-design-text-token="mono-sm" class="px-2.5 py-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Miftah al-Hisab</span>
+            <span data-design-text-token="mono-sm" class="px-2.5 py-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Al-Risala al-Muhitiyya</span>
+            <span data-design-text-token="mono-sm" class="px-2.5 py-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Decimal Fractions</span>
+            <span data-design-text-token="mono-sm" class="px-2.5 py-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Cistern &amp; Dome Volume</span>
+            <span data-design-text-token="mono-sm" class="px-2.5 py-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Matfiya Geometry</span>
+            <span data-design-text-token="mono-sm" class="px-2.5 py-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Agdal Marrakech</span>
+            <span data-design-text-token="mono-sm" class="px-2.5 py-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Moroccan Hydraulic Architecture</span>
+            <span data-design-text-token="mono-sm" class="px-2.5 py-1 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Dr. Aziz Fardane</span>
+          </div>
+        </section>
+
+      </article>
+    </div>
+  </main>
+
+  <footer class="bg-light-surface-container dark:bg-dark-surface-container-lowest border-t border-light-outline-variant dark:border-dark-outline-variant py-8">
+    <div class="max-w-[1280px] mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        © 2026 د. عزيز فردان · باحث مستقل في تاريخ الماء بالمغرب الوسيط — جميع الحقوق محفوظة.
+      </p>
+      <div class="flex items-center gap-6">
+        <a href="/scientists/" data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">رواق العلماء</a>
+        <a href="/scientists/" data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">أرشيف الـ 23 عالماً</a>
+        <a href="/contact/" data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">اتصل بالباحث</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle-btn');
+      const icon = document.getElementById('theme-toggle-icon');
+      const label = document.getElementById('theme-toggle-label');
+      function applyTheme(d) {
+        root.classList.toggle('dark', d);
+        if (icon) icon.textContent = d ? 'light_mode' : 'dark_mode';
+        if (label) label.textContent = d ? 'الوضع النهاري' : 'الوضع الليلي';
+      }
+      try { applyTheme(localStorage.getItem('fardane-theme') === 'dark'); } catch (e) {}
+      if (btn) btn.addEventListener('click', () => {
+        const next = !root.classList.contains('dark');
+        try { localStorage.setItem('fardane-theme', next ? 'dark' : 'light'); } catch (e) {}
+        applyTheme(next);
+      });
+
+      const citeBtn = document.getElementById('cite-btn');
+      const citeToast = document.getElementById('cite-toast');
+      if (citeBtn && citeToast) {
+        citeBtn.addEventListener('click', () => {
+          const citationText = 'د. عزيز فردان، «غياث الدين الكاشاني: مفتاح الحساب وهندسة الصهاريج والقباب»، أرشيف الماء في تاريخ المغرب الوسيط (fardane.com)، 2026.';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(citationText).catch(() => {});
+          }
+          citeToast.hidden = false;
+          setTimeout(() => { citeToast.hidden = true; }, 4000);
+        });
+      }
+
+      const sectionIds = ['sec-intro', 'sec-bio', 'cistern-calculator', 'sec-mechanics', 'sec-geometry', 'sec-morocco', 'sec-books', 'sec-indexing'];
+      const tocLinks = document.querySelectorAll('[data-toc-link]');
+      const activeClasses = ['bg-light-surface-container-low', 'dark:bg-dark-surface-container-high', 'text-light-primary', 'dark:text-dark-primary', 'border-r-2', 'border-light-primary', 'dark:border-dark-primary'];
+      const inactiveClasses = ['text-light-on-surface-variant', 'dark:text-dark-on-surface-variant', 'hover:bg-light-surface-container-low', 'dark:hover:bg-dark-surface-container-high', 'hover:text-light-primary', 'dark:hover:text-dark-primary'];
+
+      function setActiveToc(id) {
+        tocLinks.forEach(link => {
+          const isMatch = link.getAttribute('data-toc-link') === id;
+          activeClasses.forEach(c => link.classList.toggle(c, isMatch));
+          inactiveClasses.forEach(c => link.classList.toggle(c, !isMatch));
+        });
+      }
+
+      if ('IntersectionObserver' in window && tocLinks.length) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) setActiveToc(entry.target.id);
+          });
+        }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.05 });
+
+        sectionIds.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) observer.observe(el);
+        });
+      }
+
+      const PI_KASHI = 3.1415926535897932;
+      const rEl = document.getElementById('kashi-radius');
+      const dEl = document.getElementById('kashi-depth');
+      const typeEl = document.getElementById('kashi-type');
+      const rVal = document.getElementById('kashi-r-val');
+      const dVal = document.getElementById('kashi-d-val');
+      const volEl = document.getElementById('kashi-vol');
+      const litersEl = document.getElementById('kashi-liters');
+      const areaEl = document.getElementById('kashi-area');
+      const noteEl = document.getElementById('kashi-note');
+
+      function update() {
+        const r = parseFloat(rEl.value);
+        const d = parseFloat(dEl.value);
+        rVal.textContent = r.toFixed(1);
+        dVal.textContent = d.toFixed(1);
+        const cylVol = PI_KASHI * r * r * d;
+        const domeVol = typeEl.value === 'dome' ? (2 / 3) * PI_KASHI * r * r * r : 0;
+        const totalVol = cylVol + domeVol;
+        const wallArea = (2 * PI_KASHI * r * d) + (PI_KASHI * r * r);
+        volEl.textContent = totalVol.toFixed(2) + ' م³';
+        litersEl.textContent = Math.round(totalVol * 1000).toLocaleString('en-US') + ' لتر';
+        areaEl.textContent = wallArea.toFixed(2) + ' م²';
+        if (noteEl) {
+          const days = Math.max(1, Math.round((totalVol * 1000) / 6000));
+          const modeLabel = typeEl.value === 'dome' ? 'صهريج مقبب على نمط المطفيات' : 'حوض مفتوح على نمط أكدال';
+          noteEl.textContent = `وفق حساب الكاشاني (${modeLabel})، تكفي هذه السعة لتزويد حي حضري متوسط بمياه الشرب لمدة تقارب ${days} يوماً، مع الحاجة إلى طلاء ${wallArea.toFixed(1)} م² من الجدران بالجير المائي و«الدسّ».`;
+        }
+      }
+      if (rEl && dEl && typeEl) {
+        [rEl, dEl, typeEl].forEach(el => el.addEventListener('input', update));
+        update();
+      }
+    })();
+  </script>
+
+
+</body></html>
